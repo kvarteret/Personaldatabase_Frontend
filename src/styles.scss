@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css?family=Quicksand');
+@import url('https://fonts.googleapis.com/css?family=Roboto');
+@import './theme.scss';
+
+$color-primary-0: #E60D0D;	    // Primary color */
+$color-primary-1: #FF6868;
+$color-primary-2: #F63D3D;
+$color-primary-3: #B70303;
+$color-primary-4: #8E0000;
+
+$color-secondary-0: #00A5A5;	// Accent color */
+$color-secondary-1: #48BCBC;
+$color-secondary-2: #25ACAC;
+$color-secondary-3: #007E7E;
+$color-secondary-4: #006363;
+
+$color-dark-0: #212121;     	//Text and background color */
+$color-dark-1: #929090;
+$color-dark-2: #5D5D5D;
+$color-dark-3: #000000;
+$color-dark-4: #030202;
+
+$color-light: #fff; 
+
+
+html, body, material-app, md-sidenav-container, .my-content {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+h1, h2,h3, h4, h5{
+    font-family: 'Quicksand', sans-serif;  
+    color:$color-dark-0 !important; 
+}
+
+p,span, button, input{
+    font-family:'Roboto', sans-serif; 
+    font-size:1em; 
+}
+
+h1{
+    font-size:3em; 
+}
+
+h2{
+    font-size:2.5em; 
+}
+
+h3{
+    font-size:2em; 
+}
+
+h4{
+    font-size:1.5em; 
+}
+
+h5{
+    font-size: 1.3em; 
+}
+md-icon{
+    color:$color-light; 
+}
+
+md-toolbar{
+    padding-top:25px; 
+    background-color: $color-primary-0; 
+}
+
+
+
+//Input field styles 

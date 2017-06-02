@@ -1,0 +1,73 @@
+
+  
+  <h1 class="center">Brukerprofil</h1>
+  
+  <div class="width">
+    <md-input-container class="full">
+      <input class="quick-search flex-logo" [(ngModel)]="user.name" mdInput placeholder="Navn" />
+    </md-input-container>
+
+    <br/>
+    <br/>
+
+    <md-input-container class="full">
+      <input class="quick-search flex-logo" [(ngModel)]="user.number" mdInput placeholder="Telefonnummer" />
+    </md-input-container>
+
+    <br/>
+    <br/>
+
+    <md-input-container class="full">
+      <input class="quick-search flex-logo" type="email" [(ngModel)]="user.email" mdInput placeholder="Epost-addresse" />
+    </md-input-container>
+
+    <br/>
+    <br/>
+    <br/>
+
+    <md-radio-group [(ngModel)]="user.male">
+      <md-radio-button class="radio-margin-male" [value]="1">Mann</md-radio-button>
+      <md-radio-button class="radio-margin-female" [value]="0">Kvinne</md-radio-button>
+    </md-radio-group>
+
+    <br/>
+    <br/>
+
+    <h4>Pårørende</h4>
+    <md-list class="full">
+      <md-list-item class="list-item">
+        <h5>Åse Aalhus</h5>
+        <span class="flex"></span>
+        <div class="button-row">
+          <button md-raised-button class="secondary">Endre</button>
+          <button md-raised-button class="primary">Slett</button>
+        </div>
+
+      </md-list-item>
+      <md-list-item class="list-item">
+        <h5 class="<hidden-overflow></hidden-overflow>">Trygve Aalhus ergergergpo</h5>
+        <span class="flex"></span>
+        <div class="button-row">
+          <button md-raised-button class="secondary">Endre</button>
+          <button md-raised-button class="primary">Slett</button>
+        </div>
+      </md-list-item>
+    </md-list>
+
+    <h4>Kurs</h4>
+    <md-list class="full">
+      <md-list-item class="list-item">
+        <h5>Produksjon</h5>
+        <span class="flex"></span>
+        <div class="button-row">
+          <button md-raised-button class="secondary">Endre</button>
+          <button md-raised-button class="primary">Slett</button>
+        </div>
+      </md-list-item>
+    </md-list>
+
+  </div>
+
+  <hr>
+
+  <button md-raised-button class="block-button" (click)="saveUser()">Lagre endringer</button>
