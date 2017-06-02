@@ -1,9 +1,8 @@
 @import './../../../styles.scss'; 
-
 .flex{
-    flex: 1 1 auto; 
+    display: flex; 
+    display:1; 
 }
-
 .center{
     text-align: center; 
 }
@@ -19,7 +18,9 @@ md-input-container{
  .mat-input-ripple.mat-focused {
     background-color:$color-secondary-0;
 }
-
+.input-container{
+    width:100%;  
+}
 .width{
     margin:auto; 
     min-width:50%;
@@ -27,7 +28,7 @@ md-input-container{
 }
 
 .full{
-    width:100%; 
+    display:flex;  
 }
 
 .radio-margin{
@@ -40,30 +41,69 @@ md-input-container{
 
 .secondary{
     background-color:$color-secondary-0; 
-    margin-right:25px; 
+    margin-left:25px;
 }
 .primary{
     background-color:$color-primary-0; 
+    margin-left:25px; 
 }
 
 .radio-margin-female{
     margin-left:25px; 
 }
 
-.list-item{
-    margin-left:-15px; 
-    color:$color-dark-2; 
+.item{
+    margin-bottom:10px; 
+}
+.item-action{
+    display:flex; 
+    flex: 1;  
+    flex-direction:row;
+    justify-content: flex-end; 
+
 }
 
-@media (max-width: 400px) {
-  .list-item {
-    margin-bottom:50px; 
-  }
-}
-.hidden-overflow{
-    overflow:hidden; 
+.full-width{
+    width:100%; 
 }
 
+.hidden{
+    visibility:hidden; 
+}
+@media(max-width:600px){
+    .hidden{
+        visibility:visible; 
+    }
+    .visible-when-big{
+        visibility: hidden; 
+        margin-left:-15px; 
+    }
+
+    small{
+        display:block; 
+    }
+    .item{
+        height:100px; 
+        margin-top:40px; 
+    }
+    .item-action{
+        display:flex; 
+        flex-direction:column; 
+        flex-wrap:nowrap; 
+        justify-content: flex-start; 
+        align-content: flex-start; 
+        align-items: flex-end; 
+    }
+
+    .secondary{
+        margin-bottom:15px; 
+    }
+
+    .center-when-small{
+        text-align: center; 
+        margin-top:50px; 
+    }
+}
 
 h5{
     font-size: 1em;

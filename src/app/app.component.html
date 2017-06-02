@@ -47,7 +47,7 @@
       <div class="filler"></div>
 
       <md-menu #Menu="mdMenu">
-        <button md-menu-item> Profil </button>
+        <button md-menu-item (click)="redirect('profile')"> Profil </button>
         <button md-menu-item> Logg ut </button>
       </md-menu>
       <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu">
