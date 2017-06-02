@@ -34,12 +34,18 @@
             <img class="logo" src="./../../../assets/Logo.png"/>
         </span>
 
-      <md-input-container dividerColor="color-primary-0">
-        <input class="quick-search flex-logo" mdInput placeholder="Hurtigsøk" />
+      <md-input-container>
+        <input type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
       </md-input-container>
 
+      <md-autocomplete #auto="mdAutocomplete">
+        <md-option *ngFor="let user of matchedUsers" [value]="user.name" (click)="navigateToProfile(user)">
+          {{ user.name }}
+        </md-option>
+      </md-autocomplete>
+
       <div class="filler"></div>
-      
+
       <md-menu #Menu="mdMenu">
         <button md-menu-item> Profil </button>
         <button md-menu-item> Logg ut </button>

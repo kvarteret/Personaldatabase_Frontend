@@ -8,7 +8,8 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import { RoutingModule } from  './routing.module'; 
 
-import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule,MdIconModule} from '@angular/material';
+import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule,MdIconModule, 
+         MdAutocompleteModule} from '@angular/material';
 import { LoginComponent } from './components/login/login.component';
 import { HomeComponent } from './components/home/home.component';
 import { PersonelComponent } from './components/personel/personel.component';
@@ -31,7 +32,7 @@ import { ProfileComponent } from './components/profile/profile.component';
     FormsModule,
     HttpModule,
     MaterialModule,
-    MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, 
+    MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
     BrowserAnimationsModule,
     RoutingModule
   ],

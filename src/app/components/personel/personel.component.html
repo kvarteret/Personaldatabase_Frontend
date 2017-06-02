@@ -1,17 +1,3 @@
 <p>
   personel works!
 </p>
-
-
-<label>Search<input #key (input)="filterNames(key.value)"></label>
-<p></p>
-
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Phone</th>
-    </tr>
-    <tr *ngFor="let user of matchedUsers">
-        <td>{{user.name}}</td>
-        <td>{{user.phone}}</td>
-</table>
