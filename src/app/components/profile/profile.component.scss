@@ -1,42 +1,13 @@
 @import './../../../styles.scss'; 
-.flex{
-    display: flex; 
-    display:1; 
-}
-.center{
-    text-align: center; 
-}
-
-md-input-container{
-    color: $color-dark-0; 
-}
-
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
-
  .mat-input-ripple.mat-focused {
     background-color:$color-secondary-0;
 }
-.input-container{
-    width:100%;  
-}
-.width{
-    margin:auto; 
-    min-width:50%;
-    max-width:600px !important;  
-}
 
-.full{
-    display:flex;  
-}
-
-.radio-margin{
-    margin-left: -15px; 
-}
-
-.button-row {
-  float:right; 
+.radio-margin-female{
+    margin-left:25px; 
 }
 
 .secondary{
@@ -48,28 +19,36 @@ md-input-container{
     margin-left:25px; 
 }
 
-.radio-margin-female{
-    margin-left:25px; 
-}
 
 .item{
     margin-bottom:10px; 
 }
+
 .item-action{
     display:flex; 
     flex: 1;  
     flex-direction:row;
     justify-content: flex-end; 
+}
 
+.hidden{
+    visibility:hidden; 
+}
+
+.width{
+    margin:auto; 
+    min-width:50%;
+    max-width:600px !important;  
 }
 
 .full-width{
     width:100%; 
 }
 
-.hidden{
-    visibility:hidden; 
+.input-container{
+    width:100%;  
 }
+
 @media(max-width:600px){
     .hidden{
         visibility:visible; 
@@ -109,12 +88,14 @@ h5{
     font-size: 1em;
     font-weight: 400;  
 }
+
 hr{
     margin-left:25%; 
     margin-right:25%; 
     margin-bottom: 50px; 
     margin-top:50px; 
 }
+
 .block-button{
     text-align: center;
     min-width:25%;  

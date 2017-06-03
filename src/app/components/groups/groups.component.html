@@ -1,21 +1,17 @@
-<div fxLayout="row" fxLayoutAlign="center center">
-  <span flex></span>
-<md-tab-group class="no-margin width" alignTabs="center">
-  <div style="margin:0 auto">
-  <md-tab label="Generelt">
-    <h1>Some tab content</h1>
-    <p>...</p>
-  </md-tab>
-  <md-tab label="Verv">
-    <h1>Some more tab content</h1>
-    <p>...</p>
-  </md-tab>
-
-  <md-tab label="kurs">
-    <h1>Some more tab content</h1>
-    <p>...</p>
-  </md-tab>
-  
+<div class="width">
+  <h1 class="center">Grupper</h1>
+  <div class="button-container">
+    <button md-raised-button class="secondary center-aligned-button">Legg til ny gruppe</button>
   </div>
-</md-tab-group>
+  <h4 class="center-when-small">Grupper</h4>
+  <md-list class="full-width" *ngFor="let group of groups">
+    <md-list-item class="item">
+      <h5>{{group.name}}</h5>
+      <div class="item-action">
+        <button md-raised-button class="secondary">Endre</button>
+        <button md-raised-button class="primary">Slett</button>
+      </div>
+    </md-list-item>
+    <md-divider></md-divider>
+  </md-list>
 </div>

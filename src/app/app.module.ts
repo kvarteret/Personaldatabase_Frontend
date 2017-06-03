@@ -9,13 +9,16 @@ import { AppComponent } from './app.component';
 import { RoutingModule } from  './routing.module'; 
 
 import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule,MdIconModule, 
-         MdAutocompleteModule} from '@angular/material';
+         MdAutocompleteModule, MdDialogModule, MdSnackBarModule} from '@angular/material';
 import { LoginComponent } from './components/login/login.component';
 import { HomeComponent } from './components/home/home.component';
 import { PersonelComponent } from './components/personel/personel.component';
 import { GroupsComponent } from './components/groups/groups.component';
 import { CoursesComponent } from './components/courses/courses.component';
 import { ProfileComponent } from './components/profile/profile.component';
+
+import { DeleteCourseDialog } from './dialogs/delete-course/delete-course.component' 
+import { DeleteContactDialog } from './dialogs/delete-contact/delete-contact.component'; 
 
 @NgModule({
   declarations: [
@@ -25,7 +28,9 @@ import { ProfileComponent } from './components/profile/profile.component';
     PersonelComponent,
     GroupsComponent,
     CoursesComponent,
-    ProfileComponent
+    ProfileComponent,
+    DeleteCourseDialog,
+    DeleteContactDialog
   ],
   imports: [
     BrowserModule,
@@ -33,10 +38,15 @@ import { ProfileComponent } from './components/profile/profile.component';
     HttpModule,
     MaterialModule,
     MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
-    BrowserAnimationsModule,
+    BrowserAnimationsModule,MdDialogModule, MdSnackBarModule, 
     RoutingModule
   ],
+  entryComponents:  [
+    DeleteCourseDialog,
+    DeleteContactDialog
+  ], 
   providers: [],
   bootstrap: [AppComponent]
 })
+
 export class AppModule { }

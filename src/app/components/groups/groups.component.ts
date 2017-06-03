@@ -6,7 +6,17 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./groups.component.scss']
 })
 export class GroupsComponent implements OnInit {
-
+  groups = [
+    {
+      name: 'Kvartene'
+    },
+    {
+      name: 'Skjenkerne'
+    },
+    {
+      name: 'Vaktene'
+    }
+  ]
   constructor() { }
 
   ngOnInit() {
