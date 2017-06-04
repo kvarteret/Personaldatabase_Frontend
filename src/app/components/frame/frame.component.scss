@@ -1,31 +1,10 @@
 @import './../../../styles.scss'; 
-
-md-toolbar{
+ md-toolbar{
     background-color:$color-primary-0 !important;
-}
+  }
 
 md-list-item{
     color: $color-light !important; 
-}
-
-md-input-container{
-    color: $color-dark-0; 
-}
-
-.quick-search{
-  color:$color-light; 
-}
-.quick-search:focus{
-  color:$color-light; 
-}
-.quick-search * {
-  color:$color-light; 
-}
-.quick-search label:focus{
-  color:$color-light; 
-}
-#md-input-1{
-  color:$color-light;
 }
 
 .container {
@@ -78,7 +57,30 @@ md-input-container{
   .logo {
     display: none;
   }
+  #quick-search{
+    margin-left:20px; 
+    display:flex;
+    width:100%; 
+    margin-right:0; 
 
+    flex: 1 1 auto; 
+  }
+
+  .flex-logo{
+    flex:none; 
+  }
+  
+  .menu-icon{
+    padding-right:25px; 
+  }
+  .filler{
+    display:flex; 
+    flex:1; 
+  }
+  .small-filler{
+
+    width:100%; 
+  }
   .margin-top-offset{
     margin-top:-9px; 
   }

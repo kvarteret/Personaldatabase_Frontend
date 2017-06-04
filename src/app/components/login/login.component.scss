@@ -92,8 +92,24 @@ sup{
 .primary{
     background-color:$color-secondary-0; 
     color:$color-light; 
+    height:50px; 
 }
 
 /deep/ .mat-input-container label{
     color:$color-dark-2; 
+}
+
+.button-margin{
+    margin:0; 
+}
+.spinner{
+    width:30px; 
+    height:30px; 
+}
+.spinner-align{
+    display:flex; 
+    flex:1;
+    justify-content: center;
+    align-items: center; 
+
 }

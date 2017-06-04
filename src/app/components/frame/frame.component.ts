@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
-import { MdSidenav } from '@angular/material';
+import { MdSidenav, MdSnackBar } from '@angular/material';
 import { Router } from "@angular/router";
 
 
@@ -27,7 +27,8 @@ export class FrameComponent {
   ];
 
   constructor(
-    private router: Router
+    private router: Router,
+    public snackBar: MdSnackBar
   ) {
     this.assignCopy();
   }
@@ -64,4 +65,13 @@ export class FrameComponent {
     //set selected user.
     //navigate to profile.
   };
+
+
+  logOut(){
+    //logg ut av app.
+    this.router.navigate(['login']); 
+    this.snackBar.open('Du er logget ut', null, {
+      duration:2000
+    })
+  }
 }
