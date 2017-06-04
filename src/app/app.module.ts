@@ -9,7 +9,9 @@ import { AppComponent } from './app.component';
 import { RoutingModule } from  './routing.module'; 
 
 import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule,MdIconModule, 
-         MdAutocompleteModule, MdDialogModule, MdSnackBarModule} from '@angular/material';
+         MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule} from '@angular/material';
+
+import { FrameComponent } from './components/frame/frame.component'; 
 import { LoginComponent } from './components/login/login.component';
 import { HomeComponent } from './components/home/home.component';
 import { PersonelComponent } from './components/personel/personel.component';
@@ -19,10 +21,12 @@ import { ProfileComponent } from './components/profile/profile.component';
 
 import { DeleteCourseDialog } from './dialogs/delete-course/delete-course.component' 
 import { DeleteContactDialog } from './dialogs/delete-contact/delete-contact.component'; 
+import { DeleteGroupDialog } from './dialogs/delete-group/delete-group.component'; 
 
 @NgModule({
   declarations: [
     AppComponent,
+    FrameComponent, 
     LoginComponent,
     HomeComponent,
     PersonelComponent,
@@ -30,7 +34,8 @@ import { DeleteContactDialog } from './dialogs/delete-contact/delete-contact.com
     CoursesComponent,
     ProfileComponent,
     DeleteCourseDialog,
-    DeleteContactDialog
+    DeleteContactDialog,
+    DeleteGroupDialog
   ],
   imports: [
     BrowserModule,
@@ -38,12 +43,13 @@ import { DeleteContactDialog } from './dialogs/delete-contact/delete-contact.com
     HttpModule,
     MaterialModule,
     MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
-    BrowserAnimationsModule,MdDialogModule, MdSnackBarModule, 
+    BrowserAnimationsModule,MdDialogModule, MdSnackBarModule,MdProgressSpinnerModule,
     RoutingModule
   ],
   entryComponents:  [
     DeleteCourseDialog,
-    DeleteContactDialog
+    DeleteContactDialog,
+    DeleteGroupDialog
   ], 
   providers: [],
   bootstrap: [AppComponent]

@@ -7,7 +7,7 @@ import { CoursesComponent } from './components/courses/courses.component';
 import { GroupsComponent } from './components/groups/groups.component';
 import { PersonelComponent } from './components/personel/personel.component';
 import { ProfileComponent } from './components/profile/profile.component';
-
+import { FrameComponent } from './components/frame/frame.component';
 const routes: Routes = [
     {
         path: '',
@@ -19,33 +19,44 @@ const routes: Routes = [
         component: LoginComponent
     },
     {
-        path: 'home',
-        component: HomeComponent
+        path: 'frame',
+        component: FrameComponent,
+        children: [
+            {
+                path: '',
+                redirectTo: 'home',
+                pathMatch: 'full'
+            },
+            {
+                path: 'home',
+                component: HomeComponent
+            },
+            {
+                path: 'courses',
+                component: CoursesComponent
+            },
+            {
+                path: 'groups',
+                component: GroupsComponent
+            },
+            {
+                path: 'personel',
+                component: PersonelComponent
+            },
+            {
+                path: 'profile',
+                component: ProfileComponent
+            }
+        ]
     },
-    {
-        path: 'courses',
-        component: CoursesComponent
-    },
-    {
-        path: 'groups',
-        component: GroupsComponent
-    },
-    {
-        path: 'personel',
-        component: PersonelComponent
-    },
-    {
-        path: 'profile',
-        component: ProfileComponent
-    }
 
-]; 
+];
 
 
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
     providers: [],
-	exports: [RouterModule]
+    exports: [RouterModule]
 })
 
 export class RoutingModule {

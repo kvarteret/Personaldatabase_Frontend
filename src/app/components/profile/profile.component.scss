@@ -10,6 +10,10 @@
     margin-left:25px; 
 }
 
+.add-button{
+    background-color:$color-secondary-0; 
+}
+
 .secondary{
     background-color:$color-secondary-0; 
     margin-left:25px;
@@ -97,9 +101,6 @@ hr{
 }
 
 .block-button{
-    text-align: center;
-    min-width:25%;  
-    display: block; 
-    margin: auto; 
+    width:175px;  
     background-color:$color-secondary-0; 
 }

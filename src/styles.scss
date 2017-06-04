@@ -33,6 +33,10 @@ h1, h2,h3, h4, h5{
     font-family: 'Quicksand', sans-serif;  
     color:$color-dark-0 !important; 
 }
+sup{
+    font-family: 'Quicksand', sans-serif; 
+    color:$color-dark-2; 
+}
 
 p,span, button, input{
     font-family:'Roboto', sans-serif; 

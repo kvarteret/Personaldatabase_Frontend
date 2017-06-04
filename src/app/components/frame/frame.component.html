@@ -1,0 +1,63 @@
+<md-sidenav-container class="container">
+  <md-sidenav #sidenav class="sidenav">
+    <md-list>
+
+      <md-list-item (click)="redirect('personel')">
+        Personell
+      </md-list-item>
+
+      <md-list-item (click)="redirect('groups')">
+        Grupper
+      </md-list-item>
+
+      <md-list-item (click)="redirect('courses')">
+        Kurs
+      </md-list-item>
+
+      <md-list-item (click)="redirect('users')">
+        Brukere
+      </md-list-item>
+
+      <md-list-item (click)="redirect('profile')">
+        Profil
+      </md-list-item>
+    </md-list>
+  </md-sidenav>
+
+  <div class="sidenav-content">
+    <md-toolbar class="card-2">
+      <md-icon md-icon-button class="margin-top-offset" (click)="sidenav.open()">sort</md-icon>
+
+      <span class="flex-logo"></span>
+      <span class="flex-logo"></span>
+      <span class="flex-logo">
+            <img class="logo" src="./../../../assets/Logo.png"/>
+        </span>
+
+      <md-input-container class="quick-search">
+        <input type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
+      </md-input-container>
+
+      <md-autocomplete #auto="mdAutocomplete">
+        <md-option *ngFor="let user of matchedUsers" [value]="user.name" (click)="navigateToProfile(user)">
+          {{ user.name }}
+        </md-option>
+      </md-autocomplete>
+
+      <div class="filler"></div>
+
+      <md-menu #Menu="mdMenu">
+        <button md-menu-item (click)="redirect('profile')"> Profil </button>
+        <button md-menu-item> Logg ut </button>
+      </md-menu>
+      <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu">
+   <md-icon>more_vert</md-icon>
+</button>
+
+
+    </md-toolbar>
+    <div class="margins">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</md-sidenav-container>

@@ -12,6 +12,22 @@ md-input-container{
     color: $color-dark-0; 
 }
 
+.quick-search{
+  color:$color-light; 
+}
+.quick-search:focus{
+  color:$color-light; 
+}
+.quick-search * {
+  color:$color-light; 
+}
+.quick-search label:focus{
+  color:$color-light; 
+}
+#md-input-1{
+  color:$color-light;
+}
+
 .container {
   width: 100%;
   height:100%;

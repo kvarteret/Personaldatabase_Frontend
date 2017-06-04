@@ -57,8 +57,6 @@ export class ProfileComponent implements OnInit {
   }
   openDeleteCourseDialog(course: any) {
     let dialogRef = this.dialog.open(DeleteCourseDialog, {
-      width: '400px',
-      height: '200px',
       data: course
     }); 
     dialogRef.afterClosed().subscribe(result =>{
@@ -69,8 +67,6 @@ export class ProfileComponent implements OnInit {
 
   openDeleteContactDialog(contact:any){
     let dialogRef =this.dialog.open(DeleteContactDialog, {
-      width:'400px',
-      height:'200px',
       data: contact
     }); 
         dialogRef.afterClosed().subscribe(result =>{

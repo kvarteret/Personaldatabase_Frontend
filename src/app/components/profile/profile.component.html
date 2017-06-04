@@ -22,9 +22,10 @@
   </md-radio-group>
   <br/>
   <br/>
-  <hr>
+
   <button md-raised-button class="block-button" (click)="saveUser()">Lagre endringer</button>
   <h4 class="center-when-small">Pårørende</h4>
+  <button md-raised-button class="block-button">Legg til pårørende</button>
   <p *ngIf="!contacts.length">Brukeren har ingen registrerte pårørende</p>
   <md-list class="full-width" *ngFor="let contact of contacts">
     <md-list-item class="item">

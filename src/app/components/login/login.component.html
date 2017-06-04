@@ -1,3 +1,27 @@
-<p>
-  login works!
-</p>
+<div class="full-view">
+  <section class="circled-logo">
+    <div class="circle">
+      <img src="./../../../assets/Logo.png" class="logo" width="65px" />
+    </div>
+  </section>
+  <section class="container">
+
+    <md-card class="column">
+      <div class="inner-column">
+        <h2 class="width">Kvarteret <sup>Intern</sup></h2>
+        <md-input-container class="width">
+          <input mdInput placeholder="Brukernavn" />
+        </md-input-container>
+        <br/>
+        <br/>
+
+        <md-input-container class="width">
+          <input type="password" mdInput placeholder="Passord" />
+        </md-input-container>
+        
+        <md-checkbox class="top-margin-small width">Husk meg</md-checkbox>
+        <button md-raised-button class="top-margin primary width" (click)="logIn('')">Logg inn</button>
+      </div>
+    </md-card>
+  </section>
+</div>
