@@ -19,7 +19,6 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
   }
 
-
   logIn() {
     let that = this;
     this.loggingIn = true;
@@ -33,6 +32,7 @@ export class LoginComponent implements OnInit {
       this.loggingIn = false;
     }
   }
+
   openSnackBar() {
     this.snackBar.open('Feil brukernavn eller passord!', null, {
       duration: 2000,

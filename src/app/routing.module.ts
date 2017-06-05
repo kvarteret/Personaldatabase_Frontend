@@ -6,6 +6,9 @@ import { HomeComponent } from './components/home/home.component';
 import { CoursesComponent } from './components/courses/courses.component';
 import { GroupsComponent } from './components/groups/groups.component';
 import { PersonelComponent } from './components/personel/personel.component';
+import { EditPersonComponent } from './components/personel/edit-person/edit-person.component'; 
+import { NewContactComponent } from './components/personel/edit-person/new-contact/new-contact.component';
+import { EditContactComponent } from './components/personel/edit-person/edit-contact/edit-contact.component';  
 import { ProfileComponent } from './components/profile/profile.component';
 import { FrameComponent } from './components/frame/frame.component';
 const routes: Routes = [
@@ -42,6 +45,18 @@ const routes: Routes = [
             {
                 path: 'personel',
                 component: PersonelComponent
+            },
+            {
+                path: 'edit-person',
+                component:EditPersonComponent
+            }, 
+            {
+                path: 'new-contact',
+                component:NewContactComponent
+            },
+            {
+                path:'edit-contact',
+                component:EditContactComponent
             },
             {
                 path: 'profile',

@@ -1,0 +1,10 @@
+<h3 class="center">Opprett ny pårørende</h3>
+<div class="width">
+    <md-input-container class="input-container">
+        <input [(ngModel)]="contact.name" mdInput placeholder="Navn" />
+    </md-input-container>
+      <md-input-container class="input-container">
+        <input [(ngModel)]="contact.phone" mdInput placeholder="Telefonnummer" />
+    </md-input-container>
+    <button md-raised-button class="button" (click)="createNewContact()">Legg til</button>
+</div>

@@ -1,0 +1,10 @@
+<h3 class="center">Endre pårørende</h3>
+<div class="width">
+    <md-input-container class="input-container">
+        <input [(ngModel)]="newContact.name" mdInput placeholder="Navn" />
+    </md-input-container>
+      <md-input-container class="input-container">
+        <input [(ngModel)]="newContact.phone" mdInput placeholder="Telefonnummer" />
+    </md-input-container>
+    <button md-raised-button class="button" (click)="editContact()">Endre</button>
+</div>

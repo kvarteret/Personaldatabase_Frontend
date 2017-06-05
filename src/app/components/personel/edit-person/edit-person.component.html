@@ -1,0 +1,48 @@
+<h1 class="center">Brukerprofil</h1>
+<div class="width">
+  <div class="name-section">
+  <md-input-container class="input-container right-margin">
+    <input [(ngModel)]="person.firstName" mdInput placeholder="Fornavn" />
+  </md-input-container>
+    <md-input-container class="input-container left-margin">
+    <input [(ngModel)]="person.lastName" mdInput placeholder="Etternavn" />
+  </md-input-container>
+  </div>
+  <br/>
+  <br/>
+  <md-input-container class="input-container">
+    <input [(ngModel)]="person.phone" mdInput placeholder="Telefonnummer" />
+  </md-input-container>
+  <br/>
+  <br/>
+  <md-input-container class="input-container">
+    <input type="email" [(ngModel)]="person.email" mdInput placeholder="Epost-addresse" />
+  </md-input-container>
+  <br/>
+  <br/>
+  <br/>
+  <md-radio-group [(ngModel)]="person.sex">
+    <md-radio-button [value]="male" [checked]="genderCheck">Mann</md-radio-button>
+    <md-radio-button class="radio-margin-female" [checked]="!genderCheck" [value]="female">Kvinne</md-radio-button>
+  </md-radio-group>
+  <br/>
+  <br/>
+
+  <button md-raised-button class="block-button" (click)="savePerson()">Lagre endringer</button>
+  <h4 class="center-when-small">Pårørende</h4>
+  <button md-raised-button class="block-button" (click)="addContact()">Legg til pårørende</button>
+  <p *ngIf="!person.contacts.length">Brukeren har ingen registrerte pårørende</p>
+  <md-list class="full-width" *ngFor="let contact of person.contacts">
+    <md-list-item class="item">
+      <div class="item-title">
+        <h5>{{contact.name}} <small> <span class="visible-when-big">| &nbsp; </span>{{contact.phone}}</small></h5>
+      </div>
+      <div class="item-action">
+        <button md-raised-button class="secondary" (click)="editContact(contact)">Endre</button>
+        <button md-raised-button class="primary" (click)="openDeleteContactDialog(contact)">Slett</button>
+      </div>
+    </md-list-item>
+    <md-divider></md-divider>
+  </md-list>
+
+</div>
