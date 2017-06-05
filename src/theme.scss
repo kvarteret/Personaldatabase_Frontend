@@ -9,9 +9,12 @@
 // Define the palettes for your theme using the Material Design palettes available in palette.scss
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue.
-$kvarteret-primary: mat-palette($mat-kvartred);
-$kvarteret-accent:  mat-palette($mat-kvartblue, A200, A100, A400);
+//$kvarteret-primary: mat-palette($mat-kvartred);
+//$kvarteret-accent:  mat-palette($mat-kvartblue, A200, A100, A400);
 
+
+$kvarteret-primary: mat-palette($mat-red); 
+$kvarteret-accent: mat-palette($mat-blue); 
 // Create the theme object (a Sass map containing all of the palettes).
 $kvarteret-app-theme: mat-light-theme($kvarteret-primary, $kvarteret-accent);
 
