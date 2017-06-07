@@ -1,54 +1,35 @@
 <h1 class="center">Brukerprofil</h1>
-<div class="width">
-  <md-input-container class="input-container">
-    <input [(ngModel)]="user.name" mdInput placeholder="Navn" />
-  </md-input-container>
-  <br/>
-  <br/>
-  <md-input-container class="input-container">
-    <input [(ngModel)]="user.number" mdInput placeholder="Telefonnummer" />
-  </md-input-container>
-  <br/>
-  <br/>
-  <md-input-container class="input-container">
-    <input type="email" [(ngModel)]="user.email" mdInput placeholder="Epost-addresse" />
-  </md-input-container>
-  <br/>
-  <br/>
-  <br/>
-  <md-radio-group [(ngModel)]="user.male">
-    <md-radio-button [value]="1">Mann</md-radio-button>
-    <md-radio-button class="radio-margin-female" [value]="0">Kvinne</md-radio-button>
-  </md-radio-group>
-  <br/>
-  <br/>
+<h5 class="center">Endrer profil for {{administrator.brukernavn}}</h5>
 
-  <button md-raised-button class="block-button" (click)="saveUser()">Lagre endringer</button>
-  <h4 class="center-when-small">Pårørende</h4>
-  <button md-raised-button class="block-button">Legg til pårørende</button>
-  <p *ngIf="!contacts.length">Brukeren har ingen registrerte pårørende</p>
-  <md-list class="full-width" *ngFor="let contact of contacts">
-    <md-list-item class="item">
-      <div class="item-title">
-        <h5>{{contact.name}} <small> <span class="visible-when-big">| &nbsp; </span>{{contact.phone}}</small></h5>
-      </div>
-      <div class="item-action">
-        <button md-raised-button class="secondary">Endre</button>
-        <button md-raised-button class="primary" (click)="openDeleteContactDialog(contact)">Slett</button>
-      </div>
-    </md-list-item>
-    <md-divider></md-divider>
-  </md-list>
-  <h4 class="center-when-small">Kurs</h4>
-  <p *ngIf="!courses.length">Brukeren har ingen registrerte kurs</p>
-  <md-list class="full-width" *ngFor="let course of courses">
-    <md-list-item class="item">
-      <h5>{{course.name}}</h5>
-      <div class="item-action">
-        <button md-raised-button class="secondary">Endre</button>
-        <button md-raised-button class="primary"(click)="openDeleteCourseDialog(course)">Slett</button>
-      </div>
-    </md-list-item>
-    <md-divider></md-divider>
-  </md-list>
+
+<div class="width">
+    <label>Personalia</label>
+    <div class="search-inline">
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" [(ngModel)]="administrator.brukernavn" mdInput placeholder="Brukernavn"/>
+        </md-input-container>
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" [(ngModel)]="administrator.epost" mdInput placeholder="Epost" />
+        </md-input-container>
+    </div>
+    <div class="center">
+        <button md-raised-button class="secondary" style="color:white">Lagre</button>
+    </div>
+
+    <label>Passord</label>
+    <div class="search-inline">
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" mdInput placeholder="Gammelt Passord" />
+        </md-input-container>
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" mdInput placeholder="Nytt Passord" />
+        </md-input-container>
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" mdInput placeholder="Gjenta Passord" />
+        </md-input-container>
+    </div>
+    <div class="center">
+        <button md-raised-button class="secondary" style="color:white">Lagre</button>
+    </div>
+
 </div>

@@ -11,6 +11,7 @@ import { EditPersonalComponent } from './components/personell/edit-personal/edit
 import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
 import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';  
 import { ProfilComponent } from './components/profil/profil.component';
+import { BrukereComponent } from './components/brukere/brukere.component'; 
 import { FrameComponent } from './components/frame/frame.component';
 const routes: Routes = [
     {
@@ -66,6 +67,10 @@ const routes: Routes = [
             {
                 path: 'profile',
                 component: ProfilComponent
+            },
+            {
+                path: 'users',
+                component: BrukereComponent
             }
         ]
     },

@@ -24,8 +24,10 @@ import { EditPaarorendeComponent } from './components/personell/edit-personal/ed
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
+import { BrukereComponent } from './components/brukere/brukere.component'; 
 
 import { PersonalService } from './services/personal.service';
+import { BrukerService } from './services/bruker.service'; 
 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
@@ -46,6 +48,7 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     GrupperComponent,
     KursComponent,
     ProfilComponent,
+    BrukereComponent, 
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
@@ -69,7 +72,8 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     DeletePersonalDialog
   ],
   providers: [
-    PersonalService
+    PersonalService,
+    BrukerService
   ],
   bootstrap: [AppComponent]
 })

@@ -1,0 +1,30 @@
+<h1 class="center">Restriksjoner</h1>
+<h5 class="center">Endre restriksjoner for {{user.brukernavn}}</h5>
+
+<div class="center">
+    <label>Status/Rang</label>
+    <p></p>
+    <md-select class="center" [(ngModel)]="user.status_rang">
+        <md-option *ngFor="let status of status_rang" [value]="status">{{status}}</md-option>
+        <p></p>
+    </md-select>
+    <button md-raised-button class="secondary" style="color:white" (click)="changeStatus()">Lagre</button>
+
+    <div class="width">
+        <div class="result-section" *ngIf="groupAdmin">
+            <h4 class="center">Brukerliste</h4>
+            <md-list class="full-width" *ngFor="let group of groups">
+                <md-list-item class="item">
+                    <div class="item-title">
+                        <h5><small>{{group.name}}</small></h5>
+                    </div>
+                    <div class="item-action">
+                        <md-checkbox (click)="editGroupAccess(user)">Gruppetilgang</md-checkbox>
+                    </div>
+                </md-list-item>
+                <md-divider></md-divider>
+            </md-list>
+        </div>
+    </div>
+
+</div>

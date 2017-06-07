@@ -1,11 +1,11 @@
 export class Administratorer {
-    id: number;
-    brukernavn: string;
-    navn: string;
-    status: number;
-    sist_login: Date;
-    ikke_godkjent_logins: number;
-    logintype: number;
-    epost: string;
-    opprettet: Date; 
+    id: number = null;
+    brukernavn: string = '';
+    navn: string = '';
+    status: number = null;
+    sist_login: Date = null;
+    ikke_godkjent_logins: number = null;
+    logintype: number = null;
+    epost: string = '';
+    opprettet: Date = null; 
 }
