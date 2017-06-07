@@ -2,14 +2,15 @@ import { NgModule, OnInit } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 
 import { LoginComponent } from './components/login/login.component';
-import { HomeComponent } from './components/home/home.component';
-import { CoursesComponent } from './components/courses/courses.component';
-import { GroupsComponent } from './components/groups/groups.component';
-import { PersonelComponent } from './components/personel/personel.component';
-import { EditPersonComponent } from './components/personel/edit-person/edit-person.component'; 
-import { NewContactComponent } from './components/personel/edit-person/new-contact/new-contact.component';
-import { EditContactComponent } from './components/personel/edit-person/edit-contact/edit-contact.component';  
-import { ProfileComponent } from './components/profile/profile.component';
+import { HjemComponent } from './components/hjem/hjem.component';
+import { KursComponent } from './components/kurs/kurs.component';
+import { GrupperComponent } from './components/grupper/grupper.component';
+import { PersonellComponent } from './components/personell/personell.component';
+import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component'; 
+import { EditPersonalComponent } from './components/personell/edit-personal/edit-personal.component'; 
+import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
+import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';  
+import { ProfilComponent } from './components/profil/profil.component';
 import { FrameComponent } from './components/frame/frame.component';
 const routes: Routes = [
     {
@@ -31,36 +32,40 @@ const routes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'home',
-                component: HomeComponent
+                path: 'hjem',
+                component: HjemComponent
             },
             {
                 path: 'courses',
-                component: CoursesComponent
+                component: KursComponent
             },
             {
                 path: 'groups',
-                component: GroupsComponent
+                component: GrupperComponent
             },
             {
                 path: 'personel',
-                component: PersonelComponent
+                component: PersonellComponent
             },
             {
                 path: 'edit-person',
-                component:EditPersonComponent
+                component:EditPersonalComponent
             }, 
             {
+                path: 'new-person',
+                component:NewPersonalComponent
+            },
+            {
                 path: 'new-contact',
-                component:NewContactComponent
+                component:NewPaarorendeComponent
             },
             {
                 path:'edit-contact',
-                component:EditContactComponent
+                component:EditPaarorendeComponent
             },
             {
                 path: 'profile',
-                component: ProfileComponent
+                component: ProfilComponent
             }
         ]
     },

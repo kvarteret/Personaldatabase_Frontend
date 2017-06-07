@@ -1,0 +1,82 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Avbryt</button>
+
+<h1 class="center">Personell</h1>
+<div class="width">
+  <div class="search-inline">
+    <md-input-container class="input-container search">
+      <input class="flex" type="text" mdInput placeholder="Søk på personell" />
+      <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
+      <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
+    </md-input-container>
+
+  </div>
+
+  <div class="expandedOptions" *ngIf="advancedOptions">
+
+    <div class="epost-section">
+      <md-input-container class="input-container">
+        <input type="text" mdInput placeholder="E-post" />
+      </md-input-container>
+    </div>
+        
+    <div class="born-section top-margin-small">
+      <md-input-container class="input-container right-margin">
+        <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter">
+        <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
+      </md-input-container>
+      <md-datepicker class="datepicker" #picker1></md-datepicker>
+      <md-input-container class="input-container left-margin">
+        <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før">
+        <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
+      </md-input-container>
+      <md-datepicker class="datepicker" #picker2></md-datepicker>
+    </div>
+
+    <div class="pingvin-section">
+      <md-input-container class="input-container right-margin">
+        <input mdInput placeholder="Pingvin-poengsum over" />
+      </md-input-container>
+      <md-input-container class="input-container left-margin">
+        <input mdInput placeholder="Pingvin-poengsum under" />
+      </md-input-container>
+    </div>
+
+    <div class="grupper-section top-margin-small">
+      <md-select class="flex right-margin" placeholder="Medlem i gruppe">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.name }}</md-option>
+      </md-select>
+      <md-select class="flex left-margin small-screen-top-margin" placeholder="Ikke vært medlem i gruppe">
+        <md-option *ngFor="let gruppe of grupper" [value]="grupper.id">{{ gruppe.name }}</md-option>
+      </md-select>
+    </div>
+    <div class="kurs-section top-margin">
+      <md-select class="flex right-margin" placeholder="Hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+      </md-select>
+      <md-select class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+      </md-select>
+    </div>
+  </div>
+  <button md-raised-button class="search-button" (click)="search()">Søk</button>
+
+
+  <button md-button  class="add-person-button" (click)="newPersonal()">Legg til person</button>
+  
+<div class="result-section" *ngIf="hasSearched">
+<h4 class="center">Resultat</h4>
+<button md-raised-button class="block-button"></button>
+<md-list class="full-width" *ngFor="let personal of personell">
+  <md-list-item class="item">
+    <div class="item-title">
+      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+    </div>
+    <div class="item-action"> 
+      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre</button>
+      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Slett</button>
+    </div>
+  </md-list-item>
+  <md-divider></md-divider>
+</md-list>
+</div>
+</div>

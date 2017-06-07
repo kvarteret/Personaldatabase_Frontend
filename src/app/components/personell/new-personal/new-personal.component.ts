@@ -1,0 +1,40 @@
+import { Component, OnInit } from '@angular/core';
+import { MdSnackBar, MdDialog } from '@angular/material';
+import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
+import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
+import { Personal } from './../../../models/personal';
+import { Paarorende } from './../../../models/paarorende'; 
+import { PersonalService } from './../../../services/personal.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'new-personal',
+  templateUrl: './new-personal.component.html',
+  styleUrls: ['./new-personal.component.scss']
+})
+
+export class NewPersonalComponent implements OnInit {
+  personal: Personal;
+  genderCheck: boolean = false;
+
+  constructor(
+    private ps: PersonalService,
+    private router: Router,
+    public snackBar: MdSnackBar,
+    public dialog: MdDialog
+  ) { }
+
+  ngOnInit() {
+    this.personal = new Personal(); 
+  }
+
+  newPersonal() {
+    let result = this.ps.newPersonal(this.personal);
+      let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
+      setTimeout(function () {
+        snackBarRef.dismiss();
+      }, 2000);
+  this.router.navigate(['frame/edit-person']);   
+  }
+    
+}
