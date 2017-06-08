@@ -29,8 +29,7 @@ export class PersonellComponent implements OnInit {
 
     ngOnInit() {
         this.ps.personell.subscribe(result => {
-            this.personell = result;
-            
+            this.personell = result;            
         });
     }
 

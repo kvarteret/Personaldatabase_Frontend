@@ -35,7 +35,6 @@ export class BrukerService {
     selectAdministrator(administrator: Administratorer) {
         this.dataStore.selectedAdministrator = administrator;
         this._selectedAdministrator.next(Object.assign({}, this.dataStore).selectedAdministrator);
-        //TODO sett som cookie, s� slipper vi problemer med refresh.
     }
 
     updateAdministrator(administrator: Administratorer) {

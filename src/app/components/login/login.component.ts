@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from "@angular/router";
 import { MdSnackBar } from '@angular/material';
+import { AuthorizationService } from './../../services/authorization.service'; 
 
 @Component({
   selector: 'app-login',
@@ -13,25 +14,19 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private router: Router,
-    public snackBar: MdSnackBar
+    public snackBar: MdSnackBar,
+    private as: AuthorizationService,
   ) { }
 
   ngOnInit() {
+    this.as.checkForStoredBruker(); 
   }
 
   logIn() {
-    let that = this;
-    this.loggingIn = true;
-    if (this.credentials.name == "kristoffer.aalhus@gmail.com") {
-      setTimeout(function () {
-        that.router.navigate(['frame']);
-      }, 1000);
-    }
-    else {
-      this.openSnackBar();
-      this.loggingIn = false;
-    }
+  this.as.login(this.credentials.name, this.credentials.password);   
   }
+
+  
 
   openSnackBar() {
     this.snackBar.open('Feil brukernavn eller passord!', null, {

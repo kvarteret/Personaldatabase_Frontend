@@ -28,6 +28,7 @@ import { BrukereComponent } from './components/brukere/brukere.component';
 
 import { PersonalService } from './services/personal.service';
 import { BrukerService } from './services/bruker.service'; 
+import { AuthorizationService } from './services/authorization.service'; 
 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
@@ -73,7 +74,8 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
   ],
   providers: [
     PersonalService,
-    BrukerService
+    BrukerService,
+    AuthorizationService
   ],
   bootstrap: [AppComponent]
 })

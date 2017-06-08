@@ -25,6 +25,7 @@ export class EditPersonalComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.ps.CheckForSelectedPersonal(); 
     this.ps.selectedPersonal.subscribe(result => {
       this.personal = result;
       this.personal.paarorende = []; 
@@ -54,7 +55,6 @@ export class EditPersonalComponent implements OnInit {
       if (result) { this.deletePaarorende(paaroende) };
     });
   }
-
 
   savePersonal() {
     let result = this.ps.updatePersonal(this.personal);

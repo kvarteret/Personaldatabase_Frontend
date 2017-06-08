@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { MdSidenav, MdSnackBar } from '@angular/material';
 import { Router } from "@angular/router";
 
+import { AuthorizationService } from './../../services/authorization.service';
 
 @Component({
   selector: 'frame-component',
@@ -28,13 +29,14 @@ export class FrameComponent {
 
   constructor(
     private router: Router,
-    public snackBar: MdSnackBar
+    public snackBar: MdSnackBar,
+    private as: AuthorizationService
   ) {
     this.assignCopy();
   }
 
   redirect(destination: string) {
-    this.router.navigate(['frame/'+ destination]);
+    this.router.navigate(['frame/' + destination]);
     this.sidenav.close();
   }
 
@@ -61,17 +63,12 @@ export class FrameComponent {
     this.matchedUsers = Object.assign([], this.users);
   }
 
-  navigateToProfile(user: any) {
-    //set selected user.
-    //navigate to profile.
-  };
-
-
-  logOut(){
+  logOut() {
     //logg ut av app.
-    this.router.navigate(['login']); 
+    this.as.logout();
+    this.router.navigate(['login']);
     this.snackBar.open('Du er logget ut', null, {
-      duration:2000
+      duration: 2000
     })
   }
 }

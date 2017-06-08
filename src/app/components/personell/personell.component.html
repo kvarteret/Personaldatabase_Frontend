@@ -69,7 +69,7 @@
 <md-list class="full-width" *ngFor="let personal of personell">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+      <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
     </div>
     <div class="item-action"> 
       <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre</button>

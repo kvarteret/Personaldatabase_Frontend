@@ -9,7 +9,7 @@ import { Paarorende } from './../models/paarorende';
 @Injectable()
 export class PersonalService {
     private headers = new Headers({ 'Content-Type': 'application/json' });
-    private options = new RequestOptions({headers: this.headers}); 
+    private options = new RequestOptions({ headers: this.headers });
     private server = 'http://localhost:5000/api/';
 
     private dataStore: {
@@ -46,7 +46,7 @@ export class PersonalService {
         this._personell = new BehaviorSubject<Personal[]>(null);
         this.personell = this._personell.asObservable();
 
-       this.getAllPersonal();
+        this.getAllPersonal();
     }
 
     getAllPersonal() {
@@ -66,21 +66,37 @@ export class PersonalService {
         this._personell.next(Object.assign({}, this.dataStore).personell);
     };
 
-    getPersonal() {
-        return this.http.get(this.server + 'get')
+    getPersonal(id): any {
+        return this.http.get(this.server + 'personal/get/' + id)
             .toPromise()
             .catch(error => {
                 console.log(error);
             });
     }
 
-    selectPersonal(personal: Personal) {
-        this.dataStore.selectedPersonal = personal;
-        this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-        //this.getPaarorende(personal);
-        //this.getKurs(personal);
-        //this.getGrupper(personal);
-        //TODO sett som cookie, så slipper vi problemer med refresh. 
+    selectPersonal(personal) {
+        this.getPersonal(personal.id)
+            .then(response => {
+                this.dataStore.selectedPersonal = response.json();
+                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+                sessionStorage.setItem('KvarteretSelectedPersonal', JSON.stringify(personal));
+            });
+    }
+
+    CheckForSelectedPersonal() {
+        var sessionPersonal = JSON.parse(sessionStorage.getItem("KvarteretSelectedPersonal"));
+        if (sessionPersonal != null) {
+            this.dataStore.selectedPersonal = sessionPersonal;
+            this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+        }
+    }
+
+    checkForSelectedPaarorende() {
+        var sessionPaarorende = JSON.parse(sessionStorage.getItem("KvarteretSelectedPersonal"));
+        if (sessionPaarorende != null) {
+            this.dataStore.selectedPaarorende = sessionPaarorende;
+            this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
+        }
     }
 
     newPersonal(personal: Personal) {
@@ -91,20 +107,19 @@ export class PersonalService {
     }
 
     newPersonalBackend(personal) {
-        personal.fullt_navn = personal.fornavn + " " + personal.etternavn; 
-        personal.kjonn = 'm'; 
-        delete personal.paarorende; 
-        delete personal.id; 
-        delete personal.opprettet; 
+        personal.fullt_navn = personal.fornavn + " " + personal.etternavn;
+        personal.kjonn = 'm';
+        delete personal.paarorende;
+        delete personal.id;
+        delete personal.opprettet;
 
         let body = "'" + JSON.stringify(personal) + "'"; // Stringify payload
-        
-        return this.http.post('http://localhost:5000/api/personal/add', body, {headers: this.headers})
+
+        return this.http.post('http://localhost:5000/api/personal/add', body, { headers: this.headers })
             .toPromise()
             .then(response => {
-                if(response.statusText == 'Ok'){
-
-                    return; 
+                if (response.statusText == 'Ok') {
+                    return;
                 }
             })
             .catch(error => {
@@ -116,9 +131,9 @@ export class PersonalService {
         let result: boolean = false;
         for (var i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id == this.dataStore.personell[i].id) {
-                this.dataStore.personell[i] = personal;
-                //TODO push til backend;
-                //this.updatePersonalBackend(personal); 
+                this.dataStore.personell[i] = personal; 
+                this.updatePersonalBackend(personal); 
+                this._personell.next(Object.assign(Object, this.dataStore).personell); 
                 result = true;
                 return result;
             }
@@ -126,15 +141,13 @@ export class PersonalService {
         return result;
     };
 
-    updatePersonalBackend(personal: Personal){
-        this.http.post(this.server + 'personal/update', JSON.stringify(personal),this.options)
-        .toPromise()
-        .then(response =>{
-            console.log('Success:' + response.json());
-        })
-        .catch(error=>{
-            console.log('Error: ' + error); 
-        });
+    updatePersonalBackend(personal: Personal) {
+        let body = "'" + JSON.stringify(personal) + "'"; 
+        this.http.post(this.server + 'personal/update/', body, this.options)
+            .toPromise()
+            .catch(error => {
+                console.log('Error: ' + error);
+            });
     }
 
     removePersonal(personal: Personal) {
@@ -166,6 +179,8 @@ export class PersonalService {
     selectPaarorende(paarorende: Paarorende) {
         this.dataStore.selectedPaarorende = paarorende;
         this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
+        sessionStorage.setItem('KvarteretSelectedPaarorende', JSON.stringify(paarorende));
+
     }
 
     addPaarorende(paarorende: Paarorende) {
