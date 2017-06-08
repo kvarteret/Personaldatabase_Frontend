@@ -3,9 +3,10 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../dialogs/delete-paarorende/delete-paarorende.component';
 import { Administratorer } from '../../models/Administratorer';
+import { AuthorizationService } from '../../services/authorization.service';
 import { BrukerService } from '../../services/bruker.service';
 import { Router } from '@angular/router';
- 
+
 @Component({
     selector: 'app-profil',
     templateUrl: './profil.component.html',
@@ -15,12 +16,22 @@ export class ProfilComponent implements OnInit {
     administrator: Administratorer = null;
     constructor(
         private bs: BrukerService,
+        private as: AuthorizationService,
         private router: Router,
     ) { }
 
     ngOnInit() {
-        this.bs.selectedAdministrator.subscribe(result => {
-            this.administrator = result;
-        });
+        this.as.bruker.subscribe(
+            result => {
+                this.administrator = result;
+            });
+    }
+
+    saveAdministrator(){
+
+    }
+
+    changePassword(){
+        
     }
 }
