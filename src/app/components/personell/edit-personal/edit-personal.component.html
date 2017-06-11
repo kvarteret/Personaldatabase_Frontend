@@ -1,5 +1,5 @@
 
-<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Avbryt</button>
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
@@ -25,8 +25,8 @@
   <br/>
   <br/>
   <md-radio-group [(ngModel)]="personal.kjonn">
-    <md-radio-button [value]="m" [checked]="genderCheck">Mann</md-radio-button>
-    <md-radio-button class="radio-margin-female" [checked]="!genderCheck" [value]="k">Kvinne</md-radio-button>
+    <md-radio-button value="m" [checked]="genderCheck">Mann</md-radio-button>
+    <md-radio-button class="radio-margin-female" [checked]="!genderCheck" value="k">Kvinne</md-radio-button>
   </md-radio-group>
   <br/>
   <br/>
@@ -34,7 +34,7 @@
   <button md-raised-button class="block-button" (click)="savePersonal()">Lagre endringer</button>
   <h4 class="center-when-small">Pårørende</h4>
   <button md-raised-button class="block-button" (click)="addPaarorende()">Legg til pårørende</button>
-  <p *ngIf="!personal.paarorende.length">Brukeren har ingen registrerte pårørende</p>
+  <p *ngIf="!personal.paarorende">Brukeren har ingen registrerte pårørende</p>
   <md-list class="full-width" *ngFor="let paarorende of personal.paarorende">
     <md-list-item class="item">
       <div class="item-title">

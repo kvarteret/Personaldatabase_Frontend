@@ -12,7 +12,7 @@
                 </div>
                 <div class="item-action">
                     <button md-raised-button class="secondary" (click)="editRestriksjoner(administrator)">Endre restriksjoner</button>
-                    <button md-raised-button class="primary" (click)="openDeleteAdministratorDialog(administrator)">Slett bruker</button>
+                    <button md-raised-button *ngIf="canDelete" class="primary" (click)="openDeleteAdministratorDialog(administrator)">Slett bruker</button>
                 </div>
             </md-list-item>
             <md-divider></md-divider>

@@ -3,6 +3,7 @@ import { MdSidenav, MdSnackBar } from '@angular/material';
 import { Router } from "@angular/router";
 
 import { AuthorizationService } from './../../services/authorization.service';
+import { GrupperService } from './../../services/grupper.service'; 
 
 @Component({
   selector: 'frame-component',
@@ -30,9 +31,11 @@ export class FrameComponent {
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
-    private as: AuthorizationService
+    private as: AuthorizationService, 
+    private gs: GrupperService
   ) {
     this.assignCopy();
+    this.gs.getAllGrupper(); 
   }
 
   redirect(destination: string) {

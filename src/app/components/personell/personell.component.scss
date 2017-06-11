@@ -16,11 +16,13 @@
 
 .secondary{
     background-color:$color-secondary-0; 
+    color:$color-light; 
     margin-left:25px;
 }
 .primary{
     background-color:$color-primary-0; 
     margin-left:25px; 
+    color:$color-light; 
 }
 
 
@@ -111,12 +113,6 @@ hr{
     display: flex; 
 }
 
-md-icon{
-    font-size:3em;
-    color: $color-secondary-0;  
-    margin-top:3px;
-    margin-left:10px; 
-}
 
 .expandedOptions{
     display:flex;
@@ -210,8 +206,6 @@ margin-top:25px;
 }
 
 }
-
-
 
 .add-person-button{
   color:$color-secondary-0;     

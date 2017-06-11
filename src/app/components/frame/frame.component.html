@@ -21,16 +21,12 @@
   </md-sidenav>
 
   <div class="sidenav-content">
-    <md-toolbar class="card-2">
-      <md-icon md-icon-button class="margin-top-offset menu-icon" (click)="sidenav.open()">menu</md-icon>
-
-      <span class="flex-logo"></span>
-      <span class="flex-logo"></span>
-      <span class="flex-logo">
-            <img class="logo" src="./../../../assets/Logo.png"/>
-        </span>
-
-      <md-input-container class="small-filler">
+    <md-toolbar class="card-1">
+      <md-icon md-icon-button (click)="sidenav.open()">menu</md-icon>
+        <img class="logo hidden-when-small" src="./../../../assets/Logo.png" />
+        <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
+        <span class="flex-logo hidden-when-small"></span>
+      <md-input-container class=" quick-search">
         <input id="quick-search" type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
       </md-input-container>
 

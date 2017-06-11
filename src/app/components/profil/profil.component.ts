@@ -18,6 +18,7 @@ export class ProfilComponent implements OnInit {
         private bs: BrukerService,
         private as: AuthorizationService,
         private router: Router,
+        private snackBar: MdSnackBar
     ) { }
 
     ngOnInit() {
@@ -27,11 +28,17 @@ export class ProfilComponent implements OnInit {
             });
     }
 
-    saveAdministrator(){
-
+    saveAdministrator() {
+        let result = this.bs.updateAdministrator(this.administrator);
+        if (result) {
+            let snackBarRef = this.snackBar.open('Brukeren er oppdatert');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        }
     }
 
-    changePassword(){
-        
+    changePassword() {
+
     }
 }

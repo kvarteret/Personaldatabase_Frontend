@@ -1,9 +1,7 @@
 <h1 class="center">Brukerprofil</h1>
-<h5 class="center">Endrer profil for {{administrator.brukernavn}}</h5>
-
 
 <div class="width">
-    <label>Personalia</label>
+    <h3>Personalia</h3>
     <div class="search-inline">
         <md-input-container class="input-container search">
             <input class="flex" type="text" [(ngModel)]="administrator.brukernavn" mdInput placeholder="Brukernavn"/>
@@ -12,11 +10,11 @@
             <input class="flex" type="text" [(ngModel)]="administrator.epost" mdInput placeholder="Epost" />
         </md-input-container>
     </div>
-    <div class="center">
-        <button md-raised-button class="secondary" style="color:white">Lagre</button>
+    <div class="center flex">
+        <button md-raised-button class="secondary save-button" style="color:white" (click)="saveAdministrator()">Lagre</button>
     </div>
 
-    <label>Passord</label>
+    <h3>Passord</h3>
     <div class="search-inline">
         <md-input-container class="input-container search">
             <input class="flex" type="text" mdInput placeholder="Gammelt Passord" />
@@ -28,8 +26,8 @@
             <input class="flex" type="text" mdInput placeholder="Gjenta Passord" />
         </md-input-container>
     </div>
-    <div class="center">
-        <button md-raised-button class="secondary" style="color:white">Lagre</button>
+    <div class="center flex">
+        <button md-raised-button class="secondary save-button" style="color:white">Lagre</button>
     </div>
 
 </div>

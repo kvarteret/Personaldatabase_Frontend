@@ -34,9 +34,10 @@
 }
 
 .child-1{
-margin-top:25px; 
+    margin-top:25px; 
     background-color:$color-primary-0; 
-  -webkit-order: 0;
+    color:$color-light; 
+    -webkit-order: 0;
     -ms-flex-order: 0;
     order: 0;
     -webkit-flex: 0 0 auto;
@@ -51,7 +52,8 @@ margin-top:25px;
     margin-left:25px; 
     margin-top:25px; 
     background-color:$color-secondary-0; 
- -webkit-order: 0;
+    color:$color-light; 
+    -webkit-order:     0;
     -ms-flex-order: 0;
     order: 0;
     -webkit-flex: 0 0 auto;

@@ -1,45 +1,52 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog } from '@angular/material';
 import { DeleteGruppeDialog } from './../../dialogs/delete-gruppe/delete-gruppe.component';
+import { GrupperService } from './../../services/grupper.service';
+import { Grupper } from './../../models/grupper';
 
 @Component({
-  selector: 'app-grupper',
-  templateUrl: './grupper.component.html',
-  styleUrls: ['./grupper.component.scss']
+    selector: 'app-grupper',
+    templateUrl: './grupper.component.html',
+    styleUrls: ['./grupper.component.scss']
 })
 export class GrupperComponent implements OnInit {
-  groups = [
-    { id: 1, name: 'Kvartene' },
-    { id: 2, name: 'Skjenkerne' },
-    { id: 3, name: 'Vaktene' }
-  ]
-  constructor(
-    public dialog: MdDialog
-  ) { }
+    grupper: Grupper[];
+    activeGrupper: Grupper[] = [];
+    inactiveGrupper: Grupper[] = [];
+    constructor(
+        public dialog: MdDialog,
+        private gs: GrupperService
+    ) { }
 
-  ngOnInit() {
-  }
-
-  deleteGroup(course: any) {
-    for (var i = 0; i < this.groups.length; i++) {
-      if (course.id === this.groups[i].id) {
-        this.groups.splice(i, 1);
-        //DELETE IN DATABASE
-        return;
-      }
+    ngOnInit() {
+        this.gs.getAllGrupper();
+        this.gs.grupper.subscribe(result => {
+            this.grupper = result;
+        });
+        this.sortGrupper(this.grupper); 
     }
-  }
 
-  openDeleteGroupDialog(course: any) {
-    let dialogRef = this.dialog.open(DeleteGruppeDialog, {
-      data: course
-    });
+    sortGrupper(grupper: Grupper[]){
+        for(var i = 0; i < grupper.length; i++){
+            if(grupper[i].aktiv){
+                this.activeGrupper.push(grupper[i]); 
+            }
+            else{
+                this.inactiveGrupper.push(grupper[i]); 
+            }
+        }
+    }
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) { this.deleteGroup(course) };
-    });
+    deleteGruppe(gruppe: Grupper) {
 
-  }
+    }
+    openDeleteGroupDialog(gruppe: any) {
+        let dialogRef = this.dialog.open(DeleteGruppeDialog, {
+            data: gruppe
+        });
 
-
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) { this.deleteGruppe(gruppe) };
+        });
+    }
 }

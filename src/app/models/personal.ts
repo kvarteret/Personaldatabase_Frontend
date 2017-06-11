@@ -9,7 +9,7 @@ export class Personal {
     brukerkonto: string = null;
     e_post: string = '';
     arb_status: number = null;
-    kjonn: string = '';
+    kjonn: string = 'u';
     fodselsdato: Date= null;
     gateaddresse: string = null;
     postnummerid: number = null; 

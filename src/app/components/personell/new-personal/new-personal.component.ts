@@ -3,7 +3,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
 import { Personal } from './../../../models/personal';
-import { Paarorende } from './../../../models/paarorende'; 
+import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
 import { Router } from '@angular/router';
 
@@ -14,8 +14,8 @@ import { Router } from '@angular/router';
 })
 
 export class NewPersonalComponent implements OnInit {
-  personal: Personal;
-  genderCheck: boolean = false;
+  personal: Personal; 
+  gender: string = "u"; 
 
   constructor(
     private ps: PersonalService,
@@ -29,12 +29,17 @@ export class NewPersonalComponent implements OnInit {
   }
 
   newPersonal() {
+    this.personal.kjonn = this.gender; 
     let result = this.ps.newPersonal(this.personal);
-      let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
-      setTimeout(function () {
-        snackBarRef.dismiss();
-      }, 2000);
-  this.router.navigate(['frame/edit-person']);   
+    let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
+    setTimeout(function () {
+      snackBarRef.dismiss();
+    }, 2000);
+    this.router.navigate(['frame/edit-person']);
   }
-    
+
+  back(){
+    this.router.navigate(['frame/personel']); 
+  }
+
 }

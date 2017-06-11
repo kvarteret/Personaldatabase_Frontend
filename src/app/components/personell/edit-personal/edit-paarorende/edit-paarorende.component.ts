@@ -17,13 +17,8 @@ export class EditPaarorendeComponent implements OnInit {
     navn: '',
     telefon: '',
     opprettet: null,
-    id_personal: null
-  }
-  newPaarorende: Paarorende = {
-    navn: '',
-    telefon: '',
-    opprettet: null,
-    id_personal: null,
+    id_personal: null, 
+    id: null
   }
   constructor(
     private ps: PersonalService,
@@ -38,30 +33,20 @@ export class EditPaarorendeComponent implements OnInit {
 
     this.ps.selectedPaarorende.subscribe(result => {
       this.paarorende = result;
-      this.newPaarorende.navn = this.paarorende.navn;
-      this.newPaarorende.telefon = this.paarorende.telefon;
     });
   }
 
-  editContact() {
-    if (this.newPaarorende.navn && this.newPaarorende.telefon) {
-      let result = this.ps.editPaarorende(this.paarorende, this.newPaarorende)
-      if (result) {
+  editPaarorende() {
+    if (this.paarorende.navn && this.paarorende.telefon) {
+        this.ps.editPaarorende(this.paarorende); 
         this.router.navigate(['frame/edit-person'])
-        let snackBarRef = this.snackBar.open(this.newPaarorende.navn + ' er endret');
+        let snackBarRef = this.snackBar.open(this.paarorende.navn + ' er endret');
         setTimeout(function () {
           snackBarRef.dismiss();
         }, 2000);
       }
-      else {
-        let snackBarRef = this.snackBar.open('Noe gikk gale! Prøv igjen senere');
-        setTimeout(function () {
-          snackBarRef.dismiss();
-        }, 2000);
-      }
-    }
-    else {
-      if (!this.newPaarorende.navn) {
+
+    else if (!this.paarorende.navn) {
         let snackBarRef = this.snackBar.open("Feltet 'Navn' er ikke fylt ut.");
         setTimeout(function () {
           snackBarRef.dismiss();
@@ -75,4 +60,3 @@ export class EditPaarorendeComponent implements OnInit {
       }
     }
   }
-}

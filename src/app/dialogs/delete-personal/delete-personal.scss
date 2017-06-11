@@ -36,6 +36,7 @@
 .child-1{
 margin-top:25px; 
     background-color:$color-primary-0; 
+    color:$color-light; 
   -webkit-order: 0;
     -ms-flex-order: 0;
     order: 0;
@@ -50,11 +51,13 @@ margin-top:25px;
 .child-2{
     margin-left:25px; 
     margin-top:25px; 
+    color:$color-light; 
     background-color:$color-secondary-0; 
  -webkit-order: 0;
     -ms-flex-order: 0;
     order: 0;
     -webkit-flex: 0 0 auto;
+    color:$color-light; 
     -ms-flex: 0 0 auto;
     flex: 0 0 auto;
     -webkit-align-self: auto;

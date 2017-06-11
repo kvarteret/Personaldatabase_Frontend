@@ -15,11 +15,13 @@
 }
 
 .secondary{
-    background-color:$color-secondary-0; 
+    background-color:$color-secondary-0;
+    color:$color-light;  
     margin-left:25px;
 }
 .primary{
     background-color:$color-primary-0; 
+    color:$color-light; 
     margin-left:25px; 
 }
 
@@ -103,6 +105,7 @@ hr{
 .block-button{
     width:175px;  
     background-color:$color-secondary-0; 
+    color:$color-light; 
 }
 
 

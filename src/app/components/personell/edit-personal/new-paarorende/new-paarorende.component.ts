@@ -12,12 +12,13 @@ import { PersonalService } from './../../../../services/personal.service';
 })
 
 export class NewPaarorendeComponent implements OnInit {
-  personal: Personal = null;
+  personal: Personal = new Personal(); 
   paarorende: Paarorende = {
     id_personal:null,
     navn: '',
     telefon:'', 
-    opprettet: null
+    opprettet: null,
+    id: null
   };
 
   constructor(
@@ -29,29 +30,23 @@ export class NewPaarorendeComponent implements OnInit {
   ngOnInit() {
     this.ps.selectedPersonal.subscribe(result => {
       this.personal = result;
+      this.paarorende.id_personal = this.personal.id; 
+      console.log(this.personal); 
     });
   }
 
   createNewPaarorende() {
-    let paarorende = this.paarorende; 
-    if (paarorende.navn && paarorende.telefon) {
-      let result = this.ps.addPaarorende(paarorende);
-      if (result) {
+    delete this.paarorende.id; 
+    if (this.paarorende.navn && this.paarorende.telefon) {
+      this.ps.addPaarorende(this.paarorende);
         this.router.navigate(['frame/edit-person']); 
-        let snackBarRef = this.snackBar.open(paarorende.navn + ' er lagt til som kontakt');
+        let snackBarRef = this.snackBar.open(this.paarorende.navn + ' er lagt til som kontakt');
         setTimeout(function () {
           snackBarRef.dismiss();
         }, 2000);
-      }
-      else {
-        let snackBarRef = this.snackBar.open('Noe gikk gale! Prøv igjen senere');
-        setTimeout(function () {
-          snackBarRef.dismiss();
-        }, 2000);
-      }
     }
     else {
-      if (!paarorende.navn) {
+      if (!this.paarorende.navn) {
         let snackBarRef = this.snackBar.open("Feltet 'Navn' er ikke fylt ut.");
         setTimeout(function () {
           snackBarRef.dismiss();
@@ -65,5 +60,9 @@ export class NewPaarorendeComponent implements OnInit {
 
     }
   }
+
+back(){
+  this.router.navigate(['/frame/edit-person']); 
+}
 
 }

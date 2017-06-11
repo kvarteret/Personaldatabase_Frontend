@@ -1,3 +1,23 @@
-<p>
-  home works!
-</p>
+<div class="width max-height">
+    <div class="tile margin-bottom" (click)="navigate('personel')">
+        <button md-raised-button class="navigation-button">
+                <md-icon class="button-icon">face</md-icon>
+                <p class="button-text">Personell</p></button>
+    </div>
+    <div class="tile margin-bottom" (click)="navigate('groups')">
+        <button md-raised-button class="navigation-button">
+                <md-icon class="button-icon">people</md-icon>
+                <p class="button-text">Grupper</p></button>
+    </div>
+    <div class="tile margin-bottom" (click)="navigate('courses')">
+        <button md-raised-button class="navigation-button">
+                <md-icon class="button-icon">book</md-icon>
+                <p class="button-text">Kurs</p></button>
+    </div>
+    <div class="tile margin-bottom" (click)="navigate('users')">
+        <button md-raised-button class="navigation-button">
+                <md-icon class="button-icon">security</md-icon>
+                <p class="button-text">Administratorer</p>
+        </button>
+    </div>
+</div>

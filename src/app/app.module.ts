@@ -7,28 +7,27 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppComponent } from './app.component';
 import { RoutingModule } from './routing.module';
-import {
-  MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
-  MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-  MdDatepickerModule, MdSelectModule
-} from '@angular/material';
+import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
+         MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
+         MdDatepickerModule, MdSelectModule, MdGridListModule } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
 import { LoginComponent } from './components/login/login.component';
 import { HjemComponent } from './components/hjem/hjem.component';
 import { PersonellComponent } from './components/personell/personell.component';
 import { EditPersonalComponent } from './components/personell/edit-personal/edit-personal.component';
-import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component'; 
+import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component';
 import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
 import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
-import { BrukereComponent } from './components/brukere/brukere.component'; 
+import { BrukereComponent } from './components/brukere/brukere.component';
 
 import { PersonalService } from './services/personal.service';
-import { BrukerService } from './services/bruker.service'; 
-import { AuthorizationService } from './services/authorization.service'; 
+import { BrukerService } from './services/bruker.service';
+import { AuthorizationService } from './services/authorization.service';
+import { GrupperService } from './services/grupper.service'; 
 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
@@ -43,13 +42,13 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     HjemComponent,
     PersonellComponent,
     EditPersonalComponent,
-    NewPersonalComponent, 
+    NewPersonalComponent,
     NewPaarorendeComponent,
     EditPaarorendeComponent,
     GrupperComponent,
     KursComponent,
     ProfilComponent,
-    BrukereComponent, 
+    BrukereComponent,
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
@@ -64,7 +63,7 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     MaterialModule,
     MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
     BrowserAnimationsModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-    MdDatepickerModule, MdSelectModule
+    MdDatepickerModule, MdSelectModule, MdGridListModule
   ],
   entryComponents: [
     DeleteKursDialog,
@@ -75,7 +74,8 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
   providers: [
     PersonalService,
     BrukerService,
-    AuthorizationService
+    AuthorizationService,
+    GrupperService
   ],
   bootstrap: [AppComponent]
 })

@@ -15,8 +15,8 @@
         <md-input-container class="width">
           <input mdInput [(ngModel)]="credentials.password" type="password" placeholder="Passord" />
         </md-input-container>
-        
-        <md-checkbox class="top-margin-small width">Husk meg</md-checkbox>
+
+        <md-checkbox [(ngModel)]="rememberMe" class="top-margin-small width">Husk meg</md-checkbox>
         <button md-raised-button class="top-margin primary width" (click)="logIn('')">
           <p *ngIf="!loggingIn" class="button-margin">Logg inn</p> 
           <div class="spinner-align">

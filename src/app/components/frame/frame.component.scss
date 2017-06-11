@@ -1,6 +1,7 @@
 @import './../../../styles.scss'; 
  md-toolbar{
     background-color:$color-primary-0 !important;
+    padding-top:5px!important; 
   }
 
 md-list-item{
@@ -23,67 +24,40 @@ md-list-item{
 
 .flex-logo{
     flex:1 1 auto; 
+    height:100%; 
 }
 
-.margin-top{
-  margin-top:64px; 
+#quick-search{
+      color:$color-light;
+      font-family: 'Quicksand', sans-serif; 
 }
 
-.circle{
-  border:solid $color-light; 
-  border-radius:75px; 
-  border-width: 5px;
-  width:75px;
-  height:75px;
-  z-index: 9000; 
-  overflow-y: visible;  
-  background-color:$color-primary-0; 
+/deep/ .quick-search label{
+      color:$color-light;
+            font-family: 'Quicksand', sans-serif; 
+}
+
+/deep/ .quick-search .mat-input-underline{
+      color:$color-light;
+      background-color:$color-primary-1; 
 }
 
 .logo{
-  overflow: hidden; 
-  width:75px;
-  height:75px;  
-  margin-top:-6px; 
- 
-}
-
-.margin-top-offset{
-  margin-top:-15px; 
-}
+  width:40px; 
+  margin-left: 25px;
+} 
 
 @media (max-width: 600px) {
-  
+
   .logo {
     display: none;
   }
-  #quick-search{
-    margin-left:20px; 
-    display:flex;
-    width:100%; 
-    margin-right:0; 
 
-    flex: 1 1 auto; 
-  }
-
-  .flex-logo{
-    flex:none; 
-  }
-  
   .menu-icon{
     padding-right:25px; 
   }
-  .filler{
-    display:flex; 
-    flex:1; 
-  }
-  .small-filler{
 
-    width:100%; 
-  }
-  .margin-top-offset{
-    margin-top:-9px; 
-  }
+
 }
 
 
@@ -108,4 +82,25 @@ md-checkbox{
   color: $color-primary-0; 
 }
 
+@media(max-width:750px){
+  .hidden-when-small{
+    visibility: hidden; 
+    display: none; 
+  }
 
+   .quick-search{
+    width:100%; 
+    margin-left:25px; 
+    display: flex;
+    flex: 1; 
+  }
+ 
+}
+
+.logo-text{
+  color: $color-light;
+  font-family: 'Quicksand', sans-serif; 
+  margin-left:15px;
+  margin-top:5px; 
+  border-left:1px solid $color-light; 
+}

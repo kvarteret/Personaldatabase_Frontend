@@ -17,10 +17,12 @@
 .secondary{
     background-color:$color-secondary-0; 
     margin-left:25px;
+    color:$color-light; 
 }
 .primary{
     background-color:$color-primary-0; 
     margin-left:25px; 
+    color:$color-light; 
 }
 
 .back{
@@ -33,6 +35,10 @@
 
 .item{
     margin-bottom:10px; 
+}
+
+.block-button{
+    color:$color-light; 
 }
 
 .item-action{

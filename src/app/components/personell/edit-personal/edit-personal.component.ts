@@ -3,7 +3,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
 import { Personal } from './../../../models/personal';
-import { Paarorende } from './../../../models/paarorende'; 
+import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
 import { Router } from '@angular/router';
 
@@ -14,40 +14,35 @@ import { Router } from '@angular/router';
 })
 
 export class EditPersonalComponent implements OnInit {
-  personal: Personal = null;
+  personal; 
   genderCheck: boolean = false;
-
   constructor(
     private ps: PersonalService,
     private router: Router,
     public snackBar: MdSnackBar,
     public dialog: MdDialog
-  ) { }
+  ) {
+  }
 
   ngOnInit() {
-    this.ps.CheckForSelectedPersonal(); 
     this.ps.selectedPersonal.subscribe(result => {
-      this.personal = result;
-      this.personal.paarorende = []; 
-      if (this.personal.kjonn == 'm') {
-        this.genderCheck = true;
-      }
+      console.log('returverdi: ' + result); 
+      this.personal = result; 
+      this.checkForGender(this.personal);
+
     });
-    console.log(this.genderCheck);  
   }
 
-
+  checkForGender(personal: Personal) {
+    if (personal.kjonn === 'm') {
+      this.genderCheck = true;
+    }
+  }
   deletePaarorende(paarorende: Paarorende) {
-  //   for (var i = 0; i < this.personal.paarorende.length; i++) {
-  //     if (paarorende === this.personal.paarorende[i]) {
-  //       this.personal.paarorende.splice(i, 1);
-  //       //DELETE IN DATABASE
-  //       return;
-  //     }
-  //   }
+    this.ps.deletePaarorende(paarorende);
   }
 
-  openDeleteContactDialog(paaroende: Paarorende) {
+  openDeletePaarorendeDialog(paaroende: Paarorende) {
     let dialogRef = this.dialog.open(DeletePaarorendeDialog, {
       data: paaroende
     });
@@ -73,12 +68,12 @@ export class EditPersonalComponent implements OnInit {
     this.router.navigate(['frame/new-contact']);
   }
 
-  editPaarorende(paaroende: Paarorende){
+  editPaarorende(paaroende: Paarorende) {
     this.ps.selectPaarorende(paaroende);
-    this.router.navigate(['/frame/edit-contact']);  
+    this.router.navigate(['/frame/edit-contact']);
   }
 
-  back(){
-    this.router.navigate(['/frame/personel']); 
+  back() {
+    this.router.navigate(['/frame/personel']);
   }
 }

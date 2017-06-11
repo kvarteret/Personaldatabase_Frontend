@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
-import { Router } from '@angular/router'; 
+import { Router } from '@angular/router';
 
 import { PersonalService } from './../../services/personal.service';
 import { Observable } from 'rxjs/Observable';
@@ -20,7 +20,7 @@ export class PersonellComponent implements OnInit {
     personell: Personal[] = null;
 
     constructor(
-        private router: Router, 
+        private router: Router,
         private ps: PersonalService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
@@ -29,7 +29,7 @@ export class PersonellComponent implements OnInit {
 
     ngOnInit() {
         this.ps.personell.subscribe(result => {
-            this.personell = result;            
+            this.personell = result;
         });
     }
 
@@ -53,17 +53,18 @@ export class PersonellComponent implements OnInit {
     deletePerson(personal: Personal) {
         let result = this.ps.removePersonal(personal);
         if (result) { this.openPersonalDeletionSnackBar(personal); }
-        else { this.openPersonalDeletionFailureSnackBar(personal) }
+        else { this.openPersonalDeletionFailureSnackBar(personal); }
     }
 
     openPersonalDeletionSnackBar(personal: Personal) {
-        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fornavn + " " + personal.etternavn + ' er slettet.');
+        console.log(personal); 
+        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);
     }
 
-    openPersonalDeletionFailureSnackBar(personal: Personal) {
+    openPersonalDeletionFailureSnackBar(personal) {
         let snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
         setTimeout(function () {
             snackBarRef.dismiss();
@@ -71,12 +72,19 @@ export class PersonellComponent implements OnInit {
 
     }
 
-    editPersonal(personal: Personal){
-        this.ps.selectPersonal(personal);
-        this.router.navigate(['frame/edit-person']); 
+    editPersonal(personal) {
+        this.ps.selectPersonal(personal)
+            .then(result => {
+                this.router.navigate(['frame/edit-person']);
+            })
+
     }
 
-    newPersonal(){
+    newPersonal() {
         this.router.navigate(['frame/new-person']);
+    }
+
+    back() {
+        this.router.navigate(['/frame']);
     }
 }

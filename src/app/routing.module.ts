@@ -29,7 +29,7 @@ const routes: Routes = [
         children: [
             {
                 path: '',
-                redirectTo: 'home',
+                redirectTo: 'hjem',
                 pathMatch: 'full'
             },
             {
