@@ -13,6 +13,8 @@ import { Router } from '@angular/router';
     styleUrls: ['./profil.component.scss']
 })
 export class ProfilComponent implements OnInit {
+    
+    
     administrator: Administratorer = null;
     constructor(
         private bs: BrukerService,

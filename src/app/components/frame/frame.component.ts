@@ -2,7 +2,7 @@ import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { MdSidenav, MdSnackBar } from '@angular/material';
 import { Router } from "@angular/router";
 
-import { AuthorizationService } from './../../services/authorization.service';
+import { AccountService } from './../../services/account.service';
 import { GrupperService } from './../../services/grupper.service'; 
 import { PersonalService } from './../../services/personal.service'; 
 @Component({
@@ -31,7 +31,7 @@ export class FrameComponent {
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
-    private as: AuthorizationService, 
+    private as: AccountService, 
     private gs: GrupperService, 
     private ps: PersonalService
   ) {
