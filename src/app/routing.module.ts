@@ -5,6 +5,7 @@ import { LoginComponent } from './components/login/login.component';
 import { HjemComponent } from './components/hjem/hjem.component';
 import { KursComponent } from './components/kurs/kurs.component';
 import { GrupperComponent } from './components/grupper/grupper.component';
+import { EditGruppeComponent } from './components/grupper/edit-gruppe/edit-gruppe.component'; 
 import { PersonellComponent } from './components/personell/personell.component';
 import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component'; 
 import { EditPersonalComponent } from './components/personell/edit-personal/edit-personal.component'; 
@@ -52,6 +53,10 @@ const routes: Routes = [
             {
                 path:'new-group',
                 component: NewGruppeComponent
+            }, 
+            {
+                path:'edit-group', 
+                component: EditGruppeComponent
             }, 
             {
                 path: 'personel',

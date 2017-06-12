@@ -37,7 +37,9 @@ export class GrupperService {
 
         this._grupper = new BehaviorSubject<Grupper[]>(null);
         this.grupper = this._grupper.asObservable();
+        this.CheckForSelectedGruppe(); 
         this.getAllGrupper();
+        
     }
 
     getAllGrupper() {
@@ -61,11 +63,11 @@ export class GrupperService {
     selectGruppe(gruppe: Grupper) {
         this.dataStore.selectedGruppe = gruppe; 
         this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe); 
-        sessionStorage.setItem('KvarteretSelectedGruppe', JSON.stringify(gruppe));
+        sessionStorage.setItem('SelectedGruppe', JSON.stringify(gruppe));
     }
 
     CheckForSelectedGruppe() {
-        var sessionGruppe = JSON.parse(sessionStorage.getItem("KvarteretSelectedGruppe"));
+        var sessionGruppe = JSON.parse(sessionStorage.getItem("SelectedGruppe"));
         if (sessionGruppe != null) {
             this.dataStore.selectedGruppe = sessionGruppe;
             this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);

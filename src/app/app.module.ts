@@ -22,6 +22,7 @@ import { EditPaarorendeComponent } from './components/personell/edit-personal/ed
 import { NewInternkortComponent } from './components/personell/edit-personal/new-internkort/new-internkort.component'; 
 import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component'; 
 import { GrupperComponent } from './components/grupper/grupper.component';
+import { EditGruppeComponent } from './components/grupper/edit-gruppe/edit-gruppe.component'; 
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
@@ -54,6 +55,7 @@ import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-inter
     NewInternkortComponent, 
     EditInternkortComponent, 
     GrupperComponent,
+    EditGruppeComponent, 
     NewGruppeComponent,
     KursComponent,
     ProfilComponent,
