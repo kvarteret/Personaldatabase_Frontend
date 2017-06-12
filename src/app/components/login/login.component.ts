@@ -12,7 +12,7 @@ import { Constants } from 'app/constants';
 })
 export class LoginComponent implements OnInit {
     loggingIn: boolean = false;
-    credentials = { name: '', password: '' };
+    credentials = { username: '', password: '' };
     rememberMe: boolean;
     constructor(
         private router: Router,
@@ -21,27 +21,26 @@ export class LoginComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.runStartupCheck(); 
+       this.runStartupCheck();
     }
 
 
-    runStartupCheck(){
-        let user; 
+    runStartupCheck() {
+        let user;
         if (localStorage.getItem(Constants.CurrentUser) != (undefined || null)) {
             user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-            let account = JSON.parse(user.Account); 
-            console.log(account); 
-            this.credentials.name = account.username;
-            this.rememberMe = account.rememberMe;
+            console.log(user); 
+            this.credentials.username = user.username;
+            this.rememberMe = user.rememberMe;
         }
-        if(localStorage.getItem(Constants.AuthToken) != (undefined || null)){
-            this.router.navigate(['/frame']); 
-        };         
+        if (localStorage.getItem(Constants.AuthToken) != (undefined || null)) {
+            this.router.navigate(['/frame']);
+        };
     }
     logIn() {
         this.loggingIn = true;
         const account = new LoginAccount();
-        account.username = this.credentials.name;
+        account.username = this.credentials.username;
         account.password = this.credentials.password;
         account.rememberMe = this.rememberMe;
         this.accService.createToken(account)
@@ -51,6 +50,7 @@ export class LoginComponent implements OnInit {
                     this.openSnackBar();
                 }
                 else {
+                    this.loggingIn = false;
                     this.router.navigate(['/frame']);
                 }
             })

@@ -45,13 +45,11 @@ export class AccountService {
         this._LoggedInAccount = new BehaviorSubject<Account>(null);
         this.LoggedInAccount = this._LoggedInAccount.asObservable();
 
-        //CHECK for stored loggedInAccount; 
-        var currentUser = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-        this.token = currentUser && currentUser.token;
     }
 
     createToken(account: LoginAccount) {
         let body = JSON.stringify(account);
+        console.log(body); 
         return this.http.post(Constants._apiUrl.concat("account/createtoken"), body, this.options)
             .toPromise()
             .then(response => {
@@ -59,6 +57,9 @@ export class AccountService {
                 if (token) {
                     this.token = token;
                     return this.loginAccount(account);
+                }
+                else{
+                    return false; 
                 }
 
             }).catch(error => {
@@ -73,15 +74,19 @@ export class AccountService {
             .then(response => {
                 let loggedInAccount:Account = response.json();
                 loggedInAccount.rememberMe = account.rememberMe; 
-                let AntiforgeryToken = response.headers.get('XSRF-TOKEN'); 
-                console.log(AntiforgeryToken); 
+                // let AntiforgeryToken = response.headers.get('XSRF-TOKEN'); 
+                // console.log(AntiforgeryToken); 
 
                 localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
                 localStorage.setItem(Constants.AuthToken, JSON.stringify({Token: this.token})); 
                 this.dataStore.LoggedInAccount = loggedInAccount;
                 this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
                 return true;
-            });
+            })
+            .catch(error=>{
+                console.log(error);
+                return false; 
+            })
     }
 
     pingWithAuth() {

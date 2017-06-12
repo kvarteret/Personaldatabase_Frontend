@@ -1,31 +1,45 @@
 <md-sidenav-container class="container">
   <md-sidenav #sidenav class="sidenav">
+
+    <div class="profile-circle">
+      <md-icon class="profile-icon">security</md-icon>
+    </div>
+    <p class="account-name">Produksjon</p>
     <md-list>
-
       <md-list-item (click)="redirect('personel')">
-        Personell
+        <div class="align-center">
+          <md-icon class="button-icon">face</md-icon>
+          <br/> Personell
+        </div>
       </md-list-item>
-
-      <md-list-item (click)="redirect('groups')">
-        Grupper
+      <md-list-item class="border-top" (click)="redirect('groups')">
+        <div class="align-center">
+          <md-icon class="button-icon">people</md-icon>
+          <br/> Grupper
+        </div>
       </md-list-item>
-
-      <md-list-item (click)="redirect('courses')">
-        Kurs
+      <md-list-item class="border-top" (click)="redirect('courses')">
+        <div class="align-center">
+          <md-icon class="button-icon">book</md-icon>
+          <br/> Kurs
+        </div>
       </md-list-item>
-
-      <md-list-item (click)="redirect('users')">
-        Brukere
+      <md-list-item class="border-top" (click)="redirect('users')">
+        <div class="align-center">
+          <md-icon class="button-icon">security</md-icon>
+          <br/> Brukere
+        </div>
       </md-list-item>
     </md-list>
+
   </md-sidenav>
 
   <div class="sidenav-content">
     <md-toolbar class="card-1">
       <md-icon md-icon-button (click)="sidenav.open()">menu</md-icon>
-        <img class="logo hidden-when-small" src="./../../../assets/Logo.png" />
-        <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
-        <span class="flex-logo hidden-when-small"></span>
+      <img class="logo hidden-when-small" src="./../../../assets/Logo.png" />
+      <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
+      <span class="flex-logo hidden-when-small"></span>
       <md-input-container class=" quick-search">
         <input id="quick-search" type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
       </md-input-container>

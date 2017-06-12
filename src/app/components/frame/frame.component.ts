@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
 import { MdSidenav, MdSnackBar } from '@angular/material';
 import { Router } from "@angular/router";
 
@@ -10,10 +10,10 @@ import { PersonalService } from './../../services/personal.service';
   templateUrl: './frame.component.html',
   styleUrls: ['./frame.component.scss']
 })
-export class FrameComponent {
+export class FrameComponent implements OnInit {
 
   @ViewChild('sidenav') sidenav: MdSidenav;
-
+  profileLetter: string; 
   matchedUsers;
   users = [
     { name: 'Emil Knudsen Pamer', phone: '+47 473 26 616' },
@@ -39,6 +39,16 @@ export class FrameComponent {
     this.gs.getAllGrupper(); 
     this.ps.getPersonell(); 
   }
+
+  ngOnInit(){
+    this.as.LoggedInAccount.subscribe(result =>{
+      let fullname = result.name;
+      this.profileLetter = fullname;  
+      console.log(this.profileLetter); 
+      console.log(4 + 3); 
+    }); 
+  }
+  
 
   redirect(destination: string) {
     this.router.navigate(['frame/' + destination]);
