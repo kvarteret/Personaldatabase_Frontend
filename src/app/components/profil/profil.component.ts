@@ -1,9 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { DeleteKursDialog } from './../../dialogs/delete-kurs/delete-kurs.component';
-import { DeletePaarorendeDialog } from './../../dialogs/delete-paarorende/delete-paarorende.component';
-import { Administratorer } from '../../models/Administratorer';
-import { AuthorizationService } from '../../services/authorization.service';
+import { AccountService } from '../../services/account.service';
+import { Account } from '../../models/account'; 
 import { BrukerService } from '../../services/bruker.service';
 import { Router } from '@angular/router';
 
@@ -13,32 +11,35 @@ import { Router } from '@angular/router';
     styleUrls: ['./profil.component.scss']
 })
 export class ProfilComponent implements OnInit {
-    
-    
-    administrator: Administratorer = null;
+    account;
     constructor(
         private bs: BrukerService,
-        private as: AuthorizationService,
+        private as: AccountService,
         private router: Router,
         private snackBar: MdSnackBar
     ) { }
 
     ngOnInit() {
-        this.as.bruker.subscribe(
+        this.as.LoggedInAccount.subscribe(
             result => {
-                this.administrator = result;
+                this.account = result;
             });
     }
 
-    saveAdministrator() {
-        let result = this.bs.updateAdministrator(this.administrator);
-        if (result) {
-            let snackBarRef = this.snackBar.open('Brukeren er oppdatert');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
-        }
+    saveAccount(){
+
+
     }
+
+    // saveAdministrator() {
+    //     let result = this.bs.updateAdministrator(this.administrator);
+    //     if (result) {
+    //         let snackBarRef = this.snackBar.open('Brukeren er oppdatert');
+    //         setTimeout(function () {
+    //             snackBarRef.dismiss();
+    //         }, 2000);
+    //     }
+    // }
 
     changePassword() {
 

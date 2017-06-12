@@ -38,6 +38,7 @@ export class FrameComponent implements OnInit {
     this.assignCopy();
     this.gs.getAllGrupper(); 
     this.ps.getPersonell(); 
+    this.as.checkForLoggedInAccount();  
   }
 
   ngOnInit(){

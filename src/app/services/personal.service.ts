@@ -60,7 +60,6 @@ export class PersonalService {
         this.searchPersonell = this._personell.asObservable();
     }
 
-
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
         this.http.get(this.server + 'personal/getall')
@@ -77,6 +76,7 @@ export class PersonalService {
     setPersonell(personell) {
         this.dataStore.personell = personell;
         this._personell.next(Object.assign({}, this.dataStore).personell);
+        sessionStorage.setItem('Personell', JSON.stringify(this.dataStore.personell)); 
     };
 
 
@@ -88,6 +88,7 @@ export class PersonalService {
                 let personal = response.json();
                 this.dataStore.selectedPersonal = personal;
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+                sessionStorage.setItem('selectedPersonal', JSON.stringify(this.dataStore.selectedPersonal)); 
                 for (var i = 0; i < this.dataStore.personell.length; i++) {
                     if (personal.id == this.dataStore.personell[i].id) {
                         break;
@@ -117,6 +118,10 @@ export class PersonalService {
             });
     }
 
+    setPersonal(personal: Personal){
+        this.dataStore.selectedPersonal = personal;
+        this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal); 
+    }
     CheckForSelectedPersonal() {
         var sessionPersonal = JSON.parse(sessionStorage.getItem("KvarteretSelectedPersonal"));
         if (sessionPersonal != null) {
@@ -132,10 +137,12 @@ export class PersonalService {
             this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
         }
     }
+
     newPersonal(personal) {
         delete personal.paarorende;
         delete personal.id;
         delete personal.opprettet;
+        this.setPersonal(personal);
         let body = "'" + JSON.stringify(personal) + "'";
         return this.http.post(this.server + 'personal/add', body, { headers: this.headers })
             .toPromise()
@@ -167,7 +174,7 @@ export class PersonalService {
 
     updatePersonalBackend(personal: Personal) {
         let body = "'" + JSON.stringify(personal) + "'";
-        this.http.post(this.server + 'personal/update/', body, this.options)
+        this.http.post(this.server + 'personal/update', body, this.options)
             .toPromise()
             .then(response => {
                 this.getPersonal(personal.id)
@@ -181,7 +188,7 @@ export class PersonalService {
         let result: boolean = false;
         for (var i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id == this.dataStore.personell[i].id) {
-                this.dataStore.personell.splice(i);
+                this.dataStore.personell.splice(i-1);
                 this.removePersonalBackend(personal);
                 result = true;
                 return result;
@@ -219,7 +226,7 @@ export class PersonalService {
     selectPaarorende(paarorende: Paarorende) {
         this.dataStore.selectedPaarorende = paarorende;
         this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
-        // sessionStorage.setItem('KvarteretSelectedPaarorende', JSON.stringify(paarorende));
+        sessionStorage.setItem('SelectedPaarorende', JSON.stringify(paarorende));
     }
 
     addPaarorende(paarorende: Paarorende) {
@@ -263,7 +270,7 @@ export class PersonalService {
         console.log(paarorende.id);
         for (var i = 0; i < this.dataStore.selectedPersonal.paarorende.length; i++) {
             if (paarorende.id = this.dataStore.selectedPersonal.paarorende[i].id) {
-                this.dataStore.selectedPersonal.paarorende.splice(i);
+                this.dataStore.selectedPersonal.paarorende.splice(i-1);
                 this.deletePaarorendeBackend(paarorende);
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
                 break;
@@ -292,6 +299,8 @@ export class PersonalService {
                 console.log(error);
             });
     }
+
+    
     setInternkort(internkort:Personal_kort[]) {
         this.dataStore.selectedPersonal.personal_kort = internkort;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
@@ -325,7 +334,7 @@ export class PersonalService {
     deleteInternkort(internkort: Personal_kort){
         for (var i = 0; i < this.dataStore.selectedPersonal.personal_kort.length; i++) {
             if (internkort.id = this.dataStore.selectedPersonal.personal_kort[i].id) {
-                this.dataStore.selectedPersonal.personal_kort.splice(i);
+                this.dataStore.selectedPersonal.personal_kort.splice(i-1);
                 this.deleteInternkortBackend(internkort);
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
                 break;

@@ -44,12 +44,11 @@ export class AccountService {
 
         this._LoggedInAccount = new BehaviorSubject<Account>(null);
         this.LoggedInAccount = this._LoggedInAccount.asObservable();
-
     }
 
     createToken(account: LoginAccount) {
         let body = JSON.stringify(account);
-        console.log(body); 
+        console.log(body);
         return this.http.post(Constants._apiUrl.concat("account/createtoken"), body, this.options)
             .toPromise()
             .then(response => {
@@ -58,8 +57,8 @@ export class AccountService {
                     this.token = token;
                     return this.loginAccount(account);
                 }
-                else{
-                    return false; 
+                else {
+                    return false;
                 }
 
             }).catch(error => {
@@ -67,64 +66,40 @@ export class AccountService {
                 return false;
             });
     }
+    
     loginAccount(account: LoginAccount) {
-        const body = "'" + JSON.stringify(account) + "'";
+        const body = JSON.stringify(account);
         return this.http.post(this.server + 'account/login', body, this.options)
             .toPromise()
             .then(response => {
-                let loggedInAccount:Account = response.json();
-                loggedInAccount.rememberMe = account.rememberMe; 
-                // let AntiforgeryToken = response.headers.get('XSRF-TOKEN'); 
-                // console.log(AntiforgeryToken); 
-
+                let loggedInAccount: Account = response.json();
+                loggedInAccount.rememberMe = account.rememberMe;
+                this.setLoggedInAccount(loggedInAccount);
                 localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
-                localStorage.setItem(Constants.AuthToken, JSON.stringify({Token: this.token})); 
+                localStorage.setItem(Constants.AuthToken, JSON.stringify({ Token: this.token }));
                 this.dataStore.LoggedInAccount = loggedInAccount;
                 this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
                 return true;
             })
-            .catch(error=>{
+            .catch(error => {
                 console.log(error);
-                return false; 
+                return false;
             })
     }
 
-    pingWithAuth() {
-        let value = "bearer " + JSON.parse(localStorage.getItem(Constants.CurrentUser)).Token;
-        let authHeader = new Headers({ "Authorization": value });
-        console.log(authHeader);
-        let get = this.http.get(Constants._apiUrl.concat("debug/pingwithauthorize"), new RequestOptions({ headers: authHeader }))
-            .toPromise()
-            .then(response => {
-                console.log(response);
-            })
-            .catch(error => {
-                console.log(error);
-            });
-        console.log(get);
-    }
-    pingWithAntiforgeryToken() {
-        this.http.get(Constants._apiUrl.concat("debug/pingwithantiforgerytoken"))
-            .toPromise()
-            .then(response => {
-                console.log(response);
-            })
-            .catch(error => {
-                console.log(error);
-            });
-    }
     setAccount(Account) {
         this.dataStore.AccountList = Account;
         console.log();
         this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
     };
+
     selectAccount(Account: Account) {
         this.dataStore.selectedAccount = Account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
     }
 
     registerAccount(account: RegisterAccount) {
-        const body = "'" + JSON.stringify(account) + "'";
+        const body = JSON.stringify(account);
         this.http.post(this.server + 'account/register', body, this.options)
             .toPromise()
             .then(result => {
@@ -147,10 +122,22 @@ export class AccountService {
                 console.log(error);
             });
     }
-    logout(){
+
+    logout() {
         localStorage.removeItem(Constants.AuthToken);
-        this.router.navigate(['/login']); 
+        this.router.navigate(['/login']);
     }
+
+    checkForLoggedInAccount() {
+        let account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
+        this.dataStore.LoggedInAccount = account;
+        this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
+    }
+
+    setLoggedInAccount(account: Account) {
+        sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
+    }
+
     handleError(error: any): Promise<any> {
         console.error('An error occurred', error);
         return Promise.reject(error.message || error);
