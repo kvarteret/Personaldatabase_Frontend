@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from "@angular/router";
 import { MdSnackBar } from '@angular/material';
-import { AuthorizationService } from './../../services/authorization.service';
+import { AccountService } from './../../services/account.service';
+import { LoginAccount } from './../../models/account';
+import { Constants } from 'app/constants';
 
 @Component({
     selector: 'app-login',
@@ -15,31 +17,47 @@ export class LoginComponent implements OnInit {
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
-        private as: AuthorizationService,
+        private accService: AccountService
     ) { }
 
     ngOnInit() {
-        this.as.checkForStoredBruker();
-        if (localStorage.getItem('KvarteretInnlogging') != (null || undefined)) {
-            let credentials = JSON.parse(localStorage.getItem('KvarteretInnlogging'));
-            this.credentials.name = credentials.name;
-            this.credentials.password = credentials.password;
-            this.rememberMe = credentials.remembered; 
-        }
+        this.runStartupCheck(); 
     }
 
+
+    runStartupCheck(){
+        let user; 
+        if (localStorage.getItem(Constants.CurrentUser) != (undefined || null)) {
+            user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+            let account = JSON.parse(user.Account); 
+            console.log(account); 
+            this.credentials.name = account.username;
+            this.rememberMe = account.rememberMe;
+        }
+        if(localStorage.getItem(Constants.AuthToken) != (undefined || null)){
+            this.router.navigate(['/frame']); 
+        };         
+    }
     logIn() {
-        this.loggingIn = true; 
-        this.as.login(this.credentials.name, this.credentials.password);
-        if (this.rememberMe) {
-            localStorage.setItem('KvarteretInnlogging', JSON.stringify({ name: this.credentials.name, password: this.credentials.password, remembered: this.rememberMe }));
-        }
-        else {
-            localStorage.removeItem('KvarteretInnlogging');
-        }
+        this.loggingIn = true;
+        const account = new LoginAccount();
+        account.username = this.credentials.name;
+        account.password = this.credentials.password;
+        account.rememberMe = this.rememberMe;
+        this.accService.createToken(account)
+            .then(result => {
+                if (!result) {
+                    this.loggingIn = false;
+                    this.openSnackBar();
+                }
+                else {
+                    this.router.navigate(['/frame']);
+                }
+            })
+            .catch(error => {
+                this.openSnackBar();
+            })
     }
-
-
 
     openSnackBar() {
         this.snackBar.open('Feil brukernavn eller passord!', null, {

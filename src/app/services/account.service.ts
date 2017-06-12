@@ -1,0 +1,153 @@
+import { Injectable } from '@angular/core';
+import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import 'rxjs/add/operator/toPromise';
+import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../models/account';
+import { Router } from '@angular/router';
+import { Constants } from 'app/constants';
+
+
+@Injectable()
+export class AccountService {
+    private headers = new Headers({ 'Content-Type': 'application/json' });
+    private options = new RequestOptions({ headers: this.headers });
+    private server = 'http://localhost:5000/api/';
+    public token: string;
+
+    private dataStore: {
+        selectedAccount: Account,
+        AccountList: Account[],
+        LoggedInAccount: Account,
+    };
+
+    selectedAccount: Observable<Account>;
+    private _selectedAccount: BehaviorSubject<Account>;
+    AccountList: Observable<Account[]>;
+    private _AccountList: BehaviorSubject<Account[]>;
+    LoggedInAccount: Observable<Account>;
+    private _LoggedInAccount: BehaviorSubject<Account>;
+
+    constructor(
+        private http: Http,
+        private router: Router) {
+        this.dataStore = {
+            selectedAccount: null,
+            AccountList: [],
+            LoggedInAccount: null
+        };
+
+        this._selectedAccount = new BehaviorSubject<Account>(null);
+        this.selectedAccount = this._selectedAccount.asObservable();
+        this._AccountList = new BehaviorSubject<Account[]>(null);
+        this.AccountList = this._AccountList.asObservable();
+
+        this._LoggedInAccount = new BehaviorSubject<Account>(null);
+        this.LoggedInAccount = this._LoggedInAccount.asObservable();
+
+        //CHECK for stored loggedInAccount; 
+        var currentUser = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        this.token = currentUser && currentUser.token;
+    }
+
+    createToken(account: LoginAccount) {
+        let body = JSON.stringify(account);
+        return this.http.post(Constants._apiUrl.concat("account/createtoken"), body, this.options)
+            .toPromise()
+            .then(response => {
+                let token = response.json() && response.json().token;
+                if (token) {
+                    this.token = token;
+                    return this.loginAccount(account);
+                }
+
+            }).catch(error => {
+                console.log(error)
+                return false;
+            });
+    }
+    loginAccount(account: LoginAccount) {
+        const body = "'" + JSON.stringify(account) + "'";
+        return this.http.post(this.server + 'account/login', body, this.options)
+            .toPromise()
+            .then(response => {
+                let loggedInAccount:Account = response.json();
+                loggedInAccount.rememberMe = account.rememberMe; 
+                let AntiforgeryToken = response.headers.get('XSRF-TOKEN'); 
+                console.log(AntiforgeryToken); 
+
+                localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
+                localStorage.setItem(Constants.AuthToken, JSON.stringify({Token: this.token})); 
+                this.dataStore.LoggedInAccount = loggedInAccount;
+                this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
+                return true;
+            });
+    }
+
+    pingWithAuth() {
+        let value = "bearer " + JSON.parse(localStorage.getItem(Constants.CurrentUser)).Token;
+        let authHeader = new Headers({ "Authorization": value });
+        console.log(authHeader);
+        let get = this.http.get(Constants._apiUrl.concat("debug/pingwithauthorize"), new RequestOptions({ headers: authHeader }))
+            .toPromise()
+            .then(response => {
+                console.log(response);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+        console.log(get);
+    }
+    pingWithAntiforgeryToken() {
+        this.http.get(Constants._apiUrl.concat("debug/pingwithantiforgerytoken"))
+            .toPromise()
+            .then(response => {
+                console.log(response);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+    setAccount(Account) {
+        this.dataStore.AccountList = Account;
+        console.log();
+        this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
+    };
+    selectAccount(Account: Account) {
+        this.dataStore.selectedAccount = Account;
+        this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
+    }
+
+    registerAccount(account: RegisterAccount) {
+        const body = "'" + JSON.stringify(account) + "'";
+        this.http.post(this.server + 'account/register', body, this.options)
+            .toPromise()
+            .then(result => {
+                const accountId = result.text;
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+
+    getAllAccounts() {
+        this.http.get(this.server + 'account/getall')
+            .toPromise()
+            .then(Account => {
+                const decoded = Account.json();
+                this.setAccount(decoded);
+                console.log('account');
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+    logout(){
+        localStorage.removeItem(Constants.AuthToken);
+        this.router.navigate(['/login']); 
+    }
+    handleError(error: any): Promise<any> {
+        console.error('An error occurred', error);
+        return Promise.reject(error.message || error);
+    }
+}

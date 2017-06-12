@@ -32,6 +32,7 @@ import { PersonalService } from './services/personal.service';
 import { BrukerService } from './services/bruker.service';
 import { AuthorizationService } from './services/authorization.service';
 import { GrupperService } from './services/grupper.service'; 
+import { AccountService } from './services/account.service'; 
 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
@@ -86,7 +87,8 @@ import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-inter
     PersonalService,
     BrukerService,
     AuthorizationService,
-    GrupperService
+    GrupperService,
+    AccountService
   ],
   bootstrap: [AppComponent]
 })
