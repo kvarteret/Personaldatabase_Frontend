@@ -1,5 +1,6 @@
 import { Grupper } from './grupper';
 import { Paarorende } from './paarorende';
+import { Personal_kort } from './Personal_kort'; 
 
 export class Personal {
     id: number;
@@ -15,6 +16,7 @@ export class Personal {
     postnummerid: number = null; 
     telefon: string = '';
     opprettet: Date; 
+    personal_kort: Personal_kort[] = null; 
     paarorende: Paarorende[]; 
     grupper: Grupper[]; 
 }

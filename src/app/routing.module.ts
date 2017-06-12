@@ -9,10 +9,14 @@ import { PersonellComponent } from './components/personell/personell.component';
 import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component'; 
 import { EditPersonalComponent } from './components/personell/edit-personal/edit-personal.component'; 
 import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
-import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';  
+import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';
+import { NewInternkortComponent } from './components/personell/edit-personal/new-internkort/new-internkort.component';  
+import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component';  
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component'; 
 import { FrameComponent } from './components/frame/frame.component';
+import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
+
 const routes: Routes = [
     {
         path: '',
@@ -45,6 +49,10 @@ const routes: Routes = [
                 component: GrupperComponent
             },
             {
+                path:'new-group',
+                component: NewGruppeComponent
+            }, 
+            {
                 path: 'personel',
                 component: PersonellComponent
             },
@@ -64,6 +72,14 @@ const routes: Routes = [
                 path:'edit-contact',
                 component:EditPaarorendeComponent
             },
+            {
+                path:'new-interncard',
+                component: NewInternkortComponent
+            }, 
+            {
+                path:'edit-interncard',
+                component: EditInternkortComponent
+            }, 
             {
                 path: 'profile',
                 component: ProfilComponent

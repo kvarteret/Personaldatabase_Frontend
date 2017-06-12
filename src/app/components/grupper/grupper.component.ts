@@ -3,7 +3,7 @@ import { MdDialog } from '@angular/material';
 import { DeleteGruppeDialog } from './../../dialogs/delete-gruppe/delete-gruppe.component';
 import { GrupperService } from './../../services/grupper.service';
 import { Grupper } from './../../models/grupper';
-
+import { Router } from '@angular/router';  
 @Component({
     selector: 'app-grupper',
     templateUrl: './grupper.component.html',
@@ -15,7 +15,8 @@ export class GrupperComponent implements OnInit {
     inactiveGrupper: Grupper[] = [];
     constructor(
         public dialog: MdDialog,
-        private gs: GrupperService
+        private gs: GrupperService,
+        private router: Router
     ) { }
 
     ngOnInit() {
@@ -37,7 +38,12 @@ export class GrupperComponent implements OnInit {
         }
     }
 
+    newGruppe(){
+        this.router.navigate(['/frame/new-group']); 
+    }
+
     deleteGruppe(gruppe: Grupper) {
+        this.gs.removeGruppe(gruppe); 
 
     }
     openDeleteGroupDialog(gruppe: any) {

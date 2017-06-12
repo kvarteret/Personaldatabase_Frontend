@@ -30,12 +30,16 @@ export class NewPersonalComponent implements OnInit {
 
   newPersonal() {
     this.personal.kjonn = this.gender; 
-    let result = this.ps.newPersonal(this.personal);
+    let result = this.ps.newPersonal(this.personal)
+    .then(response=>{
+    this.router.navigate(['frame/edit-person']);
+
+    })
     let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
     setTimeout(function () {
       snackBarRef.dismiss();
     }, 2000);
-    this.router.navigate(['frame/edit-person']);
+
   }
 
   back(){

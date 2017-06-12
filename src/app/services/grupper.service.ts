@@ -118,12 +118,12 @@ export class GrupperService {
             });
     }
 
-    removegruppe(gruppe: Grupper) {
+    removeGruppe(gruppe: Grupper) {
         let result: boolean = false;
         for (var i = 0; i < this.dataStore.grupper.length; i++) {
             if (gruppe.id == this.dataStore.grupper[i].id) {
-                this.dataStore.grupper.splice(i, 1);
-                //TODO delete backend.
+                this.dataStore.grupper.splice(i);
+                this._grupper.next(Object.assign({}, this.dataStore).grupper); 
                 this.removeGruppeBackend(gruppe);
                 result = true;
                 return result;
@@ -133,13 +133,11 @@ export class GrupperService {
     };
 
     removeGruppeBackend(gruppe: Grupper) {
-        this.http.get(this.server + 'gruppe/remove/' + gruppe.id)
+        this.http.get(this.server + 'grupper/remove/' + gruppe.id)
             .toPromise()
             .then(response => {
-                console.log(response);
             })
             .catch(error => {
-                console.log(error);
             })
     }
 }

@@ -31,10 +31,31 @@
   <br/>
   <br/>
 
-  <button md-raised-button class="block-button" (click)="savePersonal()">Lagre endringer</button>
+  <button md-raised-button class="block-button full" (click)="savePersonal()">
+    <md-icon class="icon">save</md-icon>
+    </button>
+  
+  <h4 class="center-when-small">Internkort</h4>
+  <button md-raised-button class="block-button" (click)="addInternkort()">Legg til internkort</button>
+  <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Brukeren har ingen registrerte internkort</p>
+  <md-list class="full-width" *ngFor="let internkort of personal.personal_kort">
+    <md-list-item class="item">
+      <div class="item-title">
+        <h5>Kortnummer: {{internkort.kortnummer}}</h5>
+      </div>
+      <div class="item-action">
+        <button md-raised-button class="secondary" (click)="editInternkort(internkort)">Endre</button>
+        <button md-raised-button class="primary" (click)="openDeleteInternkortDialog(internkort)">Slett</button>
+      </div>
+    </md-list-item>
+    <md-divider></md-divider>
+  </md-list>
+
+
+
   <h4 class="center-when-small">Pårørende</h4>
   <button md-raised-button class="block-button" (click)="addPaarorende()">Legg til pårørende</button>
-  <p *ngIf="!personal.paarorende">Brukeren har ingen registrerte pårørende</p>
+  <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
   <md-list class="full-width" *ngFor="let paarorende of personal.paarorende">
     <md-list-item class="item">
       <div class="item-title">

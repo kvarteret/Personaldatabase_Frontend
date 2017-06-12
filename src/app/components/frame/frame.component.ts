@@ -4,7 +4,7 @@ import { Router } from "@angular/router";
 
 import { AuthorizationService } from './../../services/authorization.service';
 import { GrupperService } from './../../services/grupper.service'; 
-
+import { PersonalService } from './../../services/personal.service'; 
 @Component({
   selector: 'frame-component',
   templateUrl: './frame.component.html',
@@ -32,10 +32,12 @@ export class FrameComponent {
     private router: Router,
     public snackBar: MdSnackBar,
     private as: AuthorizationService, 
-    private gs: GrupperService
+    private gs: GrupperService, 
+    private ps: PersonalService
   ) {
     this.assignCopy();
     this.gs.getAllGrupper(); 
+    this.ps.getPersonell(); 
   }
 
   redirect(destination: string) {

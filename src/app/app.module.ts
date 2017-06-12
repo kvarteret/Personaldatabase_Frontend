@@ -19,7 +19,10 @@ import { EditPersonalComponent } from './components/personell/edit-personal/edit
 import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component';
 import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
 import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';
+import { NewInternkortComponent } from './components/personell/edit-personal/new-internkort/new-internkort.component'; 
+import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component'; 
 import { GrupperComponent } from './components/grupper/grupper.component';
+import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
@@ -33,6 +36,7 @@ import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
 import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.component';
+import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';  
 
 @NgModule({
   declarations: [
@@ -45,14 +49,18 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     NewPersonalComponent,
     NewPaarorendeComponent,
     EditPaarorendeComponent,
+    NewInternkortComponent, 
+    EditInternkortComponent, 
     GrupperComponent,
+    NewGruppeComponent,
     KursComponent,
     ProfilComponent,
     BrukereComponent,
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
-    DeletePersonalDialog
+    DeletePersonalDialog,
+    DeleteInternkortDialog
   ],
   imports: [
     RoutingModule,
@@ -69,7 +77,8 @@ import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
-    DeletePersonalDialog
+    DeletePersonalDialog,
+    DeleteInternkortDialog
   ],
   providers: [
     PersonalService,

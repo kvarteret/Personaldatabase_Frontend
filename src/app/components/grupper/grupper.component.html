@@ -1,7 +1,7 @@
 <div class="width">
   <h1 class="center">Grupper</h1>
   <div class="button-container">
-    <button md-raised-button class="secondary center-aligned-button">Legg til ny gruppe</button>
+    <button md-raised-button class="secondary center-aligned-button" (click)="newGruppe()">Legg til ny gruppe</button>
   </div>
   <h4 class="center-when-small">Aktive grupper</h4>
   <md-list class="full-width" *ngFor="let gruppe of activeGrupper">

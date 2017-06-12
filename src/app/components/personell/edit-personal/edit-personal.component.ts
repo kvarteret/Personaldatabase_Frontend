@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
+import { DeleteInternkortDialog} from './../../../dialogs/delete-internkort/delete-internkort.component'; 
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
@@ -39,15 +40,16 @@ export class EditPersonalComponent implements OnInit {
     }
   }
   deletePaarorende(paarorende: Paarorende) {
+    console.log('her er pårørende: ' + paarorende); 
     this.ps.deletePaarorende(paarorende);
   }
 
-  openDeletePaarorendeDialog(paaroende: Paarorende) {
+  openDeletePaarorendeDialog(paarorende: Paarorende) {
     let dialogRef = this.dialog.open(DeletePaarorendeDialog, {
-      data: paaroende
+      data: paarorende
     });
     dialogRef.afterClosed().subscribe(result => {
-      if (result) { this.deletePaarorende(paaroende) };
+      if (result) { this.deletePaarorende(paarorende) };
     });
   }
 
@@ -71,6 +73,28 @@ export class EditPersonalComponent implements OnInit {
   editPaarorende(paaroende: Paarorende) {
     this.ps.selectPaarorende(paaroende);
     this.router.navigate(['/frame/edit-contact']);
+  }
+
+  addInternkort(){
+    this.router.navigate(['/frame/new-interncard']); 
+  }
+
+  editInternkort(internkort){
+    this.ps.selectInternkort(internkort); 
+    this.router.navigate(['/frame/edit-interncard']); 
+  }
+
+  openDeleteInternkortDialog(internkort){
+      let dialogRef = this.dialog.open(DeleteInternkortDialog, {
+      data: internkort
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) { this.deleteInternkort(internkort) };
+    });
+  }
+  deleteInternkort(internkort){
+    this.ps.deleteInternkort(internkort); 
+
   }
 
   back() {

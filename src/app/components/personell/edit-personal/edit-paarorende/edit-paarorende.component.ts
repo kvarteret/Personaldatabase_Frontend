@@ -59,4 +59,7 @@ export class EditPaarorendeComponent implements OnInit {
         }, 2000);
       }
     }
+    back(){
+      this.router.navigate(['frame/edit-person']); 
+    }
   }

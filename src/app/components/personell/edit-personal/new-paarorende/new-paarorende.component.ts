@@ -30,13 +30,14 @@ export class NewPaarorendeComponent implements OnInit {
   ngOnInit() {
     this.ps.selectedPersonal.subscribe(result => {
       this.personal = result;
-      this.paarorende.id_personal = this.personal.id; 
+
       console.log(this.personal); 
     });
   }
 
   createNewPaarorende() {
     delete this.paarorende.id; 
+    this.paarorende.id_personal = this.personal.id; 
     if (this.paarorende.navn && this.paarorende.telefon) {
       this.ps.addPaarorende(this.paarorende);
         this.router.navigate(['frame/edit-person']); 

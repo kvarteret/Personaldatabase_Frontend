@@ -1,0 +1,11 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+
+<h1 class="center">Nytt internkort</h1>
+<div class="width">
+  <div class="name-section">
+    <md-input-container class="input-container right-margin">
+      <input [(ngModel)]="internkort.kortnummer" mdInput placeholder="kortnummer" />
+    </md-input-container>
+    <br/>
+  <button md-raised-button class="block-button" (click)="newInternkort()">Lagre endringer</button>
+</div>
