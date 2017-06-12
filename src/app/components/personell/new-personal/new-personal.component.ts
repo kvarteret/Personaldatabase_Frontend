@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdSnackBar, MdDialog, MdDatepicker } from '@angular/material';
 import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
 import { Personal } from './../../../models/personal';
@@ -14,8 +14,8 @@ import { Router } from '@angular/router';
 })
 
 export class NewPersonalComponent implements OnInit {
-  personal: Personal; 
-  gender: string = "u"; 
+  personal: Personal;
+  gender: string = "u";
 
   constructor(
     private ps: PersonalService,
@@ -25,16 +25,16 @@ export class NewPersonalComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.personal = new Personal(); 
+    this.personal = new Personal();
   }
 
   newPersonal() {
-    this.personal.kjonn = this.gender; 
+    this.personal.kjonn = this.gender;
     let result = this.ps.newPersonal(this.personal)
-    .then(response=>{
-    this.router.navigate(['frame/edit-person']);
+      .then(response => {
+        this.router.navigate(['frame/edit-person']);
 
-    })
+      })
     let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
     setTimeout(function () {
       snackBarRef.dismiss();
@@ -42,8 +42,24 @@ export class NewPersonalComponent implements OnInit {
 
   }
 
-  back(){
-    this.router.navigate(['frame/personel']); 
+  back() {
+    this.router.navigate(['frame/personel']);
   }
 
+  _keyPress(event: any) {
+    const pattern = /[0-9\+\-\ ]/;
+    let string;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (this.personal.postnummerid != undefined) { string = this.personal.postnummerid.toString(); }
+    else { string = ''; }
+      if (!pattern.test(inputChar)) {
+        if (event.charCode == 0) {
+          return;
+        }
+        else {
+          event.preventDefault();
+        }
+      }
+    }
 }
+

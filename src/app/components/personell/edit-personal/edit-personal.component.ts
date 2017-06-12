@@ -100,4 +100,20 @@ export class EditPersonalComponent implements OnInit {
   back() {
     this.router.navigate(['/frame/personel']);
   }
+
+  _keyPress(event: any) {
+    const pattern = /[0-9\+\-\ ]/;
+    let string;
+    let inputChar = String.fromCharCode(event.charCode);
+    if (this.personal.postnummerid != undefined) { string = this.personal.postnummerid.toString(); }
+    else { string = ''; }
+      if (!pattern.test(inputChar)) {
+        if (event.charCode == 0) {
+          return;
+        }
+        else {
+          event.preventDefault();
+        }
+      }
+    }
 }

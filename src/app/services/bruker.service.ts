@@ -33,12 +33,11 @@ export class BrukerService {
         this.selectedAdministrator = this._selectedAdministrator.asObservable();
         this._administratorList = new BehaviorSubject<Administratorer[]>(null);
         this.administratorList = this._administratorList.asObservable();
-        
-        this.getAllAdministrators(); 
+    
     }
 
         getAllAdministrators() {
-        this.http.get(this.server + 'administratorer/getall')
+        this.http.get(this.server + 'account/getall')
             .toPromise()
             .then(administratorer => {
                 let decoded = administratorer.json();

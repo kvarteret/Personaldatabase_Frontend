@@ -4,26 +4,34 @@
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
   <div class="name-section">
-  <md-input-container class="input-container right-margin">
-    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />
-  </md-input-container>
+    <md-input-container class="input-container right-margin">
+      <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />
+    </md-input-container>
     <md-input-container class="input-container left-margin">
-    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" />
-  </md-input-container>
+      <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" />
+    </md-input-container>
   </div>
-  <br/>
-  <br/>
+       <md-input-container class="input-container" >
+        <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
+        <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
+      </md-input-container>
+            <md-datepicker class="datepicker" #picker2></md-datepicker>
   <md-input-container class="input-container">
-    <input [(ngModel)]="personal.telefon" mdInput placeholder="Telefonnummer" />
+    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" />
   </md-input-container>
-  <br/>
-  <br/>
   <md-input-container class="input-container">
-    <input type="email" [(ngModel)]="personal.e_post" mdInput placeholder="Epost-addresse" />
+    <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" />
   </md-input-container>
-  <br/>
-  <br/>
-  <br/>
+
+     <div class="name-section">
+    <md-input-container class="input-container right-margin">
+      <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" />
+    </md-input-container>
+    <md-input-container class="input-container left-margin">
+      <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" />
+    </md-input-container>
+  </div>
+
   <md-radio-group [(ngModel)]="personal.kjonn">
     <md-radio-button value="m" [checked]="genderCheck">Mann</md-radio-button>
     <md-radio-button class="radio-margin-female" [checked]="!genderCheck" value="k">Kvinne</md-radio-button>

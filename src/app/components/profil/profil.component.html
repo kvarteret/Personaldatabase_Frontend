@@ -1,33 +1,34 @@
 <h1 class="center">Brukerprofil</h1>
 
 <div class="width">
-    <h4>Personalia</h4>
-    <div class="">
+    <h4 class="bottom-margin">Personalia</h4>
+
         <md-input-container class="input-container search">
-            <input class="flex" type="text" [(ngModel)]="administrator.brukernavn" mdInput placeholder="Brukernavn"/>
+            <input class="flex" type="text" [(ngModel)]="account.name" mdInput placeholder="navn"/>
         </md-input-container>
-        <md-input-container class="input-container search">
-            <input class="flex" type="text" [(ngModel)]="administrator.epost" mdInput placeholder="Epost" />
-        </md-input-container>
+            <div class="center flex">
     </div>
-    <div class="center flex">
-        <button md-raised-button class="secondary save-button" style="color:white" (click)="saveAdministrator()">
+        <md-input-container class="input-container">
+            <input class="flex" type="text" [(ngModel)]="account.email" mdInput placeholder="Epost" />
+        </md-input-container>
+
+        <div class="center flex">
+        <button md-raised-button class="secondary save-button" style="color:white" (click)="saveAccount()">
             <md-icon class="icon">save</md-icon>
         </button>
     </div>
 
-    <h4>Passord</h4>
-    <div class="search-inline">
+    <h4 class="top-margin bottom-margin">Forandre Passord</h4>
+
         <md-input-container class="input-container search">
-            <input class="flex" type="text" mdInput placeholder="Gammelt Passord" />
+            <input class="flex" type="password" mdInput placeholder="Gammelt Passord" />
         </md-input-container>
         <md-input-container class="input-container search">
-            <input class="flex" type="text" mdInput placeholder="Nytt Passord" />
+            <input class="flex" type="password" mdInput placeholder="Nytt Passord" />
         </md-input-container>
         <md-input-container class="input-container search">
-            <input class="flex" type="text" mdInput placeholder="Gjenta Passord" />
+            <input class="flex" type="password" mdInput placeholder="Gjenta Passord" />
         </md-input-container>
-    </div>
     <div class="center flex">
         <button md-raised-button class="secondary save-button" style="color:white">
             <md-icon class="icon">send</md-icon>

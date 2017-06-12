@@ -8,11 +8,11 @@ export class Personal {
     etternavn: string = '';
     fullt_navn: string = '';
     brukerkonto: string = null;
-    e_post: string = '';
+    epost: string = '';
     arb_status: number = null;
     kjonn: string = 'u';
     fodselsdato: Date= null;
-    gateaddresse: string = null;
+    gateadresse: string = null;
     postnummerid: number = null; 
     telefon: string = '';
     opprettet: Date; 
