@@ -6,7 +6,7 @@
   <div class="search-inline">
     <md-input-container class="input-container search">
       <input class="flex" type="text" mdInput placeholder="Søk på personell" />
-      <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
+      <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
       <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
     </md-input-container>
   </div>
@@ -36,18 +36,18 @@
     </div>
 
     <div class="grupper-section top-margin">
-      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper">
+      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
-      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper">
+      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
     </div>
     <div class="grupper-section top-margin">
-      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper">
+      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
-      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper">
+      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
     </div>
