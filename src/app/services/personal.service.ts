@@ -352,16 +352,8 @@ export class PersonalService {
 
     getSearchPersonell(sok: Avansert_sok) {
         let body = "'" + JSON.stringify(sok) + "'"; 
-        this.http.post(this.server + 'search/getsearchresults', body, this.options)
+        return this.http.post(this.server + 'search/getsearchresults', body, this.options)
             .toPromise()
-            .then(searchPersonell => {
-                let decoded = searchPersonell.json();
-                this.setSearchPersonell(decoded);
-                console.log('searchPersonell fra service: ' + decoded);
-            })
-            .catch(error => {
-                console.log(error);
-            });
     }
 
     setSearchPersonell(searchPersonell) {
