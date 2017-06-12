@@ -26,6 +26,7 @@ import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.c
 import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
+import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 
 import { PersonalService } from './services/personal.service';
 import { BrukerService } from './services/bruker.service';
@@ -56,6 +57,7 @@ import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-inter
     KursComponent,
     ProfilComponent,
     BrukereComponent,
+    EditRestriksjonerComponent,
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,

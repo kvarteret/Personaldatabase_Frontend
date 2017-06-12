@@ -16,6 +16,7 @@ import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component'; 
 import { FrameComponent } from './components/frame/frame.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
+import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 
 const routes: Routes = [
     {
@@ -87,6 +88,10 @@ const routes: Routes = [
             {
                 path: 'users',
                 component: BrukereComponent
+            },
+            {
+                path: 'edit-restriksjoner',
+                component: EditRestriksjonerComponent
             }
         ]
     },
