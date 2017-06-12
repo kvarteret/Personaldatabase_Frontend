@@ -46,6 +46,7 @@ export class PersonellComponent implements OnInit {
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
         });
+        this.ps.searchPersonell = null;
         /*
         this.ks.getAllKurs();
         this.ks.kurs.subscribe(result => {
@@ -59,14 +60,18 @@ export class PersonellComponent implements OnInit {
     }
 
     search() {
-        this.hasSearched = true;
+        this.hasSearched = false;
         console.log(this.sok);
-        this.ps.getSearchPersonell(this.sok);
-        this.ps.searchPersonell.subscribe(result => {
-            this.searchPersonell = result;
-        })
-        console.log('searchPersonell fra search(): ' + this.searchPersonell);
-        console.log(this.searchPersonell[0]);
+        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
+        this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
+                let decoded = searchPersonell.json();
+                this.searchPersonell = decoded;
+                this.hasSearched = true;
+                console.log('IT HAS HAPPENED');
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 
     openDeletePersonalDialog(personal: Personal) {
@@ -101,6 +106,7 @@ export class PersonellComponent implements OnInit {
     }
 
     editPersonal(personal) {
+        console.log(personal);
         this.ps.selectPersonal(personal)
             .then(result => {
                 this.router.navigate(['frame/edit-person']);
