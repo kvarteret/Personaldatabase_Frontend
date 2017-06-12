@@ -3,8 +3,12 @@ import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { PersonalService } from './../../services/personal.service';
+import { GrupperService } from './../../services/grupper.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../models/personal';
+import { Grupper } from './../../models/grupper';
+import { Kurs } from './../../models/kurs';
+import { Avansert_sok } from './../../models/avansert_sok';
 
 import { DeletePersonalDialog } from './../../dialogs/delete-personal/delete-personal.component';
 
@@ -18,10 +22,16 @@ export class PersonellComponent implements OnInit {
     hasSearched: boolean = false;
     advancedOptions: boolean = false;
     personell: Personal[] = null;
+    sok: Avansert_sok = new Avansert_sok();
+    grupper: Grupper[]; 
+    kurs: Kurs[];
+    searchPersonell: Personal[] = null;
 
     constructor(
         private router: Router,
         private ps: PersonalService,
+        private gs: GrupperService,
+        // When kursService: private ks: KursService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -31,6 +41,17 @@ export class PersonellComponent implements OnInit {
         this.ps.personell.subscribe(result => {
             this.personell = result;
         });
+
+        this.gs.getAllGrupper();
+        this.gs.grupper.subscribe(result => {
+            this.grupper = result;
+        });
+        /*
+        this.ks.getAllKurs();
+        this.ks.kurs.subscribe(result => {
+            this.kurs = result;
+        });
+        */
     }
 
     openAdvancedOptions() {
@@ -39,6 +60,13 @@ export class PersonellComponent implements OnInit {
 
     search() {
         this.hasSearched = true;
+        console.log(this.sok);
+        this.ps.getSearchPersonell(this.sok);
+        this.ps.searchPersonell.subscribe(result => {
+            this.searchPersonell = result;
+        })
+        console.log('searchPersonell fra search(): ' + this.searchPersonell);
+        console.log(this.searchPersonell[0]);
     }
 
     openDeletePersonalDialog(personal: Personal) {

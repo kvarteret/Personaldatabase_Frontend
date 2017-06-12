@@ -6,6 +6,7 @@ import 'rxjs/add/operator/toPromise';
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { Personal_kort } from './../models/personal_kort';
+import { Avansert_sok} from './../models/avansert_sok';
 
 @Injectable()
 export class PersonalService {
@@ -16,8 +17,9 @@ export class PersonalService {
     private dataStore: {
         selectedPersonal: Personal,
         selectedPaarorende: Paarorende,
-        selectedInternkort: Personal_kort
-        personell: Personal[]
+        selectedInternkort: Personal_kort,
+        personell: Personal[],
+        searchPersonell: Personal[],    
     }
 
     selectedPersonal: Observable<Personal>;
@@ -32,6 +34,9 @@ export class PersonalService {
     personell: Observable<Personal[]>;
     private _personell: BehaviorSubject<Personal[]>;
 
+    searchPersonell: Observable<Personal[]>;
+    private _searchPersonell: BehaviorSubject<Personal[]>;
+
 
     constructor(
         private http: Http
@@ -40,7 +45,8 @@ export class PersonalService {
             selectedPersonal: null,
             selectedPaarorende: null,
             selectedInternkort: null,
-            personell: []
+            personell: [],
+            searchPersonell: []
         }
 
         this._selectedPersonal = new BehaviorSubject<Personal>(null);
@@ -50,6 +56,8 @@ export class PersonalService {
         this._personell = new BehaviorSubject<Personal[]>(null);
         this.personell = this._personell.asObservable();
         this._selectedInternkort = new BehaviorSubject<Personal_kort>(null);
+        this._searchPersonell = new BehaviorSubject<Personal[]>(null);
+        this.searchPersonell = this._personell.asObservable();
     }
 
 
@@ -332,4 +340,23 @@ export class PersonalService {
             this.getAllInternkort(internkort.id_personal); 
         })
     }
+
+    getSearchPersonell(sok: Avansert_sok) {
+        let body = "'" + JSON.stringify(sok) + "'"; 
+        this.http.post(this.server + 'search/getsearchresults', body, this.options)
+            .toPromise()
+            .then(searchPersonell => {
+                let decoded = searchPersonell.json();
+                this.setSearchPersonell(decoded);
+                console.log('searchPersonell fra service: ' + decoded);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+
+    setSearchPersonell(searchPersonell) {
+        this.dataStore.searchPersonell = searchPersonell;
+        this._searchPersonell.next(Object.assign({}, this.dataStore).searchPersonell);
+    };
 }
