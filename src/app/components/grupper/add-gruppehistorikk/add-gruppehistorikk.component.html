@@ -1,6 +1,6 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
-<h1 class="center">Legg til Gruppehistorikk</h1>
+<h1 class="center">Legg til historikk for {{selectedGroup.navn}}</h1>
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
@@ -64,17 +64,13 @@
 <div class="result-section" *ngIf="hasSearched">
 <h4 class="center">Resultat</h4>
 <button md-raised-button class="block-button"></button>
-<md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
+<md-list class="width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
     <div>
       <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
     </div>
     <div class="item-title">
       <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
-    </div>
-    <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Vis</button>
-      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern</button>
     </div>
   </md-list-item>
   <md-divider></md-divider>
@@ -90,10 +86,10 @@
       <h5><small>{{personal.fullt_navn}}</small></h5>
     </div>
     <div class="item-action"> 
-      <md-select multiple="{{true}}" placeholder="Verv i gruppe">
-        <md-option *ngFor="let verv of verv" [value]="verv">{{ verv }}</md-option>
+      <md-select placeholder="Verv i gruppe">
+        <md-option *ngFor="let verv of vervListe" [value]="verv.id" >{{ verv.verv }}</md-option>
       </md-select>
-      <md-select multiple="{{true}}" placeholder="Semester">
+      <md-select placeholder="Semester">
         <md-option *ngFor="let semester of semester" [value]="semester">{{ semester }}</md-option>
       </md-select>
       <md-checkbox style="margin-right:5px"></md-checkbox>Signert kontrakt

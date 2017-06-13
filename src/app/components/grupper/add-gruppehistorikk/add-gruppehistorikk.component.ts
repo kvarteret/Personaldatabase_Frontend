@@ -4,11 +4,14 @@ import { Router } from '@angular/router';
 
 import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
+import { HistorieService } from './../../../services/historie.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../../models/personal';
 import { Grupper } from './../../../models/grupper';
 import { Kurs } from './../../../models/kurs';
 import { Avansert_sok } from './../../../models/avansert_sok';
+import { Historie } from './../../../models/historie';
+import { Verv } from './../../../models/verv';
 
 import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
 
@@ -22,20 +25,42 @@ export class AddGruppehistorikkComponent implements OnInit {
     advancedOptions: boolean = true;
     personell: Personal[] = null;
     sok: Avansert_sok = new Avansert_sok();
-    grupper: Grupper[]; 
+    selectedGroup: Grupper; 
     kurs: Kurs[];
     searchPersonell: Personal[] = null;
     searchPersonellSubset: Personal[] = null;
     selectedPersonellList: Personal[] = null;
     disableButton: boolean = false; 
-    verv;
-    semester;
-    signertKontrakt: boolean = false;
+    historier: Historie[];
+    historie: Historie;
+    vervListe: Verv[] = [];
+    semester: number[] = [20151,20152,20161,20162,20171,20172];
+
+/*
+export class Historie{
+    id: number;
+    id_personal: number;
+    id_gruppe: number;
+    id_verv: number;
+    semester: number;
+    signert_kontrakt: boolean;
+    opprettet: Date; 
+}
+
+export class Verv {
+    id: number;
+    verv: string;
+    id_gruppe: number;
+    pingvinpoeng: number;
+    opprettet: Date;
+}
+*/
 
     constructor(
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
+        private hs: HistorieService,
         // When kursService: private ks: KursService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
@@ -48,13 +73,33 @@ export class AddGruppehistorikkComponent implements OnInit {
         });
 
         this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(result => {
-            this.grupper = result;
+        this.gs.selectedGruppe.subscribe(result => {
+            this.selectedGroup = result;
         });
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-        this.verv = ["GruppeAdmin", "Annet verv","Fucking verv"];
-        this.semester = ["Vår16", "Høst16","Vår17", "Høst17"];
+
+        this.historie = null;
+        this.historier = [];
+
+        let verv: Verv = new Verv();
+        verv.id = 1;
+        verv.id_gruppe = this.selectedGroup.id;
+        verv.verv = "Driftsleder";
+        
+        let verv2: Verv = new Verv();
+        verv2.id = 2;
+        verv2.id_gruppe = this.selectedGroup.id;
+        verv2.verv = "Kjøkkensjef";
+
+        this.vervListe = [verv, verv2];
+
+        let historie: Historie = new Historie();
+        historie.signert_kontrakt = false;
+        this.historie = historie;
+        
+        console.log(this.vervListe);
+
         /*
         this.ks.getAllKurs();
         this.ks.kurs.subscribe(result => {
@@ -82,46 +127,6 @@ export class AddGruppehistorikkComponent implements OnInit {
             .catch(error => {
                 console.log(error);
             });
-    }
-
-    openDeletePersonalDialog(personal: Personal) {
-        let dialogRef = this.dialog.open(DeletePersonalDialog, {
-            data: personal
-        });
-        dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deletePerson(personal) };
-        });
-    }
-
-    deletePerson(personal: Personal) {
-        let result = this.ps.removePersonal(personal);
-        if (result) { this.openPersonalDeletionSnackBar(personal); }
-        else { this.openPersonalDeletionFailureSnackBar(personal); }
-    }
-
-    openPersonalDeletionSnackBar(personal: Personal) {
-        console.log(personal); 
-        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-    }
-
-    openPersonalDeletionFailureSnackBar(personal) {
-      // DENNE SKAL FJERNE FRA GRUPPE, IKKE SLETTE BRUKEREN(?)
-        let snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-
-    }
-
-    editPersonal(personal) {
-        console.log(personal);
-        this.ps.selectPersonal(personal)
-            .then(result => {
-                this.router.navigate(['frame/edit-person']);
-            })
     }
 
     back() {

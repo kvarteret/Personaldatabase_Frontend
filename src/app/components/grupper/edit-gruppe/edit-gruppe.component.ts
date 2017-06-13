@@ -4,7 +4,9 @@ import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service'; 
-import { Personal } from './../../../models/personal'; 
+import { Personal } from './../../../models/personal';
+import { Historie } from './../../../models/historie';
+
 @Component({
   selector: 'edit-gruppe',
   templateUrl: './edit-gruppe.component.html',

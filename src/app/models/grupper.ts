@@ -1,5 +1,5 @@
 export class Grupper {
-    id: string;
+    id: number;
     navn: string;
     beskrivelse: string;
     aktiv: boolean;
