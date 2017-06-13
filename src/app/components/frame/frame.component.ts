@@ -39,10 +39,7 @@ export class FrameComponent implements OnInit {
 
     this.ps.personell.subscribe(result => {
       this.personell = result;
-      console.log('frame er lastet'); 
-      console.log(JSON.stringify(this.personell)); 
- })
-
+    });
   }
 
   redirect(destination: string) {
@@ -59,18 +56,29 @@ export class FrameComponent implements OnInit {
 
       if (lastName == '') { lastName = nameArray[nameArray.length - 2]; }
       this.matchedUsers = Object.assign([], this.personell).filter(
-        user => (user.name.toLowerCase().indexOf(firstName.toLowerCase()) > -1) &&
-          user.name.toLowerCase().indexOf(lastName.toLowerCase()) > -1);
+        personell  => (personell.fornavn.toLowerCase().indexOf(firstName.toLowerCase()) > -1) &&
+          personell.etternavn.toLowerCase().indexOf(lastName.toLowerCase()) > -1);
       this.matchedUsers = this.matchedUsers.splice(0, 4);
     }
     else {
       this.matchedUsers = Object.assign([], this.personell).filter(
-        user => user.name.toLowerCase().indexOf(value.toLowerCase()) > -1);
+        personell => personell.etternavn.toLowerCase().indexOf(value.toLowerCase()) > -1);
       this.matchedUsers = this.matchedUsers.splice(0, 4);
     }
   }
   assignCopy() {
     this.matchedUsers = Object.assign([], this.personell);
+  }
+
+  navigateToProfile(personal: Personal){
+
+    this.ps.selectPersonal(personal)
+    .then(response =>{
+        this.router.navigate(['/frame/edit-person']); 
+    })
+    // .then(
+    // this.router.navigate(['/frame/edit-person'])
+    // ); 
   }
 
   logOut() {
