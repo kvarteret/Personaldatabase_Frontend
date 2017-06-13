@@ -19,7 +19,7 @@ import { FrameComponent } from './components/frame/frame.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
-
+import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 const routes: Routes = [
     {
         path: '',
@@ -30,6 +30,10 @@ const routes: Routes = [
         path: 'login',
         component: LoginComponent
     },
+    {
+        path: 'password-reset',
+        component: PasswordResetComponent
+    }, 
     {
         path: 'frame',
         component: FrameComponent,

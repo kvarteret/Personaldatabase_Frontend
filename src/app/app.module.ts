@@ -28,6 +28,7 @@ import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
+import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 
 import { PersonalService } from './services/personal.service';
 import { BrukerService } from './services/bruker.service';
@@ -47,6 +48,7 @@ import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehist
     AppComponent,
     FrameComponent,
     LoginComponent,
+    PasswordResetComponent,
     HjemComponent,
     PersonellComponent,
     EditPersonalComponent,
@@ -62,12 +64,13 @@ import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehist
     ProfilComponent,
     BrukereComponent,
     EditRestriksjonerComponent,
+    AddGruppehistorikkComponent,
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
     DeletePersonalDialog,
     DeleteInternkortDialog,
-    AddGruppehistorikkComponent
+
   ],
   imports: [
     RoutingModule,

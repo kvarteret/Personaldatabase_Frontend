@@ -14,6 +14,8 @@ export class LoginComponent implements OnInit {
     loggingIn: boolean = false;
     credentials = { username: '', password: '' };
     rememberMe: boolean;
+    forgotPassword:boolean = false; 
+
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
@@ -63,6 +65,24 @@ export class LoginComponent implements OnInit {
         this.snackBar.open('Feil brukernavn eller passord!', null, {
             duration: 2000,
         });
+    }
+
+    openResetSnackBar(){
+        this.forgotPassword = false; 
+        this.snackBar.open('Du vil nå motta en mail på epost-adressen tilknyttet brukeren.', null,{
+            duration: 5000
+        }); 
+    }
+
+    resetPassword(){
+        this.loggingIn = true; 
+       console.log(this.credentials.username); 
+        this.accService.forgotPassword(this.credentials.username)
+        .then(result =>{
+            console.log('success'); 
+            this.router.navigate(['/password-reset']);  
+            this.openResetSnackBar();
+        }); 
     }
 
 
