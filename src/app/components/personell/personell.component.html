@@ -66,8 +66,11 @@
 <div class="result-section" *ngIf="hasSearched">
 <h4 class="center">Resultat</h4>
 <button md-raised-button class="block-button"></button>
-<md-list class="full-width" *ngFor="let personal of searchPersonell">
+<md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
+    <div>
+      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
+    </div>
     <div class="item-title">
       <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
     </div>
@@ -78,5 +81,6 @@
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
+<button md-raised-button class="block-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
 </div>
 </div>
