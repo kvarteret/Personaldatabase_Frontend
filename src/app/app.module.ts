@@ -37,6 +37,7 @@ import { BrukerService } from './services/bruker.service';
 import { AuthorizationService } from './services/authorization.service';
 import { GrupperService } from './services/grupper.service'; 
 import { AccountService } from './services/account.service'; 
+import { HistorieService } from './services/historie.service';
 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
@@ -100,7 +101,8 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     BrukerService,
     AuthorizationService,
     GrupperService,
-    AccountService
+    AccountService,
+    HistorieService
   ],
   bootstrap: [AppComponent]
 })
