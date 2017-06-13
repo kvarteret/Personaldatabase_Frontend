@@ -45,6 +45,7 @@ md-list-item{
 .logo{
   width:40px; 
   margin-left: 25px;
+  cursor:pointer; 
 } 
 
 @media (max-width: 600px) {
@@ -181,4 +182,9 @@ md-list-item:hover{
 
 .border-top{
   border-top:1px solid $color-secondary-1; 
+}
+
+.quick-search-icon{
+  font-size: 1em !important; 
+  color:rgba(#fff, 0.5); 
 }

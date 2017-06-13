@@ -40,11 +40,12 @@
   <div class="sidenav-content">
     <md-toolbar class="card-1">
       <md-icon md-icon-button (click)="sidenav.open()">menu</md-icon>
-      <img class="logo hidden-when-small" src="./../../../assets/Logo.png" />
+      <img class="logo hidden-when-small" (click)="redirect('')" src="./../../../assets/Logo.png" />
       <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
       <span class="flex-logo hidden-when-small"></span>
       <md-input-container class=" quick-search">
         <input id="quick-search" type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
+        <span mdSuffix><md-icon class="quick-search-icon">search</md-icon></span>
       </md-input-container>
 
       <md-autocomplete #auto="mdAutocomplete">

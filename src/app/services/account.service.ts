@@ -157,7 +157,7 @@ export class AccountService {
             })
     }
     
-    resetPassword(username, password, code){
+    resetPassword(username:string, password:string, code:string){
         let uncoded = {
             username: username,
             password: password,
@@ -168,6 +168,21 @@ export class AccountService {
         return this.http.post(this.server + 'account/resetpassword', body, this.options)
         .toPromise()
         .catch(error=>{
+            this.handleError(error); 
+        })
+    }
+
+    changePassword(oldPassword, newPassword){
+        let obj ={
+            oldpassword:oldPassword,
+            newpassword: newPassword,
+            username: this.dataStore.LoggedInAccount.username
+        };
+        
+        let body = JSON.stringify(obj); 
+        return this.http.post(this.server + 'account/changepassword', body, this.options)
+        .toPromise()
+        .catch(error =>{
             this.handleError(error); 
         })
     }
