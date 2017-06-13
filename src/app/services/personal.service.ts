@@ -151,7 +151,7 @@ export class PersonalService {
         delete personal.id;
         delete personal.opprettet;
         this.setPersonal(personal);
-        let body = "'" + JSON.stringify(personal) + "'";
+        let body = JSON.stringify(personal);
         return this.http.post(this.server + 'personal/add', body, { headers: this.headers })
             .toPromise()
             .then(response => {
@@ -181,7 +181,7 @@ export class PersonalService {
     };
 
     updatePersonalBackend(personal: Personal) {
-        let body = "'" + JSON.stringify(personal) + "'";
+        let body = JSON.stringify(personal);
         this.http.post(this.server + 'personal/update', body, this.options)
             .toPromise()
             .then(response => {
@@ -246,7 +246,7 @@ export class PersonalService {
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
         delete paarorende.opprettet;
-        let body = "'" + JSON.stringify(paarorende) + "'";
+        let body = JSON.stringify(paarorende);
         return this.http.post(this.server + 'paarorende/add', body, this.options)
             .toPromise()
             .then(result => {
@@ -267,7 +267,7 @@ export class PersonalService {
 
     editPaarorendeBackend(paarorende: Paarorende) {
         delete paarorende.opprettet;
-        let body = "'" + JSON.stringify(paarorende) + "'";
+        let body = JSON.stringify(paarorende);
         this.http.post(this.server + 'paarorende/update', body, this.options)
             .toPromise()
             .then(response => {
@@ -320,7 +320,7 @@ export class PersonalService {
     }
 
     addInternkort(internkort: Personal_kort) {
-        let body = "'" + JSON.stringify(internkort) + "'";
+        let body = JSON.stringify(internkort);
         return this.http.post(this.server + 'personal/addkort', body, this.options)
             .toPromise()
             .then(response => {
@@ -329,7 +329,7 @@ export class PersonalService {
     }
 
     updateInternkort(internkort: Personal_kort) {
-        let body = "'" + JSON.stringify(internkort) + "'";
+        let body = JSON.stringify(internkort);
         return this.http.post(this.server + 'personal/updatekort', body, this.options)
             .toPromise()
             .then(result => {
@@ -359,7 +359,7 @@ export class PersonalService {
     }
 
     getSearchPersonell(sok: Avansert_sok) {
-        let body = "'" + JSON.stringify(sok) + "'";
+        let body = JSON.stringify(sok);
         return this.http.post(this.server + 'search/getsearchresults', body, this.options)
             .toPromise()
     }

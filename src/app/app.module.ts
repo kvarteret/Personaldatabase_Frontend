@@ -33,8 +33,6 @@ import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/a
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 
 import { PersonalService } from './services/personal.service';
-import { BrukerService } from './services/bruker.service';
-import { AuthorizationService } from './services/authorization.service';
 import { GrupperService } from './services/grupper.service'; 
 import { AccountService } from './services/account.service'; 
 import { HistorieService } from './services/historie.service';
@@ -98,8 +96,6 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
   ],
   providers: [
     PersonalService,
-    BrukerService,
-    AuthorizationService,
     GrupperService,
     AccountService,
     HistorieService

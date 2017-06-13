@@ -205,6 +205,43 @@ export class AccountService {
                 this.handleError(error);
             })
     }
+    
+
+    updateAccount(account: Account) {
+        let result: boolean = false;
+        for (var i = 0; i < this.dataStore.AccountList.length; i++) {
+            if (account.id == this.dataStore.AccountList[i].id) {
+                this.dataStore.AccountList[i] = account;
+                this._AccountList.next(Object.assign({}, this.dataStore).AccountList); 
+                this.updateAccountBackend(account)
+                result = true;
+                return result;
+            }
+        }
+        return result;
+    }
+
+    updateAccountBackend(account: Account) {
+        let body = JSON.stringify(account); 
+       return this.http.post(this.server + "account/update",body, this.options)
+        .toPromise()
+        .catch(error => {
+            this.handleError(error); 
+        }); 
+    }
+
+    DeleteAccount(account: Account) {
+        let result: boolean = false;
+        for (var i = 0; i < this.dataStore.AccountList.length; i++) {
+            if (account.id == this.dataStore.AccountList[i].id) {
+                this.dataStore.AccountList.splice(i, 1);
+                //TODO delete backend.
+                result = true;
+                return result;
+            }
+        }
+        return result;
+    }
 
 
     /**

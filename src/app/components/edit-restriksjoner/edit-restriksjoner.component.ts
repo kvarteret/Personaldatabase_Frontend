@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Administratorer } from '../../models/Administratorer';
-import { BrukerService } from '../../services/bruker.service';
+import { Account } from '../../models/Account';
+import { AccountService } from '../../services/account.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -9,24 +9,24 @@ import { Router } from '@angular/router';
   styleUrls: ['./edit-restriksjoner.component.scss']
 })
 export class EditRestriksjonerComponent implements OnInit {
-    administrator: Administratorer = null;
+    account: Account = null;
     status: number[];
     groups: object[];
     groupAdmin: boolean = false; 
 
     constructor(
-        private bs: BrukerService,
+        private as: AccountService,
         private router: Router,
     ) { }
 
     ngOnInit() {
-        this.bs.selectedAdministrator.subscribe(result => {
-            this.administrator = result;
-            console.log(this.administrator + " er selectedAdministrator");
+        this.as.selectedAccount.subscribe(result => {
+            this.account = result;
+            console.log(this.account + " er selectedAdministrator");
             this.checkForGroupAdmin(); 
         });
 
-        console.log(this.administrator);
+        console.log(this.account);
 
         this.status = [0, 1, 2, 3];
 
@@ -38,14 +38,14 @@ export class EditRestriksjonerComponent implements OnInit {
     }
 
     changeStatus() {
-        console.log(this.administrator.status);
+        console.log(this.account.status);
         // this.bs.editAdministrator();
         this.checkForGroupAdmin(); 
     }
 
 
     checkForGroupAdmin() {
-        if (this.administrator.status == 2){
+        if (this.account.status == 2){
             this.groupAdmin = true;
         }
         else {

@@ -47,7 +47,7 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
     }
 
     insertHistorie(historie){
-        let body = "'" + JSON.stringify(historie) + "'"; // Stringify payload
+        let body = JSON.stringify(historie);
         return this.http.post(this.server + 'historie/add', body, { headers: this.headers })
             .toPromise()
             .then(response => {

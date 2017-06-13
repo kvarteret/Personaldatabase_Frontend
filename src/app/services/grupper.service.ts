@@ -81,7 +81,7 @@ export class GrupperService {
     }
 
     newGruppeBackend(gruppe) {
-        let body = "'" + JSON.stringify(gruppe) + "'"; // Stringify payload
+        let body =JSON.stringify(gruppe);
         return this.http.post(this.server + 'grupper/add', body, { headers: this.headers })
             .toPromise()
             .then(response => {
@@ -111,7 +111,7 @@ export class GrupperService {
     };
 
     updateGruppeBackend(gruppe: Grupper) {
-        let body = "'" + JSON.stringify(gruppe) + "'";
+        let body = JSON.stringify(gruppe); 
         this.http.post(this.server + 'grupper/update', body, this.options)
             .toPromise()
             .then(response => { })

@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { AccountService } from '../../services/account.service';
 import { Account } from '../../models/account';
-import { BrukerService } from '../../services/bruker.service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -19,7 +18,6 @@ export class ProfilComponent implements OnInit {
     };
     
     constructor(
-        private bs: BrukerService,
         private as: AccountService,
         private router: Router,
         private snackBar: MdSnackBar

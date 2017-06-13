@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { BrukerService } from '../../services/bruker.service';
 import { Router } from '@angular/router';
-import { Administratorer } from '../../models/administratorer';
+import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
+import { AccountService } from './../../services/account.service'; 
 
 @Component({
   selector: 'app-brukere',
@@ -10,29 +10,28 @@ import { Observable } from 'rxjs/Observable';
   styleUrls: ['./brukere.component.scss']
 })
 export class BrukereComponent implements OnInit {
-    administratorList: Administratorer[] = null;
-    innloggetAdministrator:Administratorer
+    accountList: Account[] = null;
+    loggedInAccount:Account;
 
     constructor(
         private router: Router,
-        private bs: BrukerService,
+        private as: AccountService
     ) { }
 
     ngOnInit() {
-        this.bs.administratorList.subscribe(result => {
-            this.administratorList = result;
+        this.as.AccountList.subscribe(result => {
+            this.accountList = result;
         });
     }
 
-    editAdministrator(administrator: Administratorer) {
-        this.bs.selectAdministrator(administrator);
+    editAccount(account: Account) {
+        this.as.selectAccount(account);
         // Her må vi lage en egen profile hvor man redigerer eksterne (ikke egen bruker)
         this.router.navigate(['frame/profile']);
     }
 
-    editRestriksjoner(administrator: Administratorer) {
-        this.bs.selectAdministrator(administrator);
-        console.log(administrator + " er selectedAdministrator, med status: " + administrator.status);
+    editRestriksjoner(account: Account) {
+        this.as.selectAccount(account);
         this.router.navigate(['frame/edit-restriksjoner']);
     }
 
