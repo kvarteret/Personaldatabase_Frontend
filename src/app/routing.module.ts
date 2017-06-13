@@ -21,7 +21,7 @@ import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
-
+import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 const routes: Routes = [
     {
         path: '',
@@ -32,6 +32,10 @@ const routes: Routes = [
         path: 'login',
         component: LoginComponent
     },
+    {
+        path: 'password-reset',
+        component: PasswordResetComponent
+    }, 
     {
         path: 'frame',
         component: FrameComponent,

@@ -30,6 +30,7 @@ import { BrukereComponent } from './components/brukere/brukere.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
+import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 
 import { PersonalService } from './services/personal.service';
 import { BrukerService } from './services/bruker.service';
@@ -50,6 +51,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     AppComponent,
     FrameComponent,
     LoginComponent,
+    PasswordResetComponent,
     HjemComponent,
     PersonellComponent,
     EditPersonalComponent,
@@ -65,6 +67,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     ProfilComponent,
     BrukereComponent,
     EditRestriksjonerComponent,
+    AddGruppehistorikkComponent,
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,

@@ -142,4 +142,33 @@ export class AccountService {
         console.error('An error occurred', error);
         return Promise.reject(error.message || error);
     }
+
+    forgotPassword(username: string): any {
+        let uncoded = {
+            username: username
+        }; 
+        
+        let body = JSON.stringify(uncoded); 
+        console.log(body); 
+        return this.http.post(this.server + 'account/forgotpassword', body, this.options)
+            .toPromise()
+            .catch(error => {
+                this.handleError(error);
+            })
+    }
+    
+    resetPassword(username, password, code){
+        let uncoded = {
+            username: username,
+            password: password,
+            code: code,
+        };
+        
+        let body = JSON.stringify(uncoded);
+        return this.http.post(this.server + 'account/resetpassword', body, this.options)
+        .toPromise()
+        .catch(error=>{
+            this.handleError(error); 
+        })
+    }
 }
