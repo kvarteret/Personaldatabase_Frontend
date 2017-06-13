@@ -18,6 +18,7 @@ import { BrukereComponent } from './components/brukere/brukere.component';
 import { FrameComponent } from './components/frame/frame.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
+import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 
 const routes: Routes = [
     {
@@ -97,6 +98,10 @@ const routes: Routes = [
             {
                 path: 'edit-restriksjoner',
                 component: EditRestriksjonerComponent
+            },
+             {
+                path: 'add-gruppehistorikk',
+                component: AddGruppehistorikkComponent
             }
         ]
     },

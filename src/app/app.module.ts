@@ -39,7 +39,8 @@ import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
 import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.component';
-import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';  
+import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';
+import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';  
 
 @NgModule({
   declarations: [
@@ -65,7 +66,8 @@ import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-inter
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
     DeletePersonalDialog,
-    DeleteInternkortDialog
+    DeleteInternkortDialog,
+    AddGruppehistorikkComponent
   ],
   imports: [
     RoutingModule,

@@ -6,7 +6,7 @@
     <p *ngIf="activegroup">Gruppen er aktiv</p>
     <p *ngIf="!activegroup">Gruppen er inaktiv</p>
     <button md-raised-button class="secondary">Rediger</button>
-    <button md-raised-button class="secondary">Legg til historie</button>
+    <button md-raised-button class="secondary" (click)="addGruppeHistorikk()">Legg til historie</button>
 
 
   <md-list class="full-width" *ngFor="let personal of gruppePersonell">
