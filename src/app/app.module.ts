@@ -28,6 +28,8 @@ import { KursComponent } from './components/kurs/kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
+import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
+import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 
 import { PersonalService } from './services/personal.service';
@@ -41,7 +43,8 @@ import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paaro
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
 import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.component';
 import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';
-import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';  
+import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
+  
 
 @NgModule({
   declarations: [
@@ -70,7 +73,9 @@ import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehist
     DeleteGruppeDialog,
     DeletePersonalDialog,
     DeleteInternkortDialog,
-
+    AddGruppehistorikkComponent,
+    AddKurshistorikkComponent,
+    SemesterTransferComponent
   ],
   imports: [
     RoutingModule,

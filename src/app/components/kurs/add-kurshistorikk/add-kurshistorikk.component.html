@@ -1,0 +1,100 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+
+<h1 class="center">Legg til Gruppehistorikk</h1>
+<div class="width">
+  <div class="search-inline" *ngIf="hasSearched">
+    <md-input-container class="input-container search">
+      <input class="flex" type="text" mdInput placeholder="Filtrer på navn" />
+      <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
+      <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
+    </md-input-container>
+  </div>
+
+  <div class="expandedOptions" *ngIf="advancedOptions">
+
+    <div class="born-section top-margin-small">
+      <md-input-container class="input-container right-margin">
+        <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
+        <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
+      </md-input-container>
+      <md-datepicker class="datepicker" #picker1></md-datepicker>
+      <md-input-container class="input-container left-margin" >
+        <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
+        <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
+      </md-input-container>
+      <md-datepicker class="datepicker" #picker2></md-datepicker>
+    </div>
+
+    <div class="pingvin-section">
+      <md-input-container class="input-container right-margin">
+        <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver"/>
+      </md-input-container>
+      <md-input-container class="input-container left-margin">
+        <input mdInput placeholder="Pingvin-poengsum under" [(ngModel)]="sok.pingvinPoengUnder" />
+      </md-input-container>
+    </div>
+
+    <div class="grupper-section top-margin">
+      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+      </md-select>
+      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+      </md-select>
+    </div>
+    <div class="grupper-section top-margin">
+      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+      </md-select>
+      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+      </md-select>
+    </div>
+    <div class="kurs-section top-margin">
+      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+      </md-select>
+      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+      </md-select>
+    </div>
+  </div>
+  <button md-raised-button class="search-button" (click)="search()">Søk</button>
+
+<div class="result-section" *ngIf="hasSearched">
+<h4 class="center">Resultat</h4>
+<button md-raised-button class="block-button"></button>
+<md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
+  <md-list-item class="item">
+    <div>
+      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
+    </div>
+    <div class="item-title">
+      <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+    </div>
+    <div class="item-action"> 
+      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Vis</button>
+      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern</button>
+    </div>
+  </md-list-item>
+  <md-divider></md-divider>
+</md-list>
+<button md-raised-button class="block-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
+</div>
+
+<div class="result-section" *ngIf="hasSearched">
+  <h4 class="center">Valgt Personell</h4>
+  <div class="full-width" *ngFor="let personal of selectedPersonellList">
+    {{personal.fullt_navn}}
+  </div>
+
+  <button md-raised-button class="block-button"></button>
+<div class="item-action"> 
+  <md-select class="flex left-margin small-screen-top-margin" placeholder="Velg operasjon" [(ngModel)]="selectedOperasjon">
+    <md-option *ngFor="let operasjon of operasjoner" [value]="operasjon">{{ operasjon }}</md-option>
+  </md-select>
+</div>
+<button md-raised-button class="block-button" (click)="doOperasjon()">Utfør</button>
+</div>
+
+</div>

@@ -1,0 +1,153 @@
+import { Component, OnInit } from '@angular/core';
+import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
+import { Router } from '@angular/router';
+
+import { PersonalService } from './../../../services/personal.service';
+import { GrupperService } from './../../../services/grupper.service';
+import { Observable } from 'rxjs/Observable';
+import { Personal } from './../../../models/personal';
+import { Grupper } from './../../../models/grupper';
+import { Kurs } from './../../../models/kurs';
+import { Avansert_sok } from './../../../models/avansert_sok';
+
+import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
+
+@Component({
+  selector: 'add-kurshistorikk',
+  templateUrl: './add-kurshistorikk.component.html',
+  styleUrls: ['./add-kurshistorikk.component.scss']
+})
+export class AddKurshistorikkComponent implements OnInit {
+    hasSearched: boolean = false;
+    advancedOptions: boolean = true;
+    personell: Personal[] = null;
+    sok: Avansert_sok = new Avansert_sok();
+    grupper: Grupper[]; 
+    kurs: Kurs[];
+    searchPersonell: Personal[] = null;
+    searchPersonellSubset: Personal[] = null;
+    selectedPersonellList: Personal[] = null;
+    disableButton: boolean = false; 
+    operasjoner;
+    selectedOperasjon;
+
+    constructor(
+        private router: Router,
+        private ps: PersonalService,
+        private gs: GrupperService,
+        // When kursService: private ks: KursService,
+        public dialog: MdDialog,
+        public snackBar: MdSnackBar
+    ) { }
+
+
+    ngOnInit() {
+        this.ps.personell.subscribe(result => {
+            this.personell = result;
+        });
+
+        this.gs.getAllGrupper();
+        this.gs.grupper.subscribe(result => {
+            this.grupper = result;
+        });
+        this.ps.searchPersonell = null;
+        this.selectedPersonellList = [];
+        this.operasjoner = ["Overfør til nåværende semester", "Gjør noe annet","Fuck Off!"];
+        this.selectedOperasjon = "";
+        /*
+        this.ks.getAllKurs();
+        this.ks.kurs.subscribe(result => {
+            this.kurs = result;
+        });
+        */
+    }
+
+    openAdvancedOptions() {
+        this.advancedOptions = !this.advancedOptions;
+    }
+
+    search() {
+        this.hasSearched = false;
+        console.log(this.sok);
+        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
+        this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
+                let decoded = searchPersonell.json();
+                this.searchPersonell = decoded;
+                if(this.searchPersonell != null) {this.searchPersonellSubset = this.searchPersonell.slice(0,20);}
+                this.hasSearched = true;
+                this.advancedOptions = false;
+                console.log('IT HAS HAPPENED');
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+
+    openDeletePersonalDialog(personal: Personal) {
+        let dialogRef = this.dialog.open(DeletePersonalDialog, {
+            data: personal
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) { this.deletePerson(personal) };
+        });
+    }
+
+    deletePerson(personal: Personal) {
+        let result = this.ps.removePersonal(personal);
+        if (result) { this.openPersonalDeletionSnackBar(personal); }
+        else { this.openPersonalDeletionFailureSnackBar(personal); }
+    }
+
+    openPersonalDeletionSnackBar(personal: Personal) {
+        console.log(personal); 
+        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
+        setTimeout(function () {
+            snackBarRef.dismiss();
+        }, 2000);
+    }
+
+    openPersonalDeletionFailureSnackBar(personal) {
+      // DENNE SKAL FJERNE FRA GRUPPE, IKKE SLETTE BRUKEREN(?)
+        let snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
+        setTimeout(function () {
+            snackBarRef.dismiss();
+        }, 2000);
+
+    }
+
+    editPersonal(personal) {
+        console.log(personal);
+        this.ps.selectPersonal(personal)
+            .then(result => {
+                this.router.navigate(['frame/edit-person']);
+            })
+    }
+
+    back() {
+        this.router.navigate(['/frame/edit-group']);
+    }
+
+    next20(){
+        this.searchPersonellSubset = this.searchPersonellSubset.concat(
+            this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
+        console.log(this.searchPersonellSubset);
+        if (this.searchPersonellSubset.length == this.searchPersonell.length){
+            this.disableButton = true; 
+        }
+    }
+    
+    includePersonal(personal:Personal){
+        if (!this.selectedPersonellList.includes(personal)){
+            this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+        } else {
+            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+        }
+        console.log(this.selectedPersonellList);
+    }
+
+    doOperasjon(){
+      // Gjør Service-operasjon på personellet.
+      console.log(this.selectedOperasjon + ',');
+      console.log(this.selectedPersonellList);
+    }
+}

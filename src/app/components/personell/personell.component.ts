@@ -20,7 +20,7 @@ import { DeletePersonalDialog } from './../../dialogs/delete-personal/delete-per
 })
 export class PersonellComponent implements OnInit {
     hasSearched: boolean = false;
-    advancedOptions: boolean = false;
+    advancedOptions: boolean = true;
     personell: Personal[] = null;
     sok: Avansert_sok = new Avansert_sok();
     grupper: Grupper[]; 
@@ -72,6 +72,7 @@ export class PersonellComponent implements OnInit {
                 this.searchPersonell = decoded;
                 if(this.searchPersonell != null) {this.searchPersonellSubset = this.searchPersonell.slice(0,20);}
                 this.hasSearched = true;
+                this.advancedOptions = false;
                 console.log('IT HAS HAPPENED');
             })
             .catch(error => {
