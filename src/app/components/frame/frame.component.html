@@ -1,11 +1,11 @@
 <md-sidenav-container class="container">
   <md-sidenav #sidenav class="sidenav">
 
-    <div class="profile-circle card-1" (click)="redirect('profile')">
-      <md-icon class="profile-icon">security</md-icon>
+    <div class="profile-circle card-1 no-select" (click)="redirect('profile')">
+      <md-icon class="profile-icon no-select">security</md-icon>
     </div>
     <p class="account-name">{{account.username}}</p>
-    <md-list>
+    <md-list class="no-select">
       <md-list-item (click)="redirect('personel')">
         <div class="align-center">
           <md-icon class="button-icon">face</md-icon>
@@ -38,7 +38,7 @@
   </md-sidenav>
 
   <div class="sidenav-content">
-    <md-toolbar class="card-1">
+    <md-toolbar class="card-1 no-select">
       <md-icon md-icon-button (click)="sidenav.open()">menu</md-icon>
       <img class="logo hidden-when-small" (click)="redirect('')" src="./../../../assets/Logo.png" />
       <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
@@ -61,7 +61,7 @@
         <button md-menu-item (click)="logOut()"> Logg ut </button>
       </md-menu>
       <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu">
-   <md-icon>more_vert</md-icon>
+   <md-icon class="no-select">more_vert</md-icon>
 </button>
 
 

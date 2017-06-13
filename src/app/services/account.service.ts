@@ -23,8 +23,10 @@ export class AccountService {
 
     selectedAccount: Observable<Account>;
     private _selectedAccount: BehaviorSubject<Account>;
+
     AccountList: Observable<Account[]>;
     private _AccountList: BehaviorSubject<Account[]>;
+
     LoggedInAccount: Observable<Account>;
     private _LoggedInAccount: BehaviorSubject<Account>;
 
@@ -39,12 +41,18 @@ export class AccountService {
 
         this._selectedAccount = new BehaviorSubject<Account>(null);
         this.selectedAccount = this._selectedAccount.asObservable();
+
         this._AccountList = new BehaviorSubject<Account[]>(null);
         this.AccountList = this._AccountList.asObservable();
 
         this._LoggedInAccount = new BehaviorSubject<Account>(null);
         this.LoggedInAccount = this._LoggedInAccount.asObservable();
     }
+
+
+    /**
+     * Account-specific functionality 
+     */
 
     createToken(account: LoginAccount) {
         let body = JSON.stringify(account);
@@ -66,7 +74,7 @@ export class AccountService {
                 return false;
             });
     }
-    
+
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
         return this.http.post(this.server + 'account/login', body, this.options)
@@ -87,7 +95,33 @@ export class AccountService {
             })
     }
 
-    setAccount(Account) {
+    logout() {
+        let obj = {};
+        let body = JSON.stringify(obj);
+        this.http.post(this.server + 'account/logout', body, this.options)
+            .toPromise()
+            .then(result => {
+                localStorage.removeItem(Constants.AuthToken);
+                this.router.navigate(['/login']);
+            })
+    }
+
+
+    /**
+     * Functionality for the logged-in user.
+     */
+
+    checkForLoggedInAccount() {
+        let account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
+        this.dataStore.LoggedInAccount = account;
+        this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
+    }
+
+    setLoggedInAccount(account: Account) {
+        sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
+    }
+
+    setAccounts(Account) {
         this.dataStore.AccountList = Account;
         console.log();
         this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
@@ -110,12 +144,32 @@ export class AccountService {
             });
     }
 
+    changePassword(oldPassword, newPassword) {
+        let obj = {
+            oldpassword: oldPassword,
+            newpassword: newPassword,
+            username: this.dataStore.LoggedInAccount.username
+        };
+
+        let body = JSON.stringify(obj);
+        return this.http.post(this.server + 'account/changepassword', body, this.options)
+            .toPromise()
+            .catch(error => {
+                this.handleError(error);
+            })
+    }
+
+
+    /**
+     * Functionality for other accounts, not logged in.
+     */
+
     getAllAccounts() {
         this.http.get(this.server + 'account/getall')
             .toPromise()
             .then(Account => {
                 const decoded = Account.json();
-                this.setAccount(decoded);
+                this.setAccounts(decoded);
                 console.log('account');
             })
             .catch(error => {
@@ -123,67 +177,42 @@ export class AccountService {
             });
     }
 
-    logout() {
-        localStorage.removeItem(Constants.AuthToken);
-        this.router.navigate(['/login']);
-    }
-
-    checkForLoggedInAccount() {
-        let account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
-        this.dataStore.LoggedInAccount = account;
-        this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
-    }
-
-    setLoggedInAccount(account: Account) {
-        sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
-    }
-
-    handleError(error: any): Promise<any> {
-        console.error('An error occurred', error);
-        return Promise.reject(error.message || error);
-    }
-
     forgotPassword(username: string): any {
         let uncoded = {
             username: username
-        }; 
-        
-        let body = JSON.stringify(uncoded); 
-        console.log(body); 
+        };
+
+        let body = JSON.stringify(uncoded);
+        console.log(body);
         return this.http.post(this.server + 'account/forgotpassword', body, this.options)
             .toPromise()
             .catch(error => {
                 this.handleError(error);
             })
     }
-    
-    resetPassword(username:string, password:string, code:string){
+
+    resetPassword(username: string, password: string, code: string) {
         let uncoded = {
             username: username,
             password: password,
             code: code,
         };
-        
+
         let body = JSON.stringify(uncoded);
         return this.http.post(this.server + 'account/resetpassword', body, this.options)
-        .toPromise()
-        .catch(error=>{
-            this.handleError(error); 
-        })
+            .toPromise()
+            .catch(error => {
+                this.handleError(error);
+            })
     }
 
-    changePassword(oldPassword, newPassword){
-        let obj ={
-            oldpassword:oldPassword,
-            newpassword: newPassword,
-            username: this.dataStore.LoggedInAccount.username
-        };
-        
-        let body = JSON.stringify(obj); 
-        return this.http.post(this.server + 'account/changepassword', body, this.options)
-        .toPromise()
-        .catch(error =>{
-            this.handleError(error); 
-        })
+
+    /**
+     * Support Methods 
+     */
+
+    handleError(error: any): Promise<any> {
+        console.error('An error occurred', error);
+        return Promise.reject(error.message || error);
     }
 }

@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
-import { Observable } from 'rxjs/Observable';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
+
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { Personal_kort } from './../models/personal_kort';
 import { Avansert_sok} from './../models/avansert_sok';
+
+import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import 'rxjs/add/operator/toPromise';
+
 
 @Injectable()
 export class PersonalService {

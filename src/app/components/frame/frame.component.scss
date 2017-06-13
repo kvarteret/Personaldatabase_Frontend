@@ -18,6 +18,16 @@ md-list-item{
   width:250px; 
 }
 
+.no-select{
+       -webkit-touch-callout: none; 
+    -webkit-user-select: none; 
+     -khtml-user-select: none; 
+       -moz-user-select: none; 
+        -ms-user-select: none; 
+            user-select: none;
+
+}
+
 .sidenav-content {
   height: 100%;
 }
@@ -25,15 +35,10 @@ md-list-item{
 .flex-logo{
     flex:1 1 auto; 
     height:100%; 
-}
-
-#quick-search{
-      color:$color-light;
-      font-family: 'Quicksand', sans-serif; 
-}
+} 
 
 /deep/ .quick-search label{
-      color:$color-light;
+      color:$color-light !important;
             font-family: 'Quicksand', sans-serif; 
 }
 
