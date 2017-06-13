@@ -19,6 +19,8 @@ import { FrameComponent } from './components/frame/frame.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
+import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
+import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
 
 const routes: Routes = [
     {
@@ -99,9 +101,17 @@ const routes: Routes = [
                 path: 'edit-restriksjoner',
                 component: EditRestriksjonerComponent
             },
-             {
+            {
                 path: 'add-gruppehistorikk',
                 component: AddGruppehistorikkComponent
+            },
+            {
+                path: 'add-kurshistorikk',
+                component: AddKurshistorikkComponent
+            },
+            {
+                path: 'semester-transfer',
+                component: SemesterTransferComponent
             }
         ]
     },

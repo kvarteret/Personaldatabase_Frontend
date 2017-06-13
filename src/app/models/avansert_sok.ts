@@ -15,10 +15,10 @@ export class Avansert_sok {
     ekskluderKurs: sokeListe;
 
     constructor(){
-        this.fodselFor = '2000-01-01T23:00:00.000Z';
+        this.fodselFor = '1990-01-01T23:00:00.000Z';
         this.fodselEtter = '1980-01-01T23:00:00.000Z';
-        this.pingvinPoengOver = 0;
-        this.pingvinPoengUnder = 1000;
+        //this.pingvinPoengOver = 0;
+        //this.pingvinPoengUnder = 1000;
         this.inkluderGrupper = new sokeListe();
         this.inkluderNaavaerendeGrupper = new sokeListe();
         this.ekskluderGrupper = new sokeListe();

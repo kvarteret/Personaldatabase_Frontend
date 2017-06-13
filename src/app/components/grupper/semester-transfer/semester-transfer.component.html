@@ -1,0 +1,13 @@
+<div class="width">
+  <h1 class="center">Grupper</h1>
+  <md-list class="full-width" *ngFor="let person of gruppePersonell">
+    <md-list-item class="item">
+      <h5>{{person.fullt_navn}}</h5>
+      <div class="item-action">
+        <md-checkbox style="margin-right:5px" (click)="addToTransfer(person)"></md-checkbox>Overfør
+      </div>
+    </md-list-item>
+    <md-divider></md-divider>
+  </md-list>
+<button md-raised-button class="block-button center" (click)="transfer()">Overfør</button>
+</div>

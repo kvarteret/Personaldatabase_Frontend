@@ -3,7 +3,7 @@
 
 <h1 class="center">Personell</h1>
 <div class="width">
-  <div class="search-inline">
+  <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
       <input class="flex" type="text" mdInput placeholder="Søk på personell" />
       <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
@@ -68,9 +68,6 @@
 <button md-raised-button class="block-button"></button>
 <md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
-    <div>
-      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
-    </div>
     <div class="item-title">
       <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
     </div>

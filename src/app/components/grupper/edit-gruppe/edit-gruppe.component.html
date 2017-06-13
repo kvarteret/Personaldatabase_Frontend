@@ -3,20 +3,42 @@
   <md-tab label="Generelt" class="left-align">
     <h2 class="header">{{gruppe.navn}}</h2>
     <p class="beskrivelse"><i>{{gruppe.beskrivelse}}</i></p>
-    <p *ngIf="activegroup">Gruppen er aktiv</p>
-    <p *ngIf="!activegroup">Gruppen er inaktiv</p>
-    <button md-raised-button class="secondary">Rediger</button>
-    <button md-raised-button class="secondary" (click)="addGruppeHistorikk()">Legg til historie</button>
+    <p class="beskrivelse" *ngIf="activegroup">Gruppen er aktiv</p>
+    <p class="beskrivelse" *ngIf="!activegroup">Gruppen er inaktiv</p>
+    <div class="center">
+      <button md-raised-button class="secondary">Rediger gruppe</button>
+    <p></p>
+    </div>
+    <div class="center">
+      <button md-raised-button class="secondary" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
+    </div>
 
 
+  <h3>HØST 2017</h3>
+  <button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
   <md-list class="full-width" *ngFor="let personal of gruppePersonell">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+      <h5><small>{{personal.fullt_navn}} {{personal.telefon}}</small></h5>
     </div>
     <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre</button>
-      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Slett</button>
+      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>
+      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern Historie</button>
+    </div>
+  </md-list-item>
+  <md-divider></md-divider>
+</md-list>
+
+<h3>Vår 2017</h3>
+<button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
+  <md-list class="full-width" *ngFor="let personal of gruppePersonell">
+  <md-list-item class="item">
+    <div class="item-title">
+      <h5><small>{{personal.fullt_navn}} {{personal.telefon}}</small></h5>
+    </div>
+    <div class="item-action"> 
+      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>
+      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern Historie</button>
     </div>
   </md-list-item>
   <md-divider></md-divider>

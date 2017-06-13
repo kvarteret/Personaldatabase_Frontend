@@ -14,7 +14,7 @@ import { Personal } from './../../../models/personal';
 export class EditGruppeComponent implements OnInit {
   gruppe:Grupper; 
   activegroup: boolean = false; 
-  gruppePersonal: Personal[]; 
+  gruppePersonell: Personal[]; 
   personell: Personal[]; 
   constructor(
     private router: Router,
@@ -27,12 +27,16 @@ export class EditGruppeComponent implements OnInit {
 
   ngOnInit() {    
       this.ps.getPersonell(); 
+      this.ps.personell.subscribe(result => {
+        this.gruppePersonell = result.slice(0,5);
+      });
+
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
         if(this.gruppe.aktiv){
           this.activegroup = true; 
         }
-      }); 
+      });
   }
 
   newGruppe(){
@@ -41,6 +45,16 @@ export class EditGruppeComponent implements OnInit {
 
   back() {
     this.router.navigate(['frame']);
+  }
+
+  addGruppeHistorikk(){
+    this.gs.selectGruppe(this.gruppe);
+    this.router.navigate(['frame/add-gruppehistorikk'])
+  }
+
+  transferToSemester(){
+    this.gs.selectGruppe(this.gruppe);
+    this.router.navigate(['frame/semester-transfer']);
   }
 
 
