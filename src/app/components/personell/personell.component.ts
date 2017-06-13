@@ -26,6 +26,9 @@ export class PersonellComponent implements OnInit {
     grupper: Grupper[]; 
     kurs: Kurs[];
     searchPersonell: Personal[] = null;
+    searchPersonellSubset: Personal[] = null;
+    selectedPersonellList: Personal[] = null;
+    disableButton: boolean = false; 
 
     constructor(
         private router: Router,
@@ -47,6 +50,7 @@ export class PersonellComponent implements OnInit {
             this.grupper = result;
         });
         this.ps.searchPersonell = null;
+        this.selectedPersonellList = [];
         /*
         this.ks.getAllKurs();
         this.ks.kurs.subscribe(result => {
@@ -66,6 +70,7 @@ export class PersonellComponent implements OnInit {
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
                 this.searchPersonell = decoded;
+                if(this.searchPersonell != null) {this.searchPersonellSubset = this.searchPersonell.slice(0,20);}
                 this.hasSearched = true;
                 console.log('IT HAS HAPPENED');
             })
@@ -121,4 +126,23 @@ export class PersonellComponent implements OnInit {
     back() {
         this.router.navigate(['/frame']);
     }
+
+    next20(){
+        this.searchPersonellSubset = this.searchPersonellSubset.concat(
+            this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
+        console.log(this.searchPersonellSubset);
+        if (this.searchPersonellSubset.length == this.searchPersonell.length){
+            this.disableButton = true; 
+        }
+    }
+    
+    includePersonal(personal:Personal){
+        if (!this.selectedPersonellList.includes(personal)){
+            this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+        } else {
+            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+        }
+        console.log(this.selectedPersonellList);
+    }
+
 }
