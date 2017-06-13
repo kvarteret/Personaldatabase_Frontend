@@ -113,3 +113,17 @@ sup{
     align-items: center; 
 
 }
+
+.forgot-password{
+    text-decoration: underline; 
+    color:$color-secondary-0;
+    cursor:pointer;
+    font-size: 12px; 
+     transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 1s; 
+
+
+}
+
+.forgot-password:hover{
+ color:$color-secondary-3; 
+}
