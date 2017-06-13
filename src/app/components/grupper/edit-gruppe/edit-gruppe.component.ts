@@ -3,7 +3,8 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
-
+import { PersonalService } from './../../../services/personal.service'; 
+import { Personal } from './../../../models/personal'; 
 @Component({
   selector: 'edit-gruppe',
   templateUrl: './edit-gruppe.component.html',
@@ -11,20 +12,27 @@ import { GrupperService } from './../../../services/grupper.service';
 })
 
 export class EditGruppeComponent implements OnInit {
-  gruppe; 
-
+  gruppe:Grupper; 
+  activegroup: boolean = false; 
+  gruppePersonal: Personal[]; 
+  personell: Personal[]; 
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
     public dialog: MdDialog,
-    private gs: GrupperService
+    private gs: GrupperService,
+    private ps: PersonalService
 
   ) { }
 
   ngOnInit() {    
+      this.ps.getPersonell(); 
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
-      })
+        if(this.gruppe.aktiv){
+          this.activegroup = true; 
+        }
+      }); 
   }
 
   newGruppe(){
@@ -34,5 +42,6 @@ export class EditGruppeComponent implements OnInit {
   back() {
     this.router.navigate(['frame']);
   }
+
 
 }
