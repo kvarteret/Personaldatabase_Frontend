@@ -5,6 +5,9 @@ import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { Personal_kort } from './../models/personal_kort';
 import { Avansert_sok } from './../models/avansert_sok';
+import { Verv } from './../models/verv'; 
+import { Historie } from './../models/historie'; 
+
 
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
@@ -18,12 +21,17 @@ export class PersonalService {
     private server = 'http://localhost:5000/api/';
 
     private dataStore: {
+
         selectedPersonal: Personal,
         selectedPaarorende: Paarorende,
         selectedInternkort: Personal_kort,
+        selectedVerv: Verv,
+        selectedHistorie: Historie,
         personell: Personal[],
         searchPersonell: Personal[],
-    }
+
+    };
+
 
     selectedPersonal: Observable<Personal>;
     private _selectedPersonal: BehaviorSubject<Personal>;
@@ -33,6 +41,12 @@ export class PersonalService {
 
     selectedInternkort: Observable<Personal_kort>;
     private _selectedInternkort: BehaviorSubject<Personal_kort>;
+
+    selectedVerv: Observable<Verv>; 
+    private _selectedVerv: BehaviorSubject<Verv>; 
+
+    selectedHistorie: Observable<Historie>;
+    private _selectedHistorie: BehaviorSubject<Historie>
 
     personell: Observable<Personal[]>;
     private _personell: BehaviorSubject<Personal[]>;
@@ -48,6 +62,8 @@ export class PersonalService {
             selectedPersonal: null,
             selectedPaarorende: null,
             selectedInternkort: null,
+            selectedVerv: null,
+            selectedHistorie: null,
             personell: [],
             searchPersonell: []
         }
@@ -58,11 +74,17 @@ export class PersonalService {
         this._selectedPaarorende = new BehaviorSubject<Paarorende>(null);
         this.selectedPaarorende = this._selectedPaarorende.asObservable();
 
-        this._personell = new BehaviorSubject<Personal[]>(null);
-        this.personell = this._personell.asObservable();
-
         this._selectedInternkort = new BehaviorSubject<Personal_kort>(null);
         this.selectedInternkort = this._selectedInternkort.asObservable();
+
+        this._selectedVerv = new BehaviorSubject<Verv>(null);
+        this.selectedVerv = this._selectedVerv.asObservable();
+
+        this._selectedHistorie = new BehaviorSubject<Historie>(null); 
+        this.selectedHistorie = this._selectedHistorie.asObservable(); 
+
+        this._personell = new BehaviorSubject<Personal[]>(null);
+        this.personell = this._personell.asObservable();
 
         this._searchPersonell = new BehaviorSubject<Personal[]>(null);
         this.searchPersonell = this._personell.asObservable();
@@ -93,9 +115,7 @@ export class PersonalService {
             .toPromise()
             .then(response => {
                 let personal = response.json();
-                this.dataStore.selectedPersonal = personal;
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-                sessionStorage.setItem('selectedPersonal', JSON.stringify(this.dataStore.selectedPersonal));
+                this.setPersonal(personal); 
                 for (var i = 0; i < this.dataStore.personell.length; i++) {
                     if (personal.id == this.dataStore.personell[i].id) {
                         break;
@@ -118,9 +138,8 @@ export class PersonalService {
             .toPromise()
             .then(response => {
                 let personal = response.json();
+                this.setPersonal(personal); 
                 this.getAllInternkort(personal.id);
-                this.dataStore.selectedPersonal = personal;
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
                 this.getAllPaarorende(personal);
             });
     }
@@ -128,10 +147,11 @@ export class PersonalService {
     setPersonal(personal: Personal) {
         this.dataStore.selectedPersonal = personal;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+        sessionStorage.setItem('SelectedPersonal',JSON.stringify(this.dataStore.selectedPersonal)); 
     }
 
     CheckForSelectedPersonal() {
-        var sessionPersonal = JSON.parse(sessionStorage.getItem("KvarteretSelectedPersonal"));
+        var sessionPersonal = JSON.parse(sessionStorage.getItem("SelectedPersonal"));
         if (sessionPersonal != null) {
             this.dataStore.selectedPersonal = sessionPersonal;
             this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
@@ -139,7 +159,7 @@ export class PersonalService {
     }
 
     checkForSelectedPaarorende() {
-        var sessionPaarorende = JSON.parse(sessionStorage.getItem("KvarteretSelectedPersonal"));
+        var sessionPaarorende = JSON.parse(sessionStorage.getItem("SelectedPersonal"));
         if (sessionPaarorende != null) {
             this.dataStore.selectedPaarorende = sessionPaarorende;
             this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
@@ -337,8 +357,6 @@ export class PersonalService {
             })
     }
 
-
-
     deleteInternkort(internkort: Personal_kort) {
         for (var i = 0; i < this.dataStore.selectedPersonal.personal_kort.length; i++) {
             if (internkort.id = this.dataStore.selectedPersonal.personal_kort[i].id) {
@@ -359,7 +377,7 @@ export class PersonalService {
     }
 
     getSearchPersonell(sok: Avansert_sok) {
-        let body = JSON.stringify(sok);
+        let body = "'" + JSON.stringify(sok) + "'";
         return this.http.post(this.server + 'search/getsearchresults', body, this.options)
             .toPromise()
     }
@@ -368,4 +386,84 @@ export class PersonalService {
         this.dataStore.searchPersonell = searchPersonell;
         this._searchPersonell.next(Object.assign({}, this.dataStore).searchPersonell);
     };
+
+    addVerv(verv: Verv) {
+        let body = JSON.stringify(verv);
+        return this.http.post(this.server + 'verv/add', body, this.options)
+            .toPromise()
+            .then(result => {
+                //Do something with the result.
+            })
+            .catch()
+    }
+
+    updateVerv(verv:Verv){
+        let body = JSON.stringify(verv); 
+        return this.http.post(this.server + 'verv/update', body, this.options)
+            .toPromise()
+            .then(result => {
+                //DO something with the result.
+            })
+            .catch(); 
+    }
+
+    getAllVerv(){
+        return this.http.get(this.server + 'verv/getall')
+            .toPromise()
+            .then(result => {
+                //Do something with the result.
+            })
+            .catch();
+    }
+
+    removeVerv(verv: Verv){
+       return this.http.get(this.server + 'verv/remove/' + verv.id)
+            .toPromise()
+            .then(result => {
+                //Do something with the result.
+            })
+            .catch(); 
+    }
+
+    selectVerv(verv:Verv){
+        this.dataStore.selectedVerv = verv;
+        this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
+        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv)); 
+    }
+    
+    CheckForSelectedVerv() {
+        var sessionVerv = JSON.parse(sessionStorage.getItem("SelectedVerv"));
+        if (sessionVerv != null) {
+            this.dataStore.selectedVerv = sessionVerv;
+            this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
+        }
+    }
+
+
+    getAllGrupper(){
+        return this.http.get(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
+            .toPromise()
+            .then(result => {
+                //Do something with the result.
+            })
+            .catch(); 
+    }
+
+    GetAllHistorie(){
+        return this.http.get(this.server + 'historie/getallforpersonal'+ this.dataStore.selectedPersonal.id)
+            .toPromise()
+            .then(result =>{
+                //Do something with the result.
+            })
+            .catch(); 
+    }
+
+    selectHistorie(historie:Historie){
+        this.dataStore.selectedHistorie = historie;
+        this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie); 
+        sessionStorage.setItem('SelectedHistorie', JSON.stringify(this.dataStore.selectedHistorie)); 
+    }
+
+
+
 }

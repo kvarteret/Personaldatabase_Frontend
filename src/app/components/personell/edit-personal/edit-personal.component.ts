@@ -26,6 +26,7 @@ export class EditPersonalComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.ps.CheckForSelectedPersonal(); 
     this.ps.selectedPersonal.subscribe(result => {
       console.log('returverdi: ' + result); 
       this.personal = result; 
