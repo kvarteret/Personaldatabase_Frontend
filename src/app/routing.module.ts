@@ -4,6 +4,8 @@ import { RouterModule, Routes } from "@angular/router";
 import { LoginComponent } from './components/login/login.component';
 import { HjemComponent } from './components/hjem/hjem.component';
 import { KursComponent } from './components/kurs/kurs.component';
+import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.component'; 
+import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component'; 
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { EditGruppeComponent } from './components/grupper/edit-gruppe/edit-gruppe.component';
 import { PersonellComponent } from './components/personell/personell.component';
@@ -55,6 +57,14 @@ const routes: Routes = [
                 path: 'courses',
                 component: KursComponent
             },
+            {
+                path: 'edit-course',
+                component:EditKursComponent
+            }, 
+            {
+                path: 'new-course',
+                component:NewKursComponent
+            }, 
             {
                 path: 'groups',
                 component: GrupperComponent

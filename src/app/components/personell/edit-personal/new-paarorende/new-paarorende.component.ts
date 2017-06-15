@@ -17,7 +17,6 @@ export class NewPaarorendeComponent implements OnInit {
     id_personal:null,
     navn: '',
     telefon:'', 
-    opprettet: null,
     id: null
   };
 

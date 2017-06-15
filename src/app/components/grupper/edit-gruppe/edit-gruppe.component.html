@@ -19,7 +19,7 @@
   <md-list class="full-width" *ngFor="let personal of gruppePersonell">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fullt_navn}} {{personal.telefon}}</small></h5>
+      <h5><small>{{personal.fornavn + ' ' + personal.etternavn}}| {{personal.telefon}}</small></h5>
     </div>
     <div class="item-action"> 
       <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>
@@ -34,7 +34,7 @@
   <md-list class="full-width" *ngFor="let personal of gruppePersonell">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fullt_navn}} {{personal.telefon}}</small></h5>
+      <h5><small>{{personal.fornavn + ' ' + personal.etternavn}} {{personal.telefon}}</small></h5>
     </div>
     <div class="item-action"> 
       <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>

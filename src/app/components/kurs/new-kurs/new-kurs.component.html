@@ -1,0 +1,24 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+
+<h1 class="center">Nytt kurs</h1>
+<div class="width">
+
+    <md-input-container class="input-container">
+        <input [(ngModel)]="kurs.navn" mdInput placeholder="Gruppens navn" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <textarea [(ngModel)]="kurs.beskrivelse" mdInput placeholder="Beskrivelse"></textarea>
+    </md-input-container>
+    <br/>
+    <br/>
+
+    <h4 class="center">Velg gruppekoblinger</h4>
+    <md-list class="full-width">
+        <md-list-item *ngFor="let gruppe of grupper" class="item">
+                <md-checkbox></md-checkbox>
+                <h5><small>{{gruppe.navn}}</small></h5>
+        </md-list-item>
+    </md-list>
+
+<button md-raised-button class="block-button" (click)="newGruppe()">Lagre endringer</button>
+</div>

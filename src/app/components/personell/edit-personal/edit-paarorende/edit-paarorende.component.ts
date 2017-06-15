@@ -16,7 +16,6 @@ export class EditPaarorendeComponent implements OnInit {
   paarorende: Paarorende = {
     navn: '',
     telefon: '',
-    opprettet: null,
     id_personal: null, 
     id: null
   }

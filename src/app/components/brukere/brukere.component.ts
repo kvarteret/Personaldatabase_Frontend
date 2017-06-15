@@ -19,8 +19,10 @@ export class BrukereComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.as.getAllAccounts(); 
         this.as.AccountList.subscribe(result => {
             this.accountList = result;
+            console.log(this.accountList.length); 
         });
     }
 

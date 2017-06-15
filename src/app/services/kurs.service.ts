@@ -1,0 +1,158 @@
+import { Injectable } from '@angular/core';
+import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { ServerService } from './server.service'; 
+
+import 'rxjs/add/operator/toPromise';
+import { Kurs } from './../models/kurs'; 
+import { HistorieListItemForGruppe }  from './../models/historie'; 
+
+@Injectable()
+export class KursService {
+    private headers = new Headers({ 'Content-Type': 'application/json' });
+    private options = new RequestOptions({ headers: this.headers });
+    private server: string; 
+
+    private dataStore: {
+        selectedKurs: Kurs,
+        kurs: Kurs[]
+    }
+
+    selectedKurs: Observable<Kurs>;
+    private _selectedKurs: BehaviorSubject<Kurs>;
+
+
+    kurs: Observable<Kurs[]>;
+    private _kurs: BehaviorSubject<Kurs[]>;
+
+
+    constructor(
+        private http: Http,
+        private ss: ServerService,
+    ) {
+        this.dataStore = {
+            selectedKurs: null,
+            kurs: []
+        }
+        this.server = this.ss.server; 
+        this._selectedKurs = new BehaviorSubject<Kurs>(null);
+        this.selectedKurs = this._selectedKurs.asObservable();
+
+        this._kurs = new BehaviorSubject<Kurs[]>(null);
+        this.kurs = this._kurs.asObservable(); 
+        
+    }
+
+    getAllKurs() {
+        this.http.get(this.server + 'kurs/getall')
+            .toPromise()
+            .then(kurs => {
+                let decoded = kurs.json();
+                this.setKurs(decoded);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+    }
+
+    setKurs(kurs: Kurs[]) {
+        this.dataStore.kurs = kurs;
+        this._kurs.next(Object.assign({}, this.dataStore).kurs);
+    };
+
+
+    selectKurs(kurs: Kurs) {
+        this.dataStore.selectedKurs = kurs; 
+        this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs); 
+        sessionStorage.setItem('SelectedKurs', JSON.stringify(kurs));
+    }
+
+    CheckForSelectedKurs() {
+        var sessionKurs = JSON.parse(sessionStorage.getItem("SelectedKurs"));
+        if (sessionKurs != null) {
+            this.dataStore.selectedKurs = sessionKurs;
+            this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
+        }
+    }
+
+    newKurs(kurs: Kurs) {
+        this.dataStore.selectedKurs = kurs;
+        this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
+        return this.newKursBackend(kurs);
+    }
+
+    newKursBackend(kurs: Kurs) {
+        let body =JSON.stringify(kurs);
+        return this.http.post(this.server + 'kurs/add', body, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                let id = response.json();
+                kurs.id = id;
+                this.dataStore.kurs.push(kurs);
+                this._kurs.next(Object.assign({}, this.dataStore).kurs);
+                this.selectKurs(kurs);
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
+
+    updateKurs(kurs: Kurs) {
+        let result: boolean = false;
+        for (var i = 0; i < this.dataStore.kurs.length; i++) {
+            if (kurs.id == this.dataStore.kurs[i].id) {
+                this.dataStore.kurs[i] = kurs;
+                this._kurs.next(Object.assign(Object, this.dataStore).kurs);
+                this.updateKursBackend(kurs);
+                result = true;
+                return result;
+            }
+        }
+        return result;
+    };
+
+    updateKursBackend(kurs: Kurs) {
+        let body = JSON.stringify(kurs); 
+        this.http.post(this.server + 'kurs/update', body, this.options)
+            .toPromise()
+            .then(response => { })
+            .catch(error => {
+                console.log('Error: ' + error);
+            });
+    }
+
+    removeKurs(kurs: Kurs) {
+        let result: boolean = false;
+        for (var i = 0; i < this.dataStore.kurs.length; i++) {
+            if (kurs.id == this.dataStore.kurs[i].id) {
+                this.dataStore.kurs.splice(i);
+                this._kurs.next(Object.assign({}, this.dataStore).kurs); 
+                this.removeGruppeBackend(kurs);
+                result = true;
+                return result;
+            }
+        }
+        return result;
+    };
+
+    removeGruppeBackend(kurs: Kurs) {
+        this.http.get(this.server + 'kurs/remove/' + kurs.id)
+            .toPromise()
+            .then(response => {
+            })
+            .catch(error => {
+            })
+    }
+
+    getkursHistorie(kurs: Kurs) {
+        return this.http.get(this.server + 'historiekurs/getall/' + kurs.id)
+        .toPromise()
+        .catch(); 
+    }
+    getAssociatedGrupper(kurs:Kurs){
+        return this.http.get(this.server + 'kurs/getassociatedgrupper/' + kurs.id)
+        .toPromise()
+        .catch(); 
+    }
+}

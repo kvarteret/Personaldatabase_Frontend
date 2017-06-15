@@ -21,3 +21,31 @@ export class Personal {
     grupper: Grupper[]; 
 }
 
+export class PersonalAdd{
+    fornavn: string = null;
+    etternavn: string = null;
+    epost: string = null;
+    kjonn: string = 'u';
+    fodselsdato: Date= null;
+    gateadresse: string = null;
+    postnummerid: number = null; 
+    telefon: string = '';
+}
+
+export class PersonalUpdate{
+    fornavn: string = null;
+    etternavn: string = null;
+    epost: string = null;
+    kjonn: string = 'u';
+    fodselsdato: Date= null;
+    gateadresse: string = null;
+    postnummerid: number = null; 
+    telefon: string = '';
+}
+
+export class PersonalListItem{
+    fornavn: string = '';
+    etternavn: string = '';
+    fodselsdato: string = '';
+    telefon: string = ''; 
+}

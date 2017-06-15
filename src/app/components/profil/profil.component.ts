@@ -31,8 +31,7 @@ export class ProfilComponent implements OnInit {
     }
 
     saveAccount() {
-
-
+    this.as.updateAccount(this.account) 
     }
 
     changePassword() {

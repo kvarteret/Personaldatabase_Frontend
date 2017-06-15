@@ -25,6 +25,8 @@ import { GrupperComponent } from './components/grupper/grupper.component';
 import { EditGruppeComponent } from './components/grupper/edit-gruppe/edit-gruppe.component'; 
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { KursComponent } from './components/kurs/kurs.component';
+import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component'; 
+import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.component'; 
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
@@ -32,11 +34,12 @@ import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehist
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 
+import { ServerService } from './services/server.service'; 
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service'; 
 import { AccountService } from './services/account.service'; 
 import { HistorieService } from './services/historie.service';
-
+import { KursService } from './services/kurs.service'; 
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
@@ -63,6 +66,8 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     EditGruppeComponent, 
     NewGruppeComponent,
     KursComponent,
+    NewKursComponent,
+    EditKursComponent, 
     ProfilComponent,
     BrukereComponent,
     EditRestriksjonerComponent,
@@ -98,7 +103,9 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     PersonalService,
     GrupperService,
     AccountService,
-    HistorieService
+    HistorieService,
+    ServerService, 
+    KursService
   ],
   bootstrap: [AppComponent]
 })

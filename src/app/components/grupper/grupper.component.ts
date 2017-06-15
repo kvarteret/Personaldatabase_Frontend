@@ -23,6 +23,7 @@ export class GrupperComponent implements OnInit {
         this.gs.getAllGrupper();
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
+            console.log(JSON.stringify(this.grupper)); 
         });
         this.sortGrupper(this.grupper); 
     }

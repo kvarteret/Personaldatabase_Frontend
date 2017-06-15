@@ -6,7 +6,7 @@
 <div class="width">
     <div class="result-section">
         <h4 class="center">Brukerliste</h4>
-        <md-list class="full-width" *ngFor="let administrator of administratorList">
+        <md-list class="full-width" *ngFor="let account of accountList">
             <md-list-item class="item">
                 <div class="item-title">
                     <h5 (click)="editAdministrator(administrator)"><small>{{administrator.brukernavn}} {{administrator.navn}} <span class="visible-when-big">| &nbsp; {{administrator.status}}</span></small></h5>

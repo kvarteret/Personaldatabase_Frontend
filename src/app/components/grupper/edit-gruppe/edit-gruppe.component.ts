@@ -28,13 +28,17 @@ export class EditGruppeComponent implements OnInit {
   ) { }
 
   ngOnInit() {    
-      this.ps.getPersonell(); 
+
       this.ps.personell.subscribe(result => {
         this.gruppePersonell = result.slice(0,5);
       });
 
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
+        this.gs.getGruppeHistorie(this.gruppe)
+          .then(response =>{
+             this.gruppePersonell = response.json(); 
+          })
         if(this.gruppe.aktiv){
           this.activegroup = true; 
         }

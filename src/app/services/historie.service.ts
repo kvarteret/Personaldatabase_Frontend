@@ -5,12 +5,14 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 import { Router } from '@angular/router';
 import { Historie } from './../models/historie';
+import { ServerService } from './server.service'; 
+
 
 @Injectable()
 export class HistorieService {
 private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server = 'http://localhost:5000/api/';
+    private server: string; 
 
     private dataStore: {
         selectedHistorie: Historie,
@@ -24,13 +26,14 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
 
 
     constructor(
-        private http: Http
+        private http: Http,
+        private ss: ServerService
     ) {
         this.dataStore = {
             selectedHistorie: null,
             Historier: []
         }
-
+        this.server = this.ss.server; 
         this._historier = new BehaviorSubject<Historie[]>(null);
         this.Historier = this._historier.asObservable();
         

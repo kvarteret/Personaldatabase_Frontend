@@ -5,14 +5,15 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../models/account';
 import { Router } from '@angular/router';
+import { ServerService } from './server.service'; 
 import { Constants } from 'app/constants';
-
+import { MdSnackBar } from '@angular/material'; 
 
 @Injectable()
 export class AccountService {
     private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server = 'http://localhost:5000/api/';
+    private server: string; 
     public token: string;
 
     private dataStore: {
@@ -32,12 +33,15 @@ export class AccountService {
 
     constructor(
         private http: Http,
-        private router: Router) {
+        private router: Router,
+        private ss: ServerService,
+        public snackBar: MdSnackBar) {
         this.dataStore = {
             selectedAccount: null,
             AccountList: [],
             LoggedInAccount: null
         };
+          this.server = this.ss.server; 
 
         this._selectedAccount = new BehaviorSubject<Account>(null);
         this.selectedAccount = this._selectedAccount.asObservable();
@@ -167,10 +171,9 @@ export class AccountService {
     getAllAccounts() {
         this.http.get(this.server + 'account/getall')
             .toPromise()
-            .then(Account => {
-                const decoded = Account.json();
+            .then(accounts => {
+                const decoded = accounts.json();
                 this.setAccounts(decoded);
-                console.log('account');
             })
             .catch(error => {
                 console.log(error);
@@ -212,19 +215,29 @@ export class AccountService {
         for (var i = 0; i < this.dataStore.AccountList.length; i++) {
             if (account.id == this.dataStore.AccountList[i].id) {
                 this.dataStore.AccountList[i] = account;
-                this._AccountList.next(Object.assign({}, this.dataStore).AccountList); 
-                this.updateAccountBackend(account)
-                result = true;
-                return result;
+                this._AccountList.next(Object.assign({}, this.dataStore).AccountList);           
             }
         }
-        return result;
+        
+        return this.updateAccountBackend(account);
     }
 
     updateAccountBackend(account: Account) {
         let body = JSON.stringify(account); 
        return this.http.post(this.server + "account/update",body, this.options)
         .toPromise()
+        .then(response =>{
+            if(status = '200'){
+             this.snackBar.open('Brukeren er oppdatert.', null, {
+                duration:5000
+            });   
+        }
+        else {
+            this.snackBar.open('Noe gikk gale, prøv igjen senere.', null, {
+                duration:5000
+            })
+        }
+        })
         .catch(error => {
             this.handleError(error); 
         }); 

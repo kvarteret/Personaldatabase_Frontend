@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../dialogs/delete-kurs/delete-kurs.component';
+import { KursService } from './../../services/kurs.service';  
+import { Kurs } from './../../models/kurs'; 
+import { Router } from '@angular/router'; 
+
 
 @Component({
   selector: 'app-kurs',
@@ -8,35 +12,38 @@ import { DeleteKursDialog } from './../../dialogs/delete-kurs/delete-kurs.compon
   styleUrls: ['./kurs.component.scss']
 })
 export class KursComponent implements OnInit {
-  courses = [
-    { id: 1, name: 'Skjenkekontroll' },
-    { id: 2, name: 'Makt og Etikk' },
-    { id: 3, name: 'Industrilakkering' }
-  ]
+  kurs: Kurs[] = []; 
+  selectedKurs: Kurs = null; 
+
   constructor(
-    public dialog: MdDialog
+    public dialog: MdDialog,
+    private router: Router, 
+    private ks: KursService
   ) { }
 
   ngOnInit() {
+    this.ks.getAllKurs(); 
+    this.ks.kurs.subscribe(result =>{
+      this.kurs = result; 
+    })
   }
 
-  deleteCourse(course: any) {
-    for (var i = 0; i < this.courses.length; i++) {
-      if (course.id === this.courses[i].id) {
-        this.courses.splice(i, 1);
-        //DELETE IN DATABASE
-        return;
-      }
-    }
+  newKurs(){
+    this.router.navigate(['/frame/new-course']); 
   }
 
+  editKurs(kurs:Kurs){
+    this.ks.selectKurs(kurs);
+    this.router.navigate(['frame/edit-course']); 
+
+  }
   openDeleteCourseDialog(course: any) {
     let dialogRef = this.dialog.open(DeleteKursDialog, {
       data: course
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result) { this.deleteCourse(course) };
+      if (result) {};
     });
 
   }

@@ -3,7 +3,8 @@ export class Paarorende {
     id: number; 
     navn: string;
     telefon: string;
-    opprettet: string;
 }
+
+
 
 

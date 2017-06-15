@@ -1,3 +1,5 @@
+import { Personal_kort } from './personal_kort'; 
+
 export class Historie{
     id: number;
     id_personal: number;
@@ -6,4 +8,13 @@ export class Historie{
     semester: number;
     signert_kontrakt: boolean;
     opprettet: Date; 
+}
+
+export class HistorieListItemForGruppe {
+    personnavn: string = '';
+    verv: string = ''; 
+    telefon: string = '';
+    internkort: Personal_kort[] = []; 
+    semester: number = 0; 
+    signert_kontrakt: boolean = null; 
 }

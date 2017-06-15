@@ -7,6 +7,7 @@ import { Personal_kort } from './../models/personal_kort';
 import { Avansert_sok } from './../models/avansert_sok';
 import { Verv } from './../models/verv'; 
 import { Historie } from './../models/historie'; 
+import { ServerService } from './server.service'; 
 
 
 import { Observable } from 'rxjs/Observable';
@@ -18,7 +19,7 @@ import 'rxjs/add/operator/toPromise';
 export class PersonalService {
     private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server = 'http://localhost:5000/api/';
+    private server: string; 
 
     private dataStore: {
 
@@ -56,7 +57,8 @@ export class PersonalService {
 
 
     constructor(
-        private http: Http
+        private http: Http,
+        private ss: ServerService
     ) {
         this.dataStore = {
             selectedPersonal: null,
@@ -67,7 +69,7 @@ export class PersonalService {
             personell: [],
             searchPersonell: []
         }
-
+        this.server = this.ss.server; 
         this._selectedPersonal = new BehaviorSubject<Personal>(null);
         this.selectedPersonal = this._selectedPersonal.asObservable();
 
@@ -265,7 +267,6 @@ export class PersonalService {
     }
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
-        delete paarorende.opprettet;
         let body = JSON.stringify(paarorende);
         return this.http.post(this.server + 'paarorende/add', body, this.options)
             .toPromise()
@@ -286,7 +287,6 @@ export class PersonalService {
     }
 
     editPaarorendeBackend(paarorende: Paarorende) {
-        delete paarorende.opprettet;
         let body = JSON.stringify(paarorende);
         this.http.post(this.server + 'paarorende/update', body, this.options)
             .toPromise()

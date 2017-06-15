@@ -2,14 +2,17 @@ import { Injectable } from '@angular/core';
 import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { ServerService } from './server.service'; 
+
 import 'rxjs/add/operator/toPromise';
 import { Grupper } from './../models/grupper'; 
+import { HistorieListItemForGruppe }  from './../models/historie'; 
 
 @Injectable()
 export class GrupperService {
     private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server = 'http://localhost:5000/api/';
+    private server: string; 
 
     private dataStore: {
         selectedGruppe: Grupper,
@@ -25,13 +28,14 @@ export class GrupperService {
 
 
     constructor(
-        private http: Http
+        private http: Http,
+        private ss: ServerService
     ) {
         this.dataStore = {
             selectedGruppe: null,
             grupper: []
         }
-
+        this.server = this.ss.server; 
         this._selectedGruppe = new BehaviorSubject<Grupper>(null);
         this.selectedGruppe = this._selectedGruppe.asObservable();
 
@@ -141,5 +145,11 @@ export class GrupperService {
             })
             .catch(error => {
             })
+    }
+
+    getGruppeHistorie(gruppe: Grupper) {
+        return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id)
+        .toPromise()
+        .catch(); 
     }
 }
