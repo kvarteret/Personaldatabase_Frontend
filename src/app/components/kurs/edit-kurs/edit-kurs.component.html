@@ -1,43 +1,42 @@
 <div class="width">
   <h2 class="header">{{kurs.navn}}</h2>
   <p class="beskrivelse"><i>{{kurs.beskrivelse}}</i></p>
-  <button md-raised-button class="secondary button-block">Legg til gruppekoblinger</button>
 
-  <div *ngIf="grupper.length">  
-  <h4 class="center">Gruppekoblinger</h4>
-  <md-list class="full-width" *ngFor="let gruppe of grupper">
-    <md-list-item class="item">
-      <div class="item-title">
-        <h5><small>{{gruppe.navn}}</small></h5>
-    </div>
-    <div class="item-action"> 
-      <button md-raised-button class="secondary" (click)="showGruppe(gruppe)">Vis</button>
-      <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
-</div>
-<div *ngIf="!grupper.length" class="center zero-length-list-warning">Kurset har ingen registrerte koblinger.</div>
+  <div *ngIf="grupper.length">
+    <h4 class="center">Gruppekoblinger</h4>
+    <md-list class="full-width" *ngFor="let gruppe of grupper">
+      <md-list-item class="item">
+        <div class="item-title">
+          <h5><small>{{gruppe.navn}}</small></h5>
+        </div>
+        <div class="item-action">
+          <button md-raised-button class="secondary" (click)="showGruppe(gruppe)">Vis</button>
+          <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
+        </div>
+      </md-list-item>
+      <md-divider></md-divider>
+    </md-list>
+  </div>
+
+  <div *ngIf="!grupper.length" class="center zero-length-list-warning">Kurset har ingen registrerte koblinger.</div>
+  <button md-raised-button class="secondary button-block" (click)="addKoblinger()">Legg til gruppekoblinger</button>
 
 
-
-<button md-raised-button class="secondary button-block">Legg til kurshistorikk</button>
-<div *ngIf="historie.length">
-<h4 class="center">Kurshistorikk</h4>
+  <div *ngIf="historie.length">
+    <h4 class="center">Kurshistorikk</h4>
+    <md-list class="full-width" *ngFor="let historie of historie">
+      <md-list-item class="item">
+        <div class="item-title">
+          <h5><small>{{historie.navn}}</small></h5>
+        </div>
+        <div class="item-action">
+          <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
+        </div>
+      </md-list-item>
+      <md-divider></md-divider>
+    </md-list>
+  </div>
   
-  <md-list class="full-width" *ngFor="let historie of historie">
-    <md-list-item class="item">
-      <div class="item-title">
-        <h5><small>{{gruppe.navn}}</small></h5>
-    </div>
-    <div class="item-action"> 
-      <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
-</div>
-
-<p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
+  <p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
+  <button md-raised-button class="secondary button-block" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 </div>

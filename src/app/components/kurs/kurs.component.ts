@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MdDialog, MdSnackBar } from '@angular/material';
 import { DeleteKursDialog } from './../../dialogs/delete-kurs/delete-kurs.component';
-import { KursService } from './../../services/kurs.service';  
+import { KursService } from './../../services/kurs.service';
 import { Kurs } from './../../models/kurs'; 
 import { Router } from '@angular/router'; 
 
@@ -17,6 +17,7 @@ export class KursComponent implements OnInit {
 
   constructor(
     public dialog: MdDialog,
+    public snackBar: MdSnackBar,
     private router: Router, 
     private ks: KursService
   ) { }
@@ -37,13 +38,24 @@ export class KursComponent implements OnInit {
     this.router.navigate(['frame/edit-course']); 
 
   }
-  openDeleteCourseDialog(course: any) {
+
+  removeKurs(kurs:Kurs){
+    this.ks.removeKurs(kurs)
+    .then(response =>{
+      this.snackBar.open('Kurset er blitt slettet.', null, {
+        duration:2000
+      }); 
+    })
+  }
+  openDeleteCourseDialog(kurs: Kurs) {
     let dialogRef = this.dialog.open(DeleteKursDialog, {
-      data: course
+      data: kurs
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result) {};
+      if (result) {
+        this.removeKurs(kurs); 
+      };
     });
 
   }

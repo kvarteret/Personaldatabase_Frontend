@@ -1,0 +1,122 @@
+
+import { Component, OnInit } from '@angular/core';
+import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
+import { Router } from '@angular/router';
+
+import { PersonalService } from './../../../services/personal.service';
+import { GrupperService } from './../../../services/grupper.service';
+import { HistorieService } from './../../../services/historie.service';
+import { KursService } from './../../../services/kurs.service';
+import { Observable } from 'rxjs/Observable';
+import { Personal } from './../../../models/personal';
+import { Grupper } from './../../../models/grupper';
+import { Kurs } from './../../../models/kurs';
+import { Historie } from './../../../models/historie';
+import { Verv } from './../../../models/verv';
+
+import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
+
+@Component({
+    selector: 'add-gruppekoblinger',
+    templateUrl: './add-gruppekoblinger.component.html',
+    styleUrls: ['./add-gruppekoblinger.component.scss']
+})
+export class AddGruppeKoblingerComponent implements OnInit {
+    grupper: any[] = [];
+    kurs: Kurs;
+    selectedGrupper: Grupper[] = [];
+    associatedGrupper: Grupper[] = [];
+
+    constructor(
+        router: Router,
+        private gs: GrupperService,
+        private ks: KursService,
+        public snackBar: MdSnackBar
+    ) { }
+
+    ngOnInit() {
+        this.ks.CheckForSelectedKurs();
+        this.gs.getAllGrupper()
+            .then(response => {
+                this.sortGrupper(response);
+                this.ks.selectedKurs.subscribe(result => {
+                    this.kurs = result;
+                    this.getAssociated(this.kurs);
+                })
+            });
+
+    }
+
+    getAssociated(kurs) {
+        this.ks.getAssociatedGrupper(kurs)
+            .then(response => {
+                this.associatedGrupper = response;
+                this.removeUnwanted();
+            });
+    }
+
+    removeUnwanted() {
+        let associated = this.associatedGrupper;
+        for (var i = 0; i < associated.length; i++) {
+            if (this.grupper.includes(associated[i])) {
+                this.grupper.splice(this.grupper.indexOf(associated[i]));
+            }
+        }
+    }
+
+    popSelected(gruppe: Grupper) {
+        for (var i = 0; i < this.associatedGrupper.length; i++) {
+            if (this.associatedGrupper[i] == gruppe) {
+                this.gs.removeGruppeKurs(gruppe, this.kurs)
+                    .then(response => {
+                        this.openSuccessRemovalSnack();
+                        this.associatedGrupper.splice(i, 1);
+                        this.grupper.push(gruppe);
+
+                    })
+
+                break;
+            }
+        }
+    }
+
+    popRest(gruppe: Grupper) {
+        for (var i = 0; i < this.grupper.length; i++) {
+            if (this.grupper[i] == gruppe) {
+                this.openSuccessAdditionSnack(); 
+                this.gs.addGruppeKurs(gruppe,this.kurs); 
+                this.grupper.splice(i, 1);
+                this.associatedGrupper.push(gruppe);
+            }
+        }
+    }
+
+    sortGrupper(grupper) {
+        for (var i = 0; i < grupper.length; i++) {
+            if (grupper[i].aktiv) {
+                this.grupper.push(grupper[i]);
+            }
+
+        }
+        this.grupper.sort(function (a, b) {
+            var nameA = a.navn.toLowerCase(), nameB = b.navn.toLowerCase();
+            if (nameA < nameB)
+                return -1;
+            if (nameA > nameB)
+                return 1;
+            return 0;
+        });
+    }
+
+    openSuccessRemovalSnack() {
+        this.snackBar.open('Gruppekoblingen er fjernet.', null, {
+            duration: 2000
+        });
+    }
+
+    openSuccessAdditionSnack() {
+        this.snackBar.open('Gruppekoblingen er lagt til.', null, {
+            duration: 2000
+        });
+    }
+}

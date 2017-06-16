@@ -1,22 +1,21 @@
-<h1 class="center">Brukere</h1>
-<div class="center">
-    <p>Merk at kun administratorer har mulighet til å fjerne brukere.</p>
-    <button md-raised-button class="secondary, center" (click)="addBruker()">Legg til bruker</button>
-</div>
 <div class="width">
-    <div class="result-section">
-        <h4 class="center">Brukerliste</h4>
-        <md-list class="full-width" *ngFor="let account of accountList">
-            <md-list-item class="item">
-                <div class="item-title">
-                    <h5 (click)="editAdministrator(administrator)"><small>{{administrator.brukernavn}} {{administrator.navn}} <span class="visible-when-big">| &nbsp; {{administrator.status}}</span></small></h5>
-                </div>
-                <div class="item-action">
-                    <button md-raised-button class="secondary" (click)="editRestriksjoner(administrator)">Endre restriksjoner</button>
-                    <button md-raised-button class="primary" (click)="openDeleteAdministratorDialog(administrator)">Slett bruker</button>
-                </div>
-            </md-list-item>
-            <md-divider></md-divider>
-        </md-list>
+    <h1 class="center">Brukere</h1>
+    <div class="center full-width">
+        <p>Merk at kun administratorer har mulighet til å fjerne brukere.</p>
+        <button md-raised-button class="secondary block-button" (click)="addBruker()">Legg til bruker</button>
     </div>
+
+    <h4 class="center">Brukerliste</h4>
+    <md-list class="center full-width">
+        <md-list-item class="item" *ngFor="let account of accountList">
+            <div class="item-title">
+                <h5 (click)="editAccount(account)">{{account.username}} <small>| {{account.email}} </small></h5>
+            </div>
+            <div class="item-action">
+                <button md-raised-button class="secondary" (click)="editRestriksjoner(administrator)">Endre restriksjoner</button>
+                <button md-raised-button class="primary" (click)="openDeleteAdministratorDialog(administrator)">Slett bruker</button>
+            </div>
+        </md-list-item>
+        <md-divider></md-divider>
+    </md-list>
 </div>

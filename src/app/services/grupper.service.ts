@@ -6,6 +6,7 @@ import { ServerService } from './server.service';
 
 import 'rxjs/add/operator/toPromise';
 import { Grupper } from './../models/grupper'; 
+import { Kurs } from './../models/kurs'; 
 import { HistorieListItemForGruppe }  from './../models/historie'; 
 
 @Injectable()
@@ -47,11 +48,12 @@ export class GrupperService {
     }
 
     getAllGrupper() {
-        this.http.get(this.server + 'grupper/getall')
+       return this.http.get(this.server + 'grupper/getall')
             .toPromise()
             .then(grupper => {
                 let decoded = grupper.json();
                 this.setGrupper(decoded);
+                return decoded; 
             })
             .catch(error => {
                 console.log(error);
@@ -149,6 +151,19 @@ export class GrupperService {
 
     getGruppeHistorie(gruppe: Grupper) {
         return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id)
+        .toPromise()
+        .catch(); 
+    }
+
+    
+    addGruppeKurs(gruppe:Grupper, kurs: Kurs ){
+        return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
+        .toPromise()
+        .catch(); 
+    }
+
+    removeGruppeKurs(gruppe: Grupper, kurs: Kurs){
+        return this.http.get(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
         .toPromise()
         .catch(); 
     }

@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-       this.runStartupCheck();
+    //   this.runStartupCheck();
     }
 
 
@@ -44,7 +44,7 @@ export class LoginComponent implements OnInit {
         const account = new LoginAccount();
         account.username = this.credentials.username;
         account.password = this.credentials.password;
-        account.rememberMe = this.rememberMe;
+        account.rememberMe = false; 
         this.accService.createToken(account)
             .then(result => {
                 if (!result) {

@@ -61,7 +61,7 @@ export class AccountService {
     createToken(account: LoginAccount) {
         let body = JSON.stringify(account);
         console.log(body);
-        return this.http.post(Constants._apiUrl.concat("account/createtoken"), body, this.options)
+        return this.http.post(this.server + "account/createtoken", body, this.options)
             .toPromise()
             .then(response => {
                 let token = response.json() && response.json().token;

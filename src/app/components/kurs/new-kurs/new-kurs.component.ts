@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { Kurs } from './../../../models/kurs';
+import { KursAdd } from './../../../models/kurs';
 import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { KursService } from './../../../services/kurs.service';
@@ -14,9 +14,7 @@ import { GrupperService } from './../../../services/grupper.service';
 })
 
 export class NewKursComponent implements OnInit {
-    kurs: Kurs = new Kurs;
-    grupper: Grupper[] = [];
-    inactiveGrupper: Grupper[] = [];
+    kurs: KursAdd = new KursAdd;
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
@@ -27,21 +25,13 @@ export class NewKursComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(result => {
-            for (var i = 0; i < result.length; i++) {
-                if (result[i].aktiv == true) {
-                    this.grupper.push(result[i]);
-                }
-            }
-            console.log(result);
-        }); 
     }
 
-    newGruppe() {
+
+    newKurs() {
         this.ks.newKurs(this.kurs)
             .then(result => {
-                this.router.navigate(['/frame/edit-course']);
+                this.router.navigate(['/frame/edit-course']); 
             })
     }
 

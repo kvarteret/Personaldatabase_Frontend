@@ -22,6 +22,7 @@ import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.c
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
+import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component';
 
@@ -77,6 +78,10 @@ const routes: Routes = [
                 path: 'edit-group',
                 component: EditGruppeComponent
             },
+            {
+                path: 'add-gruppekoblinger',
+                component: AddGruppeKoblingerComponent
+            }, 
             {
                 path: 'personel',
                 component: PersonellComponent
