@@ -48,17 +48,6 @@
     color:$color-light; 
 }
 
-.item{
-    margin-bottom:10px; 
-}
-
-.item-action{
-    display:flex; 
-    flex: 1;  
-    flex-direction:row;
-    justify-content: flex-end; 
-}
-
 .hidden{
     visibility:hidden; 
 }
@@ -88,10 +77,6 @@
 
     small{
         display:block; 
-    }
-    .item{
-        height:100px; 
-        margin-top:40px; 
     }
     .item-action{
         display:flex; 
@@ -131,4 +116,21 @@ hr{
     margin: auto; 
     background-color:$color-secondary-0; 
     color:$color-light;     
+}
+
+md-list-item{
+    border-bottom: 1px solid rgba(black, 0.12);
+    margin-bottom:20px; 
+}
+
+.item{
+    margin-bottom:10px; 
+}
+
+.item-action{
+    display:flex; 
+    flex: 1;  
+    flex-direction:row;
+    justify-content: flex-end; 
+    margin-bottom: 10px!important; 
 }

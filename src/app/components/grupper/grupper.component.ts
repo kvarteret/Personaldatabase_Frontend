@@ -3,7 +3,7 @@ import { MdDialog } from '@angular/material';
 import { DeleteGruppeDialog } from './../../dialogs/delete-gruppe/delete-gruppe.component';
 import { GrupperService } from './../../services/grupper.service';
 import { Grupper } from './../../models/grupper';
-import { Router } from '@angular/router';  
+import { Router } from '@angular/router';
 @Component({
     selector: 'app-grupper',
     templateUrl: './grupper.component.html',
@@ -24,32 +24,32 @@ export class GrupperComponent implements OnInit {
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
         });
-        this.sortGrupper(this.grupper); 
+        this.sortGrupper(this.grupper);
     }
 
-    sortGrupper(grupper: Grupper[]){
-        for(var i = 0; i < grupper.length; i++){
-            if(grupper[i].aktiv){
-                this.activeGrupper.push(grupper[i]); 
-            } 
-            else{
-                this.inactiveGrupper.push(grupper[i]); 
+    sortGrupper(grupper: Grupper[]) {
+        for (var i = 0; i < grupper.length; i++) {
+            if (grupper[i].aktiv) {
+                this.activeGrupper.push(grupper[i]);
+            }
+            else {
+                this.inactiveGrupper.push(grupper[i]);
             }
         }
     }
 
-    editGruppe(gruppe:Grupper):any{
+    editGruppe(gruppe: Grupper): any {
         this.gs.selectGruppe(gruppe);
-        this.router.navigate(['frame/gruppe-view']); 
+        this.router.navigate(['frame/gruppe-view']);
     }
 
 
-    newGruppe(){
-        this.router.navigate(['/frame/new-group']); 
+    newGruppe() {
+        this.router.navigate(['/frame/new-group']);
     }
 
     deleteGruppe(gruppe: Grupper) {
-        this.gs.removeGruppe(gruppe); 
+        this.gs.removeGruppe(gruppe);
 
     }
     openDeleteGroupDialog(gruppe: any) {

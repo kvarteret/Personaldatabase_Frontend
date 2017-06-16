@@ -1,0 +1,17 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+<h1 class="center">Ny bruker</h1>
+<div class="width">
+    <md-input-container class="input-container">
+        <input [(ngModel)]="account.name" mdInput placeholder="Navn" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <input [(ngModel)]="account.email" mdInput placeholder="E-post" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" />
+    </md-input-container>
+    <button md-raised-button class="block-button" (click)="registerAccount()">Opprett bruker</button>
+</div>

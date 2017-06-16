@@ -17,6 +17,7 @@ import { NewInternkortComponent } from './components/personell/edit-personal/new
 import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
+import { AddBrukerComponent } from './components/brukere/add-bruker/add-bruker.component'; 
 import { FrameComponent } from './components/frame/frame.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
@@ -117,6 +118,10 @@ const routes: Routes = [
             {
                 path: 'users',
                 component: BrukereComponent
+            },
+            {
+                path:'add-user',
+                component: AddBrukerComponent
             },
             {
                 path: 'edit-restriksjoner',
