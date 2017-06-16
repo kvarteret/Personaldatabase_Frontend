@@ -16,7 +16,8 @@ export class FrameComponent implements OnInit {
 
   @ViewChild('sidenav') sidenav: MdSidenav;
   account: Account;
-  matchedUsers;
+  matchedPersonel;
+  displayedPersonel;
   personell: Personal[] = [];
 
   constructor(
@@ -46,31 +47,41 @@ export class FrameComponent implements OnInit {
     this.router.navigate(['frame/' + destination]);
   }
 
-  filterNames(value) {
+  filterNames(value:string) {
     if (!value) this.assignCopy(); //when nothing has typed
-    if (value.includes(' ')) {
-      let nameArray = value.split(' ');
-      let firstName = nameArray[0];
-      let lastName = nameArray[nameArray.length - 1];
 
-      if (lastName == '') { lastName = nameArray[nameArray.length - 2]; }
-      this.matchedUsers = Object.assign([], this.personell).filter(
-        personell  => (personell.fornavn.toLowerCase().indexOf(firstName.toLowerCase()) > -1) &&
-          personell.etternavn.toLowerCase().indexOf(lastName.toLowerCase()) > -1);
-      this.matchedUsers = this.matchedUsers.splice(0, 4);
+    value = value.toLowerCase();
+
+    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
+      console.log(value);
+      this.matchedPersonel = Object.assign([], this.personell).filter(
+        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(value) > -1));
+    } else {
+      console.log('value in else:' + value)
+      let fornavn: string = value.split(' ')[0].toLowerCase();
+      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+      console.log('fornavn in else:' + fornavn);
+      console.log('etternavn in else:' + etternavn);
+
+      this.matchedPersonel = Object.assign([], this.personell).filter(
+        personell  => ((personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
+        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+        //personell.fornavn.toLowerCase().indexOf(fornavn + etternavn) > -1 ||
+        //personell.etternavn.toLowerCase().indexOf(fornavn + etternavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)) ;
     }
-    else {
-      this.matchedUsers = Object.assign([], this.personell).filter(
-        personell => personell.etternavn.toLowerCase().indexOf(value.toLowerCase()) > -1);
-      this.matchedUsers = this.matchedUsers.splice(0, 4);
+
+      this.displayedPersonel = this.matchedPersonel.splice(0, 8);
     }
-  }
+  
   assignCopy() {
-    this.matchedUsers = Object.assign([], this.personell);
+    this.matchedPersonel = Object.assign([], this.personell);
   }
 
   navigateToProfile(personal: Personal){
-
+console.log(personal)
     this.ps.selectPersonal(personal)
     .then(response =>{
         this.router.navigate(['/frame/edit-person']); 
