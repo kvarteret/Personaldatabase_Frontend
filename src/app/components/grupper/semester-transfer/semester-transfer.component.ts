@@ -26,7 +26,6 @@ export class SemesterTransferComponent implements OnInit {
   ) { }
 
   ngOnInit() {    
-      this.ps.getPersonell(); 
       this.ps.personell.subscribe(result => {
         this.gruppePersonell = result.slice(0,5);
       });
@@ -53,7 +52,7 @@ export class SemesterTransferComponent implements OnInit {
   transfer(){
     //this.historikkservice.sendThisShit(this.transferPersonell);
     this.gs.selectGruppe(this.gruppe);
-    this.router.navigate(['frame/edit-group']);
+    this.router.navigate(['frame/gruppe-view']);
   }
 
 }

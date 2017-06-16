@@ -45,20 +45,15 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(historie));
     }
 
-    newHistorie(historie: Historie) {
-        this.insertHistorie(historie);
-    }
-
-    insertHistorie(historie){
-        let body = JSON.stringify(historie);
-        return this.http.post(this.server + 'historie/add', body, { headers: this.headers })
+    insertHistorier(historier: Historie[]){
+        let body = JSON.stringify(historier);
+        console.log("Making History!");
+        return this.http.post(this.server + 'historie/addall', body, { headers: this.headers })
             .toPromise()
             .then(response => {
-                let id = response.json();
-                historie.id = id;
-                this.dataStore.Historier.push(historie);
-                this._historier.next(Object.assign({}, this.dataStore).Historier);
-                this.selectHistorie(historie);
+                let idList = response.json();
+                console.log("Historie ID-list incoming");
+                console.log(idList);
             })
             .catch(error => {
                 console.log('fail: ' + error);

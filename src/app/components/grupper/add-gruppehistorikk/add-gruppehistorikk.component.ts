@@ -119,7 +119,7 @@ export class Verv {
     }
 
     back() {
-        this.router.navigate(['/frame/edit-group']);
+        this.router.navigate(['/frame/gruppe-view']);
     }
 
     next20(){
@@ -155,7 +155,7 @@ export class Verv {
         item.signert_kontrakt = !item.signert_kontrakt;
     }
 
-    addHistorie(){
+    addHistorier(){
         console.log('Personal Historikk List følger');
         console.log(this.personal_historikk_list);
         this.personal_historikk_list.forEach(item => {
@@ -168,6 +168,7 @@ export class Verv {
             console.log(historie);
             this.historieListe.push(historie);
             console.log(this.historieListe);
+            this.hs.insertHistorier(this.historieListe);
         });
         
       console.log(this.selectedPersonellList);
