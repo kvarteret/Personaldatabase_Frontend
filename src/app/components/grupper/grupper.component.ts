@@ -31,7 +31,7 @@ export class GrupperComponent implements OnInit {
         for(var i = 0; i < grupper.length; i++){
             if(grupper[i].aktiv){
                 this.activeGrupper.push(grupper[i]); 
-            }
+            } 
             else{
                 this.inactiveGrupper.push(grupper[i]); 
             }
