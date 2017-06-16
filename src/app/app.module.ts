@@ -33,7 +33,7 @@ import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
-
+import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
 import { ServerService } from './services/server.service'; 
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service'; 
@@ -78,6 +78,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     DeletePersonalDialog,
     DeleteInternkortDialog,
     AddGruppehistorikkComponent,
+    AddGruppeKoblingerComponent, 
     AddKurshistorikkComponent,
     SemesterTransferComponent
   ],

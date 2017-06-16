@@ -1,5 +1,5 @@
 <md-sidenav-container class="container">
-  <md-sidenav #sidenav class="sidenav">
+  <md-sidenav #sidenav mode="side" opened="true" disableClose="true" class="sidenav card-2">
 
     <div class="profile-circle card-1 no-select" (click)="redirect('profile')">
       <md-icon class="profile-icon no-select">security</md-icon>
@@ -39,7 +39,7 @@
 
   <div class="sidenav-content">
     <md-toolbar class="card-1 no-select">
-      <md-icon md-icon-button (click)="sidenav.open()">menu</md-icon>
+      <md-icon md-icon-button (click)="sidenav.toggle()">menu</md-icon>
       <img class="logo hidden-when-small" (click)="redirect('')" src="./../../../assets/Logo.png" />
       <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
       <span class="flex-logo hidden-when-small"></span>

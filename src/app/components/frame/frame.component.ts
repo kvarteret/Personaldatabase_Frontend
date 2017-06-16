@@ -44,7 +44,6 @@ export class FrameComponent implements OnInit {
 
   redirect(destination: string) {
     this.router.navigate(['frame/' + destination]);
-    this.sidenav.close();
   }
 
   filterNames(value) {
