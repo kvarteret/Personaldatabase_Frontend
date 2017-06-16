@@ -6,7 +6,7 @@
     </div>
 
     <h4 class="center">Brukerliste</h4>
-    <md-list class="center full-width">
+    <md-list dense class="center full-width">
         <md-list-item class="item" *ngFor="let account of accountList">
             <div class="item-title">
                 <h5 (click)="editAccount(account)">{{account.username}} <small>| {{account.email}} </small></h5>
