@@ -18,8 +18,11 @@
   <button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
   <md-list class="full-width" *ngFor="let historie of gruppeHistorikk">
   <md-list-item class="item">
-    <div class="item-title">
-      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.semester}} | {{historie.verv}} | {{historie.signert_kontrakt}}</small></h5>
+    <div class="item-title" *ngIf="historie.signert_kontrakt">
+      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.verv}} | Ja</small></h5>
+    </div>
+    <div class="item-title" *ngIf="!historie.signert_kontrakt">
+      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.verv}} | Nei</small></h5>
     </div>
     <div class="item-action"> 
       <button md-raised-button class="secondary"(click)="editHistorikk(historie)">Endre Historie</button>
