@@ -8,6 +8,9 @@ md-list-item{
     color: $color-light !important; 
 }
 
+.header-font{
+  font-family: 'Quicksand', sans-serif; 
+}
 .container {
   width: 100%;
   height:100%;
@@ -15,7 +18,7 @@ md-list-item{
 
 .sidenav {
   background-color:$color-dark-0; 
-  width:250px; 
+  width:200px; 
 }
 
 .no-select{
@@ -40,6 +43,16 @@ md-list-item{
 /deep/ .quick-search label{
       color:$color-light !important;
             font-family: 'Quicksand', sans-serif; 
+}
+
+/deep/ .quick-search{
+    color:$color-light !important; 
+  font-family: 'Quicksand', sans-serif !important; 
+  font-weight: lighter !important; 
+}
+
+#quick-search{
+  font-family: 'Quicksand', sans-serif; 
 }
 
 /deep/ .quick-search .mat-input-underline{
@@ -114,7 +127,7 @@ md-checkbox{
 .profile-circle{
   width:80px;
   height: 80px; 
-  margin-left:85px;
+  margin-left:60px;
   margin-top:40px;  
   background-color: $color-primary-0; 
   border-radius: 50%;  

@@ -1,18 +1,7 @@
 @import './../../../styles.scss'; 
 
-.secondary{
-    background-color:$color-secondary-0; 
-    color:$color-light; 
-}
-.primary{
-    background-color:$color-primary-0; 
-    color:$color-light; 
-}
-
-
 .item{
     margin-bottom:10px; 
-    width:100%; 
 }
 
 .item-action{
@@ -20,6 +9,7 @@
     flex: 1;  
     flex-direction:row;
     justify-content: flex-end; 
+    margin-bottom: 10px!important; 
 }
 
 .hidden{
@@ -53,6 +43,8 @@ hr{
 }
 
 .block-button{
+    color:$color-light;
+    background-color: $color-secondary-0; 
     width:100%; 
     height:50px; 
 }
@@ -115,3 +107,25 @@ margin-top:25px;
     font-size:1.5em; 
 }
 
+.secondary{
+    background-color:$color-secondary-0; 
+    margin-left:25px;
+    color:$color-light; 
+}
+.primary{
+    background-color:$color-primary-0; 
+    margin-left:25px; 
+    color:$color-light; 
+}
+
+
+@media(max-width:600px){
+    .secondary, .primary {
+        margin-left:0;
+        margin-right:0;
+    }
+}
+
+md-list-item{
+    border-bottom: 1px solid rgba(black, .12);
+}
