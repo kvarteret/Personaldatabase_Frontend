@@ -2,16 +2,18 @@ import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
-import { PersonalService } from './../../../services/personal.service';
-import { GrupperService } from './../../../services/grupper.service';
-import { HistorieService } from './../../../services/historie.service';
+import { PersonalService } from '../../../services/personal.service';
+import { GrupperService } from '../../../services/grupper.service';
+import { HistorieService } from '../../../services/historie.service';
+import { VervService } from '../../../services/verv.service';
 import { Observable } from 'rxjs/Observable';
-import { Personal } from './../../../models/personal';
-import { Grupper } from './../../../models/grupper';
-import { Kurs } from './../../../models/kurs';
-import { Avansert_sok } from './../../../models/avansert_sok';
-import { Historie } from './../../../models/historie';
-import { Verv } from './../../../models/verv';
+import { Personal } from '../../../models/personal';
+import { Grupper } from '../../../models/grupper';
+import { Kurs } from '../../../models/kurs';
+import { Avansert_sok } from '../../../models/avansert_sok';
+import { Historie } from '../../../models/historie';
+import { Verv } from '../../../models/verv';
+import { Personal_Historikk_Item } from '../../../models/personal_historikk_item'; 
 
 import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
 
@@ -25,26 +27,33 @@ export class AddGruppehistorikkComponent implements OnInit {
     advancedOptions: boolean = true;
     personell: Personal[] = null;
     sok: Avansert_sok = new Avansert_sok();
-    selectedGroup: Grupper; 
+    selectedGroup: Grupper;
     kurs: Kurs[];
-    searchPersonell: Personal[] = null;
-    searchPersonellSubset: Personal[] = null;
-    selectedPersonellList: Personal[] = null;
+    searchPersonell: Personal[] = [];
+    searchPersonellSubset: Personal[] = [];
+    selectedPersonellList: Personal[] = [];
+    personal_historikk_list: Personal_Historikk_Item[] = [];
     disableButton: boolean = false; 
-    historier: Historie[];
-    historie: Historie;
+    historieListe: Historie[] = [];
+    selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
-    semester: number[] = [20151,20152,20161,20162,20171,20172];
+    selectedSemester: number;
+    selectedVerv: Verv;
+    signert_kontrakt: boolean = false;
+    startDate = new Date(1980, 0, 1);
+    startDate2 = new Date(1995, 0, 1);
 
 /*
 export class Historie{
     id: number;
-    id_personal: number;
-    id_gruppe: number;
-    id_verv: number;
-    semester: number;
-    signert_kontrakt: boolean;
     opprettet: Date; 
+    id_gruppe: number;
+    semester: number;
+    
+    id_personal: number;
+    id_verv: number;
+    signert_kontrakt: boolean;
+    
 }
 
 export class Verv {
@@ -61,7 +70,7 @@ export class Verv {
         private ps: PersonalService,
         private gs: GrupperService,
         private hs: HistorieService,
-        // When kursService: private ks: KursService,
+        private vs: VervService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -72,40 +81,21 @@ export class Verv {
             this.personell = result;
         });
 
-        this.gs.getAllGrupper();
         this.gs.selectedGruppe.subscribe(result => {
             this.selectedGroup = result;
         });
+
+        this.vs.getAllVervForGruppe(this.selectedGroup.id);
+        this.vs.verv.subscribe(result => {
+            this.vervListe = result;
+        });        
         this.ps.searchPersonell = null;
-        this.selectedPersonellList = [];
 
-        this.historie = null;
-        this.historier = [];
-
-        let verv: Verv = new Verv();
-        verv.id = 1;
-        verv.id_gruppe = this.selectedGroup.id;
-        verv.verv = "Driftsleder";
         
-        let verv2: Verv = new Verv();
-        verv2.id = 2;
-        verv2.id_gruppe = this.selectedGroup.id;
-        verv2.verv = "Kjøkkensjef";
 
-        this.vervListe = [verv, verv2];
-
-        let historie: Historie = new Historie();
-        historie.signert_kontrakt = false;
-        this.historie = historie;
-        
-        console.log(this.vervListe);
-
-        /*
-        this.ks.getAllKurs();
-        this.ks.kurs.subscribe(result => {
-            this.kurs = result;
-        });
-        */
+        //this.selectedSemester = this.SOMESERVICE.selectedSemester;
+        // I need:
+        // List of vervs, semesters
     }
 
     openAdvancedOptions() {
@@ -115,7 +105,6 @@ export class Verv {
     search() {
         this.hasSearched = false;
         console.log(this.sok);
-        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
                 this.searchPersonell = decoded;
@@ -149,10 +138,38 @@ export class Verv {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
         }
         console.log(this.selectedPersonellList);
+        this.addToPersonalHistorikk(personal);
     }
 
-    doOperation(){
-      // Gjør Service-operasjon på personellet.
+    addToPersonalHistorikk(personal:Personal){
+        let item = new Personal_Historikk_Item();
+        item.personal_id = personal.id;
+        item.personal_fornavn = personal.fornavn;
+        item.personal_etternavn = personal.etternavn;
+        this.personal_historikk_list.push(item);
+        console.log(this.personal_historikk_list);
+        console.log(this.vervListe);
+    }
+
+    toggleSignert(item: Personal_Historikk_Item){
+        item.signert_kontrakt = !item.signert_kontrakt;
+    }
+
+    addHistorie(){
+        console.log('Personal Historikk List følger');
+        console.log(this.personal_historikk_list);
+        this.personal_historikk_list.forEach(item => {
+            let historie : Historie = new Historie();
+            historie.id_gruppe = this.selectedGroup.id;
+            historie.id_personal = item.personal_id;
+            historie.id_verv = item.verv_id; // selectedVerv
+            historie.semester = 20171; // selectedSemester
+            historie.signert_kontrakt = item.signert_kontrakt;
+            console.log(historie);
+            this.historieListe.push(historie);
+            console.log(this.historieListe);
+        });
+        
       console.log(this.selectedPersonellList);
     }
 }

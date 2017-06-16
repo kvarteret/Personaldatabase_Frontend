@@ -17,12 +17,12 @@
         <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
       </md-input-container>
-      <md-datepicker class="datepicker" #picker1></md-datepicker>
+      <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
       <md-input-container class="input-container left-margin" >
         <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
       </md-input-container>
-      <md-datepicker class="datepicker" #picker2></md-datepicker>
+      <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
     </div>
 
     <div class="pingvin-section">
@@ -70,7 +70,7 @@
       <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
     </div>
     <div class="item-title">
-      <h5><small>{{personal.fullt_navn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
     </div>
   </md-list-item>
   <md-divider></md-divider>
@@ -80,24 +80,21 @@
 
 <div class="result-section" *ngIf="hasSearched">
   <h4 class="center">Valgt Personell</h4>
-<md-list class="full-width" *ngFor="let personal of selectedPersonellList">
+<md-list class="full-width" *ngFor="let personal of personal_historikk_list">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fullt_navn}}</small></h5>
+      <h5><small>{{personal.personal_fornavn}} {{personal.personal_etternavn}}</small></h5>
     </div>
     <div class="item-action"> 
-      <md-select placeholder="Verv i gruppe">
+      <md-select placeholder="Verv i gruppe" [(ngModel)]="personal.verv_id">
         <md-option *ngFor="let verv of vervListe" [value]="verv.id" >{{ verv.verv }}</md-option>
       </md-select>
-      <md-select placeholder="Semester">
-        <md-option *ngFor="let semester of semester" [value]="semester">{{ semester }}</md-option>
-      </md-select>
-      <md-checkbox style="margin-right:5px"></md-checkbox>Signert kontrakt
+      <md-checkbox style="margin-right:5px" (click)="toggleSignert(personal)"></md-checkbox>Signert kontrakt
     </div>
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-  <button md-raised-button class="block-button center" (click)="doOperation()">Utfør</button>
+  <button md-raised-button class="block-button center" (click)="addHistorie()">Utfør</button>
   </div>
 
 

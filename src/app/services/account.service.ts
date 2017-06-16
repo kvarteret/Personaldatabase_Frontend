@@ -81,7 +81,7 @@ export class AccountService {
 
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/login', body, this.options)
+        return this.http.post('http://dev.duodomain.no/api/' + 'account/login', body, this.options)
             .toPromise()
             .then(response => {
                 let loggedInAccount: Account = response.json();

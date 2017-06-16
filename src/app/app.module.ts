@@ -40,6 +40,7 @@ import { GrupperService } from './services/grupper.service';
 import { AccountService } from './services/account.service'; 
 import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service'; 
+import { VervService } from './services/verv.service';
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
@@ -105,7 +106,8 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     AccountService,
     HistorieService,
     ServerService, 
-    KursService
+    KursService,
+    VervService
   ],
   bootstrap: [AppComponent]
 })
