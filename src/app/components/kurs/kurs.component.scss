@@ -19,6 +19,7 @@
     -webkit-align-items: flex-start;
     -ms-flex-align: start;
     align-items: flex-start;
+    margin-bottom:50px; 
 }
 .center-aligned-button{
     width:300px;
@@ -127,11 +128,10 @@ hr{
 }
 
 .block-button{
-    text-align: center;
-    min-width:25%;  
-    display: block; 
-    margin: auto; 
-    background-color:$color-secondary-0; 
+    width:100%; 
+    background-color:$color-secondary-0;
+    color: $color-light; 
+    height:50px;  
 }
 
 md-list-item{ 

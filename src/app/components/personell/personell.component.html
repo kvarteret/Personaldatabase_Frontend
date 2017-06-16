@@ -65,7 +65,6 @@
 
 <div class="result-section" *ngIf="hasSearched">
 <h4 class="center">Resultat</h4>
-<button md-raised-button class="block-button"></button>
 <md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
     <div class="item-title">
@@ -78,6 +77,6 @@
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-<button md-raised-button class="block-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
+<button md-raised-button class="search-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
 </div>
 </div>
