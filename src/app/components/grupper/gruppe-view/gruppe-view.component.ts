@@ -3,21 +3,21 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
-import { PersonalService } from './../../../services/personal.service'; 
+import { PersonalService } from './../../../services/personal.service';
+import { HistorieService } from './../../../services/historie.service';  
 import { Personal } from './../../../models/personal';
-import { Historie } from './../../../models/historie';
+import { Historie_List_Item_Gruppe } from './../../../models/historie_list_item_gruppe';
 
 @Component({
-  selector: 'edit-gruppe',
-  templateUrl: './edit-gruppe.component.html',
-  styleUrls: ['./edit-gruppe.component.scss']
+  selector: 'gruppe-view',
+  templateUrl: './gruppe-view.component.html',
+  styleUrls: ['./gruppe-view.component.scss']
 })
 
-export class EditGruppeComponent implements OnInit {
+export class GruppeViewComponent implements OnInit {
   gruppe:Grupper; 
   activegroup: boolean = false; 
-  gruppePersonell: Personal[]; 
-  personell: Personal[]; 
+  gruppeHistorikk: Historie_List_Item_Gruppe[]; 
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
@@ -29,15 +29,17 @@ export class EditGruppeComponent implements OnInit {
 
   ngOnInit() {    
 
-      this.ps.personell.subscribe(result => {
-        this.gruppePersonell = result.slice(0,5);
-      });
+    // 1. Last inn alt personell (fordi de har navn etc der)
+    // 2. Last inn gruppeHistorier
+    // 3. Vis frem de fra personell som finnes i historie sin id.
+    // 4. Finn ut hvordan du sorterer og viser frem medlemmer, basert på semester.
 
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
         this.gs.getGruppeHistorie(this.gruppe)
           .then(response =>{
-             this.gruppePersonell = response.json(); 
+             this.gruppeHistorikk = response.json();
+             console.log(this.gruppeHistorikk); 
           })
         if(this.gruppe.aktiv){
           this.activegroup = true; 

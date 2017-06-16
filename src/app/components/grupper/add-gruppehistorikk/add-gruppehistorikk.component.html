@@ -63,6 +63,7 @@
 
 <div class="result-section" *ngIf="hasSearched">
 <h4 class="center">Resultat</h4>
+<h5 class="center">(Operasjoner utføres på bunnen av siden)</h5>
 <button md-raised-button class="block-button"></button>
 <md-list class="width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
@@ -94,9 +95,7 @@
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-  <button md-raised-button class="block-button center" (click)="addHistorie()">Utfør</button>
+  <button md-raised-button class="block-button center" (click)="addHistorier()">Utfør</button>
   </div>
-
-
 
 </div>

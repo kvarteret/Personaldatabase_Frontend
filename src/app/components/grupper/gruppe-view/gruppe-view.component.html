@@ -16,35 +16,18 @@
 
   <h3>HØST 2017</h3>
   <button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
-  <md-list class="full-width" *ngFor="let personal of gruppePersonell">
+  <md-list class="full-width" *ngFor="let historie of gruppeHistorikk">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fornavn + ' ' + personal.etternavn}}| {{personal.telefon}}</small></h5>
+      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.semester}} | {{historie.verv}} | {{historie.signert_kontrakt}}</small></h5>
     </div>
     <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>
-      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern Historie</button>
+      <button md-raised-button class="secondary"(click)="editHistorikk(historie)">Endre Historie</button>
+      <button md-raised-button class="primary" (click)="openDeleteHistorieDialog(personal)">Fjern Historie</button>
     </div>
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-
-<h3>Vår 2017</h3>
-<button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
-  <md-list class="full-width" *ngFor="let personal of gruppePersonell">
-  <md-list-item class="item">
-    <div class="item-title">
-      <h5><small>{{personal.fornavn + ' ' + personal.etternavn}} {{personal.telefon}}</small></h5>
-    </div>
-    <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre Historie</button>
-      <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Fjern Historie</button>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
-
-
 
   </md-tab>
   <md-tab label="Verv">
