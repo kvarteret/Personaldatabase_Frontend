@@ -38,7 +38,7 @@ export class GrupperComponent implements OnInit {
         }
     }
 
-    editGruppe(gruppe: Grupper): any {
+    showGruppe(gruppe: Grupper): any {
         this.gs.selectGruppe(gruppe);
         this.router.navigate(['frame/gruppe-view']);
     }

@@ -167,4 +167,11 @@ export class GrupperService {
         .toPromise()
         .catch(); 
     }
+
+    getCurrentSemester(){
+        return this.http.get(this.server + 'search/getcurrentsemester')
+        .toPromise()
+        .catch();
+    }
+
 }

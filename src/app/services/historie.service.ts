@@ -66,4 +66,17 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
             });
     }
 
+    updateHistorie(historie: Historie){
+        let body = JSON.stringify(historie);
+        console.log("Making History!");
+        return this.http.post(this.server + 'historie/update', body, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
+
 }

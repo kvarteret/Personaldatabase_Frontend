@@ -5,9 +5,8 @@
     </div>
     <md-list dense>
         <md-list-item class="item" *ngFor="let kurs of kurs">
-            <h5>{{kurs.navn}}</h5>
+            <h5 (click)="editKurs(kurs)">{{kurs.navn}}</h5>
             <div class="item-action">
-                <button md-raised-button class="secondary" (click)="editKurs(kurs)">Vis</button>
                 <button md-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)">Slett</button>
             </div>
         </md-list-item>

@@ -39,11 +39,15 @@ export class AddGruppehistorikkComponent implements OnInit {
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
     grupper: Grupper[] = [];
-    selectedSemester: number;
+    selectedSemester: string;
     selectedVerv: Verv;
     signert_kontrakt: boolean = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
+    currentSemester: number;
+    yearList:number[];
+    selectedYear:number;
+    semesterList: string[] = ["Vår", "Høst"];
 
     constructor(
         private router: Router,
@@ -74,6 +78,15 @@ export class AddGruppehistorikkComponent implements OnInit {
             this.vervListe = result;
         });        
         this.ps.searchPersonell = null;
+
+        this.gs.getCurrentSemester()
+          .then(response =>{
+            this.currentSemester = response.json();
+            this.yearList = [];
+            this.buildYearList();
+          })
+
+        
     }
 
     openAdvancedOptions() {
@@ -147,12 +160,16 @@ export class AddGruppehistorikkComponent implements OnInit {
     addHistorier(){
         console.log('Personal Historikk List følger');
         console.log(this.personal_historikk_list);
+        let semesterNumber:number;
+        if (this.selectedSemester == "Vår") {semesterNumber = 1; }
+        else if (this.selectedSemester == "Høst"){semesterNumber = 2; }
+        
         this.personal_historikk_list.forEach(item => {
             let historie : Historie = new Historie();
             historie.id_gruppe = this.selectedGroup.id;
             historie.id_personal = item.personal_id;
-            historie.id_verv = item.verv_id; // selectedVerv
-            historie.semester = 20171; // selectedSemester
+            historie.id_verv = item.verv_id;
+            historie.semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
             historie.signert_kontrakt = item.signert_kontrakt;
             console.log(historie);
             this.historieListe.push(historie);
@@ -181,5 +198,15 @@ export class AddGruppehistorikkComponent implements OnInit {
         personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
         );
     }
+}
+
+buildYearList(){
+    let currentYear:number = Number.parseInt(this.currentSemester.toString().slice(0,4));
+    console.log(currentYear);
+    for (var i = currentYear; i >= 1990; i--) {
+        this.yearList.push(i);
     }
+    console.log(this.yearList);
+    }
+
 }

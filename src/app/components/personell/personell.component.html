@@ -68,10 +68,13 @@
 <md-list class="full-width" *ngFor="let personal of searchPersonellSubset">
   <md-list-item class="item">
     <div class="item-title">
-      <h5><small>{{personal.fornavn + ' ' + personal.etternavn }} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+      <h5 (click)="edit-personal(personal)"> <md-checkbox></md-checkbox><small>{{personal.fornavn + ' ' + personal.etternavn }} 
+        <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span>
+        <span class="visible-when-big">| &nbsp; Pingvinpoeng</span>
+        <span class="visible-when-big">| &nbsp; Sist Semester</span>
+        </small></h5>
     </div>
     <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editPersonal(personal)">Endre</button>
       <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Slett</button>
     </div>
   </md-list-item>

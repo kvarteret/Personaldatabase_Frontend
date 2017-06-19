@@ -16,13 +16,12 @@ import { Verv } from '../../../models/verv';
 export class SemesterTransferComponent implements OnInit {
   gruppe:Grupper; 
   gruppePersonell: Historie_List_Item_Gruppe[] = []; 
-  transferPersonell: Historie_List_Item_Gruppe[];
   fromSemester: string;
   toSemester: string;
   toSemesterNumber: number;
   vervListe: Verv[];
-  newHistorikk: Historie[];
-  idList: number[];
+  newHistorikk: Historie_List_Item_Gruppe[];
+  sendHistorikk: Historie[];
 
 
   constructor(
@@ -38,8 +37,6 @@ export class SemesterTransferComponent implements OnInit {
     this.gruppePersonell = JSON.parse(sessionStorage.getItem("transferHistorikk"));
     this.fromSemester = sessionStorage.getItem("fromSemester");
     this.toSemester = sessionStorage.getItem("toSemester");
-    console.log(this.gruppePersonell);
-    console.log(this.toSemester);
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
       })
@@ -47,9 +44,10 @@ export class SemesterTransferComponent implements OnInit {
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
         });        
-      this.idList = [];
       this.newHistorikk = [];
+      this.sendHistorikk = [];
       this.calculateSemester();
+      this.newHistorieList();
       
   }
 
@@ -57,32 +55,37 @@ export class SemesterTransferComponent implements OnInit {
     this.router.navigate(['frame/gruppe-view']);
   }
 
-
-
- toggleTransfer(historie:Historie_List_Item_Gruppe){
- if (!this.idList.includes(historie.id_personal)){
-            this.idList[this.idList.length] = historie.id_personal;
-        } else {
-            this.idList.splice(this.idList.indexOf(historie.id_personal),1);
-        }
-        console.log(this.idList);
+  newHistorieList(){
+    this.gruppePersonell.forEach(historie => {
+      let newHistorie = new Historie_List_Item_Gruppe();
+      newHistorie.id_personal = historie.id_personal;
+      newHistorie.signert_kontrakt = false;
+      newHistorie.id_verv = null;
+      newHistorie.personnavn = historie.personnavn;
+      newHistorie.telefon = historie.telefon;
+      this.newHistorikk.push(newHistorie);
+    })
   }
 
   transfer(){
-      this.gruppePersonell.forEach(historikk => {
-        if(this.idList.indexOf(historikk.id_personal) > -1) {
+      this.newHistorikk.forEach(historikk => {
+        console.log(historikk.id_verv);
+        console.log(historikk.signert_kontrakt);
+        if(historikk.id_verv != null) {
+          console.log("Creating new Historie");
           let historie:Historie = new Historie();
           historie.id_gruppe = this.gruppe.id;
           historie.id_personal = historikk.id_personal;
           historie.id_verv = historikk.id_verv;
           historie.semester = this.toSemesterNumber;
           historie.signert_kontrakt = historikk.signert_kontrakt;
-          this.newHistorikk.push(historie);
+          console.log(historie);
+          this.sendHistorikk.push(historie);
         }
       })
 
-    console.log(this.newHistorikk);
-    this.hs.insertHistorier(this.newHistorikk);
+    console.log(this.sendHistorikk);
+    this.hs.insertHistorier(this.sendHistorikk);
     this.gs.selectGruppe(this.gruppe);
     this.router.navigate(['frame/gruppe-view']);
   }
@@ -97,11 +100,5 @@ export class SemesterTransferComponent implements OnInit {
       console.log(this.toSemesterNumber);
     }
 
-    isChecked(historie:Historie_List_Item_Gruppe){
-      this.transferPersonell.forEach(historikk => {
-        if (historikk.id_personal == historie.id_personal) { return true; }
-      })
       
     }
-
-}
