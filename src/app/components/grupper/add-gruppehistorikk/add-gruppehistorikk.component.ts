@@ -33,37 +33,17 @@ export class AddGruppehistorikkComponent implements OnInit {
     searchPersonellSubset: Personal[] = [];
     selectedPersonellList: Personal[] = [];
     personal_historikk_list: Personal_Historikk_Item[] = [];
-    disableButton: boolean = false; 
+    disableButton: boolean = false;
+    filter: boolean = false; 
     historieListe: Historie[] = [];
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
+    grupper: Grupper[] = [];
     selectedSemester: number;
     selectedVerv: Verv;
     signert_kontrakt: boolean = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
-
-/*
-export class Historie{
-    id: number;
-    opprettet: Date; 
-    id_gruppe: number;
-    semester: number;
-    
-    id_personal: number;
-    id_verv: number;
-    signert_kontrakt: boolean;
-    
-}
-
-export class Verv {
-    id: number;
-    verv: string;
-    id_gruppe: number;
-    pingvinpoeng: number;
-    opprettet: Date;
-}
-*/
 
     constructor(
         private router: Router,
@@ -85,17 +65,15 @@ export class Verv {
             this.selectedGroup = result;
         });
 
+        this.gs.grupper.subscribe(result => {
+            this.grupper = result;
+        })
+
         this.vs.getAllVervForGruppe(this.selectedGroup.id);
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
         });        
         this.ps.searchPersonell = null;
-
-        
-
-        //this.selectedSemester = this.SOMESERVICE.selectedSemester;
-        // I need:
-        // List of vervs, semesters
     }
 
     openAdvancedOptions() {
@@ -104,6 +82,7 @@ export class Verv {
 
     search() {
         this.hasSearched = false;
+        this.disableButton = false; 
         console.log(this.sok);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
@@ -134,11 +113,12 @@ export class Verv {
     includePersonal(personal:Personal){
         if (!this.selectedPersonellList.includes(personal)){
             this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+            this.addToPersonalHistorikk(personal);
         } else {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+            this.removeFromPersonalHistorikk(personal);
         }
-        console.log(this.selectedPersonellList);
-        this.addToPersonalHistorikk(personal);
+        
     }
 
     addToPersonalHistorikk(personal:Personal){
@@ -149,6 +129,15 @@ export class Verv {
         this.personal_historikk_list.push(item);
         console.log(this.personal_historikk_list);
         console.log(this.vervListe);
+    }
+
+    removeFromPersonalHistorikk(personal:Personal){
+        this.personal_historikk_list.forEach(historie => {
+            if (historie.personal_id == personal.id) { 
+                this.personal_historikk_list.splice(this.personal_historikk_list.indexOf(historie), 1);
+                this.toggleSignert(historie);
+            }
+        });
     }
 
     toggleSignert(item: Personal_Historikk_Item){
@@ -169,8 +158,28 @@ export class Verv {
             this.historieListe.push(historie);
             console.log(this.historieListe);
             this.hs.insertHistorier(this.historieListe);
+            this.personal_historikk_list = [];
         });
-        
-      console.log(this.selectedPersonellList);
+    }
+
+    filterNames(value:string) {
+    if( value == "") {this.filter = false; } else { this.filter = true; } 
+    value = value.toLowerCase();
+    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(value) > -1));
+    } else {
+      let fornavn: string = value.split(' ')[0].toLowerCase();
+      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (
+        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
+        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+        );
+    }
     }
 }

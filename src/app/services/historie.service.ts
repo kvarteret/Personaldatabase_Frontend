@@ -45,6 +45,12 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(historie));
     }
 
+    selectHistorier(historier: Historie[]){
+        this.dataStore.Historier = historier;
+        this._historier.next(Object.assign({}, this.dataStore).Historier);
+        sessionStorage.setItem('Historier', JSON.stringify(historier));
+    }
+
     insertHistorier(historier: Historie[]){
         let body = JSON.stringify(historier);
         console.log("Making History!");

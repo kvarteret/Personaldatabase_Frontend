@@ -4,7 +4,7 @@
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
-      <input class="flex" type="text" mdInput placeholder="Filtrer på navn" />
+      <input class="flex" type="text" mdInput placeholder="Filtrer på navn" #key (input)="filterNames(key.value)"/>
       <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
       <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
     </md-input-container>
@@ -58,26 +58,9 @@
         <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
       </md-select>
     </div>
+    <button md-raised-button class="search-button" (click)="search()">Søk</button>
   </div>
-  <button md-raised-button class="search-button" (click)="search()">Søk</button>
-
-<div class="result-section" *ngIf="hasSearched">
-<h4 class="center">Resultat</h4>
-<h5 class="center">(Operasjoner utføres på bunnen av siden)</h5>
-<button md-raised-button class="block-button"></button>
-<md-list class="width" *ngFor="let personal of searchPersonellSubset">
-  <md-list-item class="item">
-    <div>
-      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
-    </div>
-    <div class="item-title">
-      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
-<button md-raised-button class="block-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
-</div>
+  
 
 <div class="result-section" *ngIf="hasSearched">
   <h4 class="center">Valgt Personell</h4>
@@ -97,5 +80,22 @@
 </md-list>
   <button md-raised-button class="block-button center" (click)="addHistorier()">Utfør</button>
   </div>
+
+<div class="result-section" *ngIf="hasSearched">
+<h4 class="center">Søkeresultat</h4>
+<button md-raised-button class="block-button"></button>
+<md-list class="width" *ngFor="let personal of searchPersonellSubset">
+  <md-list-item class="item">
+    <div>
+      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
+    </div>
+    <div class="item-title">
+      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
+    </div>
+  </md-list-item>
+  <md-divider></md-divider>
+</md-list>
+<button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+</div>
 
 </div>

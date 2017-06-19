@@ -13,24 +13,45 @@
       <button md-raised-button class="secondary" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
     </div>
 
+<div>
+  <h4>{{currentSemester}}</h4>
+  <md-grid-list cols="9" rowHeight="40px" *ngFor="let historie of currentSemesterHistorikk">
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
+    <md-grid-tile>{{historie.telefon}}</md-grid-tile>
+    <md-grid-tile>Placeholder</md-grid-tile>
+    <md-grid-tile>{{historie.signert_kontrakt}}-Pipe!</md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+  </md-grid-list>
+</div>
 
-  <h3>HØST 2017</h3>
-  <button md-raised-button class="secondary" (click)="transferToSemester()">Overfør til X semester</button>
-  <md-list class="full-width" *ngFor="let historie of gruppeHistorikk">
-  <md-list-item class="item">
-    <div class="item-title" *ngIf="historie.signert_kontrakt">
-      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.verv}} | Ja</small></h5>
-    </div>
-    <div class="item-title" *ngIf="!historie.signert_kontrakt">
-      <h5><small>{{historie.personnavn}} | {{historie.telefon}} | {{historie.verv}} | Nei</small></h5>
-    </div>
-    <div class="item-action"> 
-      <button md-raised-button class="secondary"(click)="editHistorikk(historie)">Endre Historie</button>
-      <button md-raised-button class="primary" (click)="openDeleteHistorieDialog(personal)">Fjern Historie</button>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
+<div>
+  <div><h4>{{secondSemester}}<button md-raised-button class="secondary" (click)="transferToSemester(secondSemester, currentSemester)"><small>Overfør til {{currentSemester}}</small></button></h4></div>
+  <md-grid-list cols="9" rowHeight="40px" *ngFor="let historie of secondSemesterHistorikk">
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
+    <md-grid-tile>{{historie.telefon}}</md-grid-tile>
+    <md-grid-tile>Placeholder</md-grid-tile>
+    <md-grid-tile>{{historie.signert_kontrakt}}-Pipe!</md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+  </md-grid-list>
+</div>
+
+<div>
+  <div><h4>{{thirdSemester}}<button md-raised-button class="secondary" (click)="transferToSemester(thirdSemester, secondSemester)"><small>Overfør til {{secondSemester}}</small></button></h4></div>
+  <md-grid-list cols="9" rowHeight="40px" *ngFor="let historie of thirdSemesterHistorikk">
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
+    <md-grid-tile>{{historie.telefon}}</md-grid-tile>
+    <md-grid-tile>Placeholder</md-grid-tile>
+    <md-grid-tile>{{historie.signert_kontrakt}}-Pipe!</md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+  </md-grid-list>
+</div>
+
 
   </md-tab>
   <md-tab label="Verv">

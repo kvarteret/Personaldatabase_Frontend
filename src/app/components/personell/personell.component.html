@@ -5,7 +5,7 @@
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
-      <input class="flex" type="text" mdInput placeholder="Søk på personell" />
+      <input class="flex" type="text" mdInput placeholder="Filtrer på personell" #key (input)="filterNames(key.value)"/>
       <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
       <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
     </md-input-container>
@@ -77,6 +77,6 @@
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-<button md-raised-button class="search-button" [disabled]="disableButton" (click)="next20()">Last inn 20 neste</button>
+<button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
 </div>
 </div>
