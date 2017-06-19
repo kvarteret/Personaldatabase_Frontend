@@ -60,6 +60,7 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
                 let idList = response.json();
                 console.log("Historie ID-list incoming");
                 console.log(idList);
+                return response.ok;
             })
             .catch(error => {
                 console.log('fail: ' + error);
@@ -70,6 +71,18 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
         let body = JSON.stringify(historie);
         console.log("Making History!");
         return this.http.post(this.server + 'historie/update', body, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
+
+    deleteHistorie(historie_id: number){
+        console.log("Making History!");
+        return this.http.get(this.server + 'historie/remove/' + historie_id, { headers: this.headers })
             .toPromise()
             .then(response => {
                 return response.ok;

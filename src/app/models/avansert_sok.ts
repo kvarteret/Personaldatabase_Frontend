@@ -17,8 +17,6 @@ export class Avansert_sok {
     constructor(){
         this.fodselFor = '';
         this.fodselEtter = '';
-        //this.pingvinPoengOver = 0;
-        //this.pingvinPoengUnder = 1000;
         this.inkluderGrupper = new sokeListe();
         this.inkluderNaavaerendeGrupper = new sokeListe();
         this.ekskluderGrupper = new sokeListe();

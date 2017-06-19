@@ -20,6 +20,7 @@ export class EditGruppeHistorikkComponent implements OnInit {
     selectedHistorikk:Historie_List_Item_Gruppe;
     vervListe: Verv[] = [];
     selectedVerv: Verv;
+    success: boolean;
 
     constructor(
     private router: Router,
@@ -43,22 +44,41 @@ export class EditGruppeHistorikkComponent implements OnInit {
 
   }
 
+  showSuccessDialog(){
+        this.snackBar.open('Historikken ble endret', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke endret', null, {
+            duration: 2000
+        });
+  }
+
+  back() {
+    this.router.navigate(['frame/gruppe-view']);
+  }
+
   submit(){
     let historie = new Historie();
     historie.id_gruppe = this.gruppe.id;
     historie.id_personal = this.selectedHistorikk.id_personal;
     historie.id_verv = this.selectedHistorikk.id_verv;
     let year = this.selectedHistorikk.semester.substring(0,4);
-    let semester = this.selectedHistorikk.semester.substring(4,this.selectedHistorikk.semester.length);
+    let semester = this.selectedHistorikk.semester.substring(5,this.selectedHistorikk.semester.length);
+    console.log(semester);
     let semesterString;
     if (semester == "Vår"){ semesterString = "1"}
     else {semesterString = "2"}
     console.log(semesterString);
     historie.semester = Number.parseInt(year + semesterString);
     historie.signert_kontrakt = this.selectedHistorikk.signert_kontrakt;
+    historie.id = this.selectedHistorikk.id;
     console.log(historie);
     this.hs.updateHistorie(historie).then( response => {
       console.log(response);
+      if (response){ this.showSuccessDialog(); } else { this.showFailDialog(); }
     });
   }
 

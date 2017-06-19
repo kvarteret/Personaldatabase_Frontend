@@ -19,6 +19,8 @@ export class Personal {
     personal_kort: Personal_kort[] = null; 
     paarorende: Paarorende[]; 
     grupper: Grupper[]; 
+    pingvinPoengSum: number;
+    sisteSemester: number;
 }
 
 export class PersonalAdd{

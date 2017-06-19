@@ -16,12 +16,11 @@ import { Verv } from '../../../models/verv';
 export class SemesterTransferComponent implements OnInit {
   gruppe:Grupper; 
   gruppePersonell: Historie_List_Item_Gruppe[] = []; 
-  fromSemester: string;
-  toSemester: string;
   toSemesterNumber: number;
   vervListe: Verv[];
   newHistorikk: Historie_List_Item_Gruppe[];
   sendHistorikk: Historie[];
+  currentSemester: number;
 
 
   constructor(
@@ -35,8 +34,6 @@ export class SemesterTransferComponent implements OnInit {
 
   ngOnInit() {    
     this.gruppePersonell = JSON.parse(sessionStorage.getItem("transferHistorikk"));
-    this.fromSemester = sessionStorage.getItem("fromSemester");
-    this.toSemester = sessionStorage.getItem("toSemester");
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
       })
@@ -44,9 +41,14 @@ export class SemesterTransferComponent implements OnInit {
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
         });        
+
+        this.gs.getCurrentSemester()
+          .then(response =>{
+            this.currentSemester = response.json();
+          })
+
       this.newHistorikk = [];
       this.sendHistorikk = [];
-      this.calculateSemester();
       this.newHistorieList();
       
   }
@@ -69,15 +71,13 @@ export class SemesterTransferComponent implements OnInit {
 
   transfer(){
       this.newHistorikk.forEach(historikk => {
-        console.log(historikk.id_verv);
-        console.log(historikk.signert_kontrakt);
         if(historikk.id_verv != null) {
           console.log("Creating new Historie");
           let historie:Historie = new Historie();
           historie.id_gruppe = this.gruppe.id;
           historie.id_personal = historikk.id_personal;
           historie.id_verv = historikk.id_verv;
-          historie.semester = this.toSemesterNumber;
+          historie.semester = this.currentSemester;
           historie.signert_kontrakt = historikk.signert_kontrakt;
           console.log(historie);
           this.sendHistorikk.push(historie);
@@ -85,20 +85,22 @@ export class SemesterTransferComponent implements OnInit {
       })
 
     console.log(this.sendHistorikk);
-    this.hs.insertHistorier(this.sendHistorikk);
-    this.gs.selectGruppe(this.gruppe);
-    this.router.navigate(['frame/gruppe-view']);
+    this.hs.insertHistorier(this.sendHistorikk).then( response => {
+      console.log(response);
+      if (response){ this.showSuccessDialog(); } else { this.showFailDialog(); }
+    });
   }
 
-    calculateSemester(){
-      let year = Number.parseInt(this.toSemester.slice(0,4));
-      let semester;
-      if (this.toSemester.slice(4,this.toSemester.length) == "Vår"){ semester = 1; }
-      else {semester = 2; }
-      let stringTemp = year.toString() + semester.toString();
-      this.toSemesterNumber = Number.parseInt(stringTemp);
-      console.log(this.toSemesterNumber);
-    }
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble lagt til', null, {
+            duration: 2000
+        });
+  }
 
-      
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke lagt til', null, {
+            duration: 2000
+        });
+  }
+
     }

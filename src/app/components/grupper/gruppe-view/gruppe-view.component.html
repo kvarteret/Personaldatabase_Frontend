@@ -6,14 +6,14 @@
     <p class="beskrivelse" *ngIf="activegroup">Gruppen er aktiv</p>
     <p class="beskrivelse" *ngIf="!activegroup">Gruppen er inaktiv</p>
     <div class="center">
-      <button md-raised-button class="secondary">Rediger gruppe</button>
+      <button md-raised-button class="secondary" (click)="editGruppeInfo()">Rediger gruppe</button>
     <p></p>
     </div>
     <div class="center">
       <button md-raised-button class="secondary" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
     </div>
 
-<div>
+<div *ngIf="!showEverything">
   <h4>{{currentSemester}}</h4>
   <md-grid-list cols="9" rowHeight="40px">
     <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
@@ -27,16 +27,16 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt}} </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
     <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 1)">Fjern</button></md-grid-tile>
   </md-grid-list>
   <button *ngIf="limitCurrent" md-raised-button class="secondary" (click)="showAll(1)">Vis alle</button>
   <button *ngIf="expandedCurrent" md-raised-button class="secondary" (click)="showTen(1)">Vis færre</button>
 </div>
 
-<div>
-  <div><h4>{{secondSemester}}<button md-raised-button class="secondary" (click)="transferToSemester(secondSemester, currentSemester)"><small>Overfør til {{currentSemester}}</small></button></h4></div>
+<div *ngIf="!showEverything">
+  <div><h4>{{secondSemester}}<button md-raised-button class="secondary" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4></div>
   <md-grid-list cols="9" rowHeight="40px">
     <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
     <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Verv</b> </div></md-grid-tile>
@@ -49,15 +49,15 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt}} </div></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="secondary">Endre</button></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 2)">Fjern</button></md-grid-tile>
   </md-grid-list>
   <button *ngIf="limitSecond" md-raised-button class="secondary" (click)="showAll(2)">Vis alle</button>
   <button *ngIf="expandedSecond" md-raised-button class="secondary" (click)="showTen(2)">Vis færre</button>
 </div>
 
-<div>
+<div *ngIf="!showEverything">
   <div><h4>{{thirdSemester}}</h4></div>
   <md-grid-list cols="9" rowHeight="40px">
     <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
@@ -71,14 +71,38 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt}} </div></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="secondary">Endre</button></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="primary">Fjern</button></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 3)">Fjern</button></md-grid-tile>
   </md-grid-list>
   <button *ngIf="limitThird" md-raised-button class="secondary" (click)="showAll(3)">Vis alle</button>
   <button *ngIf="expandedThird" md-raised-button class="secondary" (click)="showTen(3)">Vis færre</button>
 </div>
 
+<button *ngIf="!showEverything" style="margin-top:40px" md-raised-button class="secondary" (click)="showAllHistory()">Vis all historikk</button>
+<button *ngIf="showEverything" style="margin-top:40px" md-raised-button class="secondary" (click)="showAllHistory()">Vis 3 semestere</button>
+
+<div *ngIf="showEverything">
+  <h4>Fullstendig gruppehistorikk</h4>
+  <md-grid-list cols="10" rowHeight="40px">
+    <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Verv</b> </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> <b>Telefon</b> </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> <b>Internkort</b> </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> <b>Signert Kontrakt</b> </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> <b>Semester</b> </div></md-grid-tile>
+  </md-grid-list>
+  <md-grid-list cols="10" rowHeight="40px" *ngFor="let historie of gruppeHistorikk">
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.semester}} </div></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
+    <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 4)">Fjern</button></md-grid-tile>
+  </md-grid-list>
+</div>
 
   </md-tab>
   <md-tab label="Verv">

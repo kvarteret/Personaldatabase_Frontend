@@ -9,4 +9,5 @@ export class Historie_List_Item_Gruppe {
     internkort: Personal_kort[];
     semester: string;
     signert_kontrakt: boolean;
+    id: number;
 }

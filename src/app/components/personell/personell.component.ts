@@ -30,6 +30,8 @@ export class PersonellComponent implements OnInit {
     selectedPersonellList: Personal[] = null;
     disableButton: boolean = false; 
     filter: boolean = false;
+    startDate = new Date(1980, 0, 1);
+    startDate2 = new Date(1995, 0, 1);
 
     constructor(
         private router: Router,
@@ -76,6 +78,7 @@ export class PersonellComponent implements OnInit {
                 this.hasSearched = true;
                 this.advancedOptions = false;
                 console.log('IT HAS HAPPENED');
+                console.log(this.searchPersonell);
             })
             .catch(error => {
                 console.log(error);

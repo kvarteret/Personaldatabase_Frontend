@@ -23,7 +23,8 @@ import { NewInternkortComponent } from './components/personell/edit-personal/new
 import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component'; 
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { GruppeViewComponent } from './components/grupper/gruppe-view/gruppe-view.component';
-import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppe-historikk/edit-gruppe-historikk.component'; 
+import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppe-historikk/edit-gruppe-historikk.component';
+import { EditGruppeInfoComponent } from './components/grupper/edit-gruppe-info/edit-gruppe-info.component';  
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
 import { KursComponent } from './components/kurs/kurs.component';
 import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component'; 
@@ -68,7 +69,8 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     EditInternkortComponent, 
     GrupperComponent,
     GruppeViewComponent,
-    EditGruppeHistorikkComponent, 
+    EditGruppeHistorikkComponent,
+    EditGruppeInfoComponent, 
     NewGruppeComponent,
     KursComponent,
     NewKursComponent,

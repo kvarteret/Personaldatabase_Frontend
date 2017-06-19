@@ -174,10 +174,13 @@ export class AddGruppehistorikkComponent implements OnInit {
             console.log(historie);
             this.historieListe.push(historie);
             console.log(this.historieListe);
-            this.hs.insertHistorier(this.historieListe);
-            this.personal_historikk_list = [];
-        });
-    }
+            this.hs.insertHistorier(this.historieListe).then( response =>{
+                console.log(response);
+                if(response == true) { this.showSuccessDialog(); }
+                else if(response == false) {this.showFailDialog(); }
+            });
+            });
+        }
 
     filterNames(value:string) {
     if( value == "") {this.filter = false; } else { this.filter = true; } 
@@ -207,6 +210,18 @@ buildYearList(){
         this.yearList.push(i);
     }
     console.log(this.yearList);
-    }
+}
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble lagt til', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke lagt til', null, {
+            duration: 2000
+        });
+  }
 
 }

@@ -20,11 +20,11 @@ export class GrupperComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(result => {
-            this.grupper = result;
-        });
-        this.sortGrupper(this.grupper);
+        this.gs.getAllGrupper()
+                .then(grupper => {
+                    this.grupper = grupper;
+                    this.sortGrupper(this.grupper);
+                });
     }
 
     sortGrupper(grupper: Grupper[]) {

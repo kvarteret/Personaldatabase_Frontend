@@ -33,6 +33,7 @@ export class GruppeViewComponent implements OnInit {
   expandedCurrent: boolean = false;
   expandedSecond: boolean = false;
   expandedThird: boolean = false;
+  showEverything: boolean = false;
 
 
   constructor(
@@ -66,7 +67,7 @@ export class GruppeViewComponent implements OnInit {
   }
 
   back() {
-    this.router.navigate(['frame']);
+    this.router.navigate(['frame/groups']);
   }
 
   addGruppeHistorikk(){
@@ -74,17 +75,9 @@ export class GruppeViewComponent implements OnInit {
     this.router.navigate(['frame/add-gruppehistorikk'])
   }
 
-  transferToSemester(fromSemester:string, toSemester:string){
+  transferToSemester(){
     this.gs.selectGruppe(this.gruppe);
-    sessionStorage.setItem("fromSemester", fromSemester);
-    sessionStorage.setItem("toSemester", toSemester);
-    if (fromSemester == this.thirdSemester){
-      sessionStorage.setItem("transferHistorikk", JSON.stringify(this.thirdSemesterHistorikk));
-      } else if (fromSemester == this.secondSemester) {
-        sessionStorage.setItem("transferHistorikk", JSON.stringify(this.secondSemesterHistorikk));
-      } else {
-        sessionStorage.setItem("transferHistorikk", JSON.stringify(this.gruppeHistorikk));
-      }
+    sessionStorage.setItem("transferHistorikk", JSON.stringify(this.secondSemesterHistorikk)); 
     this.router.navigate(['frame/semester-transfer']);
   }
 
@@ -151,9 +144,44 @@ showTen(semester:number){
   else if (semester == 3) { this.limitedThird = this.thirdSemesterHistorikk.slice(0,10); this.limitThird = true; this.expandedThird = false; }
 }
 
-editHistorie(historie:Historie_List_Item_Gruppe){
+showAllHistory(){
+  this.showEverything = !this.showEverything;
+}
+
+editHistorie(historie: Historie_List_Item_Gruppe){
   sessionStorage.setItem("selectedHistorie", JSON.stringify(historie));
   this.router.navigate(['frame/edit-gruppe-historikk']);
 }
+
+removeHistorie(historie: Historie_List_Item_Gruppe, semester:number){
+  this.hs.deleteHistorie(historie.id)
+     .then(response =>{
+      if (response) { 
+        this.showSuccessDialog();
+        if (semester == 1) {this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie),1);}
+        else if (semester == 2) {this.limitedSecond.splice(this.limitedSecond.indexOf(historie),1); }
+        else if (semester == 3) {this.limitedThird.splice(this.limitedThird.indexOf(historie),1); }
+        this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie),1);
+      }
+      else { this.showFailDialog(); } 
+    })
+}
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble fjernet', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke fjernet', null, {
+            duration: 2000
+        });
+  }
+
+  editGruppeInfo(){
+    this.gs.selectGruppe(this.gruppe);
+    this.router.navigate(['frame/edit-gruppe-info']);
+  }
 
 }

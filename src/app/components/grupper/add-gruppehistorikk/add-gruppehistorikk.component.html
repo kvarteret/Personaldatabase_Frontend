@@ -73,7 +73,7 @@
   
 
 <div class="result-section" *ngIf="hasSearched">
-  <h4 class="center">Valgt Personell</h4>
+  <h3 class="center">Valgt Personell</h3>
 <md-list class="full-width" *ngFor="let personal of personal_historikk_list">
   <md-list-item class="item">
     <div class="item-title">
@@ -88,23 +88,25 @@
   </md-list-item>
   <md-divider></md-divider>
 </md-list>
-  <button md-raised-button class="block-button center" (click)="addHistorier()">Utfør</button>
+<button md-raised-button class="secondary center" (click)="addHistorier()">Utfør</button>
+  
   </div>
 
-<div class="result-section" *ngIf="hasSearched">
-<h4 class="center">Søkeresultat</h4>
-<button md-raised-button class="block-button"></button>
-<md-list class="width" *ngFor="let personal of searchPersonellSubset">
-  <md-list-item class="item">
-    <div>
-      <md-checkbox style="margin-right:5px" (click)="includePersonal(personal)"></md-checkbox>
-    </div>
-    <div class="item-title">
-      <h5><small>{{personal.fornavn}} {{personal.etternavn}} <span class="visible-when-big">| &nbsp; {{personal.telefon}}</span></small></h5>
-    </div>
-  </md-list-item>
-  <md-divider></md-divider>
-</md-list>
+<div *ngIf="hasSearched">
+  <h3>Resultat</h3>
+  <md-grid-list cols="5" rowHeight="50px" class="center">
+    <md-grid-tile> <div class="text-inside-grid"> <b>Velg</b> </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> <b>Telefon</b> </div></md-grid-tile>
+  </md-grid-list>
+  <md-grid-list cols="5" rowHeight="50px" *ngFor="let personal of searchPersonellSubset">
+    <md-grid-tile> <div class="text-inside-grid"> <md-checkbox (click)="includePersonal(personal)"></md-checkbox></div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{personal.fornavn + ' ' + personal.etternavn }} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{personal.telefon}} </div></md-grid-tile>
+  </md-grid-list>
+</div>
+
+<div *ngIf="hasSearched">
 <button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
 </div>
 
