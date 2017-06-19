@@ -12,8 +12,8 @@
                 <h5 (click)="editAccount(account)">{{account.username}} <small>| {{account.email}} </small></h5>
             </div>
             <div class="item-action">
-                <button md-raised-button class="secondary" (click)="editRestriksjoner(administrator)">Vis</button>
-                <button md-raised-button class="primary" (click)="openDeleteAdministratorDialog(administrator)">Slett</button>
+                <button md-raised-button class="secondary" (click)="editRestriksjoner(account)">Vis</button>
+                <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)">Slett</button>
             </div>
         </md-list-item>
     </md-list>

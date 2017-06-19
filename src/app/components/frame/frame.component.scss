@@ -18,7 +18,7 @@ md-list-item{
 
 .sidenav {
   background-color:$color-dark-0; 
-  width:200px; 
+  width:150px; 
 }
 
 .no-select{
@@ -125,9 +125,9 @@ md-checkbox{
 }
 
 .profile-circle{
-  width:80px;
-  height: 80px; 
-  margin-left:60px;
+  width:60px;
+  height: 60px; 
+  margin-left:45px;
   margin-top:40px;  
   background-color: $color-primary-0; 
   border-radius: 50%;  
@@ -143,10 +143,10 @@ md-checkbox{
 }
 
 .profile-icon{
-  font-size:2em; 
+  font-size:1.7em; 
   color:$color-light; 
-  margin-left:15px; 
-  margin-top: 15px; 
+  margin-left:10px; 
+  margin-top: 10px; 
 }
 
 md-list{

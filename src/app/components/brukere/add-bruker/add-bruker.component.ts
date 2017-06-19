@@ -1,0 +1,37 @@
+import { Component, OnInit } from '@angular/core';
+import { MdSnackBar } from '@angular/material';
+import { RegisterAccount } from './../../../models/account'; 
+import { Router } from '@angular/router';
+import { AccountService } from './../../../services/account.service';
+
+
+@Component({
+    selector: 'add-bruker',
+    templateUrl: './add-bruker.component.html',
+    styleUrls: ['./add-bruker.component.scss']
+})
+
+export class AddBrukerComponent {
+    account: RegisterAccount = new RegisterAccount; 
+
+    constructor(
+        private router: Router,
+        public snackBar: MdSnackBar,
+        private as: AccountService
+
+    ) { }
+
+
+
+    registerAccount() {
+        this.as.registerAccount(this.account)
+            .then(result => {
+                this.router.navigate(['/frame/users']); 
+            })
+    }
+
+    back() {
+        this.router.navigate(['frame/users']);
+    }
+
+}

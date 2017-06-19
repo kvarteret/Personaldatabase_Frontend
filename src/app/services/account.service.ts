@@ -138,7 +138,7 @@ export class AccountService {
 
     registerAccount(account: RegisterAccount) {
         const body = JSON.stringify(account);
-        this.http.post(this.server + 'account/register', body, this.options)
+        return this.http.post(this.server + 'account/register', body, this.options)
             .toPromise()
             .then(result => {
                 const accountId = result.text;
@@ -248,15 +248,16 @@ export class AccountService {
         for (var i = 0; i < this.dataStore.AccountList.length; i++) {
             if (account.id == this.dataStore.AccountList[i].id) {
                 this.dataStore.AccountList.splice(i, 1);
-                //TODO delete backend.
-                result = true;
-                return result;
             }
         }
-        return result;
+        return this.deleteAccountBackend(account); 
     }
 
-
+    deleteAccountBackend(account: Account){
+        return this.http.get(this.server + 'account/remove/' + account.id)
+        .toPromise()
+        .catch(); 
+    }
     /**
      * Support Methods 
      */

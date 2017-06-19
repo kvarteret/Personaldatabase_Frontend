@@ -4,20 +4,19 @@
     <button md-raised-button class="secondary center-aligned-button" (click)="newGruppe()">Legg til ny gruppe</button>
   </div>
   <h4 class="center-when-small">Aktive grupper</h4>
-  <md-list class="full-width" *ngFor="let gruppe of activeGrupper">
-    <md-list-item class="item">
+  <md-list  dense class="full-width">
+    <md-list-item class="item" *ngFor="let gruppe of activeGrupper">
       <h5>{{gruppe.navn}}</h5>
       <div class="item-action">
         <button md-raised-button class="secondary" (click)="editGruppe(gruppe)">Vis</button>
         <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)">Slett</button>
       </div>
     </md-list-item>
-    <md-divider></md-divider>
   </md-list>
 
     <h4>Inaktive grupper</h4>
-  <md-list dense class="full-width" *ngFor="let gruppe of inactiveGrupper">
-    <md-list-item class="item">
+  <md-list dense class="full-width">
+    <md-list-item class="item" *ngFor="let gruppe of inactiveGrupper">
       <h5>{{gruppe.navn}} &nbsp; </h5>
       <small> | &nbsp;<i> Aktiv fra X til Y</i></small>
       <div class="item-action">
@@ -25,6 +24,5 @@
         <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)">Slett</button>
       </div>
     </md-list-item>
-    <md-divider></md-divider>
   </md-list>
 </div>
