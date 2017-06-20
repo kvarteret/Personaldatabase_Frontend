@@ -8,6 +8,8 @@ import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.compone
 import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component'; 
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { GruppeViewComponent } from './components/grupper/gruppe-view/gruppe-view.component';
+import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppe-historikk/edit-gruppe-historikk.component';
+import { EditGruppeInfoComponent } from './components/grupper/edit-gruppe-info/edit-gruppe-info.component';
 import { PersonellComponent } from './components/personell/personell.component';
 import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component';
 import { EditPersonalComponent } from './components/personell/edit-personal/edit-personal.component';
@@ -135,6 +137,14 @@ const routes: Routes = [
             {
                 path: 'add-gruppehistorikk',
                 component: AddGruppehistorikkComponent
+            },
+            {
+                path: 'edit-gruppe-historikk',
+                component: EditGruppeHistorikkComponent,
+            },
+            {
+                path: 'edit-gruppe-info',
+                component: EditGruppeInfoComponent,
             },
             {
                 path: 'add-kurshistorikk',

@@ -45,6 +45,12 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(historie));
     }
 
+    selectHistorier(historier: Historie[]){
+        this.dataStore.Historier = historier;
+        this._historier.next(Object.assign({}, this.dataStore).Historier);
+        sessionStorage.setItem('Historier', JSON.stringify(historier));
+    }
+
     insertHistorier(historier: Historie[]){
         let body = JSON.stringify(historier);
         console.log("Making History!");
@@ -54,6 +60,32 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
                 let idList = response.json();
                 console.log("Historie ID-list incoming");
                 console.log(idList);
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
+
+    updateHistorie(historie: Historie){
+        let body = JSON.stringify(historie);
+        console.log("Making History!");
+        return this.http.post(this.server + 'historie/update', body, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
+
+    deleteHistorie(historie_id: number){
+        console.log("Making History!");
+        return this.http.get(this.server + 'historie/remove/' + historie_id, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                return response.ok;
             })
             .catch(error => {
                 console.log('fail: ' + error);

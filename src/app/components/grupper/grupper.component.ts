@@ -20,11 +20,11 @@ export class GrupperComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(result => {
-            this.grupper = result;
-        });
-        this.sortGrupper(this.grupper);
+        this.gs.getAllGrupper()
+                .then(grupper => {
+                    this.grupper = grupper;
+                    this.sortGrupper(this.grupper);
+                });
     }
 
     sortGrupper(grupper: Grupper[]) {
@@ -38,7 +38,7 @@ export class GrupperComponent implements OnInit {
         }
     }
 
-    editGruppe(gruppe: Grupper): any {
+    showGruppe(gruppe: Grupper): any {
         this.gs.selectGruppe(gruppe);
         this.router.navigate(['frame/gruppe-view']);
     }

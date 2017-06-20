@@ -3,8 +3,11 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
-import { PersonalService } from './../../../services/personal.service'; 
-import { Personal } from './../../../models/personal'; 
+import { HistorieService } from './../../../services/historie.service'; 
+import { Historie_List_Item_Gruppe } from './../../../models/historie_list_item_gruppe';
+import { Historie } from '../../../models/historie';
+import { VervService } from '../../../services/verv.service';
+import { Verv } from '../../../models/verv';
 @Component({
   selector: 'semester-transfer',
   templateUrl: './semester-transfer.component.html',
@@ -12,47 +15,92 @@ import { Personal } from './../../../models/personal';
 })
 export class SemesterTransferComponent implements OnInit {
   gruppe:Grupper; 
-  gruppePersonell: Personal[]; 
-  personell: Personal[]; 
-  transferPersonell: Personal[];
+  gruppePersonell: Historie_List_Item_Gruppe[] = []; 
+  toSemesterNumber: number;
+  vervListe: Verv[];
+  newHistorikk: Historie_List_Item_Gruppe[];
+  sendHistorikk: Historie[];
+  currentSemester: number;
+
 
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
     public dialog: MdDialog,
     private gs: GrupperService,
-    private ps: PersonalService
-
+    private hs: HistorieService,
+    private vs: VervService
   ) { }
 
   ngOnInit() {    
-      this.ps.personell.subscribe(result => {
-        this.gruppePersonell = result.slice(0,5);
-      });
-
+    this.gruppePersonell = JSON.parse(sessionStorage.getItem("transferHistorikk"));
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
-      });
-      this.transferPersonell = [];
+      })
+      this.vs.getAllVervForGruppe(this.gruppe.id);
+        this.vs.verv.subscribe(result => {
+            this.vervListe = result;
+        });        
+
+        this.gs.getCurrentSemester()
+          .then(response =>{
+            this.currentSemester = response.json();
+          })
+
+      this.newHistorikk = [];
+      this.sendHistorikk = [];
+      this.newHistorieList();
+      
   }
 
   back() {
-    this.router.navigate(['frame']);
-  }
-
- addToTransfer(person:Personal){
- if (!this.transferPersonell.includes(person)){
-            this.transferPersonell[this.transferPersonell.length] = person;
-        } else {
-            this.transferPersonell.splice(this.transferPersonell.indexOf(person),1);
-        }
-        console.log(this.transferPersonell);
-  }
-
-  transfer(){
-    //this.historikkservice.sendThisShit(this.transferPersonell);
-    this.gs.selectGruppe(this.gruppe);
     this.router.navigate(['frame/gruppe-view']);
   }
 
-}
+  newHistorieList(){
+    this.gruppePersonell.forEach(historie => {
+      let newHistorie = new Historie_List_Item_Gruppe();
+      newHistorie.id_personal = historie.id_personal;
+      newHistorie.signert_kontrakt = false;
+      newHistorie.id_verv = null;
+      newHistorie.personnavn = historie.personnavn;
+      newHistorie.telefon = historie.telefon;
+      this.newHistorikk.push(newHistorie);
+    })
+  }
+
+  transfer(){
+      this.newHistorikk.forEach(historikk => {
+        if(historikk.id_verv != null) {
+          console.log("Creating new Historie");
+          let historie:Historie = new Historie();
+          historie.id_gruppe = this.gruppe.id;
+          historie.id_personal = historikk.id_personal;
+          historie.id_verv = historikk.id_verv;
+          historie.semester = this.currentSemester;
+          historie.signert_kontrakt = historikk.signert_kontrakt;
+          console.log(historie);
+          this.sendHistorikk.push(historie);
+        }
+      })
+
+    console.log(this.sendHistorikk);
+    this.hs.insertHistorier(this.sendHistorikk).then( response => {
+      console.log(response);
+      if (response){ this.showSuccessDialog(); } else { this.showFailDialog(); }
+    });
+  }
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble lagt til', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke lagt til', null, {
+            duration: 2000
+        });
+  }
+
+    }

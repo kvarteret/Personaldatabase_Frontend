@@ -29,6 +29,9 @@ export class PersonellComponent implements OnInit {
     searchPersonellSubset: Personal[] = null;
     selectedPersonellList: Personal[] = null;
     disableButton: boolean = false; 
+    filter: boolean = false;
+    startDate = new Date(1980, 0, 1);
+    startDate2 = new Date(1995, 0, 1);
 
     constructor(
         private router: Router,
@@ -65,6 +68,7 @@ export class PersonellComponent implements OnInit {
 
     search() {
         this.hasSearched = false;
+        this.filter = false;
         console.log(this.sok);
         console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
@@ -74,6 +78,7 @@ export class PersonellComponent implements OnInit {
                 this.hasSearched = true;
                 this.advancedOptions = false;
                 console.log('IT HAS HAPPENED');
+                console.log(this.searchPersonell);
             })
             .catch(error => {
                 console.log(error);
@@ -144,6 +149,27 @@ export class PersonellComponent implements OnInit {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
         }
         console.log(this.selectedPersonellList);
+    }
+
+    filterNames(value:string) {
+    if( value == "") {this.filter = false; } else { this.filter = true; } 
+    value = value.toLowerCase();
+    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(value) > -1));
+    } else {
+      let fornavn: string = value.split(' ')[0].toLowerCase();
+      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (
+        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
+        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+        );
+    }
     }
 
 }

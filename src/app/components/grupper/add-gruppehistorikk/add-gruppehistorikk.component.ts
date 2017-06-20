@@ -33,37 +33,21 @@ export class AddGruppehistorikkComponent implements OnInit {
     searchPersonellSubset: Personal[] = [];
     selectedPersonellList: Personal[] = [];
     personal_historikk_list: Personal_Historikk_Item[] = [];
-    disableButton: boolean = false; 
+    disableButton: boolean = false;
+    filter: boolean = false; 
     historieListe: Historie[] = [];
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
-    selectedSemester: number;
+    grupper: Grupper[] = [];
+    selectedSemester: string;
     selectedVerv: Verv;
     signert_kontrakt: boolean = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
-
-/*
-export class Historie{
-    id: number;
-    opprettet: Date; 
-    id_gruppe: number;
-    semester: number;
-    
-    id_personal: number;
-    id_verv: number;
-    signert_kontrakt: boolean;
-    
-}
-
-export class Verv {
-    id: number;
-    verv: string;
-    id_gruppe: number;
-    pingvinpoeng: number;
-    opprettet: Date;
-}
-*/
+    currentSemester: number;
+    yearList:number[];
+    selectedYear:number;
+    semesterList: string[] = ["Vår", "Høst"];
 
     constructor(
         private router: Router,
@@ -85,17 +69,24 @@ export class Verv {
             this.selectedGroup = result;
         });
 
+        this.gs.grupper.subscribe(result => {
+            this.grupper = result;
+        })
+
         this.vs.getAllVervForGruppe(this.selectedGroup.id);
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
         });        
         this.ps.searchPersonell = null;
 
-        
+        this.gs.getCurrentSemester()
+          .then(response =>{
+            this.currentSemester = response.json();
+            this.yearList = [];
+            this.buildYearList();
+          })
 
-        //this.selectedSemester = this.SOMESERVICE.selectedSemester;
-        // I need:
-        // List of vervs, semesters
+        
     }
 
     openAdvancedOptions() {
@@ -104,6 +95,7 @@ export class Verv {
 
     search() {
         this.hasSearched = false;
+        this.disableButton = false; 
         console.log(this.sok);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
@@ -134,11 +126,12 @@ export class Verv {
     includePersonal(personal:Personal){
         if (!this.selectedPersonellList.includes(personal)){
             this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+            this.addToPersonalHistorikk(personal);
         } else {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+            this.removeFromPersonalHistorikk(personal);
         }
-        console.log(this.selectedPersonellList);
-        this.addToPersonalHistorikk(personal);
+        
     }
 
     addToPersonalHistorikk(personal:Personal){
@@ -151,6 +144,15 @@ export class Verv {
         console.log(this.vervListe);
     }
 
+    removeFromPersonalHistorikk(personal:Personal){
+        this.personal_historikk_list.forEach(historie => {
+            if (historie.personal_id == personal.id) { 
+                this.personal_historikk_list.splice(this.personal_historikk_list.indexOf(historie), 1);
+                this.toggleSignert(historie);
+            }
+        });
+    }
+
     toggleSignert(item: Personal_Historikk_Item){
         item.signert_kontrakt = !item.signert_kontrakt;
     }
@@ -158,19 +160,68 @@ export class Verv {
     addHistorier(){
         console.log('Personal Historikk List følger');
         console.log(this.personal_historikk_list);
+        let semesterNumber:number;
+        if (this.selectedSemester == "Vår") {semesterNumber = 1; }
+        else if (this.selectedSemester == "Høst"){semesterNumber = 2; }
+        
         this.personal_historikk_list.forEach(item => {
             let historie : Historie = new Historie();
             historie.id_gruppe = this.selectedGroup.id;
             historie.id_personal = item.personal_id;
-            historie.id_verv = item.verv_id; // selectedVerv
-            historie.semester = 20171; // selectedSemester
+            historie.id_verv = item.verv_id;
+            historie.semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
             historie.signert_kontrakt = item.signert_kontrakt;
             console.log(historie);
             this.historieListe.push(historie);
             console.log(this.historieListe);
-            this.hs.insertHistorier(this.historieListe);
-        });
-        
-      console.log(this.selectedPersonellList);
+            this.hs.insertHistorier(this.historieListe).then( response =>{
+                console.log(response);
+                if(response == true) { this.showSuccessDialog(); }
+                else if(response == false) {this.showFailDialog(); }
+            });
+            });
+        }
+
+    filterNames(value:string) {
+    if( value == "") {this.filter = false; } else { this.filter = true; } 
+    value = value.toLowerCase();
+    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(value) > -1));
+    } else {
+      let fornavn: string = value.split(' ')[0].toLowerCase();
+      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (
+        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
+        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+        );
     }
+}
+
+buildYearList(){
+    let currentYear:number = Number.parseInt(this.currentSemester.toString().slice(0,4));
+    console.log(currentYear);
+    for (var i = currentYear; i >= 1990; i--) {
+        this.yearList.push(i);
+    }
+    console.log(this.yearList);
+}
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble lagt til', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke lagt til', null, {
+            duration: 2000
+        });
+  }
+
 }

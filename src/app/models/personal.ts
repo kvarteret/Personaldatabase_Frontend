@@ -21,6 +21,8 @@ export class Personal {
     paarorende: Paarorende[]; 
     grupper: Grupper[]; 
     personal_bilde:PersonalBilde = new PersonalBilde; 
+    pingvinPoengSum: number;
+    sisteSemester: number;
 }
 
 export class PersonalAdd{

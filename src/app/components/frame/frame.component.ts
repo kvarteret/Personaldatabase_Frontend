@@ -48,33 +48,29 @@ export class FrameComponent implements OnInit {
   }
 
   filterNames(value:string) {
-    if (!value) this.assignCopy(); //when nothing has typed
+    if (!value) {this.matchedPersonel = Object.assign([], this.personell); }//when nothing has typed
 
     value = value.toLowerCase();
-
     if(value.split(' ').length <2 || value.split(' ')[1] == ''){
-      console.log(value);
       this.matchedPersonel = Object.assign([], this.personell).filter(
         personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
         personell.etternavn.toLowerCase().indexOf(value) > -1));
     } else {
-      console.log('value in else:' + value)
       let fornavn: string = value.split(' ')[0].toLowerCase();
       let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
-      console.log('fornavn in else:' + fornavn);
-      console.log('etternavn in else:' + etternavn);
 
       this.matchedPersonel = Object.assign([], this.personell).filter(
-        personell  => ((personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell  => (
+        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
         personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
         (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
-        //personell.fornavn.toLowerCase().indexOf(fornavn + etternavn) > -1 ||
-        //personell.etternavn.toLowerCase().indexOf(fornavn + etternavn) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)) ;
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+        );
     }
 
       this.displayedPersonel = this.matchedPersonel.splice(0, 8);
       //this.fetchProfileThumb(); 
+      this.displayedPersonel = this.matchedPersonel.splice(0, 20);
     }
   
   assignCopy() {

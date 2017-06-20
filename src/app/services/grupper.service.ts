@@ -118,9 +118,9 @@ export class GrupperService {
 
     updateGruppeBackend(gruppe: Grupper) {
         let body = JSON.stringify(gruppe); 
-        this.http.post(this.server + 'grupper/update', body, this.options)
+        return this.http.post(this.server + 'grupper/update', body, this.options)
             .toPromise()
-            .then(response => { })
+            .then(response => { return response.ok; })
             .catch(error => {
                 console.log('Error: ' + error);
             });
@@ -167,4 +167,11 @@ export class GrupperService {
         .toPromise()
         .catch(); 
     }
+
+    getCurrentSemester(){
+        return this.http.get(this.server + 'search/getcurrentsemester')
+        .toPromise()
+        .catch();
+    }
+
 }
