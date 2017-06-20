@@ -55,13 +55,12 @@ editAccount(account: Account) {
     // Her må vi lage en egen profile hvor man redigerer eksterne (ikke egen bruker)
     this.router.navigate(['frame/profile']);
 }
-
-editRestriksjoner(account: Account) {
-    this.as.selectAccount(account);
-    this.router.navigate(['frame/edit-restriksjoner']);
-}
-
 addBruker(){
     this.router.navigate(['frame/add-user']);
+}
+
+viewBruker(account:Account){
+    this.as.selectAccount(account);
+    this.router.navigate(['frame/view-user']); 
 }
 }

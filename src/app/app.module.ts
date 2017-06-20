@@ -32,11 +32,14 @@ import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.compone
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
 import { AddBrukerComponent } from './components/brukere/add-bruker/add-bruker.component'; 
+import { ViewBrukerComponent} from './components/brukere/view-bruker/view-bruker.component'; 
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
+import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
+
 import { ServerService } from './services/server.service'; 
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service'; 
@@ -44,13 +47,15 @@ import { AccountService } from './services/account.service';
 import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service'; 
 import { VervService } from './services/verv.service';
+
+import { StatusPipe } from './pipes/status-pipe'; 
+
 import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
 import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
 import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.component';
 import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';
 import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.component'; 
-import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
   
 
 @NgModule({
@@ -78,6 +83,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     ProfilComponent,
     BrukereComponent,
     AddBrukerComponent, 
+    ViewBrukerComponent, 
     EditRestriksjonerComponent,
     AddGruppehistorikkComponent,
     DeleteKursDialog,
@@ -117,7 +123,8 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
     HistorieService,
     ServerService, 
     KursService,
-    VervService
+    VervService,
+    StatusPipe
   ],
   bootstrap: [AppComponent]
 })

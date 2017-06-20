@@ -68,11 +68,26 @@ export class FrameComponent implements OnInit {
         );
     }
 
+      this.displayedPersonel = this.matchedPersonel.splice(0, 8);
+      //this.fetchProfileThumb(); 
       this.displayedPersonel = this.matchedPersonel.splice(0, 20);
     }
   
   assignCopy() {
     this.matchedPersonel = Object.assign([], this.personell);
+  }
+
+  fetchProfileThumb(){
+    
+    for(var i = 0; i < this.displayedPersonel.length; i++ ){
+      let k = i;
+      this.ps.getPersonalThumb(this.displayedPersonel[k])
+      .then(response =>{
+        console.log(response); 
+      })
+  
+
+    }
   }
 
   navigateToProfile(personal: Personal){
@@ -81,6 +96,9 @@ console.log(personal)
     .then(response =>{
         this.router.navigate(['/frame/edit-person']); 
     })
+    // .then(
+    // this.router.navigate(['/frame/edit-person'])
+    // ); 
   }
 
   logOut() {
