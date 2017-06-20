@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
+import { StatusPipe } from '../../pipes/status-pipe'; 
 import { AccountService } from '../../services/account.service';
 import { Account } from '../../models/account';
 import { Router } from '@angular/router';
@@ -11,6 +12,7 @@ import { Router } from '@angular/router';
 })
 export class ProfilComponent implements OnInit {
     account;
+    status: string = ''; 
     password = {
         old: '',
         new: '',
@@ -20,13 +22,15 @@ export class ProfilComponent implements OnInit {
     constructor(
         private as: AccountService,
         private router: Router,
-        private snackBar: MdSnackBar
+        private snackBar: MdSnackBar,
+        private statusPipe: StatusPipe
     ) { }
 
     ngOnInit() {
         this.as.LoggedInAccount.subscribe(
             result => {
                 this.account = result;
+                this.status = this.statusPipe.convert(this.account.status); 
             });
     }
 

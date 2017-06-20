@@ -238,6 +238,12 @@ export class PersonalService {
             })
     }
 
+    getPersonalThumb(personal:Personal){
+        return this.http.get(this.server + 'personalbilde/getbilde/' + personal.id + '/true')
+        .toPromise()
+        .catch(); 
+    }
+
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
         this.http.get(this.server + 'paarorende/getall/' + personal.id)

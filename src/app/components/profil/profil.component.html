@@ -2,17 +2,23 @@
 
 <div class="width">
     <h4 class="bottom-margin">Personalia</h4>
+    <md-input-container class="input-container">
+        <input disabled [(ngModel)]="account.username" mdInput placeholder="Brukernavn" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <input disabled mdInput [(ngModel)]="status" placeholder="Brukertype" />
+    </md-input-container>
 
-        <md-input-container class="input-container search">
-            <input class="flex" type="text" [(ngModel)]="account.name" mdInput placeholder="navn"/>
-        </md-input-container>
-            <div class="center flex">
+    <md-input-container class="input-container search">
+        <input class="flex" type="text" [(ngModel)]="account.name" mdInput placeholder="navn" />
+    </md-input-container>
+    <div class="center flex">
     </div>
-        <md-input-container class="input-container">
-            <input class="flex" type="text" [(ngModel)]="account.email" mdInput placeholder="Epost" />
-        </md-input-container>
+    <md-input-container class="input-container">
+        <input class="flex" type="text" [(ngModel)]="account.email" mdInput placeholder="Epost" />
+    </md-input-container>
 
-        <div class="center flex">
+    <div class="center flex">
         <button md-raised-button class="secondary save-button" style="color:white" (click)="saveAccount()">
             <md-icon class="icon">save</md-icon>
         </button>
@@ -20,15 +26,15 @@
 
     <h4 class="top-margin bottom-margin">Forandre Passord</h4>
 
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.old" type="password" mdInput placeholder="Gammelt Passord" />
-        </md-input-container>
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.new" type="password" mdInput placeholder="Nytt Passord" />
-        </md-input-container>
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.repeat" type="password" mdInput placeholder="Gjenta Passord" />
-        </md-input-container>
+    <md-input-container class="input-container search">
+        <input class="flex" [(ngModel)]="password.old" type="password" mdInput placeholder="Gammelt Passord" />
+    </md-input-container>
+    <md-input-container class="input-container search">
+        <input class="flex" [(ngModel)]="password.new" type="password" mdInput placeholder="Nytt Passord" />
+    </md-input-container>
+    <md-input-container class="input-container search">
+        <input class="flex" [(ngModel)]="password.repeat" type="password" mdInput placeholder="Gjenta Passord" />
+    </md-input-container>
     <div class="center flex">
         <button md-raised-button class="secondary save-button" (click)="changePassword()" style="color:white">
             <md-icon class="icon">send</md-icon>

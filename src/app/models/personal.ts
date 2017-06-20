@@ -1,6 +1,7 @@
 import { Grupper } from './grupper';
 import { Paarorende } from './paarorende';
 import { Personal_kort } from './Personal_kort'; 
+import { PersonalBilde } from './personal_bilde'; 
 
 export class Personal {
     id: number;
@@ -19,6 +20,7 @@ export class Personal {
     personal_kort: Personal_kort[] = null; 
     paarorende: Paarorende[]; 
     grupper: Grupper[]; 
+    personal_bilde:PersonalBilde = new PersonalBilde; 
 }
 
 export class PersonalAdd{

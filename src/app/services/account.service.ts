@@ -134,6 +134,13 @@ export class AccountService {
     selectAccount(Account: Account) {
         this.dataStore.selectedAccount = Account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
+        sessionStorage.setItem('SelectedAccount', JSON.stringify(Account)); 
+    }
+
+    checkForSelectedAccount(){
+        let account = JSON.parse(sessionStorage.getItem('SelectedAccount')); 
+        this.dataStore.selectedAccount = account;
+        this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount); 
     }
 
     registerAccount(account: RegisterAccount) {

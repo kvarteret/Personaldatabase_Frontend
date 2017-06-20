@@ -1,0 +1,51 @@
+import { Component, OnInit, Pipe, PipeTransform } from '@angular/core';
+import { MdSnackBar } from '@angular/material';
+import { Account } from './../../../models/account';
+import { Router } from '@angular/router';
+import { AccountService } from './../../../services/account.service';
+import { StatusPipe } from './../../../pipes/status-pipe';
+
+@Component({
+    selector: 'view-bruker',
+    templateUrl: './view-bruker.component.html',
+    styleUrls: ['./view-bruker.component.scss']
+})
+
+export class ViewBrukerComponent implements OnInit {
+    account: Account = new Account;
+    status: String = ''; 
+    constructor(
+        private router: Router,
+        public snackBar: MdSnackBar,
+        private as: AccountService, 
+        private pipe: StatusPipe
+    ) { }
+
+    ngOnInit() {
+        this.as.checkForSelectedAccount();
+        this.as.selectedAccount.subscribe(
+            response => {
+                this.account = response;
+                this.status = this.pipe.convert(this.account.status); 
+            })
+    }
+
+    updateAccount(){
+        let account = this.account;
+        this.as.updateAccount(account).then(
+            response => {
+                this.snackBar.open('Profilen er blitt oppdatert', null, {
+                    duration: 2000
+                }); 
+            }); 
+    }
+
+    back() {
+        this.router.navigate(['frame/users']);
+    }
+    
+    changeRestrictions(){
+        this.router.navigate(['frame/edit-restriksjoner'])
+    }
+
+}
