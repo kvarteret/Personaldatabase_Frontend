@@ -106,11 +106,47 @@
 
   </md-tab>
   <md-tab label="Verv">
-    <h1>Some more tab content</h1>
-    <p>...</p>
+    <h1>Verv i {{gruppe.navn}}</h1>
+    
+<div>
+  <h4>Egendefinerte verv</h4>
+  
+  <md-grid-list cols="9" rowHeight="40px">
+    <md-grid-tile [colspan]="3"><div class="text-inside-grid"> <b>Verv</b> </div></md-grid-tile>
+    <md-grid-tile [colspan]="2"><div class="text-inside-grid"> <b>Pingvinpoeng</b> </div></md-grid-tile>
+  </md-grid-list>
+  
+  <md-grid-list cols="9" rowHeight="40px" *ngFor="let verv of vervListe">
+    <md-grid-tile [colspan]="3" *ngIf="!verv.editable"> <div class="text-inside-grid"> {{verv.verv}} </div></md-grid-tile>
+    <md-grid-tile [colspan]="2" *ngIf="!verv.editable"> <div class="text-inside-grid"> {{verv.pingvinpoeng}} </div></md-grid-tile>
+
+    <md-grid-tile [colspan]="3" *ngIf="verv.editable"> 
+      <div class="text-inside-grid">
+        <md-input-container class="input-container">
+          <input mdInput [(ngModel)]="verv.verv"/>
+        </md-input-container>
+      </div>
+    </md-grid-tile>
+    <md-grid-tile [colspan]="2" *ngIf="verv.editable"> 
+      <div class="text-inside-grid">
+        <md-input-container class="input-container">
+          <input mdInput [(ngModel)]="verv.pingvinpoeng"/>
+        </md-input-container>
+      </div>
+    </md-grid-tile>
+
+    <md-grid-tile [colspan]="3">
+      <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="!verv.editable">Endre</button>
+      <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="verv.editable">Ikke endre</button>
+      <button md-raised-button class="secondary" (click)="submit(verv)" *ngIf="verv.editable">Lagre</button>
+      </md-grid-tile>
+
+  </md-grid-list>
+</div>
+
   </md-tab>
     <md-tab label="Kurs">
-    <h1>Some more tab content</h1>
+    <h1>Tilgjengelige kurs for {{gruppe.navn}}</h1>
     <p>...</p>
   </md-tab>
 </md-tab-group>

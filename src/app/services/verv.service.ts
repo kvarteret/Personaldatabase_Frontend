@@ -5,6 +5,7 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 import { Router } from '@angular/router';
 import { Verv } from './../models/verv';
+import { OutVerv } from './../models/outVerv';
 import { ServerService } from './server.service'; 
 
 
@@ -41,6 +42,7 @@ getAllVervForGruppe(gruppeId: number){
            .then(verv => {
                 let decoded = verv.json();
                 this.setVerv(decoded);
+                return verv.ok;
             })
             .catch(error => {
                 console.log(error);
@@ -52,5 +54,25 @@ getAllVervForGruppe(gruppeId: number){
         this._verv.next(Object.assign({}, this.dataStore).verv);
         sessionStorage.setItem('Verv', JSON.stringify(this.dataStore.verv));
     };
+
+    updateVerv(verv: Verv){
+        console.log(verv);
+        let outverv: OutVerv = new OutVerv();
+        outverv.id = verv.id;
+        outverv.id_gruppe = verv.id_gruppe;
+        outverv.opprettet = verv.opprettet;
+        outverv.pingvinpoeng = verv.pingvinpoeng;
+        outverv.verv = verv.verv;
+        let body = JSON.stringify(outverv);
+        console.log(body);
+        return this.http.post(this.server + 'verv/update', body, { headers: this.headers })
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('fail: ' + error);
+            });
+    }
 
 }

@@ -4,4 +4,5 @@ export class Verv {
     id_gruppe: number;
     pingvinpoeng: number;
     opprettet: Date;
+    editable: boolean;
 }

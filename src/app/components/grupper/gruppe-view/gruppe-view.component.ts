@@ -4,7 +4,9 @@ import { Grupper } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service';
-import { HistorieService } from './../../../services/historie.service';  
+import { HistorieService } from './../../../services/historie.service';
+import { VervService } from './../../../services/verv.service';
+import { Verv } from './../../../models/verv';   
 import { Historie } from './../../../models/historie';
 import { Historie_List_Item_Gruppe } from './../../../models/historie_list_item_gruppe';
 
@@ -35,14 +37,17 @@ export class GruppeViewComponent implements OnInit {
   expandedThird: boolean = false;
   showEverything: boolean = false;
 
+  vervListe: Verv[];
+  displayVervListe;
+
 
   constructor(
     private router: Router,
     public snackBar: MdSnackBar,
     public dialog: MdDialog,
     private gs: GrupperService,
-    private hs: HistorieService
-
+    private hs: HistorieService,
+    private vs: VervService
   ) { }
 
   ngOnInit() {    
@@ -55,6 +60,11 @@ export class GruppeViewComponent implements OnInit {
              this.sortBySemester(); 
              this.limitDisplay();
           })
+          this.vs.getAllVervForGruppe(this.gruppe.id);
+        this.vs.verv.subscribe(result => {
+            this.vervListe = result;
+            console.log(this.vervListe);
+    })
         if(this.gruppe.aktiv){
           this.activegroup = true; 
         }
@@ -182,6 +192,33 @@ showSuccessDialog(){
   editGruppeInfo(){
     this.gs.selectGruppe(this.gruppe);
     this.router.navigate(['frame/edit-gruppe-info']);
+  }
+
+  editGruppeVerv(verv: Verv){
+    if (verv.editable == undefined || verv.editable == false) { verv.editable = true}
+    else {verv.editable = false; }
+  }
+
+  submit(verv: Verv) {
+    this.vs.updateVerv(verv)
+      .then(result => {
+        verv.editable = false;
+        console.log(result);
+        if(result == true) { this.showVervUpdatedDialog(); }
+        else {this.showVervNotUpdatedDialog();}
+      })
+  }
+
+  showVervUpdatedDialog(){
+        this.snackBar.open('Vervet ble oppdatert', null, {
+            duration: 2000
+        });
+  }
+
+  showVervNotUpdatedDialog(){
+    this.snackBar.open('Vervet ble ikke oppdatert', null, {
+            duration: 2000
+        });
   }
 
 }
