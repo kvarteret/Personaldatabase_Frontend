@@ -26,7 +26,6 @@
 }
 
 .text-inside-grid {
-  position: absolute;
   left: 5px;
 }
 
@@ -191,4 +190,12 @@ hr{
     text-align: center;
     margin-left:50px;
     margin-right:50px; 
+}
+
+md-grid-tile{
+    margin:0; 
+}
+
+.left-align{
+    text-align: left !important; 
 }

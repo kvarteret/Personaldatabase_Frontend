@@ -77,18 +77,16 @@ export class FrameComponent implements OnInit {
     this.matchedPersonel = Object.assign([], this.personell);
   }
 
-  fetchProfileThumb(){
+  // fetchProfileThumb(){
     
-    for(var i = 0; i < this.displayedPersonel.length; i++ ){
-      let k = i;
-      this.ps.getPersonalThumb(this.displayedPersonel[k])
-      .then(response =>{
-        console.log(response); 
-      })
-  
-
-    }
-  }
+  //   for(var i = 0; i < this.displayedPersonel.length; i++ ){
+  //     let k = i;
+  //     this.ps.getPersonalThumb(this.displayedPersonel[k])
+  //     .then(response =>{
+  //       console.log(response); 
+  //     })
+  //   }
+  // }
 
   navigateToProfile(personal: Personal){
 console.log(personal)

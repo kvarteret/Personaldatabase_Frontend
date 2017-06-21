@@ -7,6 +7,7 @@ import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
 import { Router } from '@angular/router';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'edit-personal',
@@ -17,11 +18,16 @@ import { Router } from '@angular/router';
 export class EditPersonalComponent implements OnInit {
   personal; 
   genderCheck: boolean = false;
+  loadedImg: boolean = false; 
+  profileImg; 
+  image: File;
   constructor(
     private ps: PersonalService,
     private router: Router,
     public snackBar: MdSnackBar,
-    public dialog: MdDialog
+    public dialog: MdDialog,
+    public sanitizer: DomSanitizer
+
   ) {
   }
 
@@ -30,6 +36,7 @@ export class EditPersonalComponent implements OnInit {
     this.ps.selectedPersonal.subscribe(result => {
       console.log('returverdi: ' + result); 
       this.personal = result; 
+      this.getProfileImg(); 
       this.checkForGender(this.personal);
 
     });
@@ -116,5 +123,39 @@ export class EditPersonalComponent implements OnInit {
           event.preventDefault();
         }
       }
+    }
+   onChange(event: EventTarget) {
+        let eventObj: MSInputMethodContext = <MSInputMethodContext> event;
+        let target: HTMLInputElement = <HTMLInputElement> eventObj.target;
+        let files: FileList = target.files;
+        this.image = files[0];
+        console.log(this.image);
+        this.uploadImage(this.image); 
+    } 
+    
+    uploadImage(img){
+      this.ps.uploadProfileImg(img, this.personal)
+      .then(
+        response =>{
+          console.log(response); 
+        }); 
+    }
+
+    getProfileImg(){
+      this.ps.getProfileImg(this.personal, false)
+      .then(
+        response =>{
+          console.log(response); 
+           if(response.status == 200){
+           this.profileImg = "data:image/jpg;base64," + response.text();  
+           this.loadedImg = true;
+
+          console.log(this.profileImg); 
+        }
+        else if(response.status == 202){
+          this.profileImg = "data:image/png;base64," + response.text(); 
+          this.loadedImg = true; 
+        }
+        }); 
     }
 }

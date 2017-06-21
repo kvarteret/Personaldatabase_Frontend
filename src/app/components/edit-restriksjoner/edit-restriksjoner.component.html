@@ -7,7 +7,7 @@
         <md-option *ngFor="let state of status" [value]="state.status" (click)="selectAccountStatus(state.id)">{{state.status}}</md-option>
         <p></p>
     </md-select>
-    <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Lagre</button>
+    <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Forandre brukerstatus</button>
     <div class="width">
         <div class="result-section" *ngIf="selectedAccountStatus.id == 2">
             <h4 class="center">Velg gruppetilganger</h4>

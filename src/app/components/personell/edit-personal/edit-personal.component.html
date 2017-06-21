@@ -1,6 +1,16 @@
 
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
+
+
+
+  <div class="profile-icon">
+    <md-icon *ngIf="!loadedImg" class="profile-icon-icon">person</md-icon>
+    <img *ngIf="loadedImg" class="profile-img" [src]="profileImg"/>
+  </div>
+<input type="file" accept=".png,.jpg,.jpeg" id="profile-img" (change)="onChange($event)"/>
+
+
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
   <div class="name-section">

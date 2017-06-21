@@ -27,6 +27,7 @@ export class BrukereComponent implements OnInit {
         this.as.getAllAccounts();
         this.as.AccountList.subscribe(result => {
             this.accountList = result;
+            console.log(this.accountList); 
         });
     }
 

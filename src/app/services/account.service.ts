@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { ServerService } from './server.service'; 
 import { Constants } from 'app/constants';
 import { MdSnackBar } from '@angular/material'; 
+import { StatusPipe} from './../pipes/status-pipe'; 
 
 @Injectable()
 export class AccountService {
@@ -35,7 +36,8 @@ export class AccountService {
         private http: Http,
         private router: Router,
         private ss: ServerService,
-        public snackBar: MdSnackBar) {
+        public snackBar: MdSnackBar,
+        private statusPipe: StatusPipe) {
         this.dataStore = {
             selectedAccount: null,
             AccountList: [],
@@ -268,6 +270,32 @@ export class AccountService {
     /**
      * Support Methods 
      */
+
+ 
+    changeAccountStatus(account: Account){
+        let status;
+        
+        if(account.status == 0 ){
+            status = "Admin"; 
+        }
+        else if(account.status == 1){
+            status = "Gruppeadmin"
+        }
+        else{
+            status = "Tilskuer"
+        }
+
+        let roleModel= {
+            rolename: status, 
+            userid: account.id
+        }
+
+        
+        let body = JSON.stringify(roleModel); 
+        return this.http.post(this.server + 'role/changeuserstatus', body, this.options)
+        .toPromise()
+        .catch(); 
+    }
 
     handleError(error: any): Promise<any> {
         console.error('An error occurred', error);

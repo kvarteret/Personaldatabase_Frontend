@@ -7,13 +7,13 @@ export class StatusPipe implements PipeTransform {
     transform(value: number) {
         switch (value) {
             case 0:
-                return 'Superadministrator';
-            case 1:
                 return 'Administrator';
-            case 2:
+            case 1:
                 return 'Gruppeadministrator';
-            case 3:
+            case 2:
                 return 'Tilskuer';
+            default:
+                return 'Tilskuer'; 
         }
 
     }

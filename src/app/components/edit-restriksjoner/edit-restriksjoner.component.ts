@@ -72,7 +72,11 @@ export class EditRestriksjonerComponent implements OnInit {
     }
 
     changeStatus() {
-        this.checkForGroupAdmin();
+        this.account.status = this.selectedAccountStatus.status; 
+        this.as.changeAccountStatus(this.account)
+        .then(response =>{
+            console.log('is done'); 
+        }); 
     }
 
     checkForGroupAdmin() {
