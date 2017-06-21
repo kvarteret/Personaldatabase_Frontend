@@ -59,8 +59,6 @@ getAllVervForGruppe(gruppeId: number){
         console.log(verv);
         let outverv: OutVerv = new OutVerv();
         outverv.id = verv.id;
-        outverv.id_gruppe = verv.id_gruppe;
-        outverv.opprettet = verv.opprettet;
         outverv.pingvinpoeng = verv.pingvinpoeng;
         outverv.verv = verv.verv;
         let body = JSON.stringify(outverv);

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
@@ -377,6 +378,9 @@ export class PersonalService {
     }
 
     getSearchPersonell(sok: Avansert_sok) {
+        let dp: DatePipe = new DatePipe('nl');
+        if(!sok.fodselFor == null) {sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
+        if(!sok.fodselEtter == null) {sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         let body = JSON.stringify(sok);
         return this.http.post(this.server + 'search/getsearchresults', body, this.options)
             .toPromise()

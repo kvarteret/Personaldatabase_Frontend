@@ -54,12 +54,8 @@ export class PersonellComponent implements OnInit {
         });
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-        /*
-        this.ks.getAllKurs();
-        this.ks.kurs.subscribe(result => {
-            this.kurs = result;
-        });
-        */
+        
+        this.setDatePickerVariables();
     }
 
     openAdvancedOptions() {
@@ -170,6 +166,13 @@ export class PersonellComponent implements OnInit {
         personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
         );
     }
-    }
+}
+
+setDatePickerVariables(){
+    let today: Date = new Date(Date.now());
+    let year = today.getFullYear();
+    this.startDate = new Date(year-25, 0, 1);
+    this.startDate2 = new Date(year-20, 0, 1);
+}
 
 }

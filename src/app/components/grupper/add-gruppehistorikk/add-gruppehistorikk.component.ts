@@ -84,6 +84,7 @@ export class AddGruppehistorikkComponent implements OnInit {
             this.currentSemester = response.json();
             this.yearList = [];
             this.buildYearList();
+            this.setDatePickerVariables();
           })
 
         
@@ -223,5 +224,12 @@ showSuccessDialog(){
             duration: 2000
         });
   }
+
+  setDatePickerVariables(){
+    let today: Date = new Date(Date.now());
+    let year = today.getFullYear();
+    this.startDate = new Date(year-25, 0, 1);
+    this.startDate2 = new Date(year-20, 0, 1);
+}
 
 }

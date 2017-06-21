@@ -5,8 +5,10 @@ import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service';
 import { HistorieService } from './../../../services/historie.service';
+import { KursService } from './../../../services/kurs.service';
 import { VervService } from './../../../services/verv.service';
-import { Verv } from './../../../models/verv';   
+import { Verv } from './../../../models/verv';
+import { Kurs } from './../../../models/kurs';     
 import { Historie } from './../../../models/historie';
 import { Historie_List_Item_Gruppe } from './../../../models/historie_list_item_gruppe';
 
@@ -23,7 +25,7 @@ export class GruppeViewComponent implements OnInit {
   currentSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
   secondSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
   thirdSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
-  currentSemester: string = "2017 Høst";
+  currentSemester: string;
   secondSemester: string;
   thirdSemester: string;
   limitedCurrent:Historie_List_Item_Gruppe[] = [];
@@ -40,6 +42,9 @@ export class GruppeViewComponent implements OnInit {
   vervListe: Verv[];
   displayVervListe;
 
+  kurs: Kurs[] = []; 
+  selectedKurs: Kurs = null; 
+
 
   constructor(
     private router: Router,
@@ -47,10 +52,17 @@ export class GruppeViewComponent implements OnInit {
     public dialog: MdDialog,
     private gs: GrupperService,
     private hs: HistorieService,
-    private vs: VervService
+    private vs: VervService,
+    private ks: KursService
   ) { }
 
   ngOnInit() {    
+      this.gs.getCurrentSemester()
+          .then(response =>{
+            let semester = response.json();
+            this.stringifySemester(semester);
+          })
+      
       this.gs.selectedGruppe.subscribe(result=>{
         this.gruppe = result; 
         this.gs.getGruppeHistorie(this.gruppe)
@@ -60,16 +72,33 @@ export class GruppeViewComponent implements OnInit {
              this.sortBySemester(); 
              this.limitDisplay();
           })
+
           this.vs.getAllVervForGruppe(this.gruppe.id);
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
-            console.log(this.vervListe);
     })
+
+    this.gs.getAssociatedKurs(this.gruppe.id).then(response => {
+      this.kurs = response.json();
+      console.log(this.kurs); 
+    }) 
+
+
         if(this.gruppe.aktiv){
           this.activegroup = true; 
         }
       });
       this.expandedThird = false;
+  }
+
+  stringifySemester(semester: number){
+    let year = semester.toString().slice(0,4);
+    let sem = semester.toString().slice(4,5);
+    let semString;
+    if (sem == "1") {semString = "Vår"; }
+    if (sem == "2") {semString = "Høst"; }
+
+    this.currentSemester = year + ' ' + semString;
   }
 
   newGruppe(){
@@ -219,6 +248,11 @@ showSuccessDialog(){
     this.snackBar.open('Vervet ble ikke oppdatert', null, {
             duration: 2000
         });
+  }
+
+  visitKurs(kurs: Kurs){
+    this.ks.selectKurs(kurs);
+    this.router.navigate(['frame/edit-course']);
   }
 
 }

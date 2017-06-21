@@ -6,7 +6,7 @@ import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
 import { Personal } from './../../../models/personal';
-import { Historie } from './../../../models/historie';
+import { HistorieListItemForKurs } from './../../../models/historie';
 import { Grupper } from './../../../models/grupper';
 @Component({
     selector: 'edit-kurs',
@@ -17,8 +17,12 @@ import { Grupper } from './../../../models/grupper';
 export class EditKursComponent implements OnInit {
     kurs: Kurs = new Kurs;
     personell: Personal[] = [];
-    historie: Historie[] = [];
+    historie: HistorieListItemForKurs[] = [];
     grupper: Grupper[] = [];
+    limitedHistorie: HistorieListItemForKurs[] = [];
+    limitedDisplay = true;
+    expandedDisplay = false;
+    disableButton = false;
 
     constructor(
         private router: Router,
@@ -36,6 +40,11 @@ export class EditKursComponent implements OnInit {
                 this.kurs = response;
                 this.getGrupper(this.kurs);
             });
+
+        this.ks.getkursHistorie(this.kurs).then( response => {
+            this.historie = response.json();
+            this.limitDisplay();
+        })
     }
 
     getGrupper(kurs: Kurs) {
@@ -60,5 +69,51 @@ export class EditKursComponent implements OnInit {
     addKoblinger(){
         this.router.navigate(['/frame/add-gruppekoblinger']); 
     }
+
+removeKursHistorie(historie: HistorieListItemForKurs){
+    console.log(historie);
+  this.ks.removeKursHistorie(historie.id)
+     .then(response =>{
+      if (response == true) { 
+        this.showSuccessDialog();
+        this.historie.splice(this.historie.indexOf(historie),1);
+      }
+      else { this.showFailDialog(); } 
+    })
+}
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble fjernet', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke fjernet', null, {
+            duration: 2000
+        });
+  }
+
+  limitDisplay(){
+    if (this.historie.length > 10 ) {
+        this.limitedHistorie = this.historie.slice(0,10);
+        this.limitedDisplay = true;
+        this.expandedDisplay = false;
+    }
+    else {this.limitedHistorie = this.historie; this.limitedDisplay = false; this.disableButton = true;} 
+}
+
+showAll(){
+    this.limitedHistorie = this.historie;
+    this.expandedDisplay = true;
+    this.limitedDisplay = false;
+}
+
+show10(){
+    this.limitedHistorie = this.historie.slice(0,10);
+    this.limitedDisplay = true;
+    this.expandedDisplay = false;
+}
+
 }
 

@@ -70,7 +70,6 @@ export class FrameComponent implements OnInit {
 
       this.displayedPersonel = this.matchedPersonel.splice(0, 8);
       //this.fetchProfileThumb(); 
-      this.displayedPersonel = this.matchedPersonel.splice(0, 20);
     }
   
   assignCopy() {

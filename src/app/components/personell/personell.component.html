@@ -18,12 +18,12 @@
         <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
       </md-input-container>
-      <md-datepicker class="datepicker" #picker1></md-datepicker>
+      <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
       <md-input-container class="input-container left-margin" >
         <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
       </md-input-container>
-      <md-datepicker class="datepicker" #picker2></md-datepicker>
+      <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
     </div>
 
     <div class="pingvin-section">

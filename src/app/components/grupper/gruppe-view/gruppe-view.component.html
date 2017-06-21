@@ -26,7 +26,7 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.internkort?.length}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
     <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
     <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 1)">Fjern</button></md-grid-tile>
@@ -48,7 +48,7 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.internkort?.length}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
     <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
     <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 2)">Fjern</button></md-grid-tile>
@@ -70,7 +70,7 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.internkort?.length}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
     <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
     <md-grid-tile><button md-raised-button class="primary" (click)="removeHistorie(historie, 3)">Fjern</button></md-grid-tile>
@@ -96,7 +96,7 @@
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.personnavn}} </div></md-grid-tile>
     <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{historie.verv}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.telefon}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> Placeholder </div></md-grid-tile>
+    <md-grid-tile> <div class="text-inside-grid"> {{historie.internkort?.length}} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div></md-grid-tile>
     <md-grid-tile> <div class="text-inside-grid"> {{historie.semester}} </div></md-grid-tile>
     <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
@@ -146,8 +146,19 @@
 
   </md-tab>
     <md-tab label="Kurs">
-    <h1>Tilgjengelige kurs for {{gruppe.navn}}</h1>
-    <p>...</p>
+      <div>
+        <h1>Tilgjengelige kurs for {{gruppe.navn}}</h1>
+          <md-grid-list cols="5" rowHeight="40px" class="center">
+            <md-grid-tile> <div class="text-inside-grid"> <b>Kurs</b> </div></md-grid-tile>
+            <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> <b>Beskrivelse</b> </div></md-grid-tile>
+          </md-grid-list>
+          <md-grid-list cols="5" rowHeight="40px" *ngFor="let kurs of kurs">
+            <md-grid-tile> <div class="text-inside-grid"> {{kurs.navn}} </div></md-grid-tile>
+            <md-grid-tile [colspan]="2"> <div class="text-inside-grid"> {{kurs.beskrivelse}} </div></md-grid-tile>
+            <md-grid-tile> <button md-raised-button class="secondary" (click)="visitKurs(kurs)">Gå til kurs</button></md-grid-tile>
+          </md-grid-list>
+    </div>
+
   </md-tab>
 </md-tab-group>
 
