@@ -101,8 +101,11 @@ hr{
 }
 
 .block-button{
-    width:175px;  
+    width:100%; 
     background-color:$color-secondary-0; 
+    color:$color-light;
+    margin-top:25px; 
+    height:50px; 
 }
 
 .profileLabel{

@@ -1,21 +1,20 @@
 <h1 class="center">Restriksjoner</h1>
-<h5 class="center">Endre restriksjoner for {{administrator.brukernavn}}</h5>
-
-<div class="center">
-    <label>Status/Rang</label>
+<h5 class="center">Endre restriksjoner for {{account.username}}</h5>
+<div class="width">
+    <label>Status</label>
     <p></p>
-    <md-select class="center" [(ngModel)]="account.status">
-        <md-option *ngFor="let opt of status" [value]="opt">{{opt}}</md-option>
+    <md-select class="center full-width" [(ngModel)]="loadedStatus">
+        <md-option *ngFor="let state of status" [value]="state.status" (click)="selectAccountStatus(state.id)">{{state.status}}</md-option>
         <p></p>
     </md-select>
-    <button md-raised-button class="secondary" style="color:white" (click)="changeStatus()">Lagre</button>
+    <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Lagre</button>
     <div class="width">
-        <div class="result-section" *ngIf="groupAdmin">
-            <h4 class="center">Brukerliste</h4>
-            <md-list class="full-width" *ngFor="let group of groups">
+        <div class="result-section" *ngIf="selectedAccountStatus.id == 2">
+            <h4 class="center">Velg gruppetilganger</h4>
+            <md-list class="full-width" *ngFor="let gruppe of grupper">
                 <md-list-item class="item">
                     <div class="item-title">
-                        <h5><small>{{group.name}}</small></h5>
+                        <h5><small>{{gruppe.navn}}</small></h5>
                     </div>
                     <div class="item-action">
                         <md-checkbox (click)="editGroupAccess(user)">Gruppetilgang</md-checkbox>
