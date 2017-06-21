@@ -24,19 +24,22 @@
 
   <div *ngIf="historie.length">
     <h4 class="center">Kurshistorikk</h4>
-    <md-list class="full-width" *ngFor="let historie of historie">
+    <md-list class="full-width" *ngFor="let historie of limitedHistorie">
       <md-list-item class="item">
         <div class="item-title">
-          <h5><small>{{historie.navn}}</small></h5>
+          <h5><small>{{historie.personnavn}} | {{historie.semesterString}}</small></h5>
         </div>
         <div class="item-action">
-          <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
+          <button md-raised-button class="primary" (click)="removeKursHistorie(historie)">Slett</button>
         </div>
       </md-list-item>
       <md-divider></md-divider>
     </md-list>
   </div>
-  
+
+<button *ngIf="limitedDisplay" md-raised-button class="search-button" [disabled]="disableButton" (click)="showAll()">Vis alle</button>
+<button *ngIf="expandedDisplay" md-raised-button class="search-button" (click)="show10()">Vis 10 første</button>
+
   <p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
   <button md-raised-button class="secondary button-block" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 </div>

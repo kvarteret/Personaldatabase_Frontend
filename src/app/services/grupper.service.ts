@@ -168,6 +168,12 @@ export class GrupperService {
         .catch(); 
     }
 
+    getAssociatedKurs(id: number){
+        return this.http.get(this.server + 'grupper/getassociatedkurs/' + id)
+        .toPromise()
+        .catch(); 
+    }
+
     getCurrentSemester(){
         return this.http.get(this.server + 'search/getcurrentsemester')
         .toPromise()

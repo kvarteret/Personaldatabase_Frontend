@@ -18,3 +18,11 @@ export class HistorieListItemForGruppe {
     semester: number = 0; 
     signert_kontrakt: boolean = null; 
 }
+
+export class HistorieListItemForKurs {
+    id: number;
+    opprettet: string;
+    personnavn: string;
+    semester: string;
+}
+

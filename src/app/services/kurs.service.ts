@@ -7,6 +7,7 @@ import { ServerService } from './server.service';
 import 'rxjs/add/operator/toPromise';
 import { Kurs, KursAdd } from './../models/kurs';
 import { HistorieListItemForGruppe, Historie } from './../models/historie';
+import { Historie_kurs } from '../models/historie_kurs';
 
 @Injectable()
 export class KursService {
@@ -149,10 +150,34 @@ export class KursService {
     }
 
     getkursHistorie(kurs: Kurs) {
-        return this.http.get(this.server + 'historiekurs/getall/' + kurs.id)
+        return this.http.get(this.server + 'historiekurs/getallforkurs/' + kurs.id)
             .toPromise()
             .catch();
     }
+
+    removeKursHistorie(id: number) {
+        return this.http.get(this.server + 'historiekurs/remove/' + id)
+            .toPromise().then( response => {
+                console.log(response);
+                return response.ok;
+            })
+            .catch(error => {
+            })
+    }
+
+    insertKursHistorie(historie: Historie_kurs){
+        let body = JSON.stringify(historie);
+        return this.http.post(this.server + 'historiekurs/add', body, this.options)
+            .toPromise()
+            .then(response => { 
+                return response.ok;
+            })
+            .catch(error => {
+                console.log('Error: ' + error);
+                return false;
+            });
+    }
+
     getAssociatedGrupper(kurs: Kurs) {
         return this.http.get(this.server + 'kurs/getassociatedgrupper/' + kurs.id)
             .toPromise()
@@ -162,11 +187,6 @@ export class KursService {
                 return grupper; 
             })
             .catch();
-    }
-
-
-    selectHistorie(historie: Historie) {
-
     }
 
 }

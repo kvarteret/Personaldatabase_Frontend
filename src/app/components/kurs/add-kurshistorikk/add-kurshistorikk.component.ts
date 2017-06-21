@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
-
-import { PersonalService } from './../../../services/personal.service';
-import { GrupperService } from './../../../services/grupper.service';
+import { GrupperService } from '../../../services/grupper.service';
+import { PersonalService } from '../../../services/personal.service';
+import { KursService } from '../../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
-import { Personal } from './../../../models/personal';
-import { Grupper } from './../../../models/grupper';
-import { Kurs } from './../../../models/kurs';
-import { Avansert_sok } from './../../../models/avansert_sok';
+import { Personal } from '../../../models/personal';
+import { Kurs } from '../../../models/kurs';
+import { Avansert_sok } from '../../../models/avansert_sok';
+import { Historie_kurs } from '../../../models/historie_kurs';
 
 import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
 
@@ -22,44 +22,49 @@ export class AddKurshistorikkComponent implements OnInit {
     advancedOptions: boolean = true;
     personell: Personal[] = null;
     sok: Avansert_sok = new Avansert_sok();
-    grupper: Grupper[]; 
+    selectedKurs: Kurs;
     kurs: Kurs[];
-    searchPersonell: Personal[] = null;
-    searchPersonellSubset: Personal[] = null;
-    selectedPersonellList: Personal[] = null;
-    disableButton: boolean = false; 
-    operasjoner;
-    selectedOperasjon;
+    searchPersonell: Personal[] = [];
+    searchPersonellSubset: Personal[] = [];
+    disableButton: boolean = false;
+    filter: boolean = false; 
+    selectedSemester: string;
+    startDate = new Date(1980, 0, 1);
+    startDate2 = new Date(1995, 0, 1);
+    currentSemester: number;
+    yearList:number[];
+    selectedYear:number;
+    semesterList: string[] = ["Vår", "Høst"];
 
     constructor(
         private router: Router,
         private ps: PersonalService,
+        private ks: KursService,
         private gs: GrupperService,
-        // When kursService: private ks: KursService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
 
 
     ngOnInit() {
+        this.ks.CheckForSelectedKurs(); 
+        this.ks.selectedKurs.subscribe(result => {
+            this.selectedKurs = result;
+        });
+        
         this.ps.personell.subscribe(result => {
             this.personell = result;
         });
 
-        this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(result => {
-            this.grupper = result;
-        });
         this.ps.searchPersonell = null;
-        this.selectedPersonellList = [];
-        this.operasjoner = ["Overfør til nåværende semester", "Gjør noe annet","Fuck Off!"];
-        this.selectedOperasjon = "";
-        /*
-        this.ks.getAllKurs();
-        this.ks.kurs.subscribe(result => {
-            this.kurs = result;
-        });
-        */
+
+        this.gs.getCurrentSemester()
+          .then(response =>{
+            this.currentSemester = response.json();
+            this.yearList = [];
+            this.buildYearList();
+            this.setDatePickerVariables();
+          })
     }
 
     openAdvancedOptions() {
@@ -68,8 +73,8 @@ export class AddKurshistorikkComponent implements OnInit {
 
     search() {
         this.hasSearched = false;
+        this.disableButton = false; 
         console.log(this.sok);
-        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
                 this.searchPersonell = decoded;
@@ -83,48 +88,8 @@ export class AddKurshistorikkComponent implements OnInit {
             });
     }
 
-    openDeletePersonalDialog(personal: Personal) {
-        let dialogRef = this.dialog.open(DeletePersonalDialog, {
-            data: personal
-        });
-        dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deletePerson(personal) };
-        });
-    }
-
-    deletePerson(personal: Personal) {
-        let result = this.ps.removePersonal(personal);
-        if (result) { this.openPersonalDeletionSnackBar(personal); }
-        else { this.openPersonalDeletionFailureSnackBar(personal); }
-    }
-
-    openPersonalDeletionSnackBar(personal: Personal) {
-        console.log(personal); 
-        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-    }
-
-    openPersonalDeletionFailureSnackBar(personal) {
-      // DENNE SKAL FJERNE FRA GRUPPE, IKKE SLETTE BRUKEREN(?)
-        let snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-
-    }
-
-    editPersonal(personal) {
-        console.log(personal);
-        this.ps.selectPersonal(personal)
-            .then(result => {
-                this.router.navigate(['frame/edit-person']);
-            })
-    }
-
     back() {
-        this.router.navigate(['/frame/edit-group']);
+        this.router.navigate(['/frame/edit-course']);
     }
 
     next20(){
@@ -135,19 +100,68 @@ export class AddKurshistorikkComponent implements OnInit {
             this.disableButton = true; 
         }
     }
-    
-    includePersonal(personal:Personal){
-        if (!this.selectedPersonellList.includes(personal)){
-            this.selectedPersonellList[this.selectedPersonellList.length] = personal;
-        } else {
-            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
-        }
-        console.log(this.selectedPersonellList);
+
+    insertKursHistorikk(personal: Personal){
+        let historie: Historie_kurs = new Historie_kurs();
+        historie.id_kurs = this.selectedKurs.id;
+        historie.id_personal = personal.id;
+
+        let semesterNumber:number;
+        if (this.selectedSemester == "Vår") {semesterNumber = 1; }
+        else if (this.selectedSemester == "Høst"){semesterNumber = 2; }
+        historie.gjennomfort_dato = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
+        this.ks.insertKursHistorie(historie).then( response =>{
+            console.log(response);
+            if(response == true) { this.showSuccessDialog(); }
+            else if(response == false) {this.showFailDialog(); }
+        });
     }
 
-    doOperasjon(){
-      // Gjør Service-operasjon på personellet.
-      console.log(this.selectedOperasjon + ',');
-      console.log(this.selectedPersonellList);
+    filterNames(value:string) {
+    if( value == "") {this.filter = false; } else { this.filter = true; } 
+    value = value.toLowerCase();
+    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(value) > -1));
+    } else {
+      let fornavn: string = value.split(' ')[0].toLowerCase();
+      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+
+      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+        personell  => (
+        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
+        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+        );
     }
+}
+
+buildYearList(){
+    let currentYear:number = Number.parseInt(this.currentSemester.toString().slice(0,4));
+    for (var i = currentYear; i >= 1990; i--) {
+        this.yearList.push(i);
+    }
+}
+
+showSuccessDialog(){
+        this.snackBar.open('Historikken ble lagt til', null, {
+            duration: 2000
+        });
+  }
+
+  showFailDialog(){
+    this.snackBar.open('Historikken ble ikke lagt til', null, {
+            duration: 2000
+        });
+  }
+
+  setDatePickerVariables(){
+    let today: Date = new Date(Date.now());
+    let year = today.getFullYear();
+    this.startDate = new Date(year-25, 0, 1);
+    this.startDate2 = new Date(year-20, 0, 1);
+}
+
 }

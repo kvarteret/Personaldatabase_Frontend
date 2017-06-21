@@ -214,3 +214,17 @@ margin-top:25px;
 md-mini-fab{
     background-color:$color-light; 
 }
+
+.text-inside-grid {
+  position: absolute;
+  left: 5px;
+}
+
+.text-inside-grid2 {
+  position: absolute;
+  right: 5px;
+}
+
+md-grid-tile{
+    margin-right: 5px;  
+}
