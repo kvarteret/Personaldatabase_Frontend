@@ -20,7 +20,7 @@ export class Personal {
     personal_kort: Personal_kort[] = null; 
     paarorende: Paarorende[]; 
     grupper: Grupper[]; 
-    personal_bilde:PersonalBilde = new PersonalBilde; 
+    personal_bilde:string = ''; 
     pingvinPoengSum: number;
     sisteSemester: number;
 }
@@ -48,8 +48,10 @@ export class PersonalUpdate{
 }
 
 export class PersonalListItem{
+    id: number; 
     fornavn: string = '';
     etternavn: string = '';
     fodselsdato: string = '';
     telefon: string = ''; 
+    profilThumb: string = '';
 }

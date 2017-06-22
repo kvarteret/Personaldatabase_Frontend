@@ -7,12 +7,13 @@
 
     <h4 class="center">Brukerliste</h4>
     <md-list dense class="center full-width">
-        <md-list-item class="item full-width" *ngFor="let account of accountList">
-            <div class="item-title">
-                <h5 (click)="editAccount(account)">{{account.username}} <small>| {{account.email}} </small></h5>
+        <md-list-item class="full-width" *ngFor="let account of accountList">
+            <div class="item-title" (click)="viewBruker(account)">
+                <p class="item-title-section title-section-header">{{account.username}}</p>
+                <p class="item-title-section">{{account.email}} </p>
             </div>
             <div class="item-action">
-                <button md-raised-button class="secondary" (click)="viewBruker(account)">Vis</button>
+
                 <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)">Slett</button>
             </div>
         </md-list-item>

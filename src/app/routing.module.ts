@@ -29,8 +29,8 @@ import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/a
 import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component';
-
-
+import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component'; 
+import { EditPersonalhistorikkComponent } from'./components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component'; 
 const routes: Routes = [
     {
         path: '',
@@ -114,6 +114,14 @@ const routes: Routes = [
                 path: 'edit-interncard',
                 component: EditInternkortComponent
             },
+            {
+                path: 'add-personalhistorikk',
+                component: AddPersonalhistorikkComponent
+            },
+            {
+                path:'edit-personalhistorikk',
+                component: EditPersonalhistorikkComponent
+            }, 
             {
                 path: 'profile',
                 component: ProfilComponent

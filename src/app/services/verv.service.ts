@@ -6,19 +6,19 @@ import 'rxjs/add/operator/toPromise';
 import { Router } from '@angular/router';
 import { Verv } from './../models/verv';
 import { OutVerv } from './../models/outVerv';
-import { ServerService } from './server.service'; 
+import { ServerService } from './server.service';
 
 
 @Injectable()
 export class VervService {
-private headers = new Headers({ 'Content-Type': 'application/json' });
+    private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server: string; 
+    private server: string;
 
     private dataStore: {
         verv: Verv[]
     }
-  
+
     verv: Observable<Verv[]>;
     private _verv: BehaviorSubject<Verv[]>;
 
@@ -30,19 +30,19 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
         this.dataStore = {
             verv: []
         }
-        this.server = this.ss.server; 
+        this.server = this.ss.server;
         this._verv = new BehaviorSubject<Verv[]>(null);
         this.verv = this._verv.asObservable();
-        
+
     }
 
-getAllVervForGruppe(gruppeId: number){
+    getAllVervForGruppe(gruppeId: number) {
         return this.http.get(this.server + 'verv/getallforgruppe/' + gruppeId)
             .toPromise()
-           .then(verv => {
+            .then(verv => {
                 let decoded = verv.json();
                 this.setVerv(decoded);
-                return verv.ok;
+                return decoded; 
             })
             .catch(error => {
                 console.log(error);
@@ -55,7 +55,7 @@ getAllVervForGruppe(gruppeId: number){
         sessionStorage.setItem('Verv', JSON.stringify(this.dataStore.verv));
     };
 
-    updateVerv(verv: Verv){
+    updateVerv(verv: Verv) {
         console.log(verv);
         let outverv: OutVerv = new OutVerv();
         outverv.id = verv.id;

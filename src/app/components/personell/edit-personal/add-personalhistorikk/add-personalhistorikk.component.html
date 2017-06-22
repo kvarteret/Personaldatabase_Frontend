@@ -1,0 +1,28 @@
+<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+
+<div class="center">
+    <h1>Legg til personalhistorikk</h1>
+    <md-select placeholder="Årstall" [(ngModel)]="selectedYear">
+        <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
+    </md-select>
+    <md-select placeholder="Semester" (ngModel)="selectedSemester">
+        <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
+    </md-select>
+
+</div>
+<md-select placeholder="Gruppe" [(ngModel)]="selectedGruppe">
+    <md-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</md-option>
+</md-select>
+<div class="width">
+</div>
+
+<md-select placeholder="verv" [(ngModel)]="selectedVerv">
+    <md-option *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
+</md-select>
+
+ <md-checkbox style="margin-right:5px" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
+
+<div class="width">
+
+    <button md-raised-button (click)="addPersonalHistorie()">Legg til historie</button>
+</div>

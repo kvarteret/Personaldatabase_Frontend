@@ -4,7 +4,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
-import { DeleteAccountDialog } from './../../dialogs/delete-account/delete-account.component'; 
+import { DeleteAccountDialog } from './../../dialogs/delete-account/delete-account.component';
 
 
 @Component({
@@ -27,7 +27,7 @@ export class BrukereComponent implements OnInit {
         this.as.getAllAccounts();
         this.as.AccountList.subscribe(result => {
             this.accountList = result;
-            console.log(this.accountList); 
+            console.log(this.accountList);
         });
     }
 
@@ -40,28 +40,23 @@ export class BrukereComponent implements OnInit {
             if (result) {
                 this.deleteAccount(account);
             };
-        }); 
+        });
     }
-    deleteAccount(account: Account){
+    deleteAccount(account: Account) {
         this.as.DeleteAccount(account)
-        .then(response =>{
-            this.snackBar.open('Brukeren er slettet.', null, {
-                duration:2000
+            .then(response => {
+                this.snackBar.open('Brukeren er slettet.', null, {
+                    duration: 2000
+                })
             })
-        })
     }
 
-editAccount(account: Account) {
-    this.as.selectAccount(account);
-    // Her må vi lage en egen profile hvor man redigerer eksterne (ikke egen bruker)
-    this.router.navigate(['frame/profile']);
-}
-addBruker(){
-    this.router.navigate(['frame/add-user']);
-}
+    addBruker() {
+        this.router.navigate(['frame/add-user']);
+    }
 
-viewBruker(account:Account){
-    this.as.selectAccount(account);
-    this.router.navigate(['frame/view-user']); 
-}
+    viewBruker(account: Account) {
+        this.as.selectAccount(account);
+        this.router.navigate(['frame/view-user']);
+    }
 }

@@ -2,18 +2,18 @@ import { Injectable } from '@angular/core';
 import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import { ServerService } from './server.service'; 
+import { ServerService } from './server.service';
 
 import 'rxjs/add/operator/toPromise';
-import { Grupper } from './../models/grupper'; 
-import { Kurs } from './../models/kurs'; 
-import { HistorieListItemForGruppe }  from './../models/historie'; 
+import { Grupper } from './../models/grupper';
+import { Kurs } from './../models/kurs';
+import { HistorieListItemForGruppe } from './../models/historie';
 
 @Injectable()
 export class GrupperService {
     private headers = new Headers({ 'Content-Type': 'application/json' });
     private options = new RequestOptions({ headers: this.headers });
-    private server: string; 
+    private server: string;
 
     private dataStore: {
         selectedGruppe: Grupper,
@@ -36,24 +36,24 @@ export class GrupperService {
             selectedGruppe: null,
             grupper: []
         }
-        this.server = this.ss.server; 
+        this.server = this.ss.server;
         this._selectedGruppe = new BehaviorSubject<Grupper>(null);
         this.selectedGruppe = this._selectedGruppe.asObservable();
 
         this._grupper = new BehaviorSubject<Grupper[]>(null);
         this.grupper = this._grupper.asObservable();
-        this.CheckForSelectedGruppe(); 
+        this.CheckForSelectedGruppe();
         this.getAllGrupper();
-        
+
     }
 
     getAllGrupper() {
-       return this.http.get(this.server + 'grupper/getall')
+        return this.http.get(this.server + 'grupper/getall')
             .toPromise()
             .then(grupper => {
                 let decoded = grupper.json();
                 this.setGrupper(decoded);
-                return decoded; 
+                return decoded;
             })
             .catch(error => {
                 console.log(error);
@@ -67,8 +67,8 @@ export class GrupperService {
 
 
     selectGruppe(gruppe: Grupper) {
-        this.dataStore.selectedGruppe = gruppe; 
-        this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe); 
+        this.dataStore.selectedGruppe = gruppe;
+        this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
         sessionStorage.setItem('SelectedGruppe', JSON.stringify(gruppe));
     }
 
@@ -80,6 +80,12 @@ export class GrupperService {
         }
     }
 
+    getGruppe(id: number) {
+        return this.http.get(this.server + 'grupper/get/' + id)
+            .toPromise()
+            .catch();
+
+    }
     newGruppe(gruppe: Grupper) {
         this.dataStore.selectedGruppe = gruppe;
         this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
@@ -87,7 +93,7 @@ export class GrupperService {
     }
 
     newGruppeBackend(gruppe) {
-        let body =JSON.stringify(gruppe);
+        let body = JSON.stringify(gruppe);
         return this.http.post(this.server + 'grupper/add', body, { headers: this.headers })
             .toPromise()
             .then(response => {
@@ -117,7 +123,7 @@ export class GrupperService {
     };
 
     updateGruppeBackend(gruppe: Grupper) {
-        let body = JSON.stringify(gruppe); 
+        let body = JSON.stringify(gruppe);
         return this.http.post(this.server + 'grupper/update', body, this.options)
             .toPromise()
             .then(response => { return response.ok; })
@@ -131,7 +137,7 @@ export class GrupperService {
         for (var i = 0; i < this.dataStore.grupper.length; i++) {
             if (gruppe.id == this.dataStore.grupper[i].id) {
                 this.dataStore.grupper.splice(i);
-                this._grupper.next(Object.assign({}, this.dataStore).grupper); 
+                this._grupper.next(Object.assign({}, this.dataStore).grupper);
                 this.removeGruppeBackend(gruppe);
                 result = true;
                 return result;
@@ -151,33 +157,33 @@ export class GrupperService {
 
     getGruppeHistorie(gruppe: Grupper) {
         return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id)
-        .toPromise()
-        .catch(); 
+            .toPromise()
+            .catch();
     }
 
-    
-    addGruppeKurs(gruppe:Grupper, kurs: Kurs ){
+
+    addGruppeKurs(gruppe: Grupper, kurs: Kurs) {
         return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
-        .toPromise()
-        .catch(); 
+            .toPromise()
+            .catch();
     }
 
-    removeGruppeKurs(gruppe: Grupper, kurs: Kurs){
+    removeGruppeKurs(gruppe: Grupper, kurs: Kurs) {
         return this.http.get(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
-        .toPromise()
-        .catch(); 
+            .toPromise()
+            .catch();
     }
 
-    getAssociatedKurs(id: number){
+    getAssociatedKurs(id: number) {
         return this.http.get(this.server + 'grupper/getassociatedkurs/' + id)
-        .toPromise()
-        .catch(); 
+            .toPromise()
+            .catch();
     }
 
-    getCurrentSemester(){
+    getCurrentSemester() {
         return this.http.get(this.server + 'search/getcurrentsemester')
-        .toPromise()
-        .catch();
+            .toPromise()
+            .catch();
     }
 
 }

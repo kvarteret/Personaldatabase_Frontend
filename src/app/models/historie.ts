@@ -7,6 +7,7 @@ export class Historie{
     id_verv: number;
     semester: number;
     signert_kontrakt: boolean;
+    pingvinPoeng: number; 
     opprettet: Date; 
 }
 

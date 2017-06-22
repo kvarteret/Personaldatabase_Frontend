@@ -55,7 +55,7 @@ export class EditKursComponent implements OnInit {
     }
     showGruppe(gruppe: Grupper) {
         this.gs.selectGruppe(gruppe);
-        this.router.navigate(['frame/edit-group']);
+        this.router.navigate(['/frame/gruppe-view']);
     }
 
     addKurshistorikk() {
@@ -77,6 +77,7 @@ removeKursHistorie(historie: HistorieListItemForKurs){
       if (response == true) { 
         this.showSuccessDialog();
         this.historie.splice(this.historie.indexOf(historie),1);
+        this.limitedHistorie.splice(this.limitedHistorie.indexOf(historie),1); 
       }
       else { this.showFailDialog(); } 
     })

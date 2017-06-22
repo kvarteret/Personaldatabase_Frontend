@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
-import { DeleteInternkortDialog} from './../../../dialogs/delete-internkort/delete-internkort.component'; 
+import { DeleteInternkortDialog } from './../../../dialogs/delete-internkort/delete-internkort.component';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
+import { GrupperService } from './../../../services/grupper.service';
+import { HistorieService } from './../../../services/historie.service';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
+import { Historie } from './../../../models/historie';
 
 @Component({
   selector: 'edit-personal',
@@ -16,29 +19,32 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 
 export class EditPersonalComponent implements OnInit {
-  personal; 
+  personal;
   genderCheck: boolean = false;
-  loadedImg: boolean = false; 
-  profileImg; 
+  profileImg;
+  pingvinTotal: number = 0; 
   image: File;
+  gruppeHistorie: Historie[] = [];
+  personalHistorie: Historie[] = [];
   constructor(
     private ps: PersonalService,
+    private gs: GrupperService,
+    private hs: HistorieService,
     private router: Router,
     public snackBar: MdSnackBar,
     public dialog: MdDialog,
     public sanitizer: DomSanitizer
-
-  ) {
-  }
+  ) { }
 
   ngOnInit() {
-    this.ps.CheckForSelectedPersonal(); 
+    this.ps.CheckForSelectedPersonal();
     this.ps.selectedPersonal.subscribe(result => {
-      console.log('returverdi: ' + result); 
-      this.personal = result; 
-      this.getProfileImg(); 
+      this.personal = result;
+      this.personal.personal_bilde = ''; 
+      this.getPersonalGrupper();
+      this.getPersonalHistorie(); 
+      this.getProfileImg();
       this.checkForGender(this.personal);
-
     });
   }
 
@@ -48,7 +54,6 @@ export class EditPersonalComponent implements OnInit {
     }
   }
   deletePaarorende(paarorende: Paarorende) {
-    console.log('her er pårørende: ' + paarorende); 
     this.ps.deletePaarorende(paarorende);
   }
 
@@ -83,25 +88,25 @@ export class EditPersonalComponent implements OnInit {
     this.router.navigate(['/frame/edit-contact']);
   }
 
-  addInternkort(){
-    this.router.navigate(['/frame/new-interncard']); 
+  addInternkort() {
+    this.router.navigate(['/frame/new-interncard']);
   }
 
-  editInternkort(internkort){
-    this.ps.selectInternkort(internkort); 
-    this.router.navigate(['/frame/edit-interncard']); 
+  editInternkort(internkort) {
+    this.ps.selectInternkort(internkort);
+    this.router.navigate(['/frame/edit-interncard']);
   }
 
-  openDeleteInternkortDialog(internkort){
-      let dialogRef = this.dialog.open(DeleteInternkortDialog, {
+  openDeleteInternkortDialog(internkort) {
+    let dialogRef = this.dialog.open(DeleteInternkortDialog, {
       data: internkort
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) { this.deleteInternkort(internkort) };
     });
   }
-  deleteInternkort(internkort){
-    this.ps.deleteInternkort(internkort); 
+  deleteInternkort(internkort) {
+    this.ps.deleteInternkort(internkort);
 
   }
 
@@ -115,47 +120,100 @@ export class EditPersonalComponent implements OnInit {
     let inputChar = String.fromCharCode(event.charCode);
     if (this.personal.postnummerid != undefined) { string = this.personal.postnummerid.toString(); }
     else { string = ''; }
-      if (!pattern.test(inputChar)) {
-        if (event.charCode == 0) {
-          return;
-        }
-        else {
-          event.preventDefault();
-        }
+    if (!pattern.test(inputChar)) {
+      if (event.charCode == 0) {
+        return;
+      }
+      else {
+        event.preventDefault();
       }
     }
-   onChange(event: EventTarget) {
-        let eventObj: MSInputMethodContext = <MSInputMethodContext> event;
-        let target: HTMLInputElement = <HTMLInputElement> eventObj.target;
-        let files: FileList = target.files;
-        this.image = files[0];
-        console.log(this.image);
-        this.uploadImage(this.image); 
-    } 
-    
-    uploadImage(img){
-      this.ps.uploadProfileImg(img, this.personal)
-      .then(
-        response =>{
-          console.log(response); 
-        }); 
-    }
+  }
+  onChange(event: EventTarget) {
+    let eventObj: MSInputMethodContext = <MSInputMethodContext>event;
+    let target: HTMLInputElement = <HTMLInputElement>eventObj.target;
+    let files: FileList = target.files;
+    this.image = files[0];
+    this.uploadImage(this.image);
+  }
 
-    getProfileImg(){
-      this.ps.getProfileImg(this.personal, false)
+  uploadImage(img) {
+    this.ps.uploadProfileImg(img, this.personal)
       .then(
-        response =>{
-          console.log(response); 
-           if(response.status == 200){
-           this.profileImg = "data:image/jpg;base64," + response.text();  
-           this.loadedImg = true;
+      response => {
+        this.getProfileImg();
+      })
+      .catch(
+      error => {
+        this.getProfileImg();
+      }
+      )
+  }
 
-          console.log(this.profileImg); 
+  getProfileImg() {
+    this.ps.getProfileImg(this.personal, false)
+      .then(
+      response => {
+        let obj = response.json(); 
+        if (obj.filetype == "jpg" || obj.filetype == "jpeg") {
+          this.personal.personal_bilde = "data:image/jpg;base64," + obj.base64;
         }
-        else if(response.status == 202){
-          this.profileImg = "data:image/png;base64," + response.text(); 
-          this.loadedImg = true; 
+        else if(obj.filetype =="png"){
+          this.personal.personal_bilde = "data:image/PNG;base64," + obj.base64; 
         }
-        }); 
+        else{
+          this.profileImg = ''; 
+        }
+      });
+  }
+
+
+  getPersonalGrupper() {
+    this.ps.getAllGrupper()
+      .then(response => {
+        this.gruppeHistorie = response;
+      })
+  }
+
+  getPersonalHistorie() {
+    this.hs.getAllPersonalHistorie(this.personal.id)
+      .then(response => {
+        this.personalHistorie = response; 
+        this.calculatePingvinPoeng(); 
+        console.log(this.personalHistorie); 
+    })
+  }
+
+  removePersonalHistorie(historie: Historie){
+    this.hs.deleteHistorie(historie.id)
+    .then(response=>{
+      this.personalHistorie.splice(this.personalHistorie.indexOf(historie),1); 
+    })
+    .catch(); 
+  }
+  goToGruppe(historie: Historie) {
+    this.gs.getGruppe(historie.id_gruppe)
+      .then(response => {
+        this.gs.selectGruppe(response.json());
+        this.router.navigate(['/frame/gruppe-view']);
+      })
+  }
+
+  newHistorie(){
+    this.router.navigate(['frame/add-personalhistorikk']); 
+  }
+
+  editHistorie(historie:Historie){
+    this.hs.selectHistorie(historie);
+    this.router.navigate(['/frame/edit-personalhistorikk']); 
+
+  }
+
+  calculatePingvinPoeng(){
+    let total = 0; 
+    for(var i = 0; i < this.personalHistorie.length; i++){
+      total = total + this.personalHistorie[i].pingvinPoeng;
     }
+    this.pingvinTotal = total; 
+  }
 }

@@ -153,12 +153,12 @@ hr{
 }
 
 .profile-icon{
-    border:5px solid $color-dark-2; 
+    border-radius: 5px;  
     background-color:$color-secondary-0;
-    height:150px; 
-    width:150px; 
-    border-radius: 50%;
+    height:200px; 
+    max-width:200px; 
     margin: 0 auto;  
+    margin-top:25px; 
     display:flex;
     justify-content:center;
     align-items:center;
@@ -166,14 +166,35 @@ hr{
 }
 
 .profile-icon-icon{
-    font-size: 150px; 
-    margin-top:-15px; 
+    font-size: 100px; 
+    margin-left:-75px;
+    margin-top:-75px;  
 }
 
 .profile-img{
-    max-width:150px;  
+    max-height:150px; 
       flex-shrink:0;
     -webkit-flex-shrink: 0;
     max-width:100%; 
-    max-height:100%; 
+    max-height:100%;
+    margin: 0 auto; 
+    border-radius: 5px; 
+    margin-top:25px;
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    
+}
+
+md-icon{
+    margin:0; 
+}
+
+.profile-image-button{
+    width:200px; 
+    margin:0 auto; 
+    margin-top:25px; 
+    display:flex;
+    justify-content:center;
+
 }

@@ -205,3 +205,37 @@ md-list-item:hover{
   font-size: 1em !important; 
   color:rgba(#fff, 0.5); 
 }
+
+.profile-thumb{
+    height:30px; 
+    width:30px;  
+    border-radius: 50%; 
+    margin-right: 15px; 
+    margin-left:0; 
+    flex: 0 1 auto;
+    align-content: auto; 
+    
+}
+
+.profile-icon{
+  height:30px;
+  width:30px;  
+  margin:0; 
+  border-radius: 50%;
+  background-color:rgba(black, .12);  
+  flex: 0 1 auto;
+  align-content: auto; 
+}
+
+.autocomplete-options{
+  display: flex;
+  flex: 1;
+  flex-direction: row; 
+  align-items: center; 
+  align-content:stretch; 
+  justify-content: flex-start; 
+}
+
+md-option{
+  border-bottom:1px solid rgba(black, .12); 
+}

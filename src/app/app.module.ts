@@ -39,7 +39,8 @@ import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/a
 import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
 import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
-
+import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component'; 
+import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';  
 import { ServerService } from './services/server.service'; 
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service'; 
@@ -72,6 +73,8 @@ import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.comp
     EditPaarorendeComponent,
     NewInternkortComponent, 
     EditInternkortComponent, 
+    AddPersonalhistorikkComponent, 
+    EditPersonalhistorikkComponent, 
     GrupperComponent,
     GruppeViewComponent,
     EditGruppeHistorikkComponent,

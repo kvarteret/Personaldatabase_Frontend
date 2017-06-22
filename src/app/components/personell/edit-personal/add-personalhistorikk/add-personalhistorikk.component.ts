@@ -1,0 +1,139 @@
+import { Component, OnInit } from '@angular/core';
+import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
+import { Router } from '@angular/router';
+
+import { PersonalService } from '../../../../services/personal.service';
+import { GrupperService } from '../../../../services/grupper.service';
+import { HistorieService } from '../../../../services/historie.service';
+import { VervService } from '../../../../services/verv.service';
+import { Observable } from 'rxjs/Observable';
+import { Personal } from '../../../../models/personal';
+import { Grupper } from '../../../../models/grupper';
+import { Kurs } from '../../../../models/kurs';
+import { Avansert_sok } from '../../../../models/avansert_sok';
+import { Historie } from '../../../../models/historie';
+import { Verv } from '../../../../models/verv';
+import { Personal_Historikk_Item } from '../../../../models/personal_historikk_item';
+import { DeletePersonalDialog } from './../../../../dialogs/delete-personal/delete-personal.component';
+
+@Component({
+    selector: 'add-personalhistorikk',
+    templateUrl: './add-personalhistorikk.component.html',
+    styleUrls: ['./add-personalhistorikk.component.scss']
+})
+export class AddPersonalhistorikkComponent implements OnInit {
+
+    selectedGruppe: Grupper;
+    selectedPersonal: Personal; 
+    kurs: Kurs[];
+    searchPersonell: Personal[] = [];
+    searchPersonellSubset: Personal[] = [];
+    selectedPersonellList: Personal[] = [];
+    personal_historikk_list: Personal_Historikk_Item[] = [];
+    disableButton: boolean = false;
+    filter: boolean = false;
+    historieListe: Historie[] = [];
+    selectedHistorie: Historie = null;
+    vervListe: Verv[] = [];
+    grupper: Grupper[] = [];
+    selectedSemester: string;
+    selectedVerv: Verv;
+    signert_kontrakt: boolean = false;
+    currentSemester: number;
+    yearList: number[];
+    selectedYear: number;
+    semesterList: string[] = ["Vår", "Høst"];
+
+    constructor(
+        private router: Router,
+        private ps: PersonalService,
+        private gs: GrupperService,
+        private hs: HistorieService,
+        private vs: VervService,
+        public dialog: MdDialog,
+        public snackBar: MdSnackBar
+    ) { }
+
+    ngOnInit() {
+
+        this.ps.CheckForSelectedPersonal();
+        this.gs.CheckForSelectedGruppe(); 
+        this.gs.grupper.subscribe(
+            result => {
+                this.grupper = result;
+            }
+        );
+
+        this.ps.selectedPersonal.subscribe(
+            result =>{
+                this.selectedPersonal = result; 
+            }
+        )
+
+        this.gs.getCurrentSemester()
+            .then(response => {
+                this.currentSemester = response.json();
+                this.yearList = [];
+                this.buildYearList();
+            })
+
+
+    }
+    selectGruppe(gruppe: Grupper) {
+        this.selectedGruppe = gruppe; 
+        this.vervListe = []; 
+        this.selectedVerv = null; 
+        this.vs.getAllVervForGruppe(gruppe.id)
+            .then(response => {
+                this.vs.verv.subscribe(response =>{
+                    this.vervListe = response; 
+                })
+            })
+    }
+
+    selectVerv(verv: Verv){
+        this.selectedVerv = verv; 
+    }
+
+    back() {
+        this.router.navigate(['/frame/edit-person']);
+    }
+
+    toggleSignert() {
+        this.signert_kontrakt = !this.signert_kontrakt; 
+    }
+
+    addPersonalHistorie(){
+        let semesterNumber; 
+        if(this.selectedSemester == "Vår"){
+            semesterNumber = 1;
+        }
+        else{
+            semesterNumber = 2; 
+        }
+
+        let semester = this.selectedYear * 10 + semesterNumber; 
+        let obj = {
+            id_personal: this.selectedPersonal.id,
+            id_gruppe: this.selectedGruppe.id,
+            id_verv: this.selectedVerv.id,
+            semester: semester,
+            signert_kontrakt: this.signert_kontrakt
+        }
+
+        this.hs.addPersonalHistorie(obj)
+        .then(response =>{
+            console.log(response); 
+        })
+    }
+
+    buildYearList() {
+        let currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
+        console.log(currentYear);
+        for (var i = currentYear; i >= 1990; i--) {
+            this.yearList.push(i);
+        }
+        console.log(this.yearList);
+    }
+
+}

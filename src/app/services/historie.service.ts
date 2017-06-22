@@ -17,12 +17,17 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
     private dataStore: {
         selectedHistorie: Historie,
         Historier: Historie[]
+        personalHistorier: Historie[]
     }
   
     selectedHistorie: Observable<Historie>;
     private _selectedHistorie: BehaviorSubject<Historie>;
+
     Historier: Observable<Historie[]>;
     private _historier: BehaviorSubject<Historie[]>;
+
+    personalHistorier: Observable<Historie[]>; 
+    private _personalHistorier: BehaviorSubject<Historie[]>; 
 
 
     constructor(
@@ -31,18 +36,34 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
     ) {
         this.dataStore = {
             selectedHistorie: null,
-            Historier: []
+            Historier: [],
+            personalHistorier: []
         }
         this.server = this.ss.server; 
+        
         this._historier = new BehaviorSubject<Historie[]>(null);
         this.Historier = this._historier.asObservable();
         
+        this._selectedHistorie = new BehaviorSubject<Historie>(null);
+        this.selectedHistorie = this._selectedHistorie.asObservable(); 
+
+        this._personalHistorier = new BehaviorSubject<Historie[]>(null);
+        this.personalHistorier = this._personalHistorier.asObservable(); 
+
     }
 
     selectHistorie(historie: Historie) {
         this.dataStore.selectedHistorie = historie; 
         this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie); 
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(historie));
+    }
+
+    checkForSelectedHistorie(){
+        let sessionHistorie = JSON.parse(sessionStorage.getItem('SelectedHistorie'));
+        if(sessionHistorie != null){
+            this.dataStore.selectedHistorie = sessionHistorie;
+            this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie); 
+        }
     }
 
     selectHistorier(historier: Historie[]){
@@ -67,7 +88,7 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
             });
     }
 
-    updateHistorie(historie: Historie){
+    updateHistorie(historie){
         let body = JSON.stringify(historie);
         console.log("Making History!");
         return this.http.post(this.server + 'historie/update', body, { headers: this.headers })
@@ -82,7 +103,7 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
 
     deleteHistorie(historie_id: number){
         console.log("Making History!");
-        return this.http.get(this.server + 'historie/remove/' + historie_id, { headers: this.headers })
+        return this.http.get(this.server + 'historie/remove/' + historie_id, this.options)
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -92,4 +113,26 @@ private headers = new Headers({ 'Content-Type': 'application/json' });
             });
     }
 
+    
+
+    getAllPersonalHistorie(id:number){
+        return this.http.get(this.server + 'historie/getallforpersonal/' + id)
+        .toPromise()
+        .then(
+            response =>{
+                this.dataStore.personalHistorier = response.json(); 
+                sessionStorage.setItem('PersonalHistorier', JSON.stringify(this.personalHistorier)); 
+                this._personalHistorier.next(Object.assign({}, this.dataStore).personalHistorier); 
+                return this.dataStore.personalHistorier; 
+            }
+        )
+        .catch(); 
+    }    
+
+    addPersonalHistorie(historie){
+        let body = JSON.stringify(historie); 
+        return this.http.post(this.server + 'historie/add', body, this.options)
+        .toPromise()
+        .catch(); 
+    }
 }

@@ -142,7 +142,7 @@ export class PersonalService {
                 let personal = response.json();
                 this.setPersonal(personal);
                 this.getAllInternkort(personal.id);
-                this.getAllPaarorende(personal);
+
             });
     }
 
@@ -189,7 +189,6 @@ export class PersonalService {
         delete personal.opprettet;
         personal.fullt_navn = personal.fornavn + ' ' + personal.etternavn;
         let result: boolean = false;
-        console.log(personal);
         for (var i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id == this.dataStore.personell[i].id) {
                 this.dataStore.personell[i] = personal;
@@ -231,23 +230,21 @@ export class PersonalService {
         this.http.get(this.server + 'personal/remove/' + personal.id)
             .toPromise()
             .then(response => {
-                console.log(response);
             })
             .catch(error => {
-                console.log(error);
             })
     }
 
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
-        this.http.get(this.server + 'paarorende/getall/' + personal.id)
+        return this.http.get(this.server + 'paarorende/getall/' + personal.id)
             .toPromise()
             .then(result => {
                 this.dataStore.selectedPersonal = personal;
                 this.dataStore.selectedPersonal.paarorende = result.json();
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-                return;
+                this.setPersonal(this.dataStore.selectedPersonal); 
+
             })
             .catch(error => {
                 console.log(error);
@@ -317,12 +314,12 @@ export class PersonalService {
     }
 
     getAllInternkort(id: number) {
-        this.http.get(this.server + 'personal/getallkort/' + id)
+       return this.http.get(this.server + 'personal/getallkort/' + id)
             .toPromise()
             .then(internkort => {
                 let decoded = internkort.json();
-                console.log(decoded);
                 this.setInternkort(decoded);
+                this.getAllPaarorende(this.dataStore.selectedPersonal);
             })
             .catch(error => {
                 console.log(error);
@@ -333,6 +330,7 @@ export class PersonalService {
     setInternkort(internkort: Personal_kort[]) {
         this.dataStore.selectedPersonal.personal_kort = internkort;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+              sessionStorage.setItem('SelectedPersonal', JSON.stringify(this.dataStore.selectedPersonal));
     }
 
     selectInternkort(internkort: Personal_kort) {
@@ -448,7 +446,7 @@ export class PersonalService {
         return this.http.get(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
             .toPromise()
             .then(result => {
-                //Do something with the result.
+                return result.json(); 
             })
             .catch();
     }
@@ -491,5 +489,9 @@ export class PersonalService {
         return this.http.get(this.server + 'personalbilde/getbilde/'+ personal.id + '/' +  thumb)
         .toPromise()
         .catch(); 
+    }
+
+    getFiles(){
+        return this.http.get(this.server + 'personal/')
     }
 }

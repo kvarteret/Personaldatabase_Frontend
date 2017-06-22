@@ -2,15 +2,15 @@
     <h3 class="center">Gruppekoblinger</h3>
     <h5 class="center">Valgte koblinger </h5>
         <md-list dense class="full-width">
-        <md-list-item class="item" *ngFor="let gruppe of associatedGrupper">
-                <md-checkbox [checked]="true" (click)="popSelected(gruppe)">{{gruppe.navn}}</md-checkbox>
+        <md-list-item class="item" *ngFor="let gruppe of associatedGrupper" (click)="popSelected(gruppe)">
+                <md-checkbox [checked]="true">{{gruppe.navn}}</md-checkbox>
         </md-list-item>
     </md-list>
 
     <h5 class="center">Ikke-valgte koblinger </h5>
     <md-list dense class="full-width">
-        <md-list-item class="item" *ngFor="let gruppe of grupper">
-                <md-checkbox (click)="popRest(gruppe)">{{gruppe.navn}}</md-checkbox>
+        <md-list-item class="item" *ngFor="let gruppe of grupper" (click)="popRest(gruppe)">
+                <md-checkbox>{{gruppe.navn}}</md-checkbox>
         </md-list-item>
     </md-list>
 </div>

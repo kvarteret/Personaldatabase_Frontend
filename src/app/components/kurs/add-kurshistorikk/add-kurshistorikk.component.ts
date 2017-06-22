@@ -6,6 +6,7 @@ import { PersonalService } from '../../../services/personal.service';
 import { KursService } from '../../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from '../../../models/personal';
+import { Grupper } from '../../../models/grupper'; 
 import { Kurs } from '../../../models/kurs';
 import { Avansert_sok } from '../../../models/avansert_sok';
 import { Historie_kurs } from '../../../models/historie_kurs';
@@ -22,6 +23,7 @@ export class AddKurshistorikkComponent implements OnInit {
     advancedOptions: boolean = true;
     personell: Personal[] = null;
     sok: Avansert_sok = new Avansert_sok();
+    grupper: Grupper[]; 
     selectedKurs: Kurs;
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
@@ -56,6 +58,12 @@ export class AddKurshistorikkComponent implements OnInit {
             this.personell = result;
         });
 
+        this.gs.getAllGrupper()
+        .then(
+            response => {
+                this.grupper = response.json(); 
+            }
+        )
         this.ps.searchPersonell = null;
 
         this.gs.getCurrentSemester()
