@@ -3,13 +3,13 @@
 <div class="width">
     <label>Status</label>
     <p></p>
-    <md-select class="center full-width" [(ngModel)]="loadedStatus">
-        <md-option *ngFor="let state of status" [value]="state.status" (click)="selectAccountStatus(state.id)">{{state.status}}</md-option>
+    <md-select class="center full-width" [(ngModel)]="selectedAccountStatus">
+        <md-option *ngFor="let state of status" [value]="state" (click)="selectAccountStatus(state)">{{state}}</md-option>
         <p></p>
     </md-select>
     <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Forandre brukerstatus</button>
     <div class="width">
-        <div *ngIf="selectedAccountStatus.id == 2">
+        <div *ngIf="groupAdmin">
             <h4 class="center">Velg gruppetilganger</h4>
             <md-list class="full-width">
                 <md-list-item class="item" *ngFor="let gruppe of grupper">
@@ -17,7 +17,7 @@
                         <p>{{gruppe.navn}}</p>
                     </div>
                     <div class="item-action">
-                        <md-checkbox (click)="editGroupAccess(user)"></md-checkbox>
+                        <md-checkbox (click)="selectGruppe(gruppe)"></md-checkbox>
                     </div>
                 </md-list-item>
             </md-list>

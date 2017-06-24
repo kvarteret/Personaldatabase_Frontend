@@ -58,7 +58,8 @@ export class FrameComponent implements OnInit {
             that.matchedPersonel = Object.assign([], that.personell).filter(
                 personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
                     personell.etternavn.toLowerCase().indexOf(value) > -1));
-        } else {
+        } 
+        else {
             let fornavn: string = value.split(' ')[0].toLowerCase();
             let etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
 

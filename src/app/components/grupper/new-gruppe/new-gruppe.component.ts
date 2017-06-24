@@ -25,11 +25,14 @@ export class NewGruppeComponent implements OnInit {
   }
 
   newGruppe(){
-    this.gs.newGruppe(this.gruppe); 
+    this.gs.newGruppe(this.gruppe)
+    .then(response =>{
+      this.router.navigate(['frame/gruppe-view']); 
+    } )
   }
 
   back() {
-    this.router.navigate(['frame']);
+    this.router.navigate(['/frame/groups']);
   }
 
 }

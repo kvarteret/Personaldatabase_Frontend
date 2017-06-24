@@ -101,7 +101,10 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
                 let decoded = searchPersonell.json();
                 this.searchPersonell = decoded;
-                if(this.searchPersonell != null) {this.searchPersonellSubset = this.searchPersonell.slice(0,20);}
+                if(this.searchPersonell != null) {
+                    this.searchPersonellSubset = this.searchPersonell.slice(0,20);
+                    this.fetchProfileThumb(); 
+                }
                 this.hasSearched = true;
                 this.advancedOptions = false;
                 console.log('IT HAS HAPPENED');
@@ -177,7 +180,10 @@ export class AddGruppehistorikkComponent implements OnInit {
             console.log(this.historieListe);
             this.hs.insertHistorier(this.historieListe).then( response =>{
                 console.log(response);
-                if(response == true) { this.showSuccessDialog(); }
+                if(response == true) { 
+                    this.showSuccessDialog();
+                    this.router.navigate(['/frame/add-gruppehistorikk']); 
+             }
                 else if(response == false) {this.showFailDialog(); }
             });
             });
@@ -231,5 +237,24 @@ showSuccessDialog(){
     this.startDate = new Date(year-25, 0, 1);
     this.startDate2 = new Date(year-20, 0, 1);
 }
+
+   fetchProfileThumb() {
+        for (var i = 0; i < this.searchPersonellSubset.length; i++) {
+            let k = i;
+            this.searchPersonellSubset[i].personal_bilde = '';
+            this.ps.getProfileImg(this.searchPersonellSubset[k], true)
+                .then(response => {
+                    let obj = response.json();
+                    if (obj.filetype == "jpg" || obj.filetype == "jpeg") {
+                        this.searchPersonellSubset[k].personal_bilde = "data:image/jpg;base64," + obj.base64;
+                    }
+                    else if (obj.filetype == "png") {
+                        this.searchPersonellSubset[k].personal_bilde = "data:image/PNG;base64," + obj.base64;
+                    }
+                })
+                .catch(error => {
+                });
+        }
+    }
 
 }

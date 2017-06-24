@@ -89,7 +89,7 @@ export class GrupperService {
     newGruppe(gruppe: Grupper) {
         this.dataStore.selectedGruppe = gruppe;
         this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
-        this.newGruppeBackend(gruppe);
+        return this.newGruppeBackend(gruppe);
     }
 
     newGruppeBackend(gruppe) {
@@ -133,21 +133,18 @@ export class GrupperService {
     }
 
     removeGruppe(gruppe: Grupper) {
-        let result: boolean = false;
         for (var i = 0; i < this.dataStore.grupper.length; i++) {
             if (gruppe.id == this.dataStore.grupper[i].id) {
-                this.dataStore.grupper.splice(i);
+                this.dataStore.grupper.splice(i,1);
                 this._grupper.next(Object.assign({}, this.dataStore).grupper);
-                this.removeGruppeBackend(gruppe);
-                result = true;
-                return result;
+                return this.removeGruppeBackend(gruppe);
             }
         }
-        return result;
+        return this.removeGruppeBackend(gruppe); 
     };
 
     removeGruppeBackend(gruppe: Grupper) {
-        this.http.get(this.server + 'grupper/remove/' + gruppe.id)
+        return this.http.get(this.server + 'grupper/remove/' + gruppe.id)
             .toPromise()
             .then(response => {
             })

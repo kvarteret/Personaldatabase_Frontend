@@ -5,25 +5,27 @@
 </div>
 
 <div class="width">
-    <div class="section">
-        <md-select placeholder="Årstall" class="flex right-margin" [(ngModel)]="selectedYear">
-            <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
-        </md-select>
-        <md-select placeholder="Semester" class="flex left-margin" [(ngModel)]="selectedSemester">
-            <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
-        </md-select>
-    </div>
-
     <div class="search-inline" *ngIf="hasSearched">
         <md-input-container class="input-container search">
             <input class="flex" type="text" mdInput placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />
-            <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
+            <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
             <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
         </md-input-container>
     </div>
 
-    <div *ngIf="advancedOptions">
+    <div *ngIf="!advancedOptions && searchPersonellSubset.length != 0">
+        <h5>Spesifiser år og semester</h5>
+        <div class="section">
+            <md-select placeholder="Årstall" class="flex right-margin" [(ngModel)]="selectedYear">
+                <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
+            </md-select>
+            <md-select placeholder="Semester" class="flex left-margin" [(ngModel)]="selectedSemester">
+                <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
+            </md-select>
+        </div>
+    </div>
 
+    <div *ngIf="advancedOptions">
         <div class="section top-margin-small">
             <md-input-container class="input-container right-margin">
                 <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
@@ -67,46 +69,42 @@
 
         <div class="section top-margin">
             <md-select multiple="{{true}}" class="flex right-margin" placeholder="Hatt kurs">
-                <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+                <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>
             <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs">
-                <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+                <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>
         </div>
 
         <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     </div>
 
-    <div *ngIf="hasSearched">
+    <div *ngIf="hasSearched && searchPersonellSubset.length != 0">
         <h3>Resultat</h3>
-        <md-grid-list cols="5" rowHeight="40px" class="center">
-            <md-grid-tile [colspan]="2">
-                <div class="text-inside-grid"> <b>Navn</b> </div>
-            </md-grid-tile>
-            <md-grid-tile [colspan]="2">
-                <div class="text-inside-grid"> <b>Telefon</b> </div>
-            </md-grid-tile>
-            <md-grid-tile>
-                <div class="text-inside-grid2"> <b>Velg</b> </div>
-            </md-grid-tile>
-        </md-grid-list>
-        <md-grid-list cols="5" rowHeight="40px" *ngFor="let personal of searchPersonellSubset">
-            <md-grid-tile [colspan]="2">
-                <div class="text-inside-grid"> {{personal.fornavn + ' ' + personal.etternavn }} </div>
-            </md-grid-tile>
-            <md-grid-tile [colspan]="2">
-                <div class="text-inside-grid"> {{personal.telefon}} </div>
-            </md-grid-tile>
-            <md-grid-tile>
-                <div class="text-inside-grid2">
-                    <md-checkbox (click)="insertKursHistorikk(personal)"></md-checkbox>
+
+
+        <md-list dense class="center full-width">
+            <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
+                    <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb"/> 
+                    <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>
+                <div class="item-title" (click)="insertKursHistorikk(personal)">
+                    <p class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+                    <p *ngIf="personal.sisteSemester != null" class="item-title-section">Sist registrert {{(personal.sisteSemester)}}</p>
+                    <p *ngIf="personal.sisteSemester == null" class="item-title-section">Ingen registert historikk</p>
+                    <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
                 </div>
-            </md-grid-tile>
-        </md-grid-list>
-    </div>
+                <div class="item-action">
+                    <button md-raised-button class="secondary">Legg til</button>
+                </div>
+            </md-list-item>
+        </md-list>
 
     <div *ngIf="hasSearched">
-        <button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+        <button md-raised-button class="block-button small-margin-top" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">
+            <div *ngIf="!disableButton">Last inn 20 neste</div>
+            <div *ngIf="disableButton">Alle personer er lastet inn</div>
+            </button>
     </div>
-
+    </div>
+    <p *ngIf="hasSearched && searchPersonellSubset.length == 0">Ingen resultat</p>
 </div>

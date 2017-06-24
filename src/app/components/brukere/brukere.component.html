@@ -4,8 +4,6 @@
         <p>Merk at kun administratorer har mulighet til å fjerne brukere.</p>
         <button md-raised-button class="block-button" (click)="addBruker()">Legg til bruker</button>
     </div>
-
-    <h4 class="center">Brukerliste</h4>
     <md-list dense class="center full-width">
         <md-list-item class="full-width" *ngFor="let account of accountList">
             <div class="item-title" (click)="viewBruker(account)">

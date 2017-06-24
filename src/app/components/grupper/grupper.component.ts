@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MdDialog, MdSnackBar } from '@angular/material';
 import { DeleteGruppeDialog } from './../../dialogs/delete-gruppe/delete-gruppe.component';
 import { GrupperService } from './../../services/grupper.service';
 import { Grupper } from './../../models/grupper';
@@ -16,18 +16,21 @@ export class GrupperComponent implements OnInit {
     constructor(
         public dialog: MdDialog,
         private gs: GrupperService,
-        private router: Router
+        private router: Router,
+        public snackBar: MdSnackBar
     ) { }
 
     ngOnInit() {
-        this.gs.getAllGrupper()
-                .then(grupper => {
-                    this.grupper = grupper;
-                    this.sortGrupper(this.grupper);
-                });
+        this.gs.getAllGrupper();
+        this.gs.grupper.subscribe(response => {
+            this.grupper = response;
+            this.sortGrupper(this.grupper);
+        })
     }
 
     sortGrupper(grupper: Grupper[]) {
+        this.activeGrupper = [];
+        this.inactiveGrupper =[]; 
         for (var i = 0; i < grupper.length; i++) {
             if (grupper[i].aktiv) {
                 this.activeGrupper.push(grupper[i]);
@@ -49,7 +52,19 @@ export class GrupperComponent implements OnInit {
     }
 
     deleteGruppe(gruppe: Grupper) {
-        this.gs.removeGruppe(gruppe);
+        this.gs.removeGruppe(gruppe)
+            .then(response => {
+                this.gs.getAllGrupper();
+                this.gs.grupper.subscribe(response => {
+                    this.grupper = response;
+                    this.sortGrupper(this.grupper);
+                }); 
+            })
+            .catch(error => {
+                this.snackBar.open('Noe gikk feil! Prøv igjen senere.', null, {
+                    duration:2000
+                }); 
+            });  
 
     }
     openDeleteGroupDialog(gruppe: any) {

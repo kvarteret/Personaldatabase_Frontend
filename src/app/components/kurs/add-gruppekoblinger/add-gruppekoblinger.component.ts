@@ -57,11 +57,13 @@ export class AddGruppeKoblingerComponent implements OnInit {
 
     removeUnwanted() {
         let associated = this.associatedGrupper;
-        for (var i = 0; i < associated.length; i++) {
-            if (this.grupper.includes(associated[i])) {
-                this.grupper.splice(this.grupper.indexOf(associated[i]));
+            for(var i = 0; i < associated.length; i++ ){
+                for(var k = 0; k < this.grupper.length; k++){
+                    if(this.grupper[k].id == associated[i].id){
+                        this.grupper.splice(k,1);
+                    }
+                }
             }
-        }
     }
 
     popSelected(gruppe: Grupper) {
@@ -96,7 +98,6 @@ export class AddGruppeKoblingerComponent implements OnInit {
             if (grupper[i].aktiv) {
                 this.grupper.push(grupper[i]);
             }
-
         }
         this.grupper.sort(function (a, b) {
             var nameA = a.navn.toLowerCase(), nameB = b.navn.toLowerCase();

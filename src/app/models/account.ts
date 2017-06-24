@@ -1,10 +1,11 @@
+import { Constants } from './../constants';
 export class Account {
     id: number;
     username: string;
     name: string;
     email: string;
     status: AccountStatus;
-    rememberMe: boolean;  
+    rememberMe: boolean;
     // TODO Add additional fields if necessary
 }
 export class LoginAccount {
@@ -19,8 +20,42 @@ export class RegisterAccount {
     password: string;
 }
 
-export enum AccountStatus{
-    ADMIN, 
+export enum AccountStatus {
+    ADMIN,
     GRUPPEADMIN,
     TILSKUER
 }
+
+export namespace AccountStatus {
+    export function accountStatusToRoleName(as: AccountStatus) {
+        switch (as) {
+            case AccountStatus.ADMIN:
+                return Constants.ADMIN;
+            case AccountStatus.GRUPPEADMIN:
+                return Constants.GRUPPEADMIN;
+            case AccountStatus.TILSKUER:
+                return Constants.TILSKUER;
+        }
+    }
+
+    export function roleNameToAccountStatus(rn: string) {
+        switch (rn) {
+            case Constants.ADMIN:
+                return AccountStatus.ADMIN;
+            case Constants.GRUPPEADMIN:
+                return AccountStatus.GRUPPEADMIN;
+            case Constants.TILSKUER:
+                return AccountStatus.TILSKUER;
+        }
+    }
+
+    export function toList(){
+        let list = [];
+        list.push(accountStatusToRoleName(AccountStatus.ADMIN));
+        list.push(accountStatusToRoleName(AccountStatus.GRUPPEADMIN));
+        list.push(accountStatusToRoleName(AccountStatus.TILSKUER)); 
+        return list; 
+    }
+}
+
+

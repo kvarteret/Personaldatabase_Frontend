@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Grupper } from './../../models/grupper';
-import { Account } from '../../models/Account';
+import { Account, AccountStatus} from '../../models/Account';
 import { AccountService } from '../../services/account.service';
 import { GrupperService } from '../../services/grupper.service';
 import { Router } from '@angular/router';
 import { StatusPipe } from './../../pipes/status-pipe';
+
+
 @Component({
     selector: 'app-edit-restriksjoner',
     templateUrl: './edit-restriksjoner.component.html',
@@ -12,29 +14,12 @@ import { StatusPipe } from './../../pipes/status-pipe';
 })
 export class EditRestriksjonerComponent implements OnInit {
     account: Account = null;
-    status = [
-        {
-            id: 0,
-            status: 'Superadministrator'
-        },
-        {
-            id: 1,
-            status: 'Administrator'
-        },
-        {
-            id: 2,
-            status: 'Gruppeadministrator'
-        },
-        {
-            id: 3,
-            status: 'Tilskuer'
-        }
-    ];
-
     grupper: Grupper[] = [];
+    selectedGrupper: Grupper[] = []; 
     groupAdmin: boolean = false;
     selectedAccountStatus;
-    loadedStatus: string = '';
+    status: string[] = []; 
+    loadedStatus: AccountStatus; 
 
     constructor(
         private as: AccountService,
@@ -44,14 +29,15 @@ export class EditRestriksjonerComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.status = AccountStatus.toList(); 
         let that = this;
         this.as.checkForSelectedAccount();
         this.as.selectedAccount.subscribe(result => {
             this.account = result;
-            this.selectAccountStatus(this.account.status);
-            this.setLoadedStatus(this.account.status);
+            this.setLoadedStatus(this.account); 
             this.checkForGroupAdmin();
         });
+
         this.gs.getAllGrupper()
             .then(response => {
                 for (var i = 0; i < response.length; i++) {
@@ -62,16 +48,15 @@ export class EditRestriksjonerComponent implements OnInit {
             });
     }
 
-    selectAccountStatus(i) {
-        this.selectedAccountStatus = this.status[i];
-    }
-
-    setLoadedStatus(i) {
-        this.loadedStatus = this.statusPipe.transform(i);
-        console.log(this.loadedStatus);
+    setLoadedStatus(account: Account){
+        this.selectedAccountStatus = AccountStatus.accountStatusToRoleName(this.account.status); 
     }
 
     changeStatus() {
+        if(AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) == AccountStatus.GRUPPEADMIN){
+            
+        }
+
         this.account.status = this.selectedAccountStatus.status; 
         this.as.changeAccountStatus(this.account)
         .then(response =>{
@@ -79,16 +64,29 @@ export class EditRestriksjonerComponent implements OnInit {
         }); 
     }
 
+    selectAccountStatus(status: string){
+        this.selectedAccountStatus = status;  
+        this.checkForGroupAdmin(); 
+    }
+
+    selectGruppe(gruppe:Grupper){
+        if(this.selectedGrupper.includes(gruppe)){
+            this.selectedGrupper.splice(this.selectedGrupper.indexOf(gruppe));
+        }
+        else{
+            this.selectedGrupper.push(gruppe); 
+        }
+
+        console.log(this.selectedGrupper); 
+    }
+
+
     checkForGroupAdmin() {
-        if (this.account.status == 2) {
+        if (AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) == AccountStatus.GRUPPEADMIN) {
             this.groupAdmin = true;
         }
         else {
             this.groupAdmin = false;
         };
-
     }
-
-
-
 }

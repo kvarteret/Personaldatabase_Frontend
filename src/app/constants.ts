@@ -6,4 +6,8 @@ export class Constants {
     static Username = "Username";
     static Password = "Password";
     static Authorization: "Authorization";
+    static ADMIN = "Administrator";
+    static GRUPPEADMIN = "Gruppeadministrator";
+    static TILSKUER = "Tilskuer"; 
+
 }

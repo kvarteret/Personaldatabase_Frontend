@@ -40,7 +40,8 @@ import { PasswordResetComponent } from './components/password-reset/password-res
 import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
 import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component'; 
-import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';  
+import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component'; 
+import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';  
 import { ServerService } from './services/server.service'; 
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service'; 
@@ -89,6 +90,7 @@ import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.comp
     ViewBrukerComponent, 
     EditRestriksjonerComponent,
     AddGruppehistorikkComponent,
+    NewVervComponent, 
     DeleteKursDialog,
     DeletePaarorendeDialog,
     DeleteGruppeDialog,
@@ -98,7 +100,8 @@ import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.comp
     AddGruppehistorikkComponent,
     AddGruppeKoblingerComponent, 
     AddKurshistorikkComponent,
-    SemesterTransferComponent
+    SemesterTransferComponent,
+    StatusPipe
   ],
   imports: [
     RoutingModule,

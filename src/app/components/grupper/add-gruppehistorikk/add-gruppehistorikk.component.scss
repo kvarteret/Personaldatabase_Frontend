@@ -1,52 +1,4 @@
 @import './../../../../styles.scss'; 
-.mat-input-placeholder, .mat-select-placeholder {
-    color: $color-dark-0 !important;
-}
- .mat-input-ripple.mat-focused {
-    background-color:$color-secondary-0;
-}
-
-.radio-margin-female{
-    margin-left:25px; 
-}
-
-.add-button{
-    background-color:$color-secondary-0; 
-}
-
-.secondary{
-    background-color:$color-secondary-0; 
-    color:$color-light; 
-    margin-left:25px;
-}
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
-    color:$color-light; 
-}
-
-
-.item{
-    margin-bottom:10px; 
-}
-
-.item-action{
-    display:flex; 
-    flex: 1;  
-    flex-direction:row;
-    justify-content: flex-end; 
-}
-
-.hidden{
-    visibility:hidden; 
-}
-
-.width{
-    margin:auto; 
-    min-width:50%;
-    max-width:600px !important;  
-}
-
 .full-width{
     width:100%; 
 }
@@ -222,4 +174,29 @@ md-mini-fab{
 
 md-grid-tile{
     margin-right: 5px;  
+}
+
+.profile-thumb{
+    height:30px; 
+    width:30px;   
+    margin-right: 15px; 
+    border-radius:2px; 
+    margin-left:0; 
+    flex: 0 1 auto;
+    align-content: auto; 
+}
+
+.profile-icon{
+    height:30px; 
+    min-width:30px; 
+    margin-right: 15px;
+    border-radius:2px;  
+    margin-left:0; 
+    background-color:rgba(black, .12);  
+    flex: 0 1 auto;
+    align-content: auto; 
+}
+
+md-checkbox{
+    margin-right:15px; 
 }

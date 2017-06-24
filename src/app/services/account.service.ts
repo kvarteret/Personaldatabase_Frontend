@@ -127,9 +127,8 @@ export class AccountService {
         sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
     }
 
-    setAccounts(Account) {
-        this.dataStore.AccountList = Account;
-        console.log();
+    setAccounts(Accounts) {
+        this.dataStore.AccountList = Accounts;
         this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
     };
 
@@ -273,24 +272,10 @@ export class AccountService {
 
  
     changeAccountStatus(account: Account){
-        let status;
-        
-        if(account.status == 0 ){
-            status = "Admin"; 
-        }
-        else if(account.status == 1){
-            status = "Gruppeadmin"
-        }
-        else{
-            status = "Tilskuer"
-        }
-
         let roleModel= {
-            rolename: status, 
+            status: status, 
             userid: account.id
         }
-
-        
         let body = JSON.stringify(roleModel); 
         return this.http.post(this.server + 'role/changeuserstatus', body, this.options)
         .toPromise()

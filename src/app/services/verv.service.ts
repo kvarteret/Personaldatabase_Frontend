@@ -42,7 +42,7 @@ export class VervService {
             .then(verv => {
                 let decoded = verv.json();
                 this.setVerv(decoded);
-                return decoded; 
+                return decoded;
             })
             .catch(error => {
                 console.log(error);
@@ -73,4 +73,28 @@ export class VervService {
             });
     }
 
+    addVerv(verv) {
+        let obj = JSON.stringify(verv);
+        return this.http.post(this.server + 'verv/add', obj, this.options)
+            .toPromise()
+            .then(response => {
+
+                this.dataStore.verv.push(verv);
+            })
+            .catch();
+    }
+
+    deleteVerv(verv) {
+        return this.http.get(this.server + 'verv/remove/' + verv.id)
+            .toPromise()
+            .then(response => {
+                for (var i = 0; i < this.dataStore.verv.length; i++) {
+                    if (verv.id == this.dataStore.verv[i].id) {
+                        this.dataStore.verv.splice(i, 1);
+                        this._verv.next(Object.assign({}, this.dataStore).verv);
+                    }
+                }
+            })
+            .catch();
+    }
 }

@@ -41,7 +41,7 @@ export class EditKursComponent implements OnInit {
                 this.getGrupper(this.kurs);
             });
 
-        this.ks.getkursHistorie(this.kurs).then( response => {
+        this.ks.getkursHistorie(this.kurs).then(response => {
             this.historie = response.json();
             this.limitDisplay();
         })
@@ -66,55 +66,62 @@ export class EditKursComponent implements OnInit {
         this.router.navigate(['frame/course']);
     }
 
-    addKoblinger(){
-        this.router.navigate(['/frame/add-gruppekoblinger']); 
+    addKoblinger() {
+        this.router.navigate(['/frame/add-gruppekoblinger']);
     }
 
-removeKursHistorie(historie: HistorieListItemForKurs){
-    console.log(historie);
-  this.ks.removeKursHistorie(historie.id)
-     .then(response =>{
-      if (response == true) { 
-        this.showSuccessDialog();
-        this.historie.splice(this.historie.indexOf(historie),1);
-        this.limitedHistorie.splice(this.limitedHistorie.indexOf(historie),1); 
-      }
-      else { this.showFailDialog(); } 
-    })
-}
+    removeKursHistorie(historie: HistorieListItemForKurs) {
+        console.log(historie);
+        this.ks.removeKursHistorie(historie.id)
+            .then(response => {
+                if (response == true) {
+                    this.showSuccessDialog();
+                    for (var i = 0; i < this.historie.length; i++) {
+                        if (this.historie[i].id == historie.id) {
+                            this.historie.splice(i,1);
+                        }
+                    }
+                    for (var i = 0; i < this.limitedHistorie.length; i++) {
+                        if (this.limitedHistorie[i].id == historie.id) {
+                            this.limitedHistorie.splice(i,1);
+                        }
+                    }
+                }
+                else { this.showFailDialog(); }
+            })
+    }
 
-showSuccessDialog(){
+    showSuccessDialog() {
         this.snackBar.open('Historikken ble fjernet', null, {
             duration: 2000
         });
-  }
+    }
 
-  showFailDialog(){
-    this.snackBar.open('Historikken ble ikke fjernet', null, {
+    showFailDialog() {
+        this.snackBar.open('Historikken ble ikke fjernet', null, {
             duration: 2000
         });
-  }
+    }
 
-  limitDisplay(){
-    if (this.historie.length > 10 ) {
-        this.limitedHistorie = this.historie.slice(0,10);
+    limitDisplay() {
+        if (this.historie.length > 10) {
+            this.limitedHistorie = this.historie.slice(0, 10);
+            this.limitedDisplay = true;
+            this.expandedDisplay = false;
+        }
+        else { this.limitedHistorie = this.historie; this.limitedDisplay = false; this.disableButton = true; }
+    }
+
+    showAll() {
+        this.limitedHistorie = this.historie;
+        this.expandedDisplay = true;
+        this.limitedDisplay = false;
+    }
+
+    show10() {
+        this.limitedHistorie = this.historie.slice(0, 10);
         this.limitedDisplay = true;
         this.expandedDisplay = false;
     }
-    else {this.limitedHistorie = this.historie; this.limitedDisplay = false; this.disableButton = true;} 
-}
-
-showAll(){
-    this.limitedHistorie = this.historie;
-    this.expandedDisplay = true;
-    this.limitedDisplay = false;
-}
-
-show10(){
-    this.limitedHistorie = this.historie.slice(0,10);
-    this.limitedDisplay = true;
-    this.expandedDisplay = false;
-}
-
 }
 

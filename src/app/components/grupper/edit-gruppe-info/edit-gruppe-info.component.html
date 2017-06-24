@@ -3,24 +3,22 @@
 <h2 class="center">Endre gruppeinformasjon for {{gruppe.navn}}</h2>
 
     <div class="width">
-      <md-input-container>
+      <md-input-container class="input-container">
         <input mdInput placeholder="Gruppenavn" [(ngModel)]="gruppe.navn"/>
       </md-input-container>
-      <md-input-container>
-        <input mdInput placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse" />
+      <md-input-container  class="input-container">
+        <textarea mdInput placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
       </md-input-container>
-    
-
-    <md-checkbox style="margin-right:5px" [(ngModel)]="gruppe.aktiv"></md-checkbox>Aktiv
+      <md-checkbox style="margin-right:5px" [(ngModel)]="gruppe.aktiv">Aktiv</md-checkbox>
        <md-select placeholder="Årstall" [(ngModel)]="selectedYear" *ngIf="!gruppe.aktiv">
+
+
     <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
   </md-select>
 <md-select placeholder="Semester" [(ngModel)]="selectedSemester" *ngIf="!gruppe.aktiv">
     <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
   </md-select>
-
-
 <div style="margin-top:20px">
-  <button md-raised-button class="secondary" (click)="submit()">Lagre</button>
+  <button md-raised-button class="block-button" (click)="submit()">Lagre</button>
 </div>
 </div>

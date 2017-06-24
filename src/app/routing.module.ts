@@ -31,6 +31,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
 import { PasswordResetComponent } from './components/password-reset/password-reset.component';
 import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component'; 
 import { EditPersonalhistorikkComponent } from'./components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component'; 
+import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component'; 
 const routes: Routes = [
     {
         path: '',
@@ -81,6 +82,10 @@ const routes: Routes = [
             {
                 path: 'gruppe-view',
                 component: GruppeViewComponent
+            },
+            {
+                path:'new-verv',
+                component: NewVervComponent
             },
             {
                 path: 'add-gruppekoblinger',
