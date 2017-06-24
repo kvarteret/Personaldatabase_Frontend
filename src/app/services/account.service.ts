@@ -261,23 +261,11 @@ export class AccountService {
             .toPromise()
             .catch();
     }
-    
+
     /**
      * Support Methods
      */
 
-<<<<<<< HEAD
- 
-    changeAccountStatus(account: Account){
-        let roleModel= {
-            status: status, 
-            userid: account.id
-        }
-        let body = JSON.stringify(roleModel); 
-        return this.http.post(this.server + 'role/changeuserstatus', body, this.options)
-        .toPromise()
-        .catch(); 
-=======
     changeAccountStatus(account: Account) {
         const roleModel = {
             status: account.status,
@@ -288,7 +276,6 @@ export class AccountService {
         return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .catch();
->>>>>>> service-rework
     }
 
     handleError(error: any): Promise<any> {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Grupper } from './../../models/grupper';
-import { Account, AccountStatus} from '../../models/Account';
+import { Account, AccountStatus} from '../../models/account';
 import { AccountService } from '../../services/account.service';
 import { GrupperService } from '../../services/grupper.service';
 import { Router } from '@angular/router';

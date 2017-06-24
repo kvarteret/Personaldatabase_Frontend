@@ -1,4 +1,5 @@
 import { Constants } from './../constants';
+
 export class Account {
     id: number;
     username: string;
@@ -6,13 +7,14 @@ export class Account {
     email: string;
     status: AccountStatus;
     rememberMe: boolean;
-    // TODO Add additional fields if necessary
 }
+
 export class LoginAccount {
     username: string;
     password: string;
     rememberMe: boolean;
 }
+
 export class RegisterAccount {
     username: string;
     name: string;
@@ -49,12 +51,12 @@ export namespace AccountStatus {
         }
     }
 
-    export function toList(){
-        let list = [];
+    export function toList() {
+        const list = [];
         list.push(accountStatusToRoleName(AccountStatus.ADMIN));
         list.push(accountStatusToRoleName(AccountStatus.GRUPPEADMIN));
-        list.push(accountStatusToRoleName(AccountStatus.TILSKUER)); 
-        return list; 
+        list.push(accountStatusToRoleName(AccountStatus.TILSKUER));
+        return list;
     }
 }
 

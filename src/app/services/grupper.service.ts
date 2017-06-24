@@ -144,7 +144,7 @@ export class GrupperService {
     };
 
     removeGruppeBackend(gruppe: Grupper) {
-        this.http.get(this.server + 'grupper/remove/' + gruppe.id, this.ss.useGetAuthReqOpts())
+        return this.http.get(this.server + 'grupper/remove/' + gruppe.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(response => {
             })

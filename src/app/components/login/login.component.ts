@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from "@angular/router";
+import { Router } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
 import { ServerService } from './../../services/server.service';
@@ -12,10 +12,10 @@ import { Constants } from 'app/constants';
     styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-    loggingIn: boolean = false;
+    loggingIn = false;
     credentials = { username: '', password: '' };
     rememberMe: boolean;
-    forgotPassword:boolean = false; 
+    forgotPassword = false;
 
     constructor(
         private router: Router,
@@ -25,18 +25,18 @@ export class LoginComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-    //   this.runStartupCheck();
+        //   this.runStartupCheck();
     }
 
     runStartupCheck() {
         let user;
-        if (localStorage.getItem(Constants.CurrentUser) != (undefined || null)) {
+        if (localStorage.getItem(Constants.CurrentUser) !== (undefined || null)) {
             user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-            console.log(user); 
+            console.log(user);
             this.credentials.username = user.username;
             this.rememberMe = user.rememberMe;
         }
-        if (localStorage.getItem(Constants.AuthToken) != (undefined || null)) {
+        if (localStorage.getItem(Constants.AuthToken) !== (undefined || null)) {
             this.router.navigate(['/frame']);
         };
     }
@@ -45,14 +45,13 @@ export class LoginComponent implements OnInit {
         const account = new LoginAccount();
         account.username = this.credentials.username;
         account.password = this.credentials.password;
-        account.rememberMe = false; 
+        account.rememberMe = false;
         this.accService.createToken(account)
             .then(result => {
                 if (!result) {
                     this.loggingIn = false;
                     this.openSnackBar();
-                }
-                else {
+                } else {
                     this.loggingIn = false;
                     this.accService.loginAccount(account).then(success => {
                         this.router.navigate(['/frame']);
@@ -67,7 +66,7 @@ export class LoginComponent implements OnInit {
             })
             .catch(error => {
                 this.openSnackBar();
-            })
+            });
     }
 
     openSnackBar() {
@@ -76,23 +75,21 @@ export class LoginComponent implements OnInit {
         });
     }
 
-    openResetSnackBar(){
-        this.forgotPassword = false; 
-        this.snackBar.open('Du vil nå motta en mail på epost-adressen tilknyttet brukeren.', null,{
+    openResetSnackBar() {
+        this.forgotPassword = false;
+        this.snackBar.open('Du vil nå motta en mail på epost-adressen tilknyttet brukeren.', null, {
             duration: 5000
-        }); 
+        });
     }
 
-    resetPassword(){
-        this.loggingIn = true; 
-       console.log(this.credentials.username); 
+    resetPassword() {
+        this.loggingIn = true;
+        console.log(this.credentials.username);
         this.accService.forgotPassword(this.credentials.username)
-        .then(result =>{
-            console.log('success'); 
-            this.router.navigate(['/password-reset']);  
-            this.openResetSnackBar();
-        }); 
+            .then(result => {
+                console.log('success');
+                this.router.navigate(['/password-reset']);
+                this.openResetSnackBar();
+            });
     }
-
-
 }

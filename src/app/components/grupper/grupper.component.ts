@@ -25,17 +25,16 @@ export class GrupperComponent implements OnInit {
         this.gs.grupper.subscribe(response => {
             this.grupper = response;
             this.sortGrupper(this.grupper);
-        })
+        });
     }
 
     sortGrupper(grupper: Grupper[]) {
         this.activeGrupper = [];
-        this.inactiveGrupper =[]; 
-        for (var i = 0; i < grupper.length; i++) {
+        this.inactiveGrupper = [];
+        for (let i = 0; i < grupper.length; i++) {
             if (grupper[i].aktiv) {
                 this.activeGrupper.push(grupper[i]);
-            }
-            else {
+            } else {
                 this.inactiveGrupper.push(grupper[i]);
             }
         }
@@ -58,22 +57,22 @@ export class GrupperComponent implements OnInit {
                 this.gs.grupper.subscribe(response => {
                     this.grupper = response;
                     this.sortGrupper(this.grupper);
-                }); 
+                });
             })
             .catch(error => {
                 this.snackBar.open('Noe gikk feil! Prøv igjen senere.', null, {
-                    duration:2000
-                }); 
-            });  
+                    duration: 2000
+                });
+            });
 
     }
     openDeleteGroupDialog(gruppe: any) {
-        let dialogRef = this.dialog.open(DeleteGruppeDialog, {
+        const dialogRef = this.dialog.open(DeleteGruppeDialog, {
             data: gruppe
         });
 
         dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deleteGruppe(gruppe) };
+            if (result) { this.deleteGruppe(gruppe); };
         });
     }
 }
