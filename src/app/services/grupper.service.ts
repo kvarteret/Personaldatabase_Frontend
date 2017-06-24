@@ -11,14 +11,12 @@ import { HistorieListItemForGruppe } from './../models/historie';
 
 @Injectable()
 export class GrupperService {
-    private headers = new Headers({ 'Content-Type': 'application/json' });
-    private options = new RequestOptions({ headers: this.headers });
     private server: string;
 
     private dataStore: {
         selectedGruppe: Grupper,
         grupper: Grupper[]
-    }
+    };
 
     selectedGruppe: Observable<Grupper>;
     private _selectedGruppe: BehaviorSubject<Grupper>;
@@ -35,7 +33,8 @@ export class GrupperService {
         this.dataStore = {
             selectedGruppe: null,
             grupper: []
-        }
+        };
+
         this.server = this.ss.server;
         this._selectedGruppe = new BehaviorSubject<Grupper>(null);
         this.selectedGruppe = this._selectedGruppe.asObservable();
@@ -48,10 +47,10 @@ export class GrupperService {
     }
 
     getAllGrupper() {
-        return this.http.get(this.server + 'grupper/getall')
+        return this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(grupper => {
-                let decoded = grupper.json();
+                const decoded = grupper.json();
                 this.setGrupper(decoded);
                 return decoded;
             })
@@ -73,7 +72,7 @@ export class GrupperService {
     }
 
     CheckForSelectedGruppe() {
-        var sessionGruppe = JSON.parse(sessionStorage.getItem("SelectedGruppe"));
+        const sessionGruppe = JSON.parse(sessionStorage.getItem('SelectedGruppe'));
         if (sessionGruppe != null) {
             this.dataStore.selectedGruppe = sessionGruppe;
             this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
@@ -81,7 +80,7 @@ export class GrupperService {
     }
 
     getGruppe(id: number) {
-        return this.http.get(this.server + 'grupper/get/' + id)
+        return this.http.get(this.server + 'grupper/get/' + id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
 
@@ -93,11 +92,11 @@ export class GrupperService {
     }
 
     newGruppeBackend(gruppe) {
-        let body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/add', body, { headers: this.headers })
+        const body = JSON.stringify(gruppe);
+        return this.http.post(this.server + 'grupper/add', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => {
-                let id = response.json();
+                const id = response.json();
                 gruppe.id = id;
                 this.dataStore.grupper.push(gruppe);
                 this._grupper.next(Object.assign({}, this.dataStore).grupper);
@@ -109,9 +108,9 @@ export class GrupperService {
     }
 
     updateGruppe(gruppe: Grupper) {
-        let result: boolean = false;
-        for (var i = 0; i < this.dataStore.grupper.length; i++) {
-            if (gruppe.id == this.dataStore.grupper[i].id) {
+        let result = false;
+        for (let i = 0; i < this.dataStore.grupper.length; i++) {
+            if (gruppe.id === this.dataStore.grupper[i].id) {
                 this.dataStore.grupper[i] = gruppe;
                 this._grupper.next(Object.assign(Object, this.dataStore).grupper);
                 this.updateGruppeBackend(gruppe);
@@ -123,8 +122,8 @@ export class GrupperService {
     };
 
     updateGruppeBackend(gruppe: Grupper) {
-        let body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/update', body, this.options)
+        const body = JSON.stringify(gruppe);
+        return this.http.post(this.server + 'grupper/update', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => { return response.ok; })
             .catch(error => {
@@ -133,46 +132,47 @@ export class GrupperService {
     }
 
     removeGruppe(gruppe: Grupper) {
-        for (var i = 0; i < this.dataStore.grupper.length; i++) {
-            if (gruppe.id == this.dataStore.grupper[i].id) {
-                this.dataStore.grupper.splice(i,1);
+        const result = false;
+        for (let i = 0; i < this.dataStore.grupper.length; i++) {
+            if (gruppe.id === this.dataStore.grupper[i].id) {
+                this.dataStore.grupper.splice(i);
                 this._grupper.next(Object.assign({}, this.dataStore).grupper);
                 return this.removeGruppeBackend(gruppe);
             }
         }
-        return this.removeGruppeBackend(gruppe); 
+        return this.removeGruppeBackend(gruppe);
     };
 
     removeGruppeBackend(gruppe: Grupper) {
-        return this.http.get(this.server + 'grupper/remove/' + gruppe.id)
+        this.http.get(this.server + 'grupper/remove/' + gruppe.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(response => {
             })
             .catch(error => {
-            })
+            });
     }
 
     getGruppeHistorie(gruppe: Grupper) {
-        return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id)
+        return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
 
 
     addGruppeKurs(gruppe: Grupper, kurs: Kurs) {
-        return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
+        return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
 
     removeGruppeKurs(gruppe: Grupper, kurs: Kurs) {
-        return this.http.get(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
+        return this.http.get(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
 
     getAssociatedKurs(id: number) {
-        return this.http.get(this.server + 'grupper/getassociatedkurs/' + id)
+        return this.http.get(this.server + 'grupper/getassociatedkurs/' + id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }

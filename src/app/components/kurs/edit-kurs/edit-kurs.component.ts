@@ -41,16 +41,16 @@ export class EditKursComponent implements OnInit {
                 this.getGrupper(this.kurs);
             });
 
-        this.ks.getkursHistorie(this.kurs).then(response => {
+        this.ks.getKursHistorie(this.kurs).then( response => {
             this.historie = response.json();
             this.limitDisplay();
-        })
+        });
     }
 
     getGrupper(kurs: Kurs) {
         this.ks.getAssociatedGrupper(kurs)
             .then(response => {
-                this.grupper = response
+                this.grupper = response;
             });
     }
     showGruppe(gruppe: Grupper) {
@@ -74,21 +74,20 @@ export class EditKursComponent implements OnInit {
         console.log(historie);
         this.ks.removeKursHistorie(historie.id)
             .then(response => {
-                if (response == true) {
+                if (response === true) {
                     this.showSuccessDialog();
-                    for (var i = 0; i < this.historie.length; i++) {
-                        if (this.historie[i].id == historie.id) {
-                            this.historie.splice(i,1);
+                    for (let i = 0; i < this.historie.length; i++) {
+                        if (this.historie[i].id === historie.id) {
+                            this.historie.splice(i, 1);
                         }
                     }
-                    for (var i = 0; i < this.limitedHistorie.length; i++) {
-                        if (this.limitedHistorie[i].id == historie.id) {
-                            this.limitedHistorie.splice(i,1);
+                    for (let i = 0; i < this.limitedHistorie.length; i++) {
+                        if (this.limitedHistorie[i].id === historie.id) {
+                            this.limitedHistorie.splice(i, 1);
                         }
                     }
-                }
-                else { this.showFailDialog(); }
-            })
+                } else { this.showFailDialog(); }
+            });
     }
 
     showSuccessDialog() {
@@ -108,8 +107,7 @@ export class EditKursComponent implements OnInit {
             this.limitedHistorie = this.historie.slice(0, 10);
             this.limitedDisplay = true;
             this.expandedDisplay = false;
-        }
-        else { this.limitedHistorie = this.historie; this.limitedDisplay = false; this.disableButton = true; }
+        } else { this.limitedHistorie = this.historie; this.limitedDisplay = false; this.disableButton = true; }
     }
 
     showAll() {

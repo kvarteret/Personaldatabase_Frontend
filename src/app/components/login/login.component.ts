@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from "@angular/router";
 import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
+import { ServerService } from './../../services/server.service';
 import { LoginAccount } from './../../models/account';
 import { Constants } from 'app/constants';
 
@@ -19,13 +20,13 @@ export class LoginComponent implements OnInit {
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
-        private accService: AccountService
+        private accService: AccountService,
+        private server: ServerService
     ) { }
 
     ngOnInit() {
     //   this.runStartupCheck();
     }
-
 
     runStartupCheck() {
         let user;
@@ -53,7 +54,15 @@ export class LoginComponent implements OnInit {
                 }
                 else {
                     this.loggingIn = false;
-                    this.router.navigate(['/frame']);
+                    this.accService.loginAccount(account).then(success => {
+                        this.router.navigate(['/frame']);
+                        this.server.pingAsTilskuer();
+                        this.server.pingAsGroupAdmin();
+                        this.server.pingGroupAsGroupAdmin(1);
+                        this.server.pingGroupAsGroupAdmin(2);
+                        this.server.pingAsAdmin();
+                        this.server.userClaims();
+                    });
                 }
             })
             .catch(error => {

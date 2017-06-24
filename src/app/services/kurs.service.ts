@@ -11,22 +11,18 @@ import { Historie_kurs } from '../models/historie_kurs';
 
 @Injectable()
 export class KursService {
-    private headers = new Headers({ 'Content-Type': 'application/json' });
-    private options = new RequestOptions({ headers: this.headers });
     private server: string;
 
     private dataStore: {
         selectedKurs: Kurs,
         kurs: Kurs[]
-    }
+    };
 
     selectedKurs: Observable<Kurs>;
     private _selectedKurs: BehaviorSubject<Kurs>;
 
-
     kurs: Observable<Kurs[]>;
     private _kurs: BehaviorSubject<Kurs[]>;
-
 
     constructor(
         private http: Http,
@@ -35,7 +31,8 @@ export class KursService {
         this.dataStore = {
             selectedKurs: null,
             kurs: []
-        }
+        };
+
         this.server = this.ss.server;
         this._selectedKurs = new BehaviorSubject<Kurs>(null);
         this.selectedKurs = this._selectedKurs.asObservable();
@@ -46,10 +43,10 @@ export class KursService {
     }
 
     getAllKurs() {
-        this.http.get(this.server + 'kurs/getall')
+        this.http.get(this.server + 'kurs/getall', this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(kurs => {
-                let decoded = kurs.json();
+                const decoded = kurs.json();
                 this.setKurs(decoded);
             })
             .catch(error => {
@@ -57,12 +54,12 @@ export class KursService {
             });
     }
     getKurs(id: number) {
-        return this.http.get(this.server + 'kurs/get/' + id)
+        return this.http.get(this.server + 'kurs/get/' + id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(kurs => {
-                let decoded: Kurs = kurs.json();
+                const decoded: Kurs = kurs.json();
                 return this.selectKurs(decoded);
-            })
+            });
     }
 
     setKurs(kurs: Kurs[]) {
@@ -70,16 +67,15 @@ export class KursService {
         this._kurs.next(Object.assign({}, this.dataStore).kurs);
     };
 
-
     selectKurs(kurs: Kurs) {
         this.dataStore.selectedKurs = kurs;
         this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
-        this.getAssociatedGrupper(kurs); 
+        this.getAssociatedGrupper(kurs);
         sessionStorage.setItem('SelectedKurs', JSON.stringify(kurs));
     }
 
     CheckForSelectedKurs() {
-        var sessionKurs = JSON.parse(sessionStorage.getItem("SelectedKurs"));
+        const sessionKurs = JSON.parse(sessionStorage.getItem('SelectedKurs'));
         if (sessionKurs != null) {
             this.dataStore.selectedKurs = sessionKurs;
             this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
@@ -87,17 +83,17 @@ export class KursService {
     }
 
     newKurs(kurs: KursAdd) {
-        let newKurs: Kurs = new Kurs;
+        const newKurs: Kurs = new Kurs;
         this.selectKurs(newKurs);
         return this.newKursBackend(kurs);
     }
 
     newKursBackend(kurs: KursAdd) {
-        let body = JSON.stringify(kurs);
-        return this.http.post(this.server + 'kurs/add', body, { headers: this.headers })
+        const body = JSON.stringify(kurs);
+        return this.http.post(this.server + 'kurs/add', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => {
-                let kursId = response.json();
+                const kursId = response.json();
                 return this.getKurs(kursId);
             })
             .catch(error => {
@@ -106,9 +102,9 @@ export class KursService {
     }
 
     updateKurs(kurs: Kurs) {
-        let result: boolean = false;
-        for (var i = 0; i < this.dataStore.kurs.length; i++) {
-            if (kurs.id == this.dataStore.kurs[i].id) {
+        let result = false;
+        for (let i = 0; i < this.dataStore.kurs.length; i++) {
+            if (kurs.id === this.dataStore.kurs[i].id) {
                 this.dataStore.kurs[i] = kurs;
                 this._kurs.next(Object.assign(Object, this.dataStore).kurs);
                 this.updateKursBackend(kurs);
@@ -120,8 +116,8 @@ export class KursService {
     };
 
     updateKursBackend(kurs: Kurs) {
-        let body = JSON.stringify(kurs);
-        this.http.post(this.server + 'kurs/update', body, this.options)
+        const body = JSON.stringify(kurs);
+        this.http.post(this.server + 'kurs/update', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => { })
             .catch(error => {
@@ -130,9 +126,9 @@ export class KursService {
     }
 
     removeKurs(kurs: Kurs) {
-        let result: boolean = false;
-        for (var i = 0; i < this.dataStore.kurs.length; i++) {
-            if (kurs.id == this.dataStore.kurs[i].id) {
+        let result = false;
+        for (let i = 0; i < this.dataStore.kurs.length; i++) {
+            if (kurs.id === this.dataStore.kurs[i].id) {
                 this.dataStore.kurs.splice(i);
                 this._kurs.next(Object.assign({}, this.dataStore).kurs);
                 result = true;
@@ -143,33 +139,34 @@ export class KursService {
     };
 
     removeKursBackend(kurs: Kurs) {
-        return this.http.get(this.server + 'kurs/remove/' + kurs.id)
+        return this.http.get(this.server + 'kurs/remove/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch(error => {
-            })
+            });
     }
 
-    getkursHistorie(kurs: Kurs) {
-        return this.http.get(this.server + 'historiekurs/getallforkurs/' + kurs.id)
+    getKursHistorie(kurs: Kurs) {
+        return this.http.get(this.server + 'historiekurs/getallforkurs/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
 
     removeKursHistorie(id: number) {
-        return this.http.get(this.server + 'historiekurs/remove/' + id)
+        return this.http.get(this.server + 'historiekurs/remove/' + id, this.ss.useGetAuthReqOpts())
             .toPromise().then( response => {
                 console.log(response);
                 return response.ok;
             })
             .catch(error => {
-            })
+                console.log('Error: ' + error);
+            });
     }
 
-    insertKursHistorie(historie: Historie_kurs){
-        let body = JSON.stringify(historie);
-        return this.http.post(this.server + 'historiekurs/add', body, this.options)
+    insertKursHistorie(historie: Historie_kurs) {
+        const body = JSON.stringify(historie);
+        return this.http.post(this.server + 'historiekurs/add', body, this.ss.usePostAuthReqOpts())
             .toPromise()
-            .then(response => { 
+            .then(response => {
                 return response.ok;
             })
             .catch(error => {
@@ -179,14 +176,15 @@ export class KursService {
     }
 
     getAssociatedGrupper(kurs: Kurs) {
-        return this.http.get(this.server + 'kurs/getassociatedgrupper/' + kurs.id)
+        return this.http.get(this.server + 'kurs/getassociatedgrupper/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()
-            .then(response =>{
-                let grupper = response.json(); 
-                sessionStorage.setItem('AssociatedGrupper', JSON.stringify(grupper)); 
-                return grupper; 
+            .then(response => {
+                const grupper = response.json();
+                sessionStorage.setItem('AssociatedGrupper', JSON.stringify(grupper));
+                return grupper;
             })
-            .catch();
+            .catch(error => {
+                console.log('Error: ' + error);
+            });
     }
-
 }
