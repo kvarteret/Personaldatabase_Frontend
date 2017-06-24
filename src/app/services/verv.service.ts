@@ -11,17 +11,14 @@ import { ServerService } from './server.service';
 
 @Injectable()
 export class VervService {
-    private headers = new Headers({ 'Content-Type': 'application/json' });
-    private options = new RequestOptions({ headers: this.headers });
     private server: string;
 
     private dataStore: {
         verv: Verv[]
-    }
+    };
 
     verv: Observable<Verv[]>;
     private _verv: BehaviorSubject<Verv[]>;
-
 
     constructor(
         private http: Http,
@@ -29,20 +26,22 @@ export class VervService {
     ) {
         this.dataStore = {
             verv: []
-        }
+        };
+
         this.server = this.ss.server;
+
         this._verv = new BehaviorSubject<Verv[]>(null);
         this.verv = this._verv.asObservable();
 
     }
 
     getAllVervForGruppe(gruppeId: number) {
-        return this.http.get(this.server + 'verv/getallforgruppe/' + gruppeId)
+        return this.http.get(this.server + 'verv/getallforgruppe/' + gruppeId, this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(verv => {
-                let decoded = verv.json();
+                const decoded = verv.json();
                 this.setVerv(decoded);
-                return decoded; 
+                return decoded;
             })
             .catch(error => {
                 console.log(error);
@@ -57,13 +56,13 @@ export class VervService {
 
     updateVerv(verv: Verv) {
         console.log(verv);
-        let outverv: OutVerv = new OutVerv();
+        const outverv: OutVerv = new OutVerv();
         outverv.id = verv.id;
         outverv.pingvinpoeng = verv.pingvinpoeng;
         outverv.verv = verv.verv;
-        let body = JSON.stringify(outverv);
+        const body = JSON.stringify(outverv);
         console.log(body);
-        return this.http.post(this.server + 'verv/update', body, { headers: this.headers })
+        return this.http.post(this.server + 'verv/update', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -72,5 +71,4 @@ export class VervService {
                 console.log('fail: ' + error);
             });
     }
-
 }

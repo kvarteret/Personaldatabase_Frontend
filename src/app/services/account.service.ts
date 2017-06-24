@@ -41,6 +41,7 @@ export class AccountService {
             AccountList: [],
             LoggedInAccount: null
         };
+
         this.server = this.ss.server;
 
         this._selectedAccount = new BehaviorSubject<Account>(null);
@@ -53,38 +54,36 @@ export class AccountService {
         this.LoggedInAccount = this._LoggedInAccount.asObservable();
     }
 
-
     /**
-     * Account-specific functionality 
+     * Account-specific functionality
      */
 
     createToken(account: LoginAccount) {
-        let body = JSON.stringify(account);
-        return this.http.post(this.server + "account/createtoken", body, this.ss.postAnonymousRequestOptions())
+        const body = JSON.stringify(account);
+        return this.http.post(this.server + 'account/createtoken', body, this.ss.usePostAnonReqOpts())
             .toPromise()
             .then(response => {
-                let token = response.json() && response.json().token;
+                const token = response.json() && response.json().token;
                 if (token) {
                     this.token = token;
                     localStorage.setItem(Constants.AuthToken, JSON.stringify({ Token: this.token }));
                     return this.loginAccount(account);
-                }
-                else {
+                } else {
                     return false;
                 }
 
             }).catch(error => {
-                console.log(error)
+                console.log(error);
                 return false;
             });
     }
 
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/login', body, this.ss.postAuthRequestOptions())
+        return this.http.post(this.server + 'account/login', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => {
-                let loggedInAccount: Account = response.json();
+                const loggedInAccount: Account = response.json();
                 loggedInAccount.rememberMe = account.rememberMe;
                 this.setLoggedInAccount(loggedInAccount);
                 localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
@@ -95,18 +94,18 @@ export class AccountService {
             .catch(error => {
                 console.log(error);
                 return false;
-            })
+            });
     }
 
     logout() {
-        let obj = {};
-        let body = JSON.stringify(obj);
-        this.http.post(this.server + 'account/logout', body, this.ss.postAuthRequestOptions())
+        const obj = {};
+        const body = JSON.stringify(obj);
+        this.http.post(this.server + 'account/logout', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(result => {
                 localStorage.removeItem(Constants.AuthToken);
                 this.router.navigate(['/login']);
-            })
+            });
     }
 
 
@@ -115,7 +114,7 @@ export class AccountService {
      */
 
     checkForLoggedInAccount() {
-        let account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
+        const account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
         this.dataStore.LoggedInAccount = account;
         this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
     }
@@ -137,14 +136,14 @@ export class AccountService {
     }
 
     checkForSelectedAccount() {
-        let account = JSON.parse(sessionStorage.getItem('SelectedAccount'));
+        const account = JSON.parse(sessionStorage.getItem('SelectedAccount'));
         this.dataStore.selectedAccount = account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
     }
 
     registerAccount(account: RegisterAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/register', body, this.ss.postAnonymousRequestOptions())
+        return this.http.post(this.server + 'account/register', body, this.ss.usePostAnonReqOpts())
             .toPromise()
             .then(result => {
                 const accountId = result.text;
@@ -155,18 +154,18 @@ export class AccountService {
     }
 
     changePassword(oldPassword, newPassword) {
-        let obj = {
+        const obj = {
             oldpassword: oldPassword,
             newpassword: newPassword,
             username: this.dataStore.LoggedInAccount.username
         };
 
-        let body = JSON.stringify(obj);
-        return this.http.post(this.server + 'account/changepassword', body, this.ss.postAuthRequestOptions())
+        const body = JSON.stringify(obj);
+        return this.http.post(this.server + 'account/changepassword', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .catch(error => {
                 this.handleError(error);
-            })
+            });
     }
 
 
@@ -175,7 +174,7 @@ export class AccountService {
      */
 
     getAllAccounts() {
-        this.http.get(this.server + 'account/getall')
+        this.http.get(this.server + 'account/getall', this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(accounts => {
                 const decoded = accounts.json();
@@ -187,39 +186,39 @@ export class AccountService {
     }
 
     forgotPassword(username: string): any {
-        let uncoded = {
+        const uncoded = {
             username: username
         };
 
-        let body = JSON.stringify(uncoded);
+        const body = JSON.stringify(uncoded);
         console.log(body);
-        return this.http.post(this.server + 'account/forgotpassword', body, this.ss.postAnonymousRequestOptions())
+        return this.http.post(this.server + 'account/forgotpassword', body, this.ss.usePostAnonReqOpts())
             .toPromise()
             .catch(error => {
                 this.handleError(error);
-            })
+            });
     }
 
     resetPassword(username: string, password: string, code: string) {
-        let uncoded = {
+        const uncoded = {
             username: username,
             password: password,
             code: code,
         };
 
-        let body = JSON.stringify(uncoded);
-        return this.http.post(this.server + 'account/resetpassword', body, this.ss.postAuthRequestOptions())
+        const body = JSON.stringify(uncoded);
+        return this.http.post(this.server + 'account/resetpassword', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .catch(error => {
                 this.handleError(error);
-            })
+            });
     }
 
 
     updateAccount(account: Account) {
-        let result: boolean = false;
-        for (var i = 0; i < this.dataStore.AccountList.length; i++) {
-            if (account.id == this.dataStore.AccountList[i].id) {
+        const result = false;
+        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
+            if (account.id === this.dataStore.AccountList[i].id) {
                 this.dataStore.AccountList[i] = account;
                 this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
             }
@@ -229,19 +228,18 @@ export class AccountService {
     }
 
     updateAccountBackend(account: Account) {
-        let body = JSON.stringify(account);
-        return this.http.post(this.server + "account/update", body, this.ss.postAuthRequestOptions())
+        const body = JSON.stringify(account);
+        return this.http.post(this.server + 'account/update', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .then(response => {
                 if (status = '200') {
                     this.snackBar.open('Brukeren er oppdatert.', null, {
                         duration: 5000
                     });
-                }
-                else {
+                } else {
                     this.snackBar.open('Noe gikk gale, prøv igjen senere.', null, {
                         duration: 5000
-                    })
+                    });
                 }
             })
             .catch(error => {
@@ -250,9 +248,9 @@ export class AccountService {
     }
 
     DeleteAccount(account: Account) {
-        let result: boolean = false;
-        for (var i = 0; i < this.dataStore.AccountList.length; i++) {
-            if (account.id == this.dataStore.AccountList[i].id) {
+        const result = false;
+        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
+            if (account.id === this.dataStore.AccountList[i].id) {
                 this.dataStore.AccountList.splice(i, 1);
             }
         }
@@ -260,25 +258,23 @@ export class AccountService {
     }
 
     deleteAccountBackend(account: Account) {
-        return this.http.get(this.server + 'account/remove/' + account.id)
+        return this.http.get(this.server + 'account/remove/' + account.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
+    
     /**
-     * Support Methods 
+     * Support Methods
      */
 
-
     changeAccountStatus(account: Account) {
-        let status;
-
-        let roleModel = {
-            status: status,
+        const roleModel = {
+            status: account.status,
             userid: account.id
-        }
+        };
 
-        let body = JSON.stringify(roleModel);
-        return this.http.post(this.server + 'role/changeuserstatus', body, this.ss.postAuthRequestOptions())
+        const body = JSON.stringify(roleModel);
+        return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .catch();
     }

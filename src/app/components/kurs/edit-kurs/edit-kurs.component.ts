@@ -41,7 +41,7 @@ export class EditKursComponent implements OnInit {
                 this.getGrupper(this.kurs);
             });
 
-        this.ks.getkursHistorie(this.kurs).then( response => {
+        this.ks.getKursHistorie(this.kurs).then( response => {
             this.historie = response.json();
             this.limitDisplay();
         })
