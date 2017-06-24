@@ -17,8 +17,6 @@ import 'rxjs/add/operator/toPromise';
 
 @Injectable()
 export class PersonalService {
-    private headers = new Headers({ 'Content-Type': 'application/json' });
-    private options = new RequestOptions({ headers: this.headers });
     private server: string;
 
     private dataStore: {
@@ -94,7 +92,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
-        this.http.get(this.server + 'personal/getall')
+        this.http.get(this.server + 'personal/getall', this.ss.getAuthRequestOptions())
             .toPromise()
             .then(personell => {
                 let decoded = personell.json();
@@ -113,7 +111,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente/opprette/manipulere spesifikk personal.
     getPersonal(id: number) {
-        return this.http.get(this.server + 'personal/get/' + id)
+        return this.http.get(this.server + 'personal/get/' + id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(response => {
                 let personal = response.json();
@@ -136,7 +134,7 @@ export class PersonalService {
     }
 
     selectPersonal(personal: Personal): any {
-        return this.http.get(this.server + 'personal/get/' + personal.id)
+        return this.http.get(this.server + 'personal/get/' + personal.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(response => {
                 let personal = response.json();
@@ -174,7 +172,7 @@ export class PersonalService {
         delete personal.opprettet;
         this.setPersonal(personal);
         let body = JSON.stringify(personal);
-        return this.http.post(this.server + 'personal/add', body, { headers: this.headers })
+        return this.http.post(this.server + 'personal/add', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(response => {
                 let id = response.json();
@@ -203,7 +201,7 @@ export class PersonalService {
 
     updatePersonalBackend(personal: Personal) {
         let body = JSON.stringify(personal);
-        this.http.post(this.server + 'personal/update', body, this.options)
+        this.http.post(this.server + 'personal/update', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(response => {
                 this.getPersonal(personal.id)
@@ -227,7 +225,7 @@ export class PersonalService {
     };
 
     removePersonalBackend(personal: Personal) {
-        this.http.get(this.server + 'personal/remove/' + personal.id)
+        this.http.get(this.server + 'personal/remove/' + personal.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(response => {
             })
@@ -238,7 +236,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
-        return this.http.get(this.server + 'paarorende/getall/' + personal.id)
+        return this.http.get(this.server + 'paarorende/getall/' + personal.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(result => {
                 this.dataStore.selectedPersonal = personal;
@@ -266,7 +264,7 @@ export class PersonalService {
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
         let body = JSON.stringify(paarorende);
-        return this.http.post(this.server + 'paarorende/add', body, this.options)
+        return this.http.post(this.server + 'paarorende/add', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(result => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -286,7 +284,7 @@ export class PersonalService {
 
     editPaarorendeBackend(paarorende: Paarorende) {
         let body = JSON.stringify(paarorende);
-        this.http.post(this.server + 'paarorende/update', body, this.options)
+        this.http.post(this.server + 'paarorende/update', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(response => {
             })
@@ -305,7 +303,7 @@ export class PersonalService {
     }
 
     deletePaarorendeBackend(paarorende: Paarorende) {
-        return this.http.get(this.server + 'paarorende/remove/' + paarorende.id)
+        return this.http.get(this.server + 'paarorende/remove/' + paarorende.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(response => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -314,7 +312,7 @@ export class PersonalService {
     }
 
     getAllInternkort(id: number) {
-       return this.http.get(this.server + 'personal/getallkort/' + id)
+       return this.http.get(this.server + 'personal/getallkort/' + id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(internkort => {
                 let decoded = internkort.json();
@@ -340,7 +338,7 @@ export class PersonalService {
 
     addInternkort(internkort: Personal_kort) {
         let body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/addkort', body, this.options)
+        return this.http.post(this.server + 'personal/addkort', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -349,7 +347,7 @@ export class PersonalService {
 
     updateInternkort(internkort: Personal_kort) {
         let body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/updatekort', body, this.options)
+        return this.http.post(this.server + 'personal/updatekort', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(result => {
                 return this.getAllInternkort(internkort.id_personal);
@@ -368,7 +366,7 @@ export class PersonalService {
     }
 
     deleteInternkortBackend(internkort: Personal_kort) {
-        this.http.get(this.server + 'personal/removekort/' + internkort.id)
+        this.http.get(this.server + 'personal/removekort/' + internkort.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -380,7 +378,7 @@ export class PersonalService {
         if(!sok.fodselFor == null) {sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if(!sok.fodselEtter == null) {sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         let body = JSON.stringify(sok);
-        return this.http.post(this.server + 'search/getsearchresults', body, this.options)
+        return this.http.post(this.server + 'search/getsearchresults', body, this.ss.postAuthRequestOptions())
             .toPromise()
     }
 
@@ -391,7 +389,7 @@ export class PersonalService {
 
     addVerv(verv: Verv) {
         let body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/add', body, this.options)
+        return this.http.post(this.server + 'verv/add', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(result => {
                 //Do something with the result.
@@ -401,7 +399,7 @@ export class PersonalService {
 
     updateVerv(verv: Verv) {
         let body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/update', body, this.options)
+        return this.http.post(this.server + 'verv/update', body, this.ss.postAuthRequestOptions())
             .toPromise()
             .then(result => {
                 //DO something with the result.
@@ -410,7 +408,7 @@ export class PersonalService {
     }
 
     getAllVerv() {
-        return this.http.get(this.server + 'verv/getall')
+        return this.http.get(this.server + 'verv/getall', this.ss.getAuthRequestOptions())
             .toPromise()
             .then(result => {
                 //Do something with the result.
@@ -419,7 +417,7 @@ export class PersonalService {
     }
 
     removeVerv(verv: Verv) {
-        return this.http.get(this.server + 'verv/remove/' + verv.id)
+        return this.http.get(this.server + 'verv/remove/' + verv.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(result => {
                 //Do something with the result.
@@ -443,7 +441,7 @@ export class PersonalService {
 
 
     getAllGrupper() {
-        return this.http.get(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
+        return this.http.get(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(result => {
                 return result.json(); 
@@ -452,7 +450,7 @@ export class PersonalService {
     }
 
     GetAllHistorie() {
-        return this.http.get(this.server + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id)
+        return this.http.get(this.server + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id, this.ss.getAuthRequestOptions())
             .toPromise()
             .then(result => {
                 //Do something with the result.
