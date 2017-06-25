@@ -1,12 +1,12 @@
-import {Component, Inject} from '@angular/core';
-import {MD_DIALOG_DATA} from '@angular/material';
+import { Component, Inject } from '@angular/core';
+import { MD_DIALOG_DATA } from '@angular/material';
 
 @Component({
-  selector: 'delete-account-dialog',
-  templateUrl: 'delete-account.component.html',
-  styleUrls: ['delete-account.component.scss']
+    selector: 'app-delete-account-dialog',
+    templateUrl: 'delete-account.component.html',
+    styleUrls: ['delete-account.component.scss']
 })
 
-export class DeleteAccountDialog {
-  constructor(@Inject(MD_DIALOG_DATA) public data: any) { }
+export class DeleteAccountDialogComponent {
+    constructor( @Inject(MD_DIALOG_DATA) public data: any) { }
 }

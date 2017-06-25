@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from "@angular/router";
+import { Router } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
 import { LoginAccount } from './../../models/account';
@@ -15,7 +15,7 @@ export class PasswordResetComponent {
         new: '',
         repeat: ''
     };
-    settingPassword: boolean = false;
+    settingPassword = false;
     username: string;
     code: string;
 
@@ -30,24 +30,22 @@ export class PasswordResetComponent {
         this.accService.resetPassword(this.username, this.password.new, this.code)
             .then(result => {
                 this.openSuccessSnackBar();
-                this.router.navigate(['/login']); 
-            })
+                this.router.navigate(['/login']);
+            });
     }
 
     passwordChecker() {
 
-        if (this.password.new != this.password.repeat) {
+        if (this.password.new !== this.password.repeat) {
             this.openInconsistencySnackBar();
             return;
-        }
-
-        else if (this.password.new.length < 8) {
+        } else if (this.password.new.length < 8) {
             this.openPasswordTooShortSnackBar();
             return;
         }
 
-        let uppercase = this.countUpperCaseChars(this.password.new);
-        let numerical = this.countNumericalChars(this.password.new);
+        const uppercase = this.countUpperCaseChars(this.password.new);
+        const numerical = this.countNumericalChars(this.password.new);
 
         if (!uppercase) {
             this.openNoUpperCaseSnackBar();
@@ -81,17 +79,17 @@ export class PasswordResetComponent {
     openNoUpperCaseSnackBar() {
         this.snackBar.open('Passordet må inneholde minimum én stor bokstav.', null, {
             duration: 2000,
-        }); 
+        });
     }
 
-    openSuccessSnackBar(){
-        this.snackBar.open('Du kan nå logge inn med det nye passordet!', null,{
+    openSuccessSnackBar() {
+        this.snackBar.open('Du kan nå logge inn med det nye passordet!', null, {
             duration: 5000
-        }); 
+        });
     }
 
     countNumericalChars(str) {
-        for (var i = 0; i < str.length; i++) {
+        for (let i = 0; i < str.length; i++) {
             if (!isNaN(str.charAt(i))) {
                 return true;
             }
@@ -100,8 +98,8 @@ export class PasswordResetComponent {
     }
 
     countUpperCaseChars(str) {
-        for (var i = 0; i < str.length; i++) {
-            if (str.charAt(i) == str.charAt(i).toUpperCase()) { return true; }
+        for (let i = 0; i < str.length; i++) {
+            if (str.charAt(i) === str.charAt(i).toUpperCase()) { return true; }
         }
         return false;
     }

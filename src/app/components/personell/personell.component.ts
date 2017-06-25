@@ -8,10 +8,9 @@ import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../models/personal';
 import { Grupper } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
-import { Avansert_sok } from './../../models/avansert_sok';
+import { AvansertSok } from './../../models/avansert_sok';
 
-import { DeletePersonalDialog } from './../../dialogs/delete-personal/delete-personal.component';
-
+import { DeletePersonalDialogComponent } from './../../dialogs/delete-personal/delete-personal.component';
 
 @Component({
     selector: 'app-personell',
@@ -19,17 +18,17 @@ import { DeletePersonalDialog } from './../../dialogs/delete-personal/delete-per
     styleUrls: ['./personell.component.scss']
 })
 export class PersonellComponent implements OnInit {
-    hasSearched: boolean = false;
-    advancedOptions: boolean = true;
+    hasSearched = false;
+    advancedOptions = true;
     personell: Personal[] = null;
-    sok: Avansert_sok = new Avansert_sok();
-    grupper: Grupper[]; 
+    sok: AvansertSok = new AvansertSok();
+    grupper: Grupper[];
     kurs: Kurs[];
     searchPersonell: Personal[] = null;
     searchPersonellSubset: Personal[] = null;
     selectedPersonellList: Personal[] = null;
-    disableButton: boolean = false; 
-    filter: boolean = false;
+    disableButton = false;
+    filter = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
 
@@ -42,7 +41,6 @@ export class PersonellComponent implements OnInit {
         public snackBar: MdSnackBar
     ) { }
 
-
     ngOnInit() {
         this.ps.personell.subscribe(result => {
             this.personell = result;
@@ -54,7 +52,7 @@ export class PersonellComponent implements OnInit {
         });
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-        
+
         this.setDatePickerVariables();
     }
 
@@ -68,48 +66,46 @@ export class PersonellComponent implements OnInit {
         console.log(this.sok);
         console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
-                let decoded = searchPersonell.json();
-                this.searchPersonell = decoded;
-                if(this.searchPersonell != null) {this.searchPersonellSubset = this.searchPersonell.slice(0,20);}
-                this.hasSearched = true;
-                this.advancedOptions = false;
-                console.log('IT HAS HAPPENED');
-                console.log(this.searchPersonell);
-            })
+            const decoded = searchPersonell.json();
+            this.searchPersonell = decoded;
+            if (this.searchPersonell != null) { this.searchPersonellSubset = this.searchPersonell.slice(0, 20); }
+            this.hasSearched = true;
+            this.advancedOptions = false;
+            console.log('IT HAS HAPPENED');
+            console.log(this.searchPersonell);
+        })
             .catch(error => {
                 console.log(error);
             });
     }
 
     openDeletePersonalDialog(personal: Personal) {
-        let dialogRef = this.dialog.open(DeletePersonalDialog, {
+        const dialogRef = this.dialog.open(DeletePersonalDialogComponent, {
             data: personal
         });
         dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deletePerson(personal) };
+            if (result) { this.deletePerson(personal); };
         });
     }
 
     deletePerson(personal: Personal) {
-        let result = this.ps.removePersonal(personal);
-        if (result) { this.openPersonalDeletionSnackBar(personal); }
-        else { this.openPersonalDeletionFailureSnackBar(personal); }
+        const result = this.ps.removePersonal(personal);
+        if (result) { this.openPersonalDeletionSnackBar(personal); } else { this.openPersonalDeletionFailureSnackBar(personal); }
     }
 
     openPersonalDeletionSnackBar(personal: Personal) {
-        console.log(personal); 
-        let snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
+        console.log(personal);
+        const snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);
     }
 
     openPersonalDeletionFailureSnackBar(personal) {
-        let snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
+        const snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);
-
     }
 
     editPersonal(personal) {
@@ -117,8 +113,7 @@ export class PersonellComponent implements OnInit {
         this.ps.selectPersonal(personal)
             .then(result => {
                 this.router.navigate(['frame/edit-person']);
-            })
-
+            });
     }
 
     newPersonal() {
@@ -129,50 +124,50 @@ export class PersonellComponent implements OnInit {
         this.router.navigate(['/frame']);
     }
 
-    next20(){
+    next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
         console.log(this.searchPersonellSubset);
-        if (this.searchPersonellSubset.length == this.searchPersonell.length){
-            this.disableButton = true; 
+        if (this.searchPersonellSubset.length === this.searchPersonell.length) {
+            this.disableButton = true;
         }
     }
-    
-    includePersonal(personal:Personal){
-        if (!this.selectedPersonellList.includes(personal)){
+
+    includePersonal(personal: Personal) {
+        if (!this.selectedPersonellList.includes(personal)) {
             this.selectedPersonellList[this.selectedPersonellList.length] = personal;
         } else {
-            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal), 1);
         }
         console.log(this.selectedPersonellList);
     }
 
-    filterNames(value:string) {
-    if( value == "") {this.filter = false; } else { this.filter = true; } 
-    value = value.toLowerCase();
-    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
-      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(value) > -1));
-    } else {
-      let fornavn: string = value.split(' ')[0].toLowerCase();
-      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
+    filterNames(value: string) {
+        if (value === '') { this.filter = false; } else { this.filter = true; }
+        value = value.toLowerCase();
+        if (value.split(' ').length < 2 || value.split(' ')[1] === '') {
+            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+                personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+                    personell.etternavn.toLowerCase().indexOf(value) > -1));
+        } else {
+            const fornavn: string = value.split(' ')[0].toLowerCase();
+            const etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
 
-      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-        personell  => (
-        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
-        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
-        );
+            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+                personell => (
+                    (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+                        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) &&
+                    (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+                        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+            );
+        }
     }
-}
 
-setDatePickerVariables(){
-    let today: Date = new Date(Date.now());
-    let year = today.getFullYear();
-    this.startDate = new Date(year-25, 0, 1);
-    this.startDate2 = new Date(year-20, 0, 1);
-}
+    setDatePickerVariables() {
+        const today: Date = new Date(Date.now());
+        const year = today.getFullYear();
+        this.startDate = new Date(year - 25, 0, 1);
+        this.startDate2 = new Date(year - 20, 0, 1);
+    }
 
 }

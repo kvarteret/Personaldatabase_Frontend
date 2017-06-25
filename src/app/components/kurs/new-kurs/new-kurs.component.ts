@@ -8,7 +8,7 @@ import { GrupperService } from './../../../services/grupper.service';
 
 
 @Component({
-    selector: 'new-kurs',
+    selector: 'app-new-kurs',
     templateUrl: './new-kurs.component.html',
     styleUrls: ['./new-kurs.component.scss']
 })
@@ -31,8 +31,8 @@ export class NewKursComponent implements OnInit {
     newKurs() {
         this.ks.newKurs(this.kurs)
             .then(result => {
-                this.router.navigate(['/frame/edit-course']); 
-            })
+                this.router.navigate(['/frame/edit-course']);
+            });
     }
 
     back() {

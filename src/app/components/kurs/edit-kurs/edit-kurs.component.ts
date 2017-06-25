@@ -9,7 +9,7 @@ import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
 import { Grupper } from './../../../models/grupper';
 @Component({
-    selector: 'edit-kurs',
+    selector: 'app-edit-kurs',
     templateUrl: './edit-kurs.component.html',
     styleUrls: ['./edit-kurs.component.scss']
 })

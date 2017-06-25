@@ -10,44 +10,44 @@ import { Observable } from 'rxjs/Observable';
 import { Personal } from '../../../models/personal';
 import { Grupper } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
-import { Avansert_sok } from '../../../models/avansert_sok';
+import { AvansertSok } from '../../../models/avansert_sok';
 import { Historie } from '../../../models/historie';
 import { Verv } from '../../../models/verv';
-import { Personal_Historikk_Item } from '../../../models/personal_historikk_item'; 
+import { PersonalHistorikkItem } from '../../../models/personal_historikk_item';
 
-import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
+import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
 
 @Component({
-  selector: 'add-gruppehistorikk',
-  templateUrl: './add-gruppehistorikk.component.html',
-  styleUrls: ['./add-gruppehistorikk.component.scss']
+    selector: 'app-add-gruppehistorikk',
+    templateUrl: './add-gruppehistorikk.component.html',
+    styleUrls: ['./add-gruppehistorikk.component.scss']
 })
 export class AddGruppehistorikkComponent implements OnInit {
-    hasSearched: boolean = false;
-    advancedOptions: boolean = true;
+    hasSearched = false;
+    advancedOptions = true;
     personell: Personal[] = null;
-    sok: Avansert_sok = new Avansert_sok();
+    sok: AvansertSok = new AvansertSok();
     selectedGroup: Grupper;
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
     searchPersonellSubset: Personal[] = [];
     selectedPersonellList: Personal[] = [];
-    personal_historikk_list: Personal_Historikk_Item[] = [];
-    disableButton: boolean = false;
-    filter: boolean = false; 
+    personal_historikk_list: PersonalHistorikkItem[] = [];
+    disableButton = false;
+    filter = false;
     historieListe: Historie[] = [];
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
     grupper: Grupper[] = [];
     selectedSemester: string;
     selectedVerv: Verv;
-    signert_kontrakt: boolean = false;
+    signert_kontrakt = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
     currentSemester: number;
-    yearList:number[];
-    selectedYear:number;
-    semesterList: string[] = ["Vår", "Høst"];
+    yearList: number[];
+    selectedYear: number;
+    semesterList: string[] = ['Vår', 'Høst'];
 
     constructor(
         private router: Router,
@@ -71,23 +71,21 @@ export class AddGruppehistorikkComponent implements OnInit {
 
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
-        })
+        });
 
         this.vs.getAllVervForGruppe(this.selectedGroup.id);
         this.vs.verv.subscribe(result => {
             this.vervListe = result;
-        });        
+        });
         this.ps.searchPersonell = null;
 
         this.gs.getCurrentSemester()
-          .then(response =>{
-            this.currentSemester = response.json();
-            this.yearList = [];
-            this.buildYearList();
-            this.setDatePickerVariables();
-          })
-
-        
+            .then(response => {
+                this.currentSemester = response.json();
+                this.yearList = [];
+                this.buildYearList();
+                this.setDatePickerVariables();
+            });
     }
 
     openAdvancedOptions() {
@@ -96,19 +94,19 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     search() {
         this.hasSearched = false;
-        this.disableButton = false; 
+        this.disableButton = false;
         console.log(this.sok);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
-                let decoded = searchPersonell.json();
-                this.searchPersonell = decoded;
-                if(this.searchPersonell != null) {
-                    this.searchPersonellSubset = this.searchPersonell.slice(0,20);
-                    this.fetchProfileThumb(); 
-                }
-                this.hasSearched = true;
-                this.advancedOptions = false;
-                console.log('IT HAS HAPPENED');
-            })
+            const decoded = searchPersonell.json();
+            this.searchPersonell = decoded;
+            if (this.searchPersonell != null) {
+                this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+                this.fetchProfileThumb();
+            }
+            this.hasSearched = true;
+            this.advancedOptions = false;
+            console.log('IT HAS HAPPENED');
+        })
             .catch(error => {
                 console.log(error);
             });
@@ -118,28 +116,27 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.router.navigate(['/frame/gruppe-view']);
     }
 
-    next20(){
+    next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
         console.log(this.searchPersonellSubset);
-        if (this.searchPersonellSubset.length == this.searchPersonell.length){
-            this.disableButton = true; 
+        if (this.searchPersonellSubset.length === this.searchPersonell.length) {
+            this.disableButton = true;
         }
     }
-    
-    includePersonal(personal:Personal){
-        if (!this.selectedPersonellList.includes(personal)){
+
+    includePersonal(personal: Personal) {
+        if (!this.selectedPersonellList.includes(personal)) {
             this.selectedPersonellList[this.selectedPersonellList.length] = personal;
             this.addToPersonalHistorikk(personal);
         } else {
-            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal),1);
+            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal), 1);
             this.removeFromPersonalHistorikk(personal);
         }
-        
     }
 
-    addToPersonalHistorikk(personal:Personal){
-        let item = new Personal_Historikk_Item();
+    addToPersonalHistorikk(personal: Personal) {
+        const item = new PersonalHistorikkItem();
         item.personal_id = personal.id;
         item.personal_fornavn = personal.fornavn;
         item.personal_etternavn = personal.etternavn;
@@ -148,28 +145,27 @@ export class AddGruppehistorikkComponent implements OnInit {
         console.log(this.vervListe);
     }
 
-    removeFromPersonalHistorikk(personal:Personal){
+    removeFromPersonalHistorikk(personal: Personal) {
         this.personal_historikk_list.forEach(historie => {
-            if (historie.personal_id == personal.id) { 
+            if (historie.personal_id === personal.id) {
                 this.personal_historikk_list.splice(this.personal_historikk_list.indexOf(historie), 1);
                 this.toggleSignert(historie);
             }
         });
     }
 
-    toggleSignert(item: Personal_Historikk_Item){
+    toggleSignert(item: PersonalHistorikkItem) {
         item.signert_kontrakt = !item.signert_kontrakt;
     }
 
-    addHistorier(){
+    addHistorier() {
         console.log('Personal Historikk List følger');
         console.log(this.personal_historikk_list);
-        let semesterNumber:number;
-        if (this.selectedSemester == "Vår") {semesterNumber = 1; }
-        else if (this.selectedSemester == "Høst"){semesterNumber = 2; }
-        
+        let semesterNumber: number;
+        if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
+
         this.personal_historikk_list.forEach(item => {
-            let historie : Historie = new Historie();
+            const historie = new Historie();
             historie.id_gruppe = this.selectedGroup.id;
             historie.id_personal = item.personal_id;
             historie.id_verv = item.verv_id;
@@ -178,83 +174,80 @@ export class AddGruppehistorikkComponent implements OnInit {
             console.log(historie);
             this.historieListe.push(historie);
             console.log(this.historieListe);
-            this.hs.insertHistorier(this.historieListe).then( response =>{
+            this.hs.insertHistorier(this.historieListe).then(response => {
                 console.log(response);
-                if(response == true) { 
+                if (response === true) {
                     this.showSuccessDialog();
-                    this.router.navigate(['/frame/add-gruppehistorikk']); 
-             }
-                else if(response == false) {this.showFailDialog(); }
+                    this.router.navigate(['/frame/add-gruppehistorikk']);
+                } else if (response === false) { this.showFailDialog(); }
             });
-            });
+        });
+    }
+
+    filterNames(value: string) {
+        if (value === '') { this.filter = false; } else { this.filter = true; }
+        value = value.toLowerCase();
+        if (value.split(' ').length < 2 || value.split(' ')[1] === '') {
+            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+                personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+                    personell.etternavn.toLowerCase().indexOf(value) > -1));
+        } else {
+            const fornavn: string = value.split(' ')[0].toLowerCase();
+            const etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
+
+            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
+                personell => (
+                    (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+                        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) &&
+                    (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+                        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+            );
         }
-
-    filterNames(value:string) {
-    if( value == "") {this.filter = false; } else { this.filter = true; } 
-    value = value.toLowerCase();
-    if(value.split(' ').length <2 || value.split(' ')[1] == ''){
-      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-        personell  => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(value) > -1));
-    } else {
-      let fornavn: string = value.split(' ')[0].toLowerCase();
-      let etternavn: string = (value.substring(fornavn.length+1, value.length)).toLowerCase();
-
-      this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-        personell  => (
-        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) && 
-        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
-        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
-        );
     }
-}
 
-buildYearList(){
-    let currentYear:number = Number.parseInt(this.currentSemester.toString().slice(0,4));
-    console.log(currentYear);
-    for (var i = currentYear; i >= 1990; i--) {
-        this.yearList.push(i);
+    buildYearList() {
+        const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
+        console.log(currentYear);
+        for (let i = currentYear; i >= 1990; i--) {
+            this.yearList.push(i);
+        }
+        console.log(this.yearList);
     }
-    console.log(this.yearList);
-}
 
-showSuccessDialog(){
+    showSuccessDialog() {
         this.snackBar.open('Historikken ble lagt til', null, {
             duration: 2000
         });
-  }
+    }
 
-  showFailDialog(){
-    this.snackBar.open('Historikken ble ikke lagt til', null, {
+    showFailDialog() {
+        this.snackBar.open('Historikken ble ikke lagt til', null, {
             duration: 2000
         });
-  }
+    }
 
-  setDatePickerVariables(){
-    let today: Date = new Date(Date.now());
-    let year = today.getFullYear();
-    this.startDate = new Date(year-25, 0, 1);
-    this.startDate2 = new Date(year-20, 0, 1);
-}
+    setDatePickerVariables() {
+        const today: Date = new Date(Date.now());
+        const year = today.getFullYear();
+        this.startDate = new Date(year - 25, 0, 1);
+        this.startDate2 = new Date(year - 20, 0, 1);
+    }
 
-   fetchProfileThumb() {
-        for (var i = 0; i < this.searchPersonellSubset.length; i++) {
-            let k = i;
+    fetchProfileThumb() {
+        for (let i = 0; i < this.searchPersonellSubset.length; i++) {
+            const k = i;
             this.searchPersonellSubset[i].personal_bilde = '';
             this.ps.getProfileImg(this.searchPersonellSubset[k], true)
                 .then(response => {
-                    let obj = response.json();
-                    if (obj.filetype == "jpg" || obj.filetype == "jpeg") {
-                        this.searchPersonellSubset[k].personal_bilde = "data:image/jpg;base64," + obj.base64;
-                    }
-                    else if (obj.filetype == "png") {
-                        this.searchPersonellSubset[k].personal_bilde = "data:image/PNG;base64," + obj.base64;
+                    const obj = response.json();
+                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                        this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                    } else if (obj.filetype === 'png') {
+                        this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
                     }
                 })
                 .catch(error => {
                 });
         }
     }
-
 }

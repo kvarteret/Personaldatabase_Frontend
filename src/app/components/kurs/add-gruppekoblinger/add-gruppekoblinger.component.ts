@@ -14,10 +14,10 @@ import { Kurs } from './../../../models/kurs';
 import { Historie } from './../../../models/historie';
 import { Verv } from './../../../models/verv';
 
-import { DeletePersonalDialog } from './../../../dialogs/delete-personal/delete-personal.component';
+import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
 
 @Component({
-    selector: 'add-gruppekoblinger',
+    selector: 'app-add-gruppekoblinger',
     templateUrl: './add-gruppekoblinger.component.html',
     styleUrls: ['./add-gruppekoblinger.component.scss']
 })
@@ -42,7 +42,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
                 this.ks.selectedKurs.subscribe(result => {
                     this.kurs = result;
                     this.getAssociated(this.kurs);
-                })
+                });
             });
 
     }
@@ -56,37 +56,35 @@ export class AddGruppeKoblingerComponent implements OnInit {
     }
 
     removeUnwanted() {
-        let associated = this.associatedGrupper;
-            for(var i = 0; i < associated.length; i++ ){
-                for(var k = 0; k < this.grupper.length; k++){
-                    if(this.grupper[k].id == associated[i].id){
-                        this.grupper.splice(k,1);
-                    }
+        const associated = this.associatedGrupper;
+        for (let i = 0; i < associated.length; i++) {
+            for (let k = 0; k < this.grupper.length; k++) {
+                if (this.grupper[k].id === associated[i].id) {
+                    this.grupper.splice(k, 1);
                 }
             }
+        }
     }
 
     popSelected(gruppe: Grupper) {
-        for (var i = 0; i < this.associatedGrupper.length; i++) {
-            if (this.associatedGrupper[i] == gruppe) {
+        for (let i = 0; i < this.associatedGrupper.length; i++) {
+            if (this.associatedGrupper[i] === gruppe) {
                 this.gs.removeGruppeKurs(gruppe, this.kurs)
                     .then(response => {
                         this.openSuccessRemovalSnack();
                         this.associatedGrupper.splice(i, 1);
                         this.grupper.push(gruppe);
-
-                    })
-
+                    });
                 break;
             }
         }
     }
 
     popRest(gruppe: Grupper) {
-        for (var i = 0; i < this.grupper.length; i++) {
-            if (this.grupper[i] == gruppe) {
-                this.openSuccessAdditionSnack(); 
-                this.gs.addGruppeKurs(gruppe,this.kurs); 
+        for (let i = 0; i < this.grupper.length; i++) {
+            if (this.grupper[i] === gruppe) {
+                this.openSuccessAdditionSnack();
+                this.gs.addGruppeKurs(gruppe, this.kurs);
                 this.grupper.splice(i, 1);
                 this.associatedGrupper.push(gruppe);
             }
@@ -94,17 +92,15 @@ export class AddGruppeKoblingerComponent implements OnInit {
     }
 
     sortGrupper(grupper) {
-        for (var i = 0; i < grupper.length; i++) {
+        for (let i = 0; i < grupper.length; i++) {
             if (grupper[i].aktiv) {
                 this.grupper.push(grupper[i]);
             }
         }
         this.grupper.sort(function (a, b) {
-            var nameA = a.navn.toLowerCase(), nameB = b.navn.toLowerCase();
-            if (nameA < nameB)
-                return -1;
-            if (nameA > nameB)
-                return 1;
+            const nameA = a.navn.toLowerCase(), nameB = b.navn.toLowerCase();
+            if (nameA < nameB) { return -1; }
+            if (nameA > nameB) { return 1; }
             return 0;
         });
     }

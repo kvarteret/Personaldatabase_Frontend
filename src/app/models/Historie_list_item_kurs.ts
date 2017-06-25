@@ -1,5 +1,5 @@
-export class Historie_List_Item_Gruppe {
-    "id, opprettet, personnavn, semsester"
+export class HistorieListItemGruppe {
+    'id, opprettet, personnavn, semsester';
     id: number;
     opprettet: string;
     personnavn: string;

@@ -4,8 +4,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
-import { DeleteAccountDialog } from './../../dialogs/delete-account/delete-account.component';
-
+import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
 
 @Component({
     selector: 'app-brukere',
@@ -32,7 +31,7 @@ export class BrukereComponent implements OnInit {
     }
 
     openDeleteAccountDialog(account: Account) {
-        let dialogRef = this.dialog.open(DeleteAccountDialog, {
+        const dialogRef = this.dialog.open(DeleteAccountDialogComponent, {
             data: account
         });
 
@@ -47,8 +46,8 @@ export class BrukereComponent implements OnInit {
             .then(response => {
                 this.snackBar.open('Brukeren er slettet.', null, {
                     duration: 2000
-                })
-            })
+                });
+            });
     }
 
     addBruker() {

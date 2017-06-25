@@ -1,57 +1,57 @@
 import { Grupper } from './grupper';
 import { Paarorende } from './paarorende';
-import { Personal_kort } from './Personal_kort'; 
-import { PersonalBilde } from './personal_bilde'; 
+import { PersonalKort } from './Personal_kort';
+import { PersonalBilde } from './personal_bilde';
 
 export class Personal {
     id: number;
-    fornavn: string = '';
-    etternavn: string = '';
-    fullt_navn: string = '';
+    fornavn = '';
+    etternavn = '';
+    fullt_navn = '';
     brukerkonto: string = null;
-    epost: string = '';
+    epost = '';
     arb_status: number = null;
-    kjonn: string = 'u';
-    fodselsdato: Date= null;
+    kjonn = 'u';
+    fodselsdato: Date = null;
     gateadresse: string = null;
-    postnummerid: number = null; 
-    telefon: string = '';
-    opprettet: Date; 
-    personal_kort: Personal_kort[] = null; 
-    paarorende: Paarorende[]; 
-    grupper: Grupper[]; 
-    personal_bilde:string = ''; 
+    postnummerid: number = null;
+    telefon = '';
+    opprettet: Date;
+    personal_kort: PersonalKort[] = null;
+    paarorende: Paarorende[];
+    grupper: Grupper[];
+    personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;
 }
 
-export class PersonalAdd{
+export class PersonalAdd {
     fornavn: string = null;
     etternavn: string = null;
     epost: string = null;
-    kjonn: string = 'u';
-    fodselsdato: Date= null;
+    kjonn = 'u';
+    fodselsdato: Date = null;
     gateadresse: string = null;
-    postnummerid: number = null; 
-    telefon: string = '';
+    postnummerid: number = null;
+    telefon = '';
 }
 
-export class PersonalUpdate{
+export class PersonalUpdate {
     fornavn: string = null;
     etternavn: string = null;
     epost: string = null;
-    kjonn: string = 'u';
-    fodselsdato: Date= null;
+    kjonn = 'u';
+    fodselsdato: Date = null;
     gateadresse: string = null;
-    postnummerid: number = null; 
-    telefon: string = '';
+    postnummerid: number = null;
+    telefon = '';
 }
 
-export class PersonalListItem{
-    id: number; 
-    fornavn: string = '';
-    etternavn: string = '';
-    fodselsdato: string = '';
-    telefon: string = ''; 
-    profilThumb: string = '';
+export class PersonalListItem {
+    id: number;
+    fornavn = '';
+    etternavn = '';
+    fodselsdato = '';
+    telefon = '';
+    profilThumb = '';
 }

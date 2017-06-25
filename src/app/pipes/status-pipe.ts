@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform } from '@angular/core'; 
+import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
     name: 'StatusPipe'
@@ -13,12 +13,12 @@ export class StatusPipe implements PipeTransform {
             case 2:
                 return 'Tilskuer';
             default:
-                return 'Tilskuer'; 
+                return 'Tilskuer';
         }
 
     }
 
-    convert(value){
-        return this.transform(value); 
+    convert(value) {
+        return this.transform(value);
     }
 }

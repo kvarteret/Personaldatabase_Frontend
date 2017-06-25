@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog, MdSnackBar } from '@angular/material';
-import { DeleteGruppeDialog } from './../../dialogs/delete-gruppe/delete-gruppe.component';
+import { Router } from '@angular/router';
+
+import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delete-gruppe.component';
 import { GrupperService } from './../../services/grupper.service';
 import { Grupper } from './../../models/grupper';
-import { Router } from '@angular/router';
+
 @Component({
     selector: 'app-grupper',
     templateUrl: './grupper.component.html',
@@ -45,7 +47,6 @@ export class GrupperComponent implements OnInit {
         this.router.navigate(['frame/gruppe-view']);
     }
 
-
     newGruppe() {
         this.router.navigate(['/frame/new-group']);
     }
@@ -54,8 +55,8 @@ export class GrupperComponent implements OnInit {
         this.gs.removeGruppe(gruppe)
             .then(response => {
                 this.gs.getAllGrupper();
-                this.gs.grupper.subscribe(response => {
-                    this.grupper = response;
+                this.gs.grupper.subscribe(subResponse => {
+                    this.grupper = subResponse;
                     this.sortGrupper(this.grupper);
                 });
             })
@@ -67,7 +68,7 @@ export class GrupperComponent implements OnInit {
 
     }
     openDeleteGroupDialog(gruppe: any) {
-        const dialogRef = this.dialog.open(DeleteGruppeDialog, {
+        const dialogRef = this.dialog.open(DeleteGruppeDialogComponent, {
             data: gruppe
         });
 

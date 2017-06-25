@@ -1,27 +1,27 @@
 import { Grupper } from './grupper';
 import { Kurs } from './kurs';
-import { sokeListe } from './sokeListe';
+import { SokeListe } from './sokeListe';
 
-export class Avansert_sok {
+export class AvansertSok {
     fodselFor: string;
     fodselEtter: string;
     pingvinPoengUnder: number;
-    pingvinPoengOver: number;  
-    inkluderGrupper: sokeListe;
-    inkluderNaavaerendeGrupper:sokeListe;
-    inkluderKurs: sokeListe;
-    ekskluderGrupper:sokeListe;
-    ekskluderNaavaerendeGrupper: sokeListe;
-    ekskluderKurs: sokeListe;
+    pingvinPoengOver: number;
+    inkluderGrupper: SokeListe;
+    inkluderNaavaerendeGrupper: SokeListe;
+    inkluderKurs: SokeListe;
+    ekskluderGrupper: SokeListe;
+    ekskluderNaavaerendeGrupper: SokeListe;
+    ekskluderKurs: SokeListe;
 
-    constructor(){
+    constructor() {
         this.fodselFor = '';
         this.fodselEtter = '';
-        this.inkluderGrupper = new sokeListe();
-        this.inkluderNaavaerendeGrupper = new sokeListe();
-        this.ekskluderGrupper = new sokeListe();
-        this.ekskluderNaavaerendeGrupper = new sokeListe();
-        this.inkluderKurs = new sokeListe();
-        this.ekskluderKurs = new sokeListe();
+        this.inkluderGrupper = new SokeListe();
+        this.inkluderNaavaerendeGrupper = new SokeListe();
+        this.ekskluderGrupper = new SokeListe();
+        this.ekskluderNaavaerendeGrupper = new SokeListe();
+        this.inkluderKurs = new SokeListe();
+        this.ekskluderKurs = new SokeListe();
     }
 }

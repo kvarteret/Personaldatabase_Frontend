@@ -5,34 +5,33 @@ import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 
 @Component({
-  selector: 'new-gruppe',
-  templateUrl: './new-gruppe.component.html',
-  styleUrls: ['./new-gruppe.component.scss']
+    selector: 'app-new-gruppe',
+    templateUrl: './new-gruppe.component.html',
+    styleUrls: ['./new-gruppe.component.scss']
 })
 
 export class NewGruppeComponent implements OnInit {
-  gruppe: Grupper = new Grupper;
+    gruppe: Grupper = new Grupper;
 
-  constructor(
-    private router: Router,
-    public snackBar: MdSnackBar,
-    public dialog: MdDialog,
-    private gs: GrupperService
+    constructor(
+        private router: Router,
+        public snackBar: MdSnackBar,
+        public dialog: MdDialog,
+        private gs: GrupperService
 
-  ) { }
+    ) { }
 
-  ngOnInit() {
-  }
+    ngOnInit() {
+    }
 
-  newGruppe(){
-    this.gs.newGruppe(this.gruppe)
-    .then(response =>{
-      this.router.navigate(['frame/gruppe-view']); 
-    } )
-  }
+    newGruppe() {
+        this.gs.newGruppe(this.gruppe)
+            .then(response => {
+                this.router.navigate(['frame/gruppe-view']);
+            });
+    }
 
-  back() {
-    this.router.navigate(['/frame/groups']);
-  }
-
+    back() {
+        this.router.navigate(['/frame/groups']);
+    }
 }

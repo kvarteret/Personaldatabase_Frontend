@@ -10,34 +10,34 @@ import { VervService } from './../../../services/verv.service';
 import { Verv } from './../../../models/verv';
 import { Kurs } from './../../../models/kurs';
 import { Historie } from './../../../models/historie';
-import { Historie_List_Item_Gruppe } from './../../../models/historie_list_item_gruppe';
+import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 
 @Component({
-    selector: 'gruppe-view',
+    selector: 'app-gruppe-view',
     templateUrl: './gruppe-view.component.html',
     styleUrls: ['./gruppe-view.component.scss']
 })
 
 export class GruppeViewComponent implements OnInit {
     gruppe: Grupper;
-    activegroup: boolean = false;
-    gruppeHistorikk: Historie_List_Item_Gruppe[];
-    currentSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
-    secondSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
-    thirdSemesterHistorikk: Historie_List_Item_Gruppe[] = [];
+    activegroup = false;
+    gruppeHistorikk: HistorieListItemGruppe[];
+    currentSemesterHistorikk: HistorieListItemGruppe[] = [];
+    secondSemesterHistorikk: HistorieListItemGruppe[] = [];
+    thirdSemesterHistorikk: HistorieListItemGruppe[] = [];
     currentSemester: string;
     secondSemester: string;
     thirdSemester: string;
-    limitedCurrent: Historie_List_Item_Gruppe[] = [];
-    limitedSecond: Historie_List_Item_Gruppe[] = [];
-    limitedThird: Historie_List_Item_Gruppe[] = [];
+    limitedCurrent: HistorieListItemGruppe[] = [];
+    limitedSecond: HistorieListItemGruppe[] = [];
+    limitedThird: HistorieListItemGruppe[] = [];
     limitCurrent: boolean;
     limitSecond: boolean;
     limitThird: boolean;
-    expandedCurrent: boolean = false;
-    expandedSecond: boolean = false;
-    expandedThird: boolean = false;
-    showEverything: boolean = false;
+    expandedCurrent = false;
+    expandedSecond = false;
+    expandedThird = false;
+    showEverything = false;
 
     vervListe: Verv[];
     displayVervListe;
@@ -59,9 +59,9 @@ export class GruppeViewComponent implements OnInit {
     ngOnInit() {
         this.gs.getCurrentSemester()
             .then(response => {
-                let semester = response.json();
+                const semester = response.json();
                 this.stringifySemester(semester);
-            })
+            });
 
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
@@ -71,17 +71,17 @@ export class GruppeViewComponent implements OnInit {
                     this.calculatePreviousSemesters();
                     this.sortBySemester();
                     this.limitDisplay();
-                })
+                });
 
             this.vs.getAllVervForGruppe(this.gruppe.id);
-            this.vs.verv.subscribe(result => {
-                this.vervListe = result;
-            })
+            this.vs.verv.subscribe(subResult => {
+                this.vervListe = subResult;
+            });
 
             this.gs.getAssociatedKurs(this.gruppe.id).then(response => {
                 this.kurs = response.json();
                 console.log(this.kurs);
-            })
+            });
 
 
             if (this.gruppe.aktiv) {
@@ -92,11 +92,11 @@ export class GruppeViewComponent implements OnInit {
     }
 
     stringifySemester(semester: number) {
-        let year = semester.toString().slice(0, 4);
-        let sem = semester.toString().slice(4, 5);
+        const year = semester.toString().slice(0, 4);
+        const sem = semester.toString().slice(4, 5);
         let semString;
-        if (sem == "1") { semString = "Vår"; }
-        if (sem == "2") { semString = "Høst"; }
+        if (sem === '1') { semString = 'Vår'; }
+        if (sem === '2') { semString = 'Høst'; }
 
         this.currentSemester = year + ' ' + semString;
     }
@@ -111,45 +111,45 @@ export class GruppeViewComponent implements OnInit {
 
     addGruppeHistorikk() {
         this.gs.selectGruppe(this.gruppe);
-        this.router.navigate(['frame/add-gruppehistorikk'])
+        this.router.navigate(['frame/add-gruppehistorikk']);
     }
 
     transferToSemester() {
         this.gs.selectGruppe(this.gruppe);
-        sessionStorage.setItem("transferHistorikk", JSON.stringify(this.secondSemesterHistorikk));
+        sessionStorage.setItem('transferHistorikk', JSON.stringify(this.secondSemesterHistorikk));
         this.router.navigate(['frame/semester-transfer']);
     }
 
     calculatePreviousSemesters() {
-        let year = Number.parseInt(this.currentSemester.slice(0, 4));
-        let semester = this.currentSemester.slice(5, this.currentSemester.length);
+        const year = Number.parseInt(this.currentSemester.slice(0, 4));
+        const semester = this.currentSemester.slice(5, this.currentSemester.length);
 
         let secondYear;
         let secondSemester;
         let thirdYear;
         let thirdSemester;
 
-        if (semester == "Vår") {
+        if (semester === 'Vår') {
             secondYear = year - 1;
-            secondSemester = "Høst";
+            secondSemester = 'Høst';
             thirdYear = year - 1;
-            thirdSemester = "Vår";
+            thirdSemester = 'Vår';
         } else {
             secondYear = year;
-            secondSemester = "Vår";
+            secondSemester = 'Vår';
             thirdYear = year - 1;
-            thirdSemester = "Høst";
+            thirdSemester = 'Høst';
         }
 
-        this.secondSemester = secondYear + " " + secondSemester;
-        this.thirdSemester = thirdYear + " " + thirdSemester;
+        this.secondSemester = secondYear + ' ' + secondSemester;
+        this.thirdSemester = thirdYear + ' ' + thirdSemester;
     }
 
     sortBySemester() {
         this.gruppeHistorikk.forEach(historie => {
-            if (historie.semester == this.currentSemester) { this.currentSemesterHistorikk.push(historie); }
-            else if (historie.semester == this.secondSemester) { this.secondSemesterHistorikk.push(historie); }
-            else if (historie.semester == this.thirdSemester) { this.thirdSemesterHistorikk.push(historie); }
+            if (historie.semester === this.currentSemester) { this.currentSemesterHistorikk.push(historie); } else
+                if (historie.semester === this.secondSemester) { this.secondSemesterHistorikk.push(historie); } else
+                    if (historie.semester === this.thirdSemester) { this.thirdSemesterHistorikk.push(historie); }
         });
     }
 
@@ -172,38 +172,55 @@ export class GruppeViewComponent implements OnInit {
     }
 
     showAll(semester: number) {
-        if (semester == 1) { this.limitedCurrent = this.currentSemesterHistorikk; this.limitCurrent = false; this.expandedCurrent = true; }
-        else if (semester == 2) { this.limitedSecond = this.secondSemesterHistorikk; this.limitSecond = false; this.expandedSecond = true; }
-        else if (semester == 3) { this.limitedThird = this.thirdSemesterHistorikk; this.limitThird = false; this.expandedThird = true; }
+        if (semester === 1) {
+            this.limitedCurrent = this.currentSemesterHistorikk;
+            this.limitCurrent = false; this.expandedCurrent = true;
+        } else if (semester === 2) {
+            this.limitedSecond = this.secondSemesterHistorikk;
+            this.limitSecond = false; this.expandedSecond = true;
+        } else if (semester === 3) {
+            this.limitedThird = this.thirdSemesterHistorikk;
+            this.limitThird = false; this.expandedThird = true;
+        }
     }
 
     showTen(semester: number) {
-        if (semester == 1) { this.limitedCurrent = this.currentSemesterHistorikk.slice(0, 10); this.limitCurrent = true; this.expandedCurrent = false; }
-        else if (semester == 2) { this.limitedSecond = this.secondSemesterHistorikk.slice(0, 10); this.limitSecond = true; this.expandedSecond = false; }
-        else if (semester == 3) { this.limitedThird = this.thirdSemesterHistorikk.slice(0, 10); this.limitThird = true; this.expandedThird = false; }
+        if (semester === 1) {
+            this.limitedCurrent = this.currentSemesterHistorikk.slice(0, 10);
+            this.limitCurrent = true; this.expandedCurrent = false;
+        } else if (semester === 2) {
+            this.limitedSecond = this.secondSemesterHistorikk.slice(0, 10);
+            this.limitSecond = true; this.expandedSecond = false;
+        } else if (semester === 3) {
+            this.limitedThird = this.thirdSemesterHistorikk.slice(0, 10);
+            this.limitThird = true; this.expandedThird = false;
+        }
     }
 
     showAllHistory() {
         this.showEverything = !this.showEverything;
     }
 
-    editHistorie(historie: Historie_List_Item_Gruppe) {
-        sessionStorage.setItem("selectedHistorie", JSON.stringify(historie));
+    editHistorie(historie: HistorieListItemGruppe) {
+        sessionStorage.setItem('selectedHistorie', JSON.stringify(historie));
         this.router.navigate(['frame/edit-gruppe-historikk']);
     }
 
-    removeHistorie(historie: Historie_List_Item_Gruppe, semester: number) {
+    removeHistorie(historie: HistorieListItemGruppe, semester: number) {
         this.hs.deleteHistorie(historie.id)
             .then(response => {
                 if (response) {
                     this.showSuccessDialog();
-                    if (semester == 1) { this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1); }
-                    else if (semester == 2) { this.limitedSecond.splice(this.limitedSecond.indexOf(historie), 1); }
-                    else if (semester == 3) { this.limitedThird.splice(this.limitedThird.indexOf(historie), 1); }
+                    if (semester === 1) {
+                        this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1);
+                    } else if (semester === 2) {
+                        this.limitedSecond.splice(this.limitedSecond.indexOf(historie), 1);
+                    } else if (semester === 3) {
+                        this.limitedThird.splice(this.limitedThird.indexOf(historie), 1);
+                    }
                     this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
-                }
-                else { this.showFailDialog(); }
-            })
+                } else { this.showFailDialog(); }
+            });
     }
 
     showSuccessDialog() {
@@ -224,8 +241,7 @@ export class GruppeViewComponent implements OnInit {
     }
 
     editGruppeVerv(verv: Verv) {
-        if (verv.editable == undefined || verv.editable == false) { verv.editable = true }
-        else { verv.editable = false; }
+        if (verv.editable === undefined || verv.editable === false) { verv.editable = true; } else { verv.editable = false; }
     }
 
     submit(verv: Verv) {
@@ -233,9 +249,8 @@ export class GruppeViewComponent implements OnInit {
             .then(result => {
                 verv.editable = false;
                 console.log(result);
-                if (result == true) { this.showVervUpdatedDialog(); }
-                else { this.showVervNotUpdatedDialog(); }
-            })
+                if (result === true) { this.showVervUpdatedDialog(); } else { this.showVervNotUpdatedDialog(); }
+            });
     }
 
     newVerv() {

@@ -1,18 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar } from '@angular/material';
-import { RegisterAccount } from './../../../models/account'; 
+import { RegisterAccount } from './../../../models/account';
 import { Router } from '@angular/router';
 import { AccountService } from './../../../services/account.service';
 
-
 @Component({
-    selector: 'add-bruker',
+    selector: 'app-add-bruker',
     templateUrl: './add-bruker.component.html',
     styleUrls: ['./add-bruker.component.scss']
 })
 
 export class AddBrukerComponent {
-    account: RegisterAccount = new RegisterAccount; 
+    account: RegisterAccount = new RegisterAccount;
 
     constructor(
         private router: Router,
@@ -21,17 +20,14 @@ export class AddBrukerComponent {
 
     ) { }
 
-
-
     registerAccount() {
         this.as.registerAccount(this.account)
             .then(result => {
-                this.router.navigate(['/frame/users']); 
-            })
+                this.router.navigate(['/frame/users']);
+            });
     }
 
     back() {
         this.router.navigate(['frame/users']);
     }
-
 }

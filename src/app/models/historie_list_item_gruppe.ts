@@ -1,12 +1,12 @@
-import { Personal_kort } from './personal_kort';
+import { PersonalKort } from './personal_kort';
 
-export class Historie_List_Item_Gruppe {
+export class HistorieListItemGruppe {
     id_personal: number;
     personnavn: string;
     id_verv: number;
     verv: string;
     telefon: string;
-    internkort: Personal_kort[];
+    internkort: PersonalKort[];
     semester: string;
     signert_kontrakt: boolean;
     id: number;

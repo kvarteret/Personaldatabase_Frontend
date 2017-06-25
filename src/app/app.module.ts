@@ -7,9 +7,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppComponent } from './app.component';
 import { RoutingModule } from './routing.module';
-import { MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
-         MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-         MdDatepickerModule, MdSelectModule, MdGridListModule } from '@angular/material';
+import {
+  MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
+  MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
+  MdDatepickerModule, MdSelectModule, MdGridListModule
+} from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
 import { LoginComponent } from './components/login/login.component';
@@ -19,46 +21,46 @@ import { EditPersonalComponent } from './components/personell/edit-personal/edit
 import { NewPersonalComponent } from './components/personell/new-personal/new-personal.component';
 import { NewPaarorendeComponent } from './components/personell/edit-personal/new-paarorende/new-paarorende.component';
 import { EditPaarorendeComponent } from './components/personell/edit-personal/edit-paarorende/edit-paarorende.component';
-import { NewInternkortComponent } from './components/personell/edit-personal/new-internkort/new-internkort.component'; 
-import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component'; 
+import { NewInternkortComponent } from './components/personell/edit-personal/new-internkort/new-internkort.component';
+import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component';
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { GruppeViewComponent } from './components/grupper/gruppe-view/gruppe-view.component';
 import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppe-historikk/edit-gruppe-historikk.component';
-import { EditGruppeInfoComponent } from './components/grupper/edit-gruppe-info/edit-gruppe-info.component';  
-import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component'; 
+import { EditGruppeInfoComponent } from './components/grupper/edit-gruppe-info/edit-gruppe-info.component';
+import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component';
 import { KursComponent } from './components/kurs/kurs.component';
-import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component'; 
-import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.component'; 
+import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component';
+import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
-import { AddBrukerComponent } from './components/brukere/add-bruker/add-bruker.component'; 
-import { ViewBrukerComponent} from './components/brukere/view-bruker/view-bruker.component'; 
+import { AddBrukerComponent } from './components/brukere/add-bruker/add-bruker.component';
+import { ViewBrukerComponent } from './components/brukere/view-bruker/view-bruker.component';
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
-import { PasswordResetComponent } from './components/password-reset/password-reset.component'; 
-import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component'; 
+import { PasswordResetComponent } from './components/password-reset/password-reset.component';
+import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component';
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
-import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component'; 
-import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component'; 
-import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';  
-import { ServerService } from './services/server.service'; 
+import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component';
+import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';
+import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
+import { ServerService } from './services/server.service';
 import { PersonalService } from './services/personal.service';
-import { GrupperService } from './services/grupper.service'; 
-import { AccountService } from './services/account.service'; 
+import { GrupperService } from './services/grupper.service';
+import { AccountService } from './services/account.service';
 import { HistorieService } from './services/historie.service';
-import { KursService } from './services/kurs.service'; 
+import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
 
-import { StatusPipe } from './pipes/status-pipe'; 
+import { StatusPipe } from './pipes/status-pipe';
 
-import { DeleteKursDialog } from './dialogs/delete-kurs/delete-kurs.component'
-import { DeletePaarorendeDialog } from './dialogs/delete-paarorende/delete-paarorende.component';
-import { DeleteGruppeDialog } from './dialogs/delete-gruppe/delete-gruppe.component';
-import { DeletePersonalDialog } from './dialogs/delete-personal/delete-personal.component';
-import { DeleteInternkortDialog } from './dialogs/delete-internkort/delete-internkort.component';
-import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.component'; 
-  
+import { DeleteKursDialogComponent } from './dialogs/delete-kurs/delete-kurs.component';
+import { DeletePaarorendeDialogComponent } from './dialogs/delete-paarorende/delete-paarorende.component';
+import { DeleteGruppeDialogComponent } from './dialogs/delete-gruppe/delete-gruppe.component';
+import { DeletePersonalDialogComponent } from './dialogs/delete-personal/delete-personal.component';
+import { DeleteInternkortDialogComponent } from './dialogs/delete-internkort/delete-internkort.component';
+import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-account.component';
+
 
 @NgModule({
   declarations: [
@@ -72,33 +74,33 @@ import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.comp
     NewPersonalComponent,
     NewPaarorendeComponent,
     EditPaarorendeComponent,
-    NewInternkortComponent, 
-    EditInternkortComponent, 
-    AddPersonalhistorikkComponent, 
-    EditPersonalhistorikkComponent, 
+    NewInternkortComponent,
+    EditInternkortComponent,
+    AddPersonalhistorikkComponent,
+    EditPersonalhistorikkComponent,
     GrupperComponent,
     GruppeViewComponent,
     EditGruppeHistorikkComponent,
-    EditGruppeInfoComponent, 
+    EditGruppeInfoComponent,
     NewGruppeComponent,
     KursComponent,
     NewKursComponent,
-    EditKursComponent, 
+    EditKursComponent,
     ProfilComponent,
     BrukereComponent,
-    AddBrukerComponent, 
-    ViewBrukerComponent, 
+    AddBrukerComponent,
+    ViewBrukerComponent,
     EditRestriksjonerComponent,
     AddGruppehistorikkComponent,
-    NewVervComponent, 
-    DeleteKursDialog,
-    DeletePaarorendeDialog,
-    DeleteGruppeDialog,
-    DeletePersonalDialog,
-    DeleteInternkortDialog,
-    DeleteAccountDialog,
+    NewVervComponent,
+    DeleteKursDialogComponent,
+    DeletePaarorendeDialogComponent,
+    DeleteGruppeDialogComponent,
+    DeletePersonalDialogComponent,
+    DeleteInternkortDialogComponent,
+    DeleteAccountDialogComponent,
     AddGruppehistorikkComponent,
-    AddGruppeKoblingerComponent, 
+    AddGruppeKoblingerComponent,
     AddKurshistorikkComponent,
     SemesterTransferComponent,
     StatusPipe
@@ -115,19 +117,19 @@ import {DeleteAccountDialog } from './dialogs/delete-account/delete-account.comp
     MdDatepickerModule, MdSelectModule, MdGridListModule
   ],
   entryComponents: [
-    DeleteKursDialog,
-    DeletePaarorendeDialog,
-    DeleteGruppeDialog,
-    DeletePersonalDialog,
-    DeleteInternkortDialog,
-    DeleteAccountDialog
+    DeleteKursDialogComponent,
+    DeletePaarorendeDialogComponent,
+    DeleteGruppeDialogComponent,
+    DeletePersonalDialogComponent,
+    DeleteInternkortDialogComponent,
+    DeleteAccountDialogComponent
   ],
   providers: [
     PersonalService,
     GrupperService,
     AccountService,
     HistorieService,
-    ServerService, 
+    ServerService,
     KursService,
     VervService,
     StatusPipe

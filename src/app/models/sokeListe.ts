@@ -1,8 +1,8 @@
-export class sokeListe {
+export class SokeListe {
     ids: number[];
     conjunction: boolean;
 
-    constructor(){
+    constructor() {
         this.ids = [];
         this.conjunction = false;
     }

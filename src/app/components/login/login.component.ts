@@ -55,12 +55,6 @@ export class LoginComponent implements OnInit {
                     this.loggingIn = false;
                     this.accService.loginAccount(account).then(success => {
                         this.router.navigate(['/frame']);
-                        this.server.pingAsTilskuer();
-                        this.server.pingAsGroupAdmin();
-                        this.server.pingGroupAsGroupAdmin(1);
-                        this.server.pingGroupAsGroupAdmin(2);
-                        this.server.pingAsAdmin();
-                        this.server.userClaims();
                     });
                 }
             })

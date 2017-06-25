@@ -6,18 +6,18 @@ import { AccountService } from './../../../services/account.service';
 import { StatusPipe } from './../../../pipes/status-pipe';
 
 @Component({
-    selector: 'view-bruker',
+    selector: 'app-view-bruker',
     templateUrl: './view-bruker.component.html',
     styleUrls: ['./view-bruker.component.scss']
 })
 
 export class ViewBrukerComponent implements OnInit {
     account: Account = new Account;
-    status: String = ''; 
+    status: String = '';
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
-        private as: AccountService, 
+        private as: AccountService,
         private pipe: StatusPipe
     ) { }
 
@@ -26,26 +26,25 @@ export class ViewBrukerComponent implements OnInit {
         this.as.selectedAccount.subscribe(
             response => {
                 this.account = response;
-                this.status = this.pipe.convert(this.account.status); 
-            })
+                this.status = this.pipe.convert(this.account.status);
+            });
     }
 
-    updateAccount(){
-        let account = this.account;
+    updateAccount() {
+        const account = this.account;
         this.as.updateAccount(account).then(
             response => {
                 this.snackBar.open('Profilen er blitt oppdatert', null, {
                     duration: 2000
-                }); 
-            }); 
+                });
+            });
     }
 
     back() {
         this.router.navigate(['frame/users']);
     }
-    
-    changeRestrictions(){
-        this.router.navigate(['frame/edit-restriksjoner'])
-    }
 
+    changeRestrictions() {
+        this.router.navigate(['frame/edit-restriksjoner']);
+    }
 }

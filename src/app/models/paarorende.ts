@@ -1,10 +1,6 @@
 export class Paarorende {
     id_personal: number;
-    id: number; 
+    id: number;
     navn: string;
     telefon: string;
 }
-
-
-
-

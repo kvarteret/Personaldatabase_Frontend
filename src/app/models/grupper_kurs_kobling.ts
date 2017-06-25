@@ -1,4 +1,4 @@
-export class Grupper_kurs_kobling{
+export class GrupperKursKobling {
     id_kurs: number;
     id_gruppe: number;
 }

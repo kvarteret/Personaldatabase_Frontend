@@ -1,64 +1,62 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
+
 import { Personal } from './../../../../models/personal';
 import { Paarorende } from './../../../../models/paarorende';
 import { PersonalService } from './../../../../services/personal.service';
 
 @Component({
-  selector: 'edit-paarorende',
-  templateUrl: './edit-paarorende.component.html',
-  styleUrls: ['./edit-paarorende.component.scss']
+    selector: 'app-edit-paarorende',
+    templateUrl: './edit-paarorende.component.html',
+    styleUrls: ['./edit-paarorende.component.scss']
 })
-
 export class EditPaarorendeComponent implements OnInit {
-  personal: Personal = null;
-  paarorende: Paarorende = {
-    navn: '',
-    telefon: '',
-    id_personal: null, 
-    id: null
-  }
-  constructor(
-    private ps: PersonalService,
-    private router: Router,
-    public snackBar: MdSnackBar
-  ) { }
+    personal: Personal = null;
+    paarorende: Paarorende = {
+        navn: '',
+        telefon: '',
+        id_personal: null,
+        id: null
+    };
 
-  ngOnInit() {
-    this.ps.selectedPersonal.subscribe(result => {
-      this.personal = result;
-    });
+    constructor(
+        private ps: PersonalService,
+        private router: Router,
+        public snackBar: MdSnackBar
+    ) { }
 
-    this.ps.selectedPaarorende.subscribe(result => {
-      this.paarorende = result;
-    });
-  }
+    ngOnInit() {
+        this.ps.selectedPersonal.subscribe(result => {
+            this.personal = result;
+        });
 
-  editPaarorende() {
-    if (this.paarorende.navn && this.paarorende.telefon) {
-        this.ps.editPaarorende(this.paarorende); 
-        this.router.navigate(['frame/edit-person'])
-        let snackBarRef = this.snackBar.open(this.paarorende.navn + ' er endret');
-        setTimeout(function () {
-          snackBarRef.dismiss();
-        }, 2000);
-      }
-
-    else if (!this.paarorende.navn) {
-        let snackBarRef = this.snackBar.open("Feltet 'Navn' er ikke fylt ut.");
-        setTimeout(function () {
-          snackBarRef.dismiss();
-        }, 2000);
-      }
-      else {
-        let snackBarRef = this.snackBar.open("Feltet 'Telefonnummer' er ikky fylt ut.");
-        setTimeout(function () {
-          snackBarRef.dismiss();
-        }, 2000);
-      }
+        this.ps.selectedPaarorende.subscribe(result => {
+            this.paarorende = result;
+        });
     }
-    back(){
-      this.router.navigate(['frame/edit-person']); 
+
+    editPaarorende() {
+        if (this.paarorende.navn && this.paarorende.telefon) {
+            this.ps.editPaarorende(this.paarorende);
+            this.router.navigate(['frame/edit-person']);
+            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' er endret');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        } else if (!this.paarorende.navn) {
+            const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        } else {
+            const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikky fylt ut.');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        }
     }
-  }
+    back() {
+        this.router.navigate(['frame/edit-person']);
+    }
+}

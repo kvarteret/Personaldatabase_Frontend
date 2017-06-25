@@ -7,7 +7,7 @@ import { ServerService } from './server.service';
 import 'rxjs/add/operator/toPromise';
 import { Kurs, KursAdd } from './../models/kurs';
 import { HistorieListItemForGruppe, Historie } from './../models/historie';
-import { Historie_kurs } from '../models/historie_kurs';
+import { HistorieKurs } from '../models/historie_kurs';
 
 @Injectable()
 export class KursService {
@@ -162,7 +162,7 @@ export class KursService {
             });
     }
 
-    insertKursHistorie(historie: Historie_kurs) {
+    insertKursHistorie(historie: HistorieKurs) {
         const body = JSON.stringify(historie);
         return this.http.post(this.server + 'historiekurs/add', body, this.ss.usePostAuthReqOpts())
             .toPromise()

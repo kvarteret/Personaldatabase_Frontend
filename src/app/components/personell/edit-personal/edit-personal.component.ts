@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { DeleteKursDialog } from './../../../dialogs/delete-kurs/delete-kurs.component';
-import { DeletePaarorendeDialog } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
-import { DeleteInternkortDialog } from './../../../dialogs/delete-internkort/delete-internkort.component';
+import { DeleteKursDialogComponent } from './../../../dialogs/delete-kurs/delete-kurs.component';
+import { DeletePaarorendeDialogComponent } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
+import { DeleteInternkortDialogComponent } from './../../../dialogs/delete-internkort/delete-internkort.component';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
@@ -13,207 +13,203 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
 
 @Component({
-  selector: 'edit-personal',
-  templateUrl: './edit-personal.component.html',
-  styleUrls: ['./edit-personal.component.scss']
+    selector: 'app-edit-personal',
+    templateUrl: './edit-personal.component.html',
+    styleUrls: ['./edit-personal.component.scss']
 })
 
 export class EditPersonalComponent implements OnInit {
-  personal;
-  genderCheck: boolean = false;
-  profileImg;
-  pingvinTotal: number = 0; 
-  image: File;
-  gruppeHistorie: Historie[] = [];
-  personalHistorie: Historie[] = [];
-  constructor(
-    private ps: PersonalService,
-    private gs: GrupperService,
-    private hs: HistorieService,
-    private router: Router,
-    public snackBar: MdSnackBar,
-    public dialog: MdDialog,
-    public sanitizer: DomSanitizer
-  ) { }
+    personal;
+    genderCheck = false;
+    profileImg;
+    pingvinTotal = 0;
+    image: File;
+    gruppeHistorie: Historie[] = [];
+    personalHistorie: Historie[] = [];
+    constructor(
+        private ps: PersonalService,
+        private gs: GrupperService,
+        private hs: HistorieService,
+        private router: Router,
+        public snackBar: MdSnackBar,
+        public dialog: MdDialog,
+        public sanitizer: DomSanitizer
+    ) { }
 
-  ngOnInit() {
-    this.ps.CheckForSelectedPersonal();
-    this.ps.selectedPersonal.subscribe(result => {
-      this.personal = result;
-      this.personal.personal_bilde = ''; 
-      this.getPersonalGrupper();
-      this.getPersonalHistorie(); 
-      this.getProfileImg();
-      this.checkForGender(this.personal);
-    });
-  }
-
-  checkForGender(personal: Personal) {
-    if (personal.kjonn === 'm') {
-      this.genderCheck = true;
+    ngOnInit() {
+        this.ps.CheckForSelectedPersonal();
+        this.ps.selectedPersonal.subscribe(result => {
+            this.personal = result;
+            this.personal.personal_bilde = '';
+            this.getPersonalGrupper();
+            this.getPersonalHistorie();
+            this.getProfileImg();
+            this.checkForGender(this.personal);
+        });
     }
-  }
-  deletePaarorende(paarorende: Paarorende) {
-    this.ps.deletePaarorende(paarorende);
-  }
 
-  openDeletePaarorendeDialog(paarorende: Paarorende) {
-    let dialogRef = this.dialog.open(DeletePaarorendeDialog, {
-      data: paarorende
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) { this.deletePaarorende(paarorende) };
-    });
-  }
-
-  savePersonal() {
-    let result = this.ps.updatePersonal(this.personal);
-    if (result) {
-      let snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
-      setTimeout(function () {
-        snackBarRef.dismiss();
-      }, 2000);
-    }
-    else {
-      let snackBarRef = this.snackBar.open('Noe gikk gale! Prøv igjen senere.')
-    }
-  }
-
-  addPaarorende() {
-    this.router.navigate(['frame/new-contact']);
-  }
-
-  editPaarorende(paaroende: Paarorende) {
-    this.ps.selectPaarorende(paaroende);
-    this.router.navigate(['/frame/edit-contact']);
-  }
-
-  addInternkort() {
-    this.router.navigate(['/frame/new-interncard']);
-  }
-
-  editInternkort(internkort) {
-    this.ps.selectInternkort(internkort);
-    this.router.navigate(['/frame/edit-interncard']);
-  }
-
-  openDeleteInternkortDialog(internkort) {
-    let dialogRef = this.dialog.open(DeleteInternkortDialog, {
-      data: internkort
-    });
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) { this.deleteInternkort(internkort) };
-    });
-  }
-  deleteInternkort(internkort) {
-    this.ps.deleteInternkort(internkort);
-
-  }
-
-  back() {
-    this.router.navigate(['/frame/personel']);
-  }
-
-  _keyPress(event: any) {
-    const pattern = /[0-9\+\-\ ]/;
-    let string;
-    let inputChar = String.fromCharCode(event.charCode);
-    if (this.personal.postnummerid != undefined) { string = this.personal.postnummerid.toString(); }
-    else { string = ''; }
-    if (!pattern.test(inputChar)) {
-      if (event.charCode == 0) {
-        return;
-      }
-      else {
-        event.preventDefault();
-      }
-    }
-  }
-  onChange(event: EventTarget) {
-    let eventObj: MSInputMethodContext = <MSInputMethodContext>event;
-    let target: HTMLInputElement = <HTMLInputElement>eventObj.target;
-    let files: FileList = target.files;
-    this.image = files[0];
-    this.uploadImage(this.image);
-  }
-
-  uploadImage(img) {
-    this.ps.uploadProfileImg(img, this.personal)
-      .then(
-      response => {
-        this.getProfileImg();
-      })
-      .catch(
-      error => {
-        this.getProfileImg();
-      }
-      )
-  }
-
-  getProfileImg() {
-    this.ps.getProfileImg(this.personal, false)
-      .then(
-      response => {
-        let obj = response.json(); 
-        if (obj.filetype == "jpg" || obj.filetype == "jpeg") {
-          this.personal.personal_bilde = "data:image/jpg;base64," + obj.base64;
+    checkForGender(personal: Personal) {
+        if (personal.kjonn === 'm') {
+            this.genderCheck = true;
         }
-        else if(obj.filetype =="png"){
-          this.personal.personal_bilde = "data:image/PNG;base64," + obj.base64; 
-        }
-        else{
-          this.profileImg = ''; 
-        }
-      });
-  }
-
-
-  getPersonalGrupper() {
-    this.ps.getAllGrupper()
-      .then(response => {
-        this.gruppeHistorie = response;
-      })
-  }
-
-  getPersonalHistorie() {
-    this.hs.getAllPersonalHistorie(this.personal.id)
-      .then(response => {
-        this.personalHistorie = response; 
-        this.calculatePingvinPoeng(); 
-        console.log(this.personalHistorie); 
-    })
-  }
-
-  removePersonalHistorie(historie: Historie){
-    this.hs.deleteHistorie(historie.id)
-    .then(response=>{
-      this.personalHistorie.splice(this.personalHistorie.indexOf(historie),1); 
-    })
-    .catch(); 
-  }
-  goToGruppe(historie: Historie) {
-    this.gs.getGruppe(historie.id_gruppe)
-      .then(response => {
-        this.gs.selectGruppe(response.json());
-        this.router.navigate(['/frame/gruppe-view']);
-      })
-  }
-
-  newHistorie(){
-    this.router.navigate(['frame/add-personalhistorikk']); 
-  }
-
-  editHistorie(historie:Historie){
-    this.hs.selectHistorie(historie);
-    this.router.navigate(['/frame/edit-personalhistorikk']); 
-
-  }
-
-  calculatePingvinPoeng(){
-    let total = 0; 
-    for(var i = 0; i < this.personalHistorie.length; i++){
-      total = total + this.personalHistorie[i].pingvinPoeng;
     }
-    this.pingvinTotal = total; 
-  }
+    deletePaarorende(paarorende: Paarorende) {
+        this.ps.deletePaarorende(paarorende);
+    }
+
+    openDeletePaarorendeDialog(paarorende: Paarorende) {
+        const dialogRef = this.dialog.open(DeletePaarorendeDialogComponent, {
+            data: paarorende
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) { this.deletePaarorende(paarorende); };
+        });
+    }
+
+    savePersonal() {
+        const result = this.ps.updatePersonal(this.personal);
+        if (result) {
+            const snackBarRef = this.snackBar.open(
+                'Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        } else {
+            const snackBarRef = this.snackBar.open('Noe gikk gale! Prøv igjen senere.');
+        }
+    }
+
+    addPaarorende() {
+        this.router.navigate(['frame/new-contact']);
+    }
+
+    editPaarorende(paaroende: Paarorende) {
+        this.ps.selectPaarorende(paaroende);
+        this.router.navigate(['/frame/edit-contact']);
+    }
+
+    addInternkort() {
+        this.router.navigate(['/frame/new-interncard']);
+    }
+
+    editInternkort(internkort) {
+        this.ps.selectInternkort(internkort);
+        this.router.navigate(['/frame/edit-interncard']);
+    }
+
+    openDeleteInternkortDialog(internkort) {
+        const dialogRef = this.dialog.open(DeleteInternkortDialogComponent, {
+            data: internkort
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) { this.deleteInternkort(internkort); };
+        });
+    }
+    deleteInternkort(internkort) {
+        this.ps.deleteInternkort(internkort);
+
+    }
+
+    back() {
+        this.router.navigate(['/frame/personel']);
+    }
+
+    _keyPress(event: any) {
+        const pattern = /[0-9\+\-\ ]/;
+        let string;
+        const inputChar = String.fromCharCode(event.charCode);
+        if (this.personal.postnummerid !== undefined) { string = this.personal.postnummerid.toString(); } else { string = ''; }
+        if (!pattern.test(inputChar)) {
+            if (event.charCode === 0) {
+                return;
+            } else {
+                event.preventDefault();
+            }
+        }
+    }
+    onChange(event: EventTarget) {
+        const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
+        const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
+        const files: FileList = target.files;
+        this.image = files[0];
+        this.uploadImage(this.image);
+    }
+
+    uploadImage(img) {
+        this.ps.uploadProfileImg(img, this.personal)
+            .then(
+            response => {
+                this.getProfileImg();
+            })
+            .catch(
+            error => {
+                this.getProfileImg();
+            });
+    }
+
+    getProfileImg() {
+        this.ps.getProfileImg(this.personal, false)
+            .then(
+            response => {
+                const obj = response.json();
+                if (obj != null) {
+                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                        this.personal.personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                    } else if (obj.filetype === 'png') {
+                        this.personal.personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                    } else {
+                        this.profileImg = '';
+                    }
+                }
+            });
+    }
+
+
+    getPersonalGrupper() {
+        this.ps.getAllGrupper()
+            .then(response => {
+                this.gruppeHistorie = response;
+            });
+    }
+
+    getPersonalHistorie() {
+        this.hs.getAllPersonalHistorie(this.personal.id)
+            .then(response => {
+                this.personalHistorie = response;
+                this.calculatePingvinPoeng();
+                console.log(this.personalHistorie);
+            });
+    }
+
+    removePersonalHistorie(historie: Historie) {
+        this.hs.deleteHistorie(historie.id)
+            .then(response => {
+                this.personalHistorie.splice(this.personalHistorie.indexOf(historie), 1);
+            })
+            .catch();
+    }
+    goToGruppe(historie: Historie) {
+        this.gs.getGruppe(historie.id_gruppe)
+            .then(response => {
+                this.gs.selectGruppe(response.json());
+                this.router.navigate(['/frame/gruppe-view']);
+            });
+    }
+
+    newHistorie() {
+        this.router.navigate(['frame/add-personalhistorikk']);
+    }
+
+    editHistorie(historie: Historie) {
+        this.hs.selectHistorie(historie);
+        this.router.navigate(['/frame/edit-personalhistorikk']);
+    }
+
+    calculatePingvinPoeng() {
+        let total = 0;
+        for (let i = 0; i < this.personalHistorie.length; i++) {
+            total = total + this.personalHistorie[i].pingvinPoeng;
+        }
+        this.pingvinTotal = total;
+    }
 }

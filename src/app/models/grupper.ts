@@ -8,15 +8,15 @@ export class Grupper {
     id_overgruppe: number;
 }
 
-export class GrupperAdd{
-    navn: string = '';
-    beskrivelse: string = ''; 
+export class GrupperAdd {
+    navn = '';
+    beskrivelse = '';
 }
 
-export class GrupperUpdate{
-    navn: string = ''; 
-    beskrivelse: string = '';
+export class GrupperUpdate {
+    navn = '';
+    beskrivelse = '';
     aktiv: boolean = null;
     aktiv_til_og_med: number = null;
-    id_overgruppe: number = null; 
+    id_overgruppe: number = null;
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router'; 
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-hjem',
   templateUrl: './hjem.component.html',
@@ -15,7 +15,7 @@ export class HjemComponent implements OnInit {
 
   }
 
-  navigate(route: string){
-  this.router.navigate(['/frame/' + route]); 
+  navigate(route: string) {
+    this.router.navigate(['/frame/' + route]);
   }
 }

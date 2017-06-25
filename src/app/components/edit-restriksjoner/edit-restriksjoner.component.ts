@@ -1,11 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Grupper } from './../../models/grupper';
-import { Account, AccountStatus} from '../../models/account';
-import { AccountService } from '../../services/account.service';
-import { GrupperService } from '../../services/grupper.service';
 import { Router } from '@angular/router';
-import { StatusPipe } from './../../pipes/status-pipe';
 
+import { Account, AccountStatus } from '../../models/account';
+import { AccountService } from '../../services/account.service';
+import { Grupper } from './../../models/grupper';
+import { GrupperService } from '../../services/grupper.service';
 
 @Component({
     selector: 'app-edit-restriksjoner',
@@ -15,32 +14,31 @@ import { StatusPipe } from './../../pipes/status-pipe';
 export class EditRestriksjonerComponent implements OnInit {
     account: Account = null;
     grupper: Grupper[] = [];
-    selectedGrupper: Grupper[] = []; 
-    groupAdmin: boolean = false;
+    selectedGrupper: Grupper[] = [];
+    groupAdmin = false;
     selectedAccountStatus;
-    status: string[] = []; 
-    loadedStatus: AccountStatus; 
+    status: string[] = [];
+    loadedStatus: AccountStatus;
 
     constructor(
         private as: AccountService,
         private gs: GrupperService,
-        private router: Router,
-        private statusPipe: StatusPipe
+        private router: Router
     ) { }
 
     ngOnInit() {
-        this.status = AccountStatus.toList(); 
-        let that = this;
+        this.status = AccountStatus.toList();
+        const that = this;
         this.as.checkForSelectedAccount();
         this.as.selectedAccount.subscribe(result => {
             this.account = result;
-            this.setLoadedStatus(this.account); 
+            this.setLoadedStatus(this.account);
             this.checkForGroupAdmin();
         });
 
         this.gs.getAllGrupper()
             .then(response => {
-                for (var i = 0; i < response.length; i++) {
+                for (let i = 0; i < response.length; i++) {
                     if (response[i].aktiv) {
                         that.grupper.push(response[i]);
                     }
@@ -48,44 +46,42 @@ export class EditRestriksjonerComponent implements OnInit {
             });
     }
 
-    setLoadedStatus(account: Account){
-        this.selectedAccountStatus = AccountStatus.accountStatusToRoleName(this.account.status); 
+    setLoadedStatus(account: Account) {
+        this.selectedAccountStatus = AccountStatus.accountStatusToRoleName(this.account.status);
     }
 
     changeStatus() {
-        if(AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) == AccountStatus.GRUPPEADMIN){
-            
+        if (AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) === AccountStatus.GRUPPEADMIN) {
+
         }
 
-        this.account.status = this.selectedAccountStatus.status; 
+        this.account.status = this.selectedAccountStatus.status;
         this.as.changeAccountStatus(this.account)
-        .then(response =>{
-            console.log('is done'); 
-        }); 
+            .then(response => {
+                console.log('is done');
+            });
     }
 
-    selectAccountStatus(status: string){
-        this.selectedAccountStatus = status;  
-        this.checkForGroupAdmin(); 
+    selectAccountStatus(status: string) {
+        this.selectedAccountStatus = status;
+        this.checkForGroupAdmin();
     }
 
-    selectGruppe(gruppe:Grupper){
-        if(this.selectedGrupper.includes(gruppe)){
+    selectGruppe(gruppe: Grupper) {
+        if (this.selectedGrupper.includes(gruppe)) {
             this.selectedGrupper.splice(this.selectedGrupper.indexOf(gruppe));
-        }
-        else{
-            this.selectedGrupper.push(gruppe); 
+        } else {
+            this.selectedGrupper.push(gruppe);
         }
 
-        console.log(this.selectedGrupper); 
+        console.log(this.selectedGrupper);
     }
 
 
     checkForGroupAdmin() {
-        if (AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) == AccountStatus.GRUPPEADMIN) {
+        if (AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) === AccountStatus.GRUPPEADMIN) {
             this.groupAdmin = true;
-        }
-        else {
+        } else {
             this.groupAdmin = false;
         };
     }

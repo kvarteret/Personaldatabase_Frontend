@@ -3,8 +3,8 @@ import { DatePipe } from '@angular/common';
 import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
-import { Personal_kort } from './../models/personal_kort';
-import { Avansert_sok } from './../models/avansert_sok';
+import { PersonalKort } from './../models/personal_kort';
+import { AvansertSok } from './../models/avansert_sok';
 import { Verv } from './../models/verv';
 import { Historie } from './../models/historie';
 import { ServerService } from './server.service';
@@ -21,7 +21,7 @@ export class PersonalService {
     private dataStore: {
         selectedPersonal: Personal,
         selectedPaarorende: Paarorende,
-        selectedInternkort: Personal_kort,
+        selectedInternkort: PersonalKort,
         selectedVerv: Verv,
         selectedHistorie: Historie,
         personell: Personal[],
@@ -34,8 +34,8 @@ export class PersonalService {
     selectedPaarorende: Observable<Paarorende>;
     private _selectedPaarorende: BehaviorSubject<Paarorende>;
 
-    selectedInternkort: Observable<Personal_kort>;
-    private _selectedInternkort: BehaviorSubject<Personal_kort>;
+    selectedInternkort: Observable<PersonalKort>;
+    private _selectedInternkort: BehaviorSubject<PersonalKort>;
 
     selectedVerv: Observable<Verv>;
     private _selectedVerv: BehaviorSubject<Verv>;
@@ -70,7 +70,7 @@ export class PersonalService {
         this._selectedPaarorende = new BehaviorSubject<Paarorende>(null);
         this.selectedPaarorende = this._selectedPaarorende.asObservable();
 
-        this._selectedInternkort = new BehaviorSubject<Personal_kort>(null);
+        this._selectedInternkort = new BehaviorSubject<PersonalKort>(null);
         this.selectedInternkort = this._selectedInternkort.asObservable();
 
         this._selectedVerv = new BehaviorSubject<Verv>(null);
@@ -320,18 +320,18 @@ export class PersonalService {
     }
 
 
-    setInternkort(internkort: Personal_kort[]) {
+    setInternkort(internkort: PersonalKort[]) {
         this.dataStore.selectedPersonal.personal_kort = internkort;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
         sessionStorage.setItem('SelectedPersonal', JSON.stringify(this.dataStore.selectedPersonal));
     }
 
-    selectInternkort(internkort: Personal_kort) {
+    selectInternkort(internkort: PersonalKort) {
         this.dataStore.selectedInternkort = internkort;
         this._selectedInternkort.next(Object.assign({}, this.dataStore).selectedInternkort);
     }
 
-    addInternkort(internkort: Personal_kort) {
+    addInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
         return this.http.post(this.server + 'personal/addkort', body, this.ss.usePostAuthReqOpts())
             .toPromise()
@@ -340,7 +340,7 @@ export class PersonalService {
             });
     }
 
-    updateInternkort(internkort: Personal_kort) {
+    updateInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
         return this.http.post(this.server + 'personal/updatekort', body, this.ss.usePostAuthReqOpts())
             .toPromise()
@@ -349,7 +349,7 @@ export class PersonalService {
             });
     }
 
-    deleteInternkort(internkort: Personal_kort) {
+    deleteInternkort(internkort: PersonalKort) {
         for (let i = 0; i < this.dataStore.selectedPersonal.personal_kort.length; i++) {
             if (internkort.id = this.dataStore.selectedPersonal.personal_kort[i].id) {
                 this.dataStore.selectedPersonal.personal_kort.splice(i - 1);
@@ -360,7 +360,7 @@ export class PersonalService {
         }
     }
 
-    deleteInternkortBackend(internkort: Personal_kort) {
+    deleteInternkortBackend(internkort: PersonalKort) {
         this.http.get(this.server + 'personal/removekort/' + internkort.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(response => {
@@ -368,7 +368,7 @@ export class PersonalService {
             });
     }
 
-    getSearchPersonell(sok: Avansert_sok) {
+    getSearchPersonell(sok: AvansertSok) {
         const dp: DatePipe = new DatePipe('nl');
         if (!sok.fodselFor == null) { sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
@@ -458,7 +458,7 @@ export class PersonalService {
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(this.dataStore.selectedHistorie));
     }
 
-    uploadProfileImg(file: File, personal: Personal_kort): Promise<any> {
+    uploadProfileImg(file: File, personal: PersonalKort): Promise<any> {
         return new Promise((resolve, reject) => {
             const xhr: XMLHttpRequest = new XMLHttpRequest();
             xhr.onreadystatechange = () => {
