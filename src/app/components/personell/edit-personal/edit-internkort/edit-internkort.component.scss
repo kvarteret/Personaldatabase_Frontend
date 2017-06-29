@@ -40,13 +40,6 @@
 .hidden{
     visibility:hidden; 
 }
-
-.width{
-    margin:auto; 
-    min-width:50%;
-    max-width:600px !important;  
-}
-
 .full-width{
     width:100%; 
 }
@@ -88,24 +81,6 @@
         text-align: center; 
         margin-top:50px; 
     }
-}
-
-h5{
-    font-size: 1em;
-    font-weight: 400;  
-}
-
-hr{
-    margin-left:25%; 
-    margin-right:25%; 
-    margin-bottom: 50px; 
-    margin-top:50px; 
-}
-
-.block-button{
-    width:175px;  
-    background-color:$color-secondary-0; 
-    color:$color-light; 
 }
 
 

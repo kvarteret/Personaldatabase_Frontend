@@ -4,8 +4,8 @@ import { Headers, Http, RequestOptions } from '@angular/http';
 
 @Injectable()
 export class ServerService {
-    public server = 'http://localhost:5000/api/';
-    // public server = 'http://dev.duodomain.no/api/';
+    // public server = 'http://localhost:5000/api/';
+    public server = 'http://dev.duodomain.no/api/';
 
     constructor(private http: Http) {}
 

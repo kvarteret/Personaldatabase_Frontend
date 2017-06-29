@@ -3,12 +3,12 @@ import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
-import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../models/account';
+import { Account, RegisterAccount, LoginAccount, AccountStatus, ChangeUserRoleModel } from './../models/account';
 import { Router } from '@angular/router';
 import { ServerService } from './server.service';
 import { Constants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
-import { StatusPipe } from './../pipes/status-pipe';
+
 
 @Injectable()
 export class AccountService {
@@ -34,8 +34,8 @@ export class AccountService {
         private http: Http,
         private router: Router,
         private ss: ServerService,
-        public snackBar: MdSnackBar,
-        private statusPipe: StatusPipe) {
+        public snackBar: MdSnackBar
+    ) {
         this.dataStore = {
             selectedAccount: null,
             AccountList: [],
@@ -266,14 +266,24 @@ export class AccountService {
      * Support Methods
      */
 
-    changeAccountStatus(account: Account) {
-        const roleModel = {
-            status: account.status,
-            userid: account.id
-        };
-
-        const body = JSON.stringify(roleModel);
+    changeAccountStatus(newRole) {
+        const body = JSON.stringify(newRole);
         return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostAuthReqOpts())
+            .toPromise()
+            .catch();
+    }
+
+    updateAfterStatusChange(newRole) {
+        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
+            if (newRole.UserId === this.dataStore.AccountList[i].id) {
+                this.dataStore.AccountList[i].id = newRole.UserId;
+                this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
+            }
+        }
+    }
+
+    getAssociatedGrupper(id: number) {
+        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
@@ -281,5 +291,11 @@ export class AccountService {
     handleError(error: any): Promise<any> {
         console.error('An error occurred', error);
         return Promise.reject(error.message || error);
+    }
+
+    pingAsTilskuer() {
+        return this.http.get(this.server + 'debug/pingastilskuer', this.ss.useGetAuthReqOpts())
+            .toPromise()
+            .catch();
     }
 }

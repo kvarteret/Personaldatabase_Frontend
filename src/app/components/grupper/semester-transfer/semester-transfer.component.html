@@ -3,19 +3,19 @@
 <div class="width">
   <h1 class="center">Overfør til {{toSemester}}</h1>
   <button md-raised-button class="block-button center" (click)="transfer()">Overfør</button>
-  <md-list class="full-width">
+  <md-list class="full-width top-margin-small">
     <md-list-item class="item" *ngFor="let historie of newHistorikk">
       <div class="item-title">
         <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
-        <div class="item-title-section-small">
-        <md-select placeholder="Verv i gruppe" [(ngModel)]="historie.id_verv">
-          <md-option *ngFor="let verv of vervListe" [value]="verv.id" >{{ verv.verv }}</md-option>
+        <md-select placeholder="Verv i gruppe" class="item-title-section" [(ngModel)]="historie.id_verv">
+          <md-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</md-option>
         </md-select>
-      </div>
+        
+        <md-checkbox class="item-title-section" [(ngModel)]="historie.signert_kontrakt">Signert kontrakt</md-checkbox>
       </div>
       <div class="item-action">
-       <md-checkbox class="item-action" [(ngModel)]="historie.signert_kontrakt">Signert kontrakt</md-checkbox>
-       </div>
+        <button md-raised-button class="primary" (click)="splicefromNewHistorikk(historie)">Fjern</button>
+      </div>
     </md-list-item>
   </md-list>
 </div>

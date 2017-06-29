@@ -10,14 +10,27 @@
     <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Forandre brukerstatus</button>
     <div class="width">
         <div *ngIf="groupAdmin">
-            <h4 class="center">Velg gruppetilganger</h4>
-            <md-list class="full-width">
-                <md-list-item class="item" *ngFor="let gruppe of grupper">
+            <h4 class="center">Valgte Gruppetilganger</h4>
+            <md-list *ngIf="accessibleGrupper.length > 0" class="full-width">
+                <md-list-item class="item" *ngFor="let gruppe of accessibleGrupper" (click)="removeGroupAdmin(gruppe)">
                     <div class="item-title">
                         <p>{{gruppe.navn}}</p>
                     </div>
                     <div class="item-action">
-                        <md-checkbox (click)="selectGruppe(gruppe)"></md-checkbox>
+                        <md-checkbox [checked]="true"></md-checkbox>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <p style="margin-left:15px" *ngIf="accessibleGrupper.length == 0">Brukeren har ingen valgte gruppetilganger</p>
+
+            <h4 class="center">Ikke-valgte Gruppetilganger</h4>
+            <md-list class="full-width">
+                <md-list-item class="item" *ngFor="let gruppe of grupper" (click)="addGroupAdmin(gruppe)">
+                    <div class="item-title">
+                        <p>{{gruppe.navn}}</p>
+                    </div>
+                    <div class="item-action">
+                        <md-checkbox [checked]="false"></md-checkbox>
                     </div>
                 </md-list-item>
             </md-list>

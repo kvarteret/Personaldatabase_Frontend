@@ -23,16 +23,17 @@ export class EditInternkortComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
             this.personal = result;
         });
+        this.ps.checkForSelectedInternkort();
         this.ps.selectedInternkort.subscribe(result => {
             this.internkort = result;
         });
     }
 
     newInternkort() {
-
         delete this.internkort.id;
         delete this.internkort.opprettet;
         const result = this.ps.updateInternkort(this.internkort)

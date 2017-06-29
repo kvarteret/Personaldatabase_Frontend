@@ -68,7 +68,10 @@ export class PersonellComponent implements OnInit {
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
-            if (this.searchPersonell != null) { this.searchPersonellSubset = this.searchPersonell.slice(0, 20); }
+            if (this.searchPersonell != null) {
+                this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+                this.fetchProfileThumb();
+            }
             this.hasSearched = true;
             this.advancedOptions = false;
             console.log('IT HAS HAPPENED');
@@ -127,7 +130,7 @@ export class PersonellComponent implements OnInit {
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
-        console.log(this.searchPersonellSubset);
+        this.fetchProfileThumb(); 
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
@@ -168,6 +171,25 @@ export class PersonellComponent implements OnInit {
         const year = today.getFullYear();
         this.startDate = new Date(year - 25, 0, 1);
         this.startDate2 = new Date(year - 20, 0, 1);
+    }
+
+
+     fetchProfileThumb() {
+        for (let i = 0; i < this.searchPersonellSubset.length; i++) {
+            const k = i;
+            this.searchPersonellSubset[i].personal_bilde = '';
+            this.ps.getProfileImg(this.searchPersonellSubset[k], true)
+                .then(response => {
+                    const obj = response.json();
+                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                        this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                    } else if (obj.filetype === 'png') {
+                        this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                    }
+                })
+                .catch(error => {
+                });
+        }
     }
 
 }

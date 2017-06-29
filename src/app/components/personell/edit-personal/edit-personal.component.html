@@ -1,16 +1,16 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
+<div class="width">
+    <md-tab-group class="center-aligned-tabs height" color="accent">
+        <md-tab label="Generelt" class="left-align">
+            <div class="profile-icon card-1" *ngIf="personal.personal_bilde.length == 0">
+                <md-icon class="profile-icon-icon">person</md-icon>
+            </div>
+            <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
+            <button md-raised-button class="primary profile-image-button">Endre profilbilde</button>
+            <input type="file" id="fileLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />
+            <h1 class="center">Brukerprofil</h1>
 
-<md-tab-group class="center-aligned-tabs" color="accent">
-    <md-tab label="Generelt" class="left-align">
-        <div class="profile-icon card-1" *ngIf="personal.personal_bilde.length == 0">
-            <md-icon class="profile-icon-icon">person</md-icon>
-        </div>
-        <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
-        <button md-raised-button class="primary profile-image-button">Endre profilbilde</button>
-        <input type="file" id="fileLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />
-        <h1 class="center">Brukerprofil</h1>
-        <div class="width">
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
                     <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />
@@ -51,21 +51,6 @@
     <md-icon class="icon">save</md-icon>
     </button>
 
-            <h4 class="center-when-small">Internkort</h4>
-            <button md-raised-button class="block-button" (click)="addInternkort()">Legg til internkort</button>
-            <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Brukeren har ingen registrerte internkort</p>
-            <md-list class="full-width" *ngFor="let internkort of personal.personal_kort">
-                <md-list-item class="item">
-                    <div class="item-title">
-                        <h5>Kortnummer: {{internkort.kortnummer}}</h5>
-                    </div>
-                    <div class="item-action">
-                        <button md-raised-button class="secondary" (click)="editInternkort(internkort)">Endre</button>
-                        <button md-raised-button class="primary" (click)="openDeleteInternkortDialog(internkort)">Slett</button>
-                    </div>
-                </md-list-item>
-                <md-divider></md-divider>
-            </md-list>
 
 
 
@@ -75,7 +60,8 @@
             <md-list class="full-width">
                 <md-list-item class="item" *ngFor="let paarorende of personal.paarorende">
                     <div class="item-title">
-                        <h5>{{paarorende.navn}} <small> <span class="visible-when-big">| &nbsp; </span>{{paarorende.telefon}}</small></h5>
+                        <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
+                        <p class="item-title-section-smaller">Tlf {{paarorende.telefon}}</p>
                     </div>
                     <div class="item-action">
                         <button md-raised-button class="secondary" (click)="editPaarorende(paarorende)">Endre</button>
@@ -84,80 +70,62 @@
                 </md-list-item>
             </md-list>
 
-
-            <h4 class="center-when-small">Grupper</h4>
-            <p *ngIf="grupper == undefined || grupper.length == 0">Brukeren har ingen registrerte gruppekoblinger</p>
+            <h4 class="center-when-small">Internkort</h4>
+            <button md-raised-button class="block-button" (click)="addInternkort()">Legg til internkort</button>
+            <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Brukeren har ingen registrerte internkort</p>
             <md-list class="full-width">
-                <md-list-item class="item" *ngFor="let historie of gruppeHistorie">
+                <md-list-item class="item" *ngFor="let internkort of personal.personal_kort">
                     <div class="item-title">
-                        <h5>{{historie.gruppenavn}}</h5>
+                        <p class="item-title-section title-section-header">Kortnummer: {{internkort.kortnummer}}</p>
                     </div>
                     <div class="item-action">
-                        <button md-raised-button class="secondary" (click)="goToGruppe(historie)">Vis</button>
+                        <!--<button md-raised-button class="secondary" (click)="editInternkort(internkort)">Endre</button>-->
+                        <button md-raised-button class="primary" (click)="openDeleteInternkortDialog(internkort)">Slett</button>
                     </div>
                 </md-list-item>
             </md-list>
-        </div>
-    </md-tab>
+        </md-tab>
 
 
-    <md-tab label="Historie">
-        <h3 class="center">Personalhistorie</h3>
-        <div class="width">
-            <button md-raised-button class="block-button full" (click)="newHistorie()">
-    Legg til Historie
-    </button>
+        <md-tab label="Historie">
+            <h3 class="center">Personalhistorie</h3>
+            <button md-raised-button class="block-button" (click)="newHistorie()">Legg til Historie</button>
+            <md-list dense class="full-width top-margin-small">
+                <md-list-item class="item" *ngFor="let historie of personalHistorie">
+                    <div class="item-title" (click)="editHistorie(historie)">
+                        <p class="item-title-section title-section-header" (click)="editHistorie(historie)">{{historie.gruppenavn}}</p>
+                        <p class="item-title-section-small" (click)="editHistorie(historie)">{{historie.verv}}</p>
+                        <p class="item-title-section-smaller" (click)="editHistorie(historie)">{{historie.semester}}</p>
+                        <p class="item-title-section-smaller" (click)="editHistorie(historie)">{{historie.pingvinPoeng}} Pingvinpoeng</p>
+                        <p class="item-title-section-small" (click)="editHistorie(historie)">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                    </div>
+                    <div class="item-action">
+                        <button md-raised-button class="primary" (click)="removePersonalHistorie(historie)">Fjern</button>
+                    </div>
+                </md-list-item>
+                <md-list-item class="full-width">
+                    <div class="item-title">
+                        <p class="item-title-section title-section-header"></p>
+                        <p class="item-title-section-small"></p>
+                        <p class="item-title-section-smaller"></p>
+                        <p class="item-title-section-small"><b>Total Poengsum: {{pingvinTotal}}</b></p>
+                        <p class="item-title-section-small"></p>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <p>&nbsp;</p>
+        </md-tab>
+        <md-tab label="Kurs">
+            <h3 class="center">Kurs</h3>
+            <md-list class="full-width top-margin-small">
+            <md-list-item class="item" *ngFor="let kurs of personalKurs" (click)="navigateToKurs(kurs)">
+                <div class="item-title">
+                    <p class="item-title-section title-section-header">{{kurs.kursnavn}}</p>
+                    <p class="item-title-section-small">{{kurs.semester}}</p>
+                </div>
+            </md-list-item>
+            </md-list>
+        </md-tab>
+    </md-tab-group>
 
-
-
-            <div *ngIf="!showEverything">
-                <h4>{{currentSemester}}</h4>
-                <md-grid-list cols="9">
-                    <md-grid-tile [colspan]="2">
-                        <div class="text-inside-grid left-align"> <b>Gruppe</b> </div>
-                    </md-grid-tile>
-                    <md-grid-tile [colspan]="2">
-                        <div class="text-inside-grid"> <b>Verv</b> </div>
-                    </md-grid-tile>
-                    <md-grid-tile>
-                        <div class="text-inside-grid"> <b>Semester</b> </div>
-                    </md-grid-tile>
-                    <md-grid-tile>
-                        <div class="text-inside-grid"> <b>Pingvinpoeng</b> </div>
-                    </md-grid-tile>
-                    <md-grid-tile [colspan]="2">
-                        <div class="text-inside-grid"> <b>Signert kontrakt?</b> </div>
-                    </md-grid-tile>
-                </md-grid-list>
-                <md-grid-list cols="9" rowHeight="40px" *ngFor="let historie of personalHistorie">
-                    <md-grid-tile [colspan]="2">
-                        <div class="text-inside-grid"> {{historie.gruppenavn}} </div>
-                    </md-grid-tile>
-                    <md-grid-tile [colspan]="2">
-                        <div class="text-inside-grid"> {{historie.verv}} </div>
-                    </md-grid-tile>
-                    <md-grid-tile>
-                        <div class="text-inside-grid"> {{historie.semester}} </div>
-                    </md-grid-tile>
-                    <md-grid-tile>
-                        <div class="text-inside-grid"> {{historie.pingvinPoeng}} </div>
-                    </md-grid-tile>
-                    <md-grid-tile>
-                        <div class="text-inside-grid"> {{historie.signert_kontrakt ? 'Ja' : 'Nei' }} </div>
-                    </md-grid-tile>
-                    <md-grid-tile><button md-raised-button class="secondary" (click)="editHistorie(historie)">Endre</button></md-grid-tile>
-                    <md-grid-tile><button md-raised-button class="primary" (click)="removePersonalHistorie(historie)">Fjern</button></md-grid-tile>
-                </md-grid-list>
-                <md-grid-list cols="9">
-                    <md-grid-tile [colspan]="4">
-                    </md-grid-tile>
-                    <md-grid-tile [colspan]="4">
-                        <b>Pingvin-poengsum: {{pingvinTotal}}</b>
-                    </md-grid-tile>
-                </md-grid-list>
-            </div>
-        </div>
-    </md-tab>
-    <md-tab label="Kurs">
-    </md-tab>
-</md-tab-group>
+</div>

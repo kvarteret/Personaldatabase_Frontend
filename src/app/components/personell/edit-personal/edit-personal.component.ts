@@ -5,9 +5,11 @@ import { DeletePaarorendeDialogComponent } from './../../../dialogs/delete-paaro
 import { DeleteInternkortDialogComponent } from './../../../dialogs/delete-internkort/delete-internkort.component';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
+import { KursListItemForPersonal } from '../../../models/kurs';
 import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
+import { KursService } from '../../../services/kurs.service';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
@@ -26,10 +28,12 @@ export class EditPersonalComponent implements OnInit {
     image: File;
     gruppeHistorie: Historie[] = [];
     personalHistorie: Historie[] = [];
+    personalKurs: KursListItemForPersonal[] = [];
     constructor(
         private ps: PersonalService,
         private gs: GrupperService,
         private hs: HistorieService,
+        private ks: KursService,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -41,9 +45,10 @@ export class EditPersonalComponent implements OnInit {
         this.ps.selectedPersonal.subscribe(result => {
             this.personal = result;
             this.personal.personal_bilde = '';
+            this.getProfileImg();
             this.getPersonalGrupper();
             this.getPersonalHistorie();
-            this.getProfileImg();
+            this.getKursForPersonal(this.personal);
             this.checkForGender(this.personal);
         });
     }
@@ -212,4 +217,25 @@ export class EditPersonalComponent implements OnInit {
         }
         this.pingvinTotal = total;
     }
+
+    getKursForPersonal(personal: Personal) {
+        console.log('vi er inne');
+        this.hs.getAllPersonalKurs(this.personal)
+        .then(
+            response => {
+                this.personalKurs = response.json();
+                console.log(this.personalKurs);
+            });
+    }
+
+    navigateToKurs(kurs: KursListItemForPersonal) {
+        console.log(kurs);
+        this.ks.getKurs(kurs.kursId)
+        .then(response => {
+            this.router.navigate(['frame/edit-course']);
+            console.log(response);
+        }
+        );
+    }
+
 }

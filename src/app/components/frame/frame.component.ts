@@ -21,6 +21,7 @@ export class FrameComponent implements OnInit {
     displayedPersonel;
     personell: Personal[] = [];
     searchValue: string;
+    widthValue: number;
 
     constructor(
         private router: Router,
@@ -43,81 +44,97 @@ export class FrameComponent implements OnInit {
         this.ps.personell.subscribe(result => {
             this.personell = result;
         });
+        this.widthValue = window.innerWidth;
     }
 
-    redirect(destination: string) {
-        this.router.navigate(['frame/' + destination]);
-    }
+    onResize(event) {
 
-    filterNames(value: string) {
-        this.displayedPersonel = [];
-        const that = this;
-        if (!value) { that.matchedPersonel = Object.assign([], that.personell); } // when nothing has typed
-
-        value = value.toLowerCase();
-        if (value.split(' ').length < 2 || value.split(' ')[1] === '') {
-            that.matchedPersonel = Object.assign([], that.personell).filter(
-                personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
-                    personell.etternavn.toLowerCase().indexOf(value) > -1));
-        } else {
-            const fornavn: string = value.split(' ')[0].toLowerCase();
-            const etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
-
-            that.matchedPersonel = Object.assign([], that.personell).filter(
-                personell => (
-                    (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
-                        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) &&
-                    (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
-                        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
-            );
+        const innerWidth = event.target.innerWidth;
+        this.widthValue = innerWidth;
+        if (innerWidth <= 899) {
+            this.sidenav.close();
         }
-        that.displayedPersonel = that.matchedPersonel.splice(0, 8);
-        that.clearThumbs();
-        that.fetchProfileThumb();
-    }
 
-    assignCopy() {
-        this.matchedPersonel = Object.assign([], this.personell);
-    }
-
-    clearThumbs() {
-        for (let i = 0; i < this.displayedPersonel.length; i++) {
-            this.displayedPersonel[i].personal_bilde = '';
+        if (innerWidth >= 900) {
+            this.sidenav.open();
         }
     }
+        redirect(destination: string) {
+            if (this.widthValue < 900 ) {
+                this.sidenav.close();
+            }
+            this.router.navigate(['frame/' + destination]);
+        }
 
-    fetchProfileThumb() {
-        for (let i = 0; i < this.displayedPersonel.length; i++) {
-            const k = i;
-            this.displayedPersonel[i].personal_bilde = '';
-            this.ps.getProfileImg(this.displayedPersonel[k], true)
+        filterNames(value: string) {
+            this.displayedPersonel = [];
+            const that = this;
+            if (!value) { that.matchedPersonel = Object.assign([], that.personell); } // when nothing has typed
+
+            value = value.toLowerCase();
+            if (value.split(' ').length < 2 || value.split(' ')[1] === '') {
+                that.matchedPersonel = Object.assign([], that.personell).filter(
+                    personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
+                        personell.etternavn.toLowerCase().indexOf(value) > -1));
+            } else {
+                const fornavn: string = value.split(' ')[0].toLowerCase();
+                const etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
+
+                that.matchedPersonel = Object.assign([], that.personell).filter(
+                    personell => (
+                        (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
+                            personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) &&
+                        (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
+                            personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
+                );
+            }
+            that.displayedPersonel = that.matchedPersonel.splice(0, 8);
+            that.clearThumbs();
+            that.fetchProfileThumb();
+        }
+
+        assignCopy() {
+            this.matchedPersonel = Object.assign([], this.personell);
+        }
+
+        clearThumbs() {
+            for (let i = 0; i < this.displayedPersonel.length; i++) {
+                this.displayedPersonel[i].personal_bilde = '';
+            }
+        }
+
+        fetchProfileThumb() {
+            for (let i = 0; i < this.displayedPersonel.length; i++) {
+                const k = i;
+                this.displayedPersonel[i].personal_bilde = '';
+                this.ps.getProfileImg(this.displayedPersonel[k], true)
+                    .then(response => {
+                        const obj = response.json();
+                        if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                            this.displayedPersonel[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                        } else if (obj.filetype === 'png') {
+                            this.displayedPersonel[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                        }
+                    })
+                    .catch(error => {
+                    });
+            }
+        }
+
+        navigateToProfile(personal: Personal) {
+            console.log(personal);
+            this.ps.selectPersonal(personal)
                 .then(response => {
-                    const obj = response.json();
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        this.displayedPersonel[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
-                    } else if (obj.filetype === 'png') {
-                        this.displayedPersonel[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
-                    }
-                })
-                .catch(error => {
+                    this.router.navigate(['/frame/edit-person']);
                 });
         }
-    }
 
-    navigateToProfile(personal: Personal) {
-        console.log(personal);
-        this.ps.selectPersonal(personal)
-            .then(response => {
-                this.router.navigate(['/frame/edit-person']);
+        logOut() {
+            // logg ut av app.
+            this.as.logout();
+            this.router.navigate(['login']);
+            this.snackBar.open('Du er logget ut', null, {
+                duration: 2000
             });
+        }
     }
-
-    logOut() {
-        // logg ut av app.
-        this.as.logout();
-        this.router.navigate(['login']);
-        this.snackBar.open('Du er logget ut', null, {
-            duration: 2000
-        });
-    }
-}

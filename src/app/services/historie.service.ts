@@ -5,6 +5,7 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 import { Router } from '@angular/router';
 import { Historie } from './../models/historie';
+import { Personal } from '../models/personal';
 import { ServerService } from './server.service';
 
 @Injectable()
@@ -127,5 +128,11 @@ export class HistorieService {
         return this.http.post(this.server + 'historie/add', body, this.ss.usePostAuthReqOpts())
             .toPromise()
             .catch();
+    }
+
+    getAllPersonalKurs(personal: Personal) {
+        return this.http.get(this.server + 'historieKurs/getallforpersonal/' + personal.id, this.ss.useGetAuthReqOpts())
+        .toPromise()
+        .catch();
     }
 }

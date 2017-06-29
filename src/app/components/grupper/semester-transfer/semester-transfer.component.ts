@@ -104,4 +104,12 @@ export class SemesterTransferComponent implements OnInit {
             duration: 2000
         });
     }
+
+    splicefromNewHistorikk(historie) {
+        for (let i = 0; i < this.newHistorikk.length; i++) {
+            if (historie.id === this.newHistorikk[i].id) {
+                this.newHistorikk.splice(i, 1);
+            }
+        }
+    }
 }

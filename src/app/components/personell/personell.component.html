@@ -1,11 +1,10 @@
-
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
 <h2 class="center">Personell</h2>
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
-      <input class="flex" type="text" mdInput placeholder="Filtrer på personell" #key (input)="filterNames(key.value)"/>
+      <input class="flex" type="text" mdInput placeholder="Filtrer på personell" #key (input)="filterNames(key.value)" />
       <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
       <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
     </md-input-container>
@@ -19,7 +18,7 @@
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
       </md-input-container>
       <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
-      <md-input-container class="input-container left-margin" >
+      <md-input-container class="input-container left-margin">
         <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
       </md-input-container>
@@ -28,7 +27,7 @@
 
     <div class="pingvin-section">
       <md-input-container class="input-container right-margin">
-        <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver"/>
+        <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver" />
       </md-input-container>
       <md-input-container class="input-container left-margin">
         <input mdInput placeholder="Pingvin-poengsum under" [(ngModel)]="sok.pingvinPoengUnder" />
@@ -60,29 +59,29 @@
       </md-select>
     </div>
   </div>
-  <button md-raised-button class="search-button" (click)="search()">Søk</button>
+  <button md-raised-button class="block-button top-margin-small" (click)="search()">Søk</button>
   <button md-mini-fab class="add-person-button" (click)="newPersonal()"><md-icon>add</md-icon></button>
 
-<div *ngIf="hasSearched">
-  <h4 class="center">Resultat</h4>
-  <md-grid-list cols="6" rowHeight="50px">
-    <md-grid-tile> <div class="text-inside-grid"> <b>Bilde</b> </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> <b>Navn</b> </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> <b>Telefon</b> </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> <b>Pingvinpoeng</b> </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> <b>Siste aktive semester</b> </div></md-grid-tile>
-  </md-grid-list>
-  <md-grid-list cols="6" rowHeight="50px" *ngFor="let personal of searchPersonellSubset">
-    <md-grid-tile> <div class="text-inside-grid"> <md-checkbox></md-checkbox></div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{personal.fornavn + ' ' + personal.etternavn }} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{personal.telefon}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{personal.pingvinPoengSum}} </div></md-grid-tile>
-    <md-grid-tile> <div class="text-inside-grid"> {{personal.sisteSemester}} </div></md-grid-tile>
-    <md-grid-tile><button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Slett</button></md-grid-tile>
-  </md-grid-list>
-</div>
+  <div *ngIf="hasSearched">
+    <h4 class="center">Resultat</h4>
+    <md-list dense class="center full-width">
+      <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
+        <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" (click)="editPersonal(personal)" />
+        <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+        <div class="item-title" (click)="editPersonal(personal)">
+          <p class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+          <p class="item-title-section-smaller">{{personal.telefon}}</p>
+          <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
+          <p *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
+          <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
+        </div>
+        <div class="item-action">
+          <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)">Slett</button>
+        </div>
+      </md-list-item>
+    </md-list>
 
-<div *ngIf="hasSearched">
-<button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
-</div>
+  <div *ngIf="hasSearched">
+    <button md-raised-button class="block-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+  </div>
 </div>

@@ -5,7 +5,7 @@
         <button md-raised-button class="block-button" (click)="addBruker()">Legg til bruker</button>
     </div>
     <md-list dense class="center full-width">
-        <md-list-item class="full-width" *ngFor="let account of accountList">
+        <md-list-item class="item full-width" *ngFor="let account of accountList">
             <div class="item-title" (click)="viewBruker(account)">
                 <p class="item-title-section title-section-header">{{account.username}}</p>
                 <p class="item-title-section">{{account.email}} </p>

@@ -1,14 +1,15 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
-<div class="center">
-    <h1>Endre personalhistorikk</h1>
-</div>
-<md-select placeholder="verv" (selected)="selectedVerv.verv">
-    <md-option *ngFor="let verv of verv" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
-</md-select>
-
- <md-checkbox style="margin-right:5px" [checked]="signert_kontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
 <div class="width">
+    <div class="center">
+        <h1>Endre personalhistorikk</h1>
+    </div>
+    <md-select placeholder="verv" (selected)="selectedVerv.verv" class="input-container">
+        <md-option class="full-width" *ngFor="let verv of verv" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
+    </md-select>
+    <div class="input-container">
+    <md-checkbox class="small-margin-top" style="margin-right:5px" [checked]="signert_kontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
+    </div>
+    <button md-raised-button class="block-button small-margin-top" (click)="editPersonalHistorie()">Endre Historikk</button>
 
-    <button md-raised-button (click)="editPersonalHistorie()">Endre Historikk</button>
 </div>

@@ -35,40 +35,6 @@
     width:100%;  
 }
 
-@media(max-width:600px){
-    .hidden{
-        visibility:visible; 
-    }
-    .visible-when-big{
-        visibility: hidden; 
-        margin-left:-15px; 
-    }
-
-    small{
-        display:block; 
-    }
-    .item{
-        height:100px; 
-        margin-top:40px; 
-    }
-    .item-action{
-        display:flex; 
-        flex-direction:column; 
-        flex-wrap:nowrap; 
-        justify-content: flex-start; 
-        align-content: flex-start; 
-        align-items: flex-end; 
-    }
-
-    .secondary{
-        margin-bottom:15px; 
-    }
-
-    .center-when-small{
-        text-align: center; 
-        margin-top:50px; 
-    }
-}
 
 h5{
     font-size: 1em;

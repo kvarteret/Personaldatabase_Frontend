@@ -13,3 +13,10 @@ export class KursUpdate {
     navn = '';
     beskrivelse = '';
 }
+
+export class KursListItemForPersonal {
+    id: number = null;
+    kursId: number = null;
+    kursnavn: string;
+    semester: string;
+}

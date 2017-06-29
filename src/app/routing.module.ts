@@ -33,6 +33,8 @@ import { AddPersonalhistorikkComponent } from './components/personell/edit-perso
 import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';
 import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
 
+import { AuthGuard } from './services/guards/auth.guard';
+
 const routes: Routes = [
     {
         path: '',
@@ -62,111 +64,138 @@ const routes: Routes = [
             },
             {
                 path: 'courses',
-                component: KursComponent
+                component: KursComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-course',
-                component: EditKursComponent
+                component: EditKursComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-course',
-                component: NewKursComponent
+                component: NewKursComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'groups',
-                component: GrupperComponent
+                component: GrupperComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-group',
-                component: NewGruppeComponent
+                component: NewGruppeComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'gruppe-view',
-                component: GruppeViewComponent
+                component: GruppeViewComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-verv',
-                component: NewVervComponent
+                component: NewVervComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'add-gruppekoblinger',
-                component: AddGruppeKoblingerComponent
+                component: AddGruppeKoblingerComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'personel',
-                component: PersonellComponent
+                component: PersonellComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-person',
-                component: EditPersonalComponent
+                component: EditPersonalComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-person',
-                component: NewPersonalComponent
+                component: NewPersonalComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-contact',
-                component: NewPaarorendeComponent
+                component: NewPaarorendeComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-contact',
-                component: EditPaarorendeComponent
+                component: EditPaarorendeComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'new-interncard',
-                component: NewInternkortComponent
+                component: NewInternkortComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-interncard',
-                component: EditInternkortComponent
+                component: EditInternkortComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'add-personalhistorikk',
-                component: AddPersonalhistorikkComponent
+                component: AddPersonalhistorikkComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-personalhistorikk',
-                component: EditPersonalhistorikkComponent
+                component: EditPersonalhistorikkComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'profile',
-                component: ProfilComponent
+                component: ProfilComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'users',
-                component: BrukereComponent
+                component: BrukereComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'add-user',
-                component: AddBrukerComponent
+                component: AddBrukerComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'view-user',
-                component: ViewBrukerComponent
+                component: ViewBrukerComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-restriksjoner',
-                component: EditRestriksjonerComponent
+                component: EditRestriksjonerComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'add-gruppehistorikk',
-                component: AddGruppehistorikkComponent
+                component: AddGruppehistorikkComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-gruppe-historikk',
                 component: EditGruppeHistorikkComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'edit-gruppe-info',
                 component: EditGruppeInfoComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'add-kurshistorikk',
-                component: AddKurshistorikkComponent
+                component: AddKurshistorikkComponent,
+                canActivate: [AuthGuard]
             },
             {
                 path: 'semester-transfer',
-                component: SemesterTransferComponent
+                component: SemesterTransferComponent,
+                canActivate: [AuthGuard]
             }
         ]
     },
@@ -175,7 +204,7 @@ const routes: Routes = [
 
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
-    providers: [],
+    providers: [AuthGuard],
     exports: [RouterModule]
 })
 

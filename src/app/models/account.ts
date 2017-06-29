@@ -28,6 +28,11 @@ export enum AccountStatus {
     TILSKUER
 }
 
+export class ChangeUserRoleModel{
+    Status: string;
+    UserId: number;
+}
+
 export namespace AccountStatus {
     export function accountStatusToRoleName(as: AccountStatus) {
         switch (as) {

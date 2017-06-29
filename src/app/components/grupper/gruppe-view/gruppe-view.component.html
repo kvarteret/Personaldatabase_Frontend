@@ -29,8 +29,8 @@
                         </div>
                     </md-list-item>
                 </md-list>
-                <button *ngIf="limitCurrent" md-raised-button class="button-block" (click)="showAll(1)">Vis alle</button>
-                <button *ngIf="expandedCurrent" md-raised-button class="button-block" (click)="showTen(1)">Vis færre</button>
+                <button *ngIf="limitCurrent" md-raised-button class="block-button" (click)="showAll(1)">Vis alle</button>
+                <button *ngIf="expandedCurrent" md-raised-button class="block-button" (click)="showTen(1)">Vis færre</button>
             </div>
 
             <div *ngIf="!showEverything">
@@ -49,8 +49,8 @@
                         </div>
                     </md-list-item>
                 </md-list>
-                <button *ngIf="limitSecond" md-raised-button class="secondary" (click)="showAll(2)">Vis alle</button>
-                <button *ngIf="expandedSecond" md-raised-button class="secondary" (click)="showTen(2)">Vis færre</button>
+                <button *ngIf="limitSecond" md-raised-button class="block-button" (click)="showAll(2)">Vis alle</button>
+                <button *ngIf="expandedSecond" md-raised-button class="block-button" (click)="showTen(2)">Vis færre</button>
             </div>
 
             <div *ngIf="!showEverything">

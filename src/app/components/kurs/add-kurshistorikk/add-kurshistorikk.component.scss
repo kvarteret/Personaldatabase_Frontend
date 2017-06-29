@@ -119,3 +119,10 @@ md-grid-tile{
     flex: 0 1 auto;
     align-content: auto; 
 }
+
+@media(max-width:900px){
+
+    md-list-item{
+        height:150px;
+    }
+}

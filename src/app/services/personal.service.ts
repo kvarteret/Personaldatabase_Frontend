@@ -329,6 +329,15 @@ export class PersonalService {
     selectInternkort(internkort: PersonalKort) {
         this.dataStore.selectedInternkort = internkort;
         this._selectedInternkort.next(Object.assign({}, this.dataStore).selectedInternkort);
+        sessionStorage.setItem('SelectedInternkort', JSON.stringify(internkort));
+    }
+
+    checkForSelectedInternkort() {
+        const sessionInternkort = JSON.parse(sessionStorage.getItem('SelectedInternkort'));
+        if (sessionInternkort != null) {
+            this.dataStore.selectedInternkort = sessionInternkort;
+            this._selectedInternkort.next(Object.assign({}, this.dataStore).selectedInternkort);
+        }
     }
 
     addInternkort(internkort: PersonalKort) {
@@ -483,7 +492,8 @@ export class PersonalService {
             .catch();
     }
 
-    getFiles() {
-        return this.http.get(this.server + 'personal/', this.ss.useGetAuthReqOpts());
+    getFiles(personal: Personal) {
+        return this.http.get(this.server + 'personalfil/getallavailable/' + personal.id, this.ss.useGetAuthReqOpts());
     }
+
 }
