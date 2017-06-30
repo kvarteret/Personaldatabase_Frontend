@@ -479,37 +479,6 @@ export class PersonalService {
         .catch(error => {
             console.log(error);
         });
-        /*
-        return new Promise((resolve, reject) => {
-            const xhr: XMLHttpRequest = new XMLHttpRequest();
-            xhr.onreadystatechange = () => {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200) {
-                        resolve(<any>JSON.parse(xhr.response));
-                    } else {
-                        reject(xhr.response);
-                    }
-                }
-            };
-            xhr.open('POST', this.server + 'personalbilde/upload/' + personal.id, true);
-            const formData = new FormData();
-            formData.append('file', file, file.name);
-            xhr.send(formData);
-        });
-        */
-    }
-
-    convertFileToBase64(file: File) {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = function () {
-            console.log(reader.result);
-            return reader.result;
-        };
-        reader.onerror = function () {
-            console.log(reader.error);
-            return null;
-        };
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
@@ -525,29 +494,27 @@ export class PersonalService {
     }
 
     uploadFile(file: File, personal: Personal): Promise<any> {
-        // return new Promise((resolve, reject) => {
-        //     const xhr: XMLHttpRequest = new XMLHttpRequest();
-        //     xhr.onreadystatechange = () => {
-        //         if (xhr.readyState === 4) {
-        //             if (xhr.status === 200) {
-        //                 resolve(<any>JSON.parse(xhr.response));
-        //             } else {
-        //                 reject(xhr.response);
-        //             }
-        //         }
-        //     };
-        //     xhr.open('POST', this.server + 'personalfil/upload/' + personal.id, true);
-        //     const formData = new FormData();
-        //     formData.append('file', file, file.name);
-        //     xhr.send(formData);
-        // });
-        const filereader = new FileReader();
-        const body = JSON.stringify(filereader.readAsDataURL(file));
-        return this.http.post(this.server + 'personalfil/upload/' + personal.id, body, this.ss.usePostAuthReqOpts())
+        const formData = new FormData();
+        formData.append('file', file);
+        return this.http.post(this.server + 'personalfil/upload/' + personal.id, formData, this.ss.usePostImageAuthReqOpts())
         .toPromise()
-        .then( response => {
-            console.log( response );
+        .then(result => {
+            console.log(result);
         })
+        .catch(error => {
+            console.log(error);
+        });
+    }
+
+    downloadFil(fil: any) {
+        return this.http.get(this.server + 'personalfil/getfile/' + fil.id, this.ss.useGetAuthReqOpts())
+        .toPromise()
+        .catch();
+    }
+
+    removeFil(fil: any) {
+        return this.http.get(this.server + 'personalfil/remove/' + fil.id, this.ss.useGetAuthReqOpts())
+        .toPromise()
         .catch();
     }
 }

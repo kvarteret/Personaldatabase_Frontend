@@ -27,7 +27,7 @@ export class EditPersonalComponent implements OnInit {
     genderCheck = false;
     profileImg;
     pingvinTotal = 0;
-    image: File;
+    file: File;
     gruppeHistorie: Historie[] = [];
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
@@ -138,12 +138,17 @@ export class EditPersonalComponent implements OnInit {
             }
         }
     }
-    onChange(event: EventTarget) {
+    onChange(event: EventTarget, type: string) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
         const files: FileList = target.files;
-        this.image = files[0];
-        this.uploadImage(this.image);
+        this.file = files[0];
+        if (type === 'image') {
+            this.uploadImage(this.file);
+        }
+        if (type === 'file') {
+            this.uploadFile(this.file);
+        }
     }
 
     uploadImage(img) {
@@ -225,9 +230,8 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getKursForPersonal(personal: Personal) {
-        console.log('vi er inne');
         this.hs.getAllPersonalKurs(this.personal)
-        .then(
+            .then(
             response => {
                 this.personalKurs = response.json();
                 console.log(this.personalKurs);
@@ -237,34 +241,34 @@ export class EditPersonalComponent implements OnInit {
     navigateToKurs(kurs: KursListItemForPersonal) {
         console.log(kurs);
         this.ks.getKurs(kurs.kursId)
-        .then(response => {
-            this.router.navigate(['frame/edit-course']);
-            console.log(response);
-        }
-        );
+            .then(response => {
+                this.router.navigate(['frame/edit-course']);
+                console.log(response);
+            }
+            );
     }
 
     getAllFiles(personal: Personal) {
         this.ps.getAllFilerForPersonal(personal)
-        .then( response => {
-            this.filer = response.json();
-            console.log('her skal det komme filer under');
-            console.log(this.filer);
-        });
+            .then(response => {
+                this.filer = response.json();
+            });
 
     }
-
 
     selectFile(event: EventTarget) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
         const files: FileList = target.files;
-        this.image = files[0];
-        this.uploadFile(this.image);
+        this.file = files[0];
+        this.uploadFile(this.file);
     }
 
     uploadFile(img) {
-        this.ps.uploadFile(img, this.personal);
+        this.ps.uploadFile(img, this.personal)
+            .then(response => {
+                this.getAllFiles(this.personal);
+            });
     }
 
 
@@ -274,5 +278,24 @@ export class EditPersonalComponent implements OnInit {
 
     clickFileLoader() {
         this.fileLoader.nativeElement.click();
+    }
+
+    downloadFil(fil: any) {
+        this.ps.downloadFil(fil)
+            .then(response => {
+                const blob = new Blob([response], { type: fil.type });
+                const url = window.URL.createObjectURL(blob);
+            });
+    }
+
+    removeFil(fil: any) {
+        this.ps.removeFil(fil)
+            .then(response => {
+                for (let i = 0; i < this.filer.length; i++) {
+                    if (fil.id === this.filer[i].id) {
+                        this.filer.splice(i, 1);
+                    }
+                }
+            });
     }
 }

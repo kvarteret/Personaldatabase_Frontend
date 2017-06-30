@@ -7,7 +7,7 @@
             </div>
             <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
             <button md-raised-button class="primary profile-image-button" (click)="clickImgLoader()">Endre profilbilde</button>
-            <input type="file"  #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />
+            <input type="file"  #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')" />
             <h1 class="center">Brukerprofil</h1>
 
             <div class="name-section">
@@ -122,13 +122,16 @@
 
         <md-tab label="Filer">
             <h3 class="center">Filer</h3>
-                <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg" id="profile-img" (change)="selectFile($event)" />
+                <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)" />
                 <button md-raised-button class="block-button" (click)="clickFileLoader()">Legg til fil</button>    
 
-            <md-list class="full-width top-margin-small">
+            <md-list class="full-width top-margin-small" *ngIf="filer.length !== 0">
                 <md-list-item class="item" *ngFor="let fil of filer" (click)="downloadFil(fil)">
-                    <div class="item-title" *ngIf="filer.length === 0">
+                    <div class="item-title">
                         <p class="item-title-section title-section-header">{{fil.filename}}</p>
+                    </div>
+                               <div class="item-action">
+                        <button md-raised-button class="primary" (click)="removeFil(fil)">Slett</button>
                     </div>
                 </md-list-item>
             </md-list>

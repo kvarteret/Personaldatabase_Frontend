@@ -115,9 +115,6 @@ md-toolbar{
     margin-top:-25px; 
 
 }
-.back-icon{
-    padding-right:10px, 
-}
 
 md-list-item{
     border-bottom: 1px solid rgba(black, .12);
@@ -295,3 +292,21 @@ md-list-item{
 
 }
 
+
+
+.back-button{
+    position:absolute;
+    margin-left:0;
+    margin-top:0; 
+    height:50px;
+    width:50px; 
+    border-radius: 50%;
+    border-width: 0;
+    color:$color-light;
+    background-color:$color-secondary-2; 
+}
+.back-icon{}
+
+.back-button:hover{
+    transform:scale(0.9);
+}

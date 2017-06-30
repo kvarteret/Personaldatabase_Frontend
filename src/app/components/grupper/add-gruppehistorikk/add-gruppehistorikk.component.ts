@@ -123,6 +123,7 @@ export class AddGruppehistorikkComponent implements OnInit {
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
+        this.fetchProfileThumb();
     }
 
     includePersonal(personal: Personal) {
