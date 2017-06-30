@@ -86,6 +86,7 @@ export class PersonalService {
         this.searchPersonell = this._personell.asObservable();
     }
 
+
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
         this.http.get(this.server + 'personal/getall', this.ss.useGetAuthReqOpts())
@@ -492,8 +493,36 @@ export class PersonalService {
             .catch();
     }
 
-    getFiles(personal: Personal) {
-        return this.http.get(this.server + 'personalfil/getallavailable/' + personal.id, this.ss.useGetAuthReqOpts());
+    getAllFilerForPersonal(personal: Personal) {
+        return this.http.get(this.server + 'personalfil/getallavailable/' + personal.id, this.ss.useGetAuthReqOpts())
+            .toPromise()
+            .catch();
     }
 
+    uploadFile(file: File, personal: Personal): Promise<any> {
+        // return new Promise((resolve, reject) => {
+        //     const xhr: XMLHttpRequest = new XMLHttpRequest();
+        //     xhr.onreadystatechange = () => {
+        //         if (xhr.readyState === 4) {
+        //             if (xhr.status === 200) {
+        //                 resolve(<any>JSON.parse(xhr.response));
+        //             } else {
+        //                 reject(xhr.response);
+        //             }
+        //         }
+        //     };
+        //     xhr.open('POST', this.server + 'personalfil/upload/' + personal.id, true);
+        //     const formData = new FormData();
+        //     formData.append('file', file, file.name);
+        //     xhr.send(formData);
+        // });
+        const filereader = new FileReader();
+        const body = JSON.stringify(filereader.readAsDataURL(file));
+        return this.http.post(this.server + 'personalfil/upload/' + personal.id, body, this.ss.usePostAuthReqOpts())
+        .toPromise()
+        .then( response => {
+            console.log( response );
+        })
+        .catch();
+    }
 }

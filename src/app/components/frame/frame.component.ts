@@ -60,7 +60,7 @@ export class FrameComponent implements OnInit {
         }
     }
         redirect(destination: string) {
-            if (this.widthValue < 900 ) {
+            if (this.widthValue < 1150 ) {
                 this.sidenav.close();
             }
             this.router.navigate(['frame/' + destination]);

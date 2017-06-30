@@ -1,5 +1,4 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
-
 <div class="width">
     <md-tab-group class="center-aligned-tabs height" color="accent">
         <md-tab label="Generelt" class="left-align">
@@ -7,8 +6,8 @@
                 <md-icon class="profile-icon-icon">person</md-icon>
             </div>
             <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
-            <button md-raised-button class="primary profile-image-button">Endre profilbilde</button>
-            <input type="file" id="fileLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />
+            <button md-raised-button class="primary profile-image-button" (click)="clickImgLoader()">Endre profilbilde</button>
+            <input type="file"  #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />
             <h1 class="center">Brukerprofil</h1>
 
             <div class="name-section">
@@ -50,10 +49,6 @@
             <button md-raised-button class="block-button full" (click)="savePersonal()">
     <md-icon class="icon">save</md-icon>
     </button>
-
-
-
-
             <h4 class="center-when-small">Pårørende</h4>
             <button md-raised-button class="block-button" (click)="addPaarorende()">Legg til pårørende</button>
             <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
@@ -85,8 +80,6 @@
                 </md-list-item>
             </md-list>
         </md-tab>
-
-
         <md-tab label="Historie">
             <h3 class="center">Personalhistorie</h3>
             <button md-raised-button class="block-button" (click)="newHistorie()">Legg til Historie</button>
@@ -118,14 +111,27 @@
         <md-tab label="Kurs">
             <h3 class="center">Kurs</h3>
             <md-list class="full-width top-margin-small">
-            <md-list-item class="item" *ngFor="let kurs of personalKurs" (click)="navigateToKurs(kurs)">
-                <div class="item-title">
-                    <p class="item-title-section title-section-header">{{kurs.kursnavn}}</p>
-                    <p class="item-title-section-small">{{kurs.semester}}</p>
-                </div>
-            </md-list-item>
+                <md-list-item class="item" *ngFor="let kurs of personalKurs" (click)="navigateToKurs(kurs)">
+                    <div class="item-title">
+                        <p class="item-title-section title-section-header">{{kurs.kursnavn}}</p>
+                        <p class="item-title-section-small">{{kurs.semester}}</p>
+                    </div>
+                </md-list-item>
+            </md-list>
+        </md-tab>
+
+        <md-tab label="Filer">
+            <h3 class="center">Filer</h3>
+                <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg" id="profile-img" (change)="selectFile($event)" />
+                <button md-raised-button class="block-button" (click)="clickFileLoader()">Legg til fil</button>    
+
+            <md-list class="full-width top-margin-small">
+                <md-list-item class="item" *ngFor="let fil of filer" (click)="downloadFil(fil)">
+                    <div class="item-title" *ngIf="filer.length === 0">
+                        <p class="item-title-section title-section-header">{{fil.filename}}</p>
+                    </div>
+                </md-list-item>
             </md-list>
         </md-tab>
     </md-tab-group>
-
 </div>

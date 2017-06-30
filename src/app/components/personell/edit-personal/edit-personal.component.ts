@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { DeleteKursDialogComponent } from './../../../dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialogComponent } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
@@ -21,6 +21,8 @@ import { Historie } from './../../../models/historie';
 })
 
 export class EditPersonalComponent implements OnInit {
+    @ViewChild('fileLoader') fileLoader: ElementRef;
+    @ViewChild('imgLoader') imgLoader: ElementRef;
     personal;
     genderCheck = false;
     profileImg;
@@ -29,6 +31,9 @@ export class EditPersonalComponent implements OnInit {
     gruppeHistorie: Historie[] = [];
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
+    filer: any[] = [];
+
+
     constructor(
         private ps: PersonalService,
         private gs: GrupperService,
@@ -50,6 +55,7 @@ export class EditPersonalComponent implements OnInit {
             this.getPersonalHistorie();
             this.getKursForPersonal(this.personal);
             this.checkForGender(this.personal);
+            this.getAllFiles(this.personal);
         });
     }
 
@@ -238,4 +244,35 @@ export class EditPersonalComponent implements OnInit {
         );
     }
 
+    getAllFiles(personal: Personal) {
+        this.ps.getAllFilerForPersonal(personal)
+        .then( response => {
+            this.filer = response.json();
+            console.log('her skal det komme filer under');
+            console.log(this.filer);
+        });
+
+    }
+
+
+    selectFile(event: EventTarget) {
+        const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
+        const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
+        const files: FileList = target.files;
+        this.image = files[0];
+        this.uploadFile(this.image);
+    }
+
+    uploadFile(img) {
+        this.ps.uploadFile(img, this.personal);
+    }
+
+
+    clickImgLoader() {
+        this.imgLoader.nativeElement.click();
+    }
+
+    clickFileLoader() {
+        this.fileLoader.nativeElement.click();
+    }
 }

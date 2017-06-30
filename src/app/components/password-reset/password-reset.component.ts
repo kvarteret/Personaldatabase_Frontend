@@ -29,18 +29,40 @@ export class PasswordResetComponent {
     passwordReset() {
         this.accService.resetPassword(this.username, this.password.new, this.code)
             .then(result => {
-                this.openSuccessSnackBar();
-                this.router.navigate(['/login']);
+                console.log(result);
+                if (result.status === 400) {
+                    this.snackBar.open('Forandring av passord mislyktes. Prøv igjen senere.', null, {
+                        duration: 5000
+                    });
+                    if (result.status === 200) {
+                        this.openSuccessSnackBar();
+                        this.settingPassword = false;
+                        this.router.navigate(['/login']);
+                    }
+                    return;
+                }
+            })
+            .catch(error => {
+                if (error.status === 400) {
+                    this.snackBar.open('Forandring av passord mislyktes. Prøv igjen senere.', null, {
+                        duration: 5000
+                    });
+                    return;
+                }
             });
+        this.settingPassword = false;
     }
 
     passwordChecker() {
-
+        this.settingPassword = true;
         if (this.password.new !== this.password.repeat) {
             this.openInconsistencySnackBar();
+            this.settingPassword = false;
+
             return;
         } else if (this.password.new.length < 8) {
             this.openPasswordTooShortSnackBar();
+            this.settingPassword = false;
             return;
         }
 
@@ -49,10 +71,12 @@ export class PasswordResetComponent {
 
         if (!uppercase) {
             this.openNoUpperCaseSnackBar();
+            this.settingPassword = false;
             return;
         }
         if (!numerical) {
             this.openPasswordNotAlphaNumericalSnackBar();
+            this.settingPassword = false;
             return;
         }
         this.passwordReset();

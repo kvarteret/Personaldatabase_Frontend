@@ -208,8 +208,12 @@ export class AccountService {
         const body = JSON.stringify(uncoded);
         return this.http.post(this.server + 'account/resetpassword', body, this.ss.usePostAuthReqOpts())
             .toPromise()
+            .then( response => {
+                return response;
+            })
             .catch(error => {
                 this.handleError(error);
+                return error;
             });
     }
 

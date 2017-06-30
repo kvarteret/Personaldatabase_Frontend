@@ -23,6 +23,7 @@ export class SemesterTransferComponent implements OnInit {
     newHistorikk: HistorieListItemGruppe[];
     sendHistorikk: Historie[];
     currentSemester: number;
+    semesterString: string;
 
     constructor(
         private router: Router,
@@ -46,7 +47,16 @@ export class SemesterTransferComponent implements OnInit {
 
         this.gs.getCurrentSemester()
             .then(response => {
-                this.currentSemester = response.json();
+                const currentSemester: number = response.json();
+                const semesterValue = currentSemester.toString().charAt(4);
+                const year = currentSemester.toString().substr(0, 4);
+                console.log(currentSemester);
+                if (semesterValue === '1') {
+                    this.semesterString = year + ' Høst';
+                }
+                if (semesterValue === '2') {
+                    this.semesterString = year + ' Vår';
+                }
             });
 
         this.newHistorikk = [];

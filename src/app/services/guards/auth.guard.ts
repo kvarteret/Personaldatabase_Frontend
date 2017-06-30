@@ -29,11 +29,11 @@ export class AuthGuard implements CanActivate {
             })
             .catch(response => {
                 if (response.status = 401) {
+                    this.router.navigate(['login']);
+                    this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                        duration: 5000
+                    });
                 }
-                this.router.navigate(['login']);
-                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
-                    duration: 5000
-                });
                 return false;
             });
     }

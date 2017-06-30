@@ -1,7 +1,7 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 
 <div class="width">
-  <h1 class="center">Overfør til {{toSemester}}</h1>
+  <h1 class="center">Overfør til {{semesterString}}</h1>
   <button md-raised-button class="block-button center" (click)="transfer()">Overfør</button>
   <md-list class="full-width top-margin-small">
     <md-list-item class="item" *ngFor="let historie of newHistorikk">
