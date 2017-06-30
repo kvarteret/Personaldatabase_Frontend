@@ -4,10 +4,10 @@ import { Headers, Http, RequestOptions } from '@angular/http';
 
 @Injectable()
 export class ServerService {
-    // public server = 'http://localhost:5000/api/';
-    public server = 'http://dev.duodomain.no/api/';
+    public server = 'http://localhost:5000/api/';
+    // public server = 'http://dev.duodomain.no/api/';
 
-    constructor(private http: Http) {}
+    constructor(private http: Http) { }
 
     private getBearerToken() {
         return 'bearer ' + JSON.parse(localStorage.getItem(Constants.AuthToken)).Token;
@@ -21,7 +21,24 @@ export class ServerService {
         return header.append('Content-Type', 'application/json');
     }
 
-    usePostAuthReqOpts() {
+    private addApplicationPdfHeader(header: Headers) {
+        return header.append('Content-Type', 'application/pdf');
+    }
+
+    usePostImageAuthReqOpts() {
+        const header = new Headers();
+        this.addAuthorizationHeader(header);
+        return new RequestOptions({ headers: header });
+    }
+
+    usePostPdfAuthReqOpts() {
+        const header = new Headers();
+        this.addAuthorizationHeader(header);
+        this.addApplicationPdfHeader(header);
+        return new RequestOptions({ headers: header });
+    }
+
+    usePostJsonAuthReqOpts() {
         const header = new Headers();
         this.addAuthorizationHeader(header);
         this.addApplicationJsonHeader(header);
@@ -42,56 +59,56 @@ export class ServerService {
 
     pingAsTilskuer() {
         return this.http.get(this.server + 'debug/pingastilskuer', this.useGetAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+            .toPromise()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 
     pingAsGroupAdmin() {
         return this.http.get(this.server + 'debug/pingasgruppeadmin', this.useGetAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+            .toPromise()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 
     pingGroupAsGroupAdmin(groupId: number) {
         return this.http.get(this.server + 'debug/pinggroupasgruppeadmin/' + groupId, this.useGetAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+            .toPromise()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 
     pingAsAdmin() {
         return this.http.get(this.server + 'debug/pingasadmin', this.useGetAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+            .toPromise()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 
     userClaims() {
         return this.http.get(this.server + 'debug/claims', this.useGetAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+            .toPromise()
+            .then(result => {
+                console.log(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
     }
 }

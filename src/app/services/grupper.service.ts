@@ -93,7 +93,7 @@ export class GrupperService {
 
     newGruppeBackend(gruppe) {
         const body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'grupper/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 const id = response.json();
@@ -123,7 +123,7 @@ export class GrupperService {
 
     updateGruppeBackend(gruppe: Grupper) {
         const body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/update', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'grupper/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => { return response.ok; })
             .catch(error => {

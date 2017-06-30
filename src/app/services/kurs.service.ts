@@ -90,7 +90,7 @@ export class KursService {
 
     newKursBackend(kurs: KursAdd) {
         const body = JSON.stringify(kurs);
-        return this.http.post(this.server + 'kurs/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'kurs/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 const kursId = response.json();
@@ -117,7 +117,7 @@ export class KursService {
 
     updateKursBackend(kurs: Kurs) {
         const body = JSON.stringify(kurs);
-        this.http.post(this.server + 'kurs/update', body, this.ss.usePostAuthReqOpts())
+        this.http.post(this.server + 'kurs/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => { })
             .catch(error => {
@@ -164,7 +164,7 @@ export class KursService {
 
     insertKursHistorie(historie: HistorieKurs) {
         const body = JSON.stringify(historie);
-        return this.http.post(this.server + 'historiekurs/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'historiekurs/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 return response.ok;
