@@ -72,7 +72,7 @@ export class HistorieService {
     insertHistorier(historier: Historie[]) {
         const body = JSON.stringify(historier);
         console.log('Making History!');
-        return this.http.post(this.server + 'historie/addall', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'historie/addall', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 const idList = response.json();
@@ -88,7 +88,7 @@ export class HistorieService {
     updateHistorie(historie) {
         const body = JSON.stringify(historie);
         console.log('Making History!');
-        return this.http.post(this.server + 'historie/update', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'historie/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -125,7 +125,7 @@ export class HistorieService {
 
     addPersonalHistorie(historie) {
         const body = JSON.stringify(historie);
-        return this.http.post(this.server + 'historie/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'historie/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .catch();
     }

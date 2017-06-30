@@ -62,7 +62,7 @@ export class VervService {
         outverv.verv = verv.verv;
         const body = JSON.stringify(outverv);
         console.log(body);
-        return this.http.post(this.server + 'verv/update', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'verv/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -74,7 +74,7 @@ export class VervService {
 
     addVerv(verv) {
         const obj = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/add', obj, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'verv/add', obj, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
 

@@ -80,7 +80,7 @@ export class AccountService {
 
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/login', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'account/login', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 const loggedInAccount: Account = response.json();
@@ -100,7 +100,7 @@ export class AccountService {
     logout() {
         const obj = {};
         const body = JSON.stringify(obj);
-        this.http.post(this.server + 'account/logout', body, this.ss.usePostAuthReqOpts())
+        this.http.post(this.server + 'account/logout', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(result => {
                 localStorage.removeItem(Constants.AuthToken);
@@ -160,7 +160,7 @@ export class AccountService {
         };
 
         const body = JSON.stringify(obj);
-        return this.http.post(this.server + 'account/changepassword', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'account/changepassword', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .catch(error => {
                 this.handleError(error);
@@ -206,7 +206,7 @@ export class AccountService {
         };
 
         const body = JSON.stringify(uncoded);
-        return this.http.post(this.server + 'account/resetpassword', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'account/resetpassword', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .catch(error => {
                 this.handleError(error);
@@ -228,7 +228,7 @@ export class AccountService {
 
     updateAccountBackend(account: Account) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/update', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'account/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 if (status = '200') {
@@ -268,7 +268,7 @@ export class AccountService {
 
     changeAccountStatus(newRole) {
         const body = JSON.stringify(newRole);
-        return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .catch();
     }

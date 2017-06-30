@@ -167,7 +167,7 @@ export class PersonalService {
         delete personal.opprettet;
         this.setPersonal(personal);
         const body = JSON.stringify(personal);
-        return this.http.post(this.server + 'personal/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'personal/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 const id = response.json();
@@ -196,7 +196,7 @@ export class PersonalService {
 
     updatePersonalBackend(personal: Personal) {
         const body = JSON.stringify(personal);
-        this.http.post(this.server + 'personal/update', body, this.ss.usePostAuthReqOpts())
+        this.http.post(this.server + 'personal/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 this.getPersonal(personal.id);
@@ -259,7 +259,7 @@ export class PersonalService {
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
         const body = JSON.stringify(paarorende);
-        return this.http.post(this.server + 'paarorende/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'paarorende/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(result => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -279,7 +279,7 @@ export class PersonalService {
 
     editPaarorendeBackend(paarorende: Paarorende) {
         const body = JSON.stringify(paarorende);
-        this.http.post(this.server + 'paarorende/update', body, this.ss.usePostAuthReqOpts())
+        this.http.post(this.server + 'paarorende/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
             });
@@ -342,7 +342,7 @@ export class PersonalService {
 
     addInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/addkort', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'personal/addkort', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -351,7 +351,7 @@ export class PersonalService {
 
     updateInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/updatekort', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'personal/updatekort', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(result => {
                 return this.getAllInternkort(internkort.id_personal);
@@ -382,7 +382,7 @@ export class PersonalService {
         if (!sok.fodselFor == null) { sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         const body = JSON.stringify(sok);
-        return this.http.post(this.server + 'search/getsearchresults', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'search/getsearchresults', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise();
     }
 
@@ -393,7 +393,7 @@ export class PersonalService {
 
     addVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/add', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'verv/add', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(result => {
                 // Do something with the result.
@@ -403,7 +403,7 @@ export class PersonalService {
 
     updateVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/update', body, this.ss.usePostAuthReqOpts())
+        return this.http.post(this.server + 'verv/update', body, this.ss.usePostJsonAuthReqOpts())
             .toPromise()
             .then(result => {
                 // DO something with the result.
@@ -468,6 +468,17 @@ export class PersonalService {
     }
 
     uploadProfileImg(file: File, personal: PersonalKort): Promise<any> {
+        const formData = new FormData();
+        formData.append('file', file);
+        return this.http.post(this.server + 'personalbilde/upload/' + personal.id, formData, this.ss.usePostImageAuthReqOpts())
+        .toPromise()
+        .then(result => {
+            console.log(result);
+        })
+        .catch(error => {
+            console.log(error);
+        });
+        /*
         return new Promise((resolve, reject) => {
             const xhr: XMLHttpRequest = new XMLHttpRequest();
             xhr.onreadystatechange = () => {
@@ -484,6 +495,20 @@ export class PersonalService {
             formData.append('file', file, file.name);
             xhr.send(formData);
         });
+        */
+    }
+
+    convertFileToBase64(file: File) {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = function () {
+            console.log(reader.result);
+            return reader.result;
+        };
+        reader.onerror = function () {
+            console.log(reader.error);
+            return null;
+        };
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
