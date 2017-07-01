@@ -62,10 +62,6 @@ export class EditKursComponent implements OnInit {
         this.router.navigate(['frame/add-kurshistorikk']);
     }
 
-    back() {
-        this.router.navigate(['frame/course']);
-    }
-
     addKoblinger() {
         this.router.navigate(['/frame/add-gruppekoblinger']);
     }
@@ -120,6 +116,12 @@ export class EditKursComponent implements OnInit {
         this.limitedHistorie = this.historie.slice(0, 10);
         this.limitedDisplay = true;
         this.expandedDisplay = false;
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/courses']);
     }
 }
 

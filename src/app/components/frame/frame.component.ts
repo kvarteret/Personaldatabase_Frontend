@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { AccountService } from './../../services/account.service';
 import { GrupperService } from './../../services/grupper.service';
 import { PersonalService } from './../../services/personal.service';
-import { Account } from './../../models/account';
+import { Account, AccountStatus } from './../../models/account';
 import { Personal } from './../../models/personal';
 
 @Component({
@@ -17,6 +17,7 @@ export class FrameComponent implements OnInit {
 
     @ViewChild('sidenav') sidenav: MdSidenav;
     account: Account;
+    status: string;
     matchedPersonel;
     displayedPersonel;
     personell: Personal[] = [];
@@ -39,6 +40,7 @@ export class FrameComponent implements OnInit {
     ngOnInit() {
         this.as.LoggedInAccount.subscribe(result => {
             this.account = result;
+            this.status = AccountStatus.accountStatusToRoleName(this.account.status);
         });
 
         this.ps.personell.subscribe(result => {
@@ -53,9 +55,11 @@ export class FrameComponent implements OnInit {
         this.widthValue = innerWidth;
         if (innerWidth <= 899) {
             this.sidenav.close();
+            this.sidenav.mode = 'over';
         }
 
         if (innerWidth >= 900) {
+            this.sidenav.mode = 'side';
             this.sidenav.open();
         }
     }

@@ -58,4 +58,9 @@ export class BrukereComponent implements OnInit {
         this.as.selectAccount(account);
         this.router.navigate(['frame/view-user']);
     }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
+    }
 }

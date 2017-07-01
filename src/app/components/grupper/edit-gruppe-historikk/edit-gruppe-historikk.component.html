@@ -1,4 +1,6 @@
-<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
+<button class="back-button card-2" (click)="back()">
+    <md-icon class="back-icon">fast_rewind</md-icon>
+</button>
 <div class="width">
   <h2 class="center">Endre gruppehistorikk for {{selectedHistorikk.personnavn}}</h2>
   <md-select placeholder="Verv" [(ngModel)]="selectedHistorikk.verv_id" class="input-container top-margin-small">

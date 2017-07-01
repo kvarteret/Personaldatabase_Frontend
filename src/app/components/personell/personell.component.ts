@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 
 import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
+import { KursService } from '../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../models/personal';
 import { Grupper } from './../../models/grupper';
@@ -36,7 +37,7 @@ export class PersonellComponent implements OnInit {
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
-        // When kursService: private ks: KursService,
+        private ks: KursService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -50,6 +51,13 @@ export class PersonellComponent implements OnInit {
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
         });
+
+        this.ks.getAllKurs();
+        this.ks.kurs.subscribe( result => {
+            this.kurs = result;
+            console.log(this.kurs);
+        });
+
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
 
@@ -63,8 +71,6 @@ export class PersonellComponent implements OnInit {
     search() {
         this.hasSearched = false;
         this.filter = false;
-        console.log(this.sok);
-        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
@@ -123,14 +129,10 @@ export class PersonellComponent implements OnInit {
         this.router.navigate(['frame/new-person']);
     }
 
-    back() {
-        this.router.navigate(['/frame']);
-    }
-
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
-        this.fetchProfileThumb(); 
+        this.fetchProfileThumb();
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
@@ -190,6 +192,12 @@ export class PersonellComponent implements OnInit {
                 .catch(error => {
                 });
         }
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
     }
 
 }

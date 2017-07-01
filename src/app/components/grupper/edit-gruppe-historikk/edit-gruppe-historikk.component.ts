@@ -55,10 +55,6 @@ export class EditGruppeHistorikkComponent implements OnInit {
         });
     }
 
-    back() {
-        this.router.navigate(['frame/gruppe-view']);
-    }
-
     submit() {
         const historie = new Historie();
         historie.id_gruppe = this.gruppe.id;
@@ -78,5 +74,11 @@ export class EditGruppeHistorikkComponent implements OnInit {
             console.log(response);
             if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
         });
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/gruppe-view']);
     }
 }

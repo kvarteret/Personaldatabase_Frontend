@@ -104,10 +104,6 @@ export class AddKurshistorikkComponent implements OnInit {
             });
     }
 
-    back() {
-        this.router.navigate(['/frame/edit-course']);
-    }
-
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
@@ -215,5 +211,10 @@ export class AddKurshistorikkComponent implements OnInit {
                 .catch(error => {
                 });
         }
+    }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/edit-course']);
     }
 }

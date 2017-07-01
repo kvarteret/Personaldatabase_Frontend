@@ -35,8 +35,9 @@ export class NewKursComponent implements OnInit {
             });
     }
 
+    // NAVIGATION
     back() {
-        this.router.navigate(['frame']);
+        this.router.navigate(['frame/courses']);
     }
 
 }

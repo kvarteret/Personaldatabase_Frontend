@@ -65,10 +65,6 @@ export class SemesterTransferComponent implements OnInit {
 
     }
 
-    back() {
-        this.router.navigate(['frame/gruppe-view']);
-    }
-
     newHistorieList() {
         this.gruppePersonell.forEach(historie => {
             const newHistorie = new HistorieListItemGruppe();
@@ -121,5 +117,11 @@ export class SemesterTransferComponent implements OnInit {
                 this.newHistorikk.splice(i, 1);
             }
         }
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/gruppe-view']);
     }
 }

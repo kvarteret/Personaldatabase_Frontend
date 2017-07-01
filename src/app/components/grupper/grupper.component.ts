@@ -76,4 +76,9 @@ export class GrupperComponent implements OnInit {
             if (result) { this.deleteGruppe(gruppe); };
         });
     }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
+    }
 }

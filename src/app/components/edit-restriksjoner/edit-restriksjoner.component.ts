@@ -153,4 +153,9 @@ export class EditRestriksjonerComponent implements OnInit {
                 this.popFromAccessibleGrupper(gruppe);
             });
     }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/users']);
+    }
 }

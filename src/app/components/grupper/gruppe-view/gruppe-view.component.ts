@@ -105,10 +105,6 @@ export class GruppeViewComponent implements OnInit {
         this.gs.newGruppe(this.gruppe);
     }
 
-    back() {
-        this.router.navigate(['frame/groups']);
-    }
-
     addGruppeHistorikk() {
         this.gs.selectGruppe(this.gruppe);
         this.router.navigate(['frame/add-gruppehistorikk']);
@@ -280,6 +276,12 @@ export class GruppeViewComponent implements OnInit {
     visitKurs(kurs: Kurs) {
         this.ks.selectKurs(kurs);
         this.router.navigate(['frame/edit-course']);
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/groups']);
     }
 
 }

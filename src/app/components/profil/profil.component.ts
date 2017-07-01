@@ -118,4 +118,9 @@ export class ProfilComponent implements OnInit {
         }
         return false;
     }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
+    }
 }

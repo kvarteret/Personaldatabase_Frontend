@@ -28,7 +28,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
     associatedGrupper: Grupper[] = [];
 
     constructor(
-        router: Router,
+        private router: Router,
         private gs: GrupperService,
         private ks: KursService,
         public snackBar: MdSnackBar
@@ -115,5 +115,11 @@ export class AddGruppeKoblingerComponent implements OnInit {
         this.snackBar.open('Gruppekoblingen er lagt til.', null, {
             duration: 2000
         });
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/edit-course']);
     }
 }

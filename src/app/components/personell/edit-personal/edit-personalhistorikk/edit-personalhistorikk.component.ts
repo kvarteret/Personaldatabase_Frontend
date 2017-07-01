@@ -86,10 +86,6 @@ export class EditPersonalhistorikkComponent implements OnInit {
         this.selectedVerv = verv;
     }
 
-    back() {
-        this.router.navigate(['/frame/edit-person']);
-    }
-
     toggleSignert() {
         this.signert_kontrakt = !this.signert_kontrakt;
     }
@@ -103,5 +99,10 @@ export class EditPersonalhistorikkComponent implements OnInit {
             .then(response => {
                 console.log(response);
             });
+    }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/edit-person']);
     }
 }

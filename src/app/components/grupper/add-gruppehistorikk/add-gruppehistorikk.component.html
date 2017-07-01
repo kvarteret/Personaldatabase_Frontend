@@ -1,15 +1,8 @@
-<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
-
+<button class="back-button card-2" (click)="back()">
+    <md-icon class="back-icon">fast_rewind</md-icon>
+</button>
 <div class="center">
   <h1>Legg til historikk for {{selectedGroup.navn}}</h1>
-  <md-select placeholder="Årstall" [(ngModel)]="selectedYear">
-    <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
-  </md-select>
-  <md-select placeholder="Semester" [(ngModel)]="selectedSemester">
-    <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
-  </md-select>
-
-
 </div>
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
@@ -22,50 +15,50 @@
 
   <div class="expandedOptions" *ngIf="advancedOptions">
 
-    <div class="born-section top-margin-small">
-      <md-input-container class="input-container right-margin">
+    <div class="section top-margin-small">
+      <md-input-container class="input-container">
         <input class="flex" mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
       </md-input-container>
       <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
-      <md-input-container class="input-container left-margin">
+      <md-input-container class="input-container">
         <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
       </md-input-container>
       <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
     </div>
 
-    <div class="pingvin-section">
-      <md-input-container class="input-container right-margin">
+    <div class="section">
+      <md-input-container class="input-container">
         <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver" />
       </md-input-container>
-      <md-input-container class="input-container left-margin">
+      <md-input-container class="input-container">
         <input mdInput placeholder="Pingvin-poengsum under" [(ngModel)]="sok.pingvinPoengUnder" />
       </md-input-container>
     </div>
 
-    <div class="grupper-section top-margin">
-      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
+    <div class="section">
+      <md-select multiple="{{true}}" class="input-container top-margin-small" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
-      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
-        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-    </div>
-    <div class="grupper-section top-margin">
-      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
-        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper.ids">
+      <md-select multiple="{{true}}" class="input-container top-margin" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
     </div>
-    <div class="kurs-section top-margin">
-      <md-select multiple="{{true}}" class="flex right-margin" placeholder="Hatt kurs">
-        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+    <div class="section">
+      <md-select multiple="{{true}}" class="input-container top-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
       </md-select>
-      <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs">
-        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.name }}</md-option>
+      <md-select multiple="{{true}}" class="input-container top-margin" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper.ids">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+      </md-select>
+    </div>
+    <div class="section">
+      <md-select multiple="{{true}}" class="input-container top-margin" placeholder="Hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
+      </md-select>
+      <md-select multiple="{{true}}" class="input-container top-margin" placeholder="Ikke hatt kurs">
+        <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
       </md-select>
     </div>
     <button md-raised-button class="search-button" (click)="search()">Søk</button>
@@ -73,6 +66,17 @@
 
 
   <div class="result-section" *ngIf="hasSearched">
+    <h4>Spesifiser år og semester</h4>
+    <md-select placeholder="Årstall" class="input-container" [(ngModel)]="selectedYear">
+      <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
+    </md-select>
+    <md-select placeholder="Semester" class="input-container top-margin" [(ngModel)]="selectedSemester">
+      <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
+    </md-select>
+
+
+
+
     <h3 class="center">Valgt Personell</h3>
     <md-list class="full-width" *ngFor="let personal of personal_historikk_list">
       <md-list-item class="item">
