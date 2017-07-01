@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 
 import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
+import { AccountService } from './../../services/account.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../models/personal';
 import { Grupper } from './../../models/grupper';
@@ -31,11 +32,13 @@ export class PersonellComponent implements OnInit {
     filter = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
+    isTilskuer: boolean;
 
     constructor(
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
+        private as: AccountService,
         // When kursService: private ks: KursService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
@@ -54,6 +57,8 @@ export class PersonellComponent implements OnInit {
         this.selectedPersonellList = [];
 
         this.setDatePickerVariables();
+
+        this.isTilskuer = this.as.isTilskuer();
     }
 
     openAdvancedOptions() {
@@ -130,7 +135,7 @@ export class PersonellComponent implements OnInit {
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
-        this.fetchProfileThumb(); 
+        this.fetchProfileThumb();
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
@@ -172,7 +177,6 @@ export class PersonellComponent implements OnInit {
         this.startDate = new Date(year - 25, 0, 1);
         this.startDate2 = new Date(year - 20, 0, 1);
     }
-
 
      fetchProfileThumb() {
         for (let i = 0; i < this.searchPersonellSubset.length; i++) {

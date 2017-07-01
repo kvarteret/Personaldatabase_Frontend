@@ -7,6 +7,7 @@ import { PersonalService } from '../../../../services/personal.service';
 import { GrupperService } from '../../../../services/grupper.service';
 import { HistorieService } from '../../../../services/historie.service';
 import { VervService } from '../../../../services/verv.service';
+import { AccountService } from '../../../../services/account.service';
 import { Personal } from '../../../../models/personal';
 import { Grupper } from '../../../../models/grupper';
 import { Kurs } from '../../../../models/kurs';
@@ -35,6 +36,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
+        private as: AccountService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }

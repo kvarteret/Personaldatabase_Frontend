@@ -3,8 +3,9 @@ import { MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delete-gruppe.component';
-import { GrupperService } from './../../services/grupper.service';
 import { Grupper } from './../../models/grupper';
+import { GrupperService } from './../../services/grupper.service';
+import { AccountService } from 'app/services/account.service';
 
 @Component({
     selector: 'app-grupper',
@@ -15,9 +16,12 @@ export class GrupperComponent implements OnInit {
     grupper: Grupper[];
     activeGrupper: Grupper[] = [];
     inactiveGrupper: Grupper[] = [];
+    isAdmin: boolean;
+
     constructor(
         public dialog: MdDialog,
         private gs: GrupperService,
+        private as: AccountService,
         private router: Router,
         public snackBar: MdSnackBar
     ) { }
@@ -28,6 +32,7 @@ export class GrupperComponent implements OnInit {
             this.grupper = response;
             this.sortGrupper(this.grupper);
         });
+        this.isAdmin = this.as.isAdmin();
     }
 
     sortGrupper(grupper: Grupper[]) {

@@ -158,7 +158,6 @@ export class GrupperService {
             .catch();
     }
 
-
     addGruppeKurs(gruppe: Grupper, kurs: Kurs) {
         return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id, this.ss.useGetAuthReqOpts())
             .toPromise()

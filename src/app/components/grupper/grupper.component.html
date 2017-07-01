@@ -1,29 +1,30 @@
 <div class="width">
-  <h1 class="center">Grupper</h1>
-    <button md-raised-button class="block-button" (click)="newGruppe()">Legg til ny gruppe</button>
- 
- 
-  <h4 class="center-when-small">Aktive grupper</h4>
-   <md-list dense class="full-width">
-    <md-list-item class="item" *ngFor="let gruppe of activeGrupper">
-      <div class="item-title" (click)="showGruppe(gruppe)">
-            <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
-      </div>
-      <div class="item-action">
-        <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)">Slett</button>
-      </div>
-    </md-list-item>
-   </md-list>
+    <h1 class="center">Grupper</h1>
+    <div [hidden]="!isAdmin">
+        <button md-raised-button class="block-button" (click)="newGruppe()">Legg til ny gruppe</button>
+    </div>
+
+    <h4 class="center-when-small">Aktive grupper</h4>
+    <md-list dense class="full-width">
+        <md-list-item class="item" *ngFor="let gruppe of activeGrupper">
+            <div class="item-title" (click)="showGruppe(gruppe)">
+                <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
+            </div>
+            <div class="item-action">
+                <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)" [disabled]="!isAdmin">Slett</button>
+            </div>
+        </md-list-item>
+    </md-list>
 
     <h4>Inaktive grupper</h4>
-  <md-list dense class="full-width">
-    <md-list-item class="item" *ngFor="let gruppe of inactiveGrupper" (click)="showGruppe(gruppe)">
-      <div class="item-title">
-            <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
-      </div>
-      <div class="item-action">
-        <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)">Slett</button>
-      </div>
-    </md-list-item>
-  </md-list>
+    <md-list dense class="full-width">
+        <md-list-item class="item" *ngFor="let gruppe of inactiveGrupper" (click)="showGruppe(gruppe)">
+            <div class="item-title">
+                <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
+            </div>
+            <div class="item-action">
+                <button md-raised-button class="primary" (click)="openDeleteGroupDialog(gruppe)" [disabled]="!isAdmin">Slett</button>
+            </div>
+        </md-list-item>
+    </md-list>
 </div>

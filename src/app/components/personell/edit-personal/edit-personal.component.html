@@ -93,7 +93,7 @@
                         <p class="item-title-section-small" (click)="editHistorie(historie)">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                     </div>
                     <div class="item-action">
-                        <button md-raised-button class="primary" (click)="removePersonalHistorie(historie)">Fjern</button>
+                        <button md-raised-button class="primary" (click)="removePersonalHistorie(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
                     </div>
                 </md-list-item>
                 <md-list-item class="full-width">

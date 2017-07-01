@@ -302,4 +302,39 @@ export class AccountService {
             .toPromise()
             .catch();
     }
+
+    getAuthLevel() {
+        const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        return user.status;
+    }
+
+    isAdmin() {
+        return this.getAuthLevel() === AccountStatus.ADMIN;
+    }
+
+    isGruppeadmin() {
+        return this.getAuthLevel() === AccountStatus.GRUPPEADMIN;
+    }
+
+    isTilskuer() {
+        return this.getAuthLevel() === AccountStatus.TILSKUER;
+    }
+
+    isValidGroupAdmin(personalId: number, groupId: number) {
+    if (this.isAdmin()) {
+            return true;
+        }
+        if (this.isGruppeadmin()) {
+            let groups = [];
+            this.getAssociatedGrupper(personalId).then(response => {
+                groups = response.json();
+            });
+            groups.forEach(group => {
+                if (group.id_gruppe === groupId) {
+                    return true;
+                }
+            });
+        }
+        return false;
+    }
 }

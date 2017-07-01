@@ -1,18 +1,18 @@
 <button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
 <h1 class="center">Legg til personalhistorikk</h1>
 <div class="width">
-<md-select class="input-container small-top-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
-    <md-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
-</md-select>
-<md-select class="input-container small-top-margin" placeholder="Semester" (ngModel)="selectedSemester">
-    <md-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
-</md-select>
-<md-select class="input-container small-top-margin" placeholder="Gruppe" [(ngModel)]="selectedGruppe">
-    <md-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</md-option>
-</md-select>
-<md-select MdInput class="input-container small-top-margin" placeholder="verv" [(ngModel)]="selectedVerv">
-    <md-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
-</md-select>
-<md-checkbox (click)="toggleSignert()">Signert kontrakt</md-checkbox>
-<button md-raised-button class="block-button primary" (click)="addPersonalHistorie()">Legg til historie</button>
+    <md-select class="input-container small-top-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
+        <md-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
+    </md-select>
+    <md-select class="input-container small-top-margin" placeholder="Semester" (ngModel)="selectedSemester">
+        <md-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
+    </md-select>
+    <md-select class="input-container small-top-margin" placeholder="Gruppe" [(ngModel)]="selectedGruppe">
+        <md-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</md-option>
+    </md-select>
+    <md-select MdInput class="input-container small-top-margin" placeholder="verv" [(ngModel)]="selectedVerv">
+        <md-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
+    </md-select>
+    <md-checkbox (click)="toggleSignert()">Signert kontrakt</md-checkbox>
+    <button md-raised-button class="block-button primary" (click)="addPersonalHistorie()">Legg til historie</button>
 </div>

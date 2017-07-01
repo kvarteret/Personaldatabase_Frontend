@@ -13,7 +13,7 @@ import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/del
 })
 export class BrukereComponent implements OnInit {
     accountList: Account[] = [];
-    loggedInAccount: Account;
+    isAdmin: boolean;
 
     constructor(
         private router: Router,
@@ -28,6 +28,7 @@ export class BrukereComponent implements OnInit {
             this.accountList = result;
             console.log(this.accountList);
         });
+        this.isAdmin = this.as.isAdmin();
     }
 
     openDeleteAccountDialog(account: Account) {
@@ -41,6 +42,7 @@ export class BrukereComponent implements OnInit {
             };
         });
     }
+
     deleteAccount(account: Account) {
         this.as.DeleteAccount(account)
             .then(response => {

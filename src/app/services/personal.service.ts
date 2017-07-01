@@ -468,7 +468,7 @@ export class PersonalService {
         sessionStorage.setItem('SelectedHistorie', JSON.stringify(this.dataStore.selectedHistorie));
     }
 
-    uploadProfileImg(file: File, personal: PersonalKort): Promise<any> {
+    uploadProfileImg(file: File, personal: Personal): Promise<any> {
         const formData = new FormData();
         formData.append('file', file);
         return this.http.post(this.server + 'personalbilde/upload/' + personal.id, formData, this.ss.usePostImageAuthReqOpts())

@@ -10,6 +10,7 @@ import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from '../../../services/kurs.service';
+import { AccountService } from './../../../services/account.service';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
@@ -23,7 +24,7 @@ import { Historie } from './../../../models/historie';
 export class EditPersonalComponent implements OnInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
     @ViewChild('imgLoader') imgLoader: ElementRef;
-    personal;
+    personal: Personal;
     genderCheck = false;
     profileImg;
     pingvinTotal = 0;
@@ -39,6 +40,7 @@ export class EditPersonalComponent implements OnInit {
         private gs: GrupperService,
         private hs: HistorieService,
         private ks: KursService,
+        private as: AccountService,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -298,4 +300,9 @@ export class EditPersonalComponent implements OnInit {
                 }
             });
     }
+
+    isValidGroupAdmin(groupId: number): boolean {
+        return this.as.isValidGroupAdmin(this.personal.id, groupId);
+    }
+
 }

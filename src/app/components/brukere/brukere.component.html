@@ -5,7 +5,9 @@
     <h1 class="center">Brukere</h1>
     <div class="center full-width">
         <p>Merk at kun administratorer har mulighet til å fjerne brukere.</p>
-        <button md-raised-button class="block-button" (click)="addBruker()">Legg til bruker</button>
+        <div [hidden]="!isAdmin">
+            <button md-raised-button class="block-button" (click)="addBruker()">Legg til bruker</button>
+        </div>
     </div>
     <md-list dense class="center full-width">
         <md-list-item class="item full-width" *ngFor="let account of accountList">
@@ -14,8 +16,7 @@
                 <p class="item-title-section">{{account.email}} </p>
             </div>
             <div class="item-action">
-
-                <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)">Slett</button>
+                <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)" [disabled]="!isAdmin">Slett</button>
             </div>
         </md-list-item>
     </md-list>
