@@ -56,10 +56,6 @@ export class EditGruppeInfoComponent implements OnInit {
         });
     }
 
-    back() {
-        this.router.navigate(['frame/gruppe-view']);
-    }
-
     buildYearList() {
         const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
         console.log(currentYear);
@@ -85,5 +81,11 @@ export class EditGruppeInfoComponent implements OnInit {
             console.log(response);
             if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
         });
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/gruppe-view']);
     }
 }

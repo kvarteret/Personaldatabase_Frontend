@@ -1,5 +1,6 @@
-<button md-raised-button class="secondary white-text back" (click)="back()"><md-icon class="back-icon" MdPrefix>arrow_back</md-icon>Tilbake</button>
-
+<button class="back-button card-2" (click)="back()">
+    <md-icon class="back-icon">fast_rewind</md-icon>
+</button>
 <div class="center">
     <h1>Legg til historikk for {{selectedKurs.navn}}</h1>
 </div>
@@ -68,10 +69,10 @@
         </div>
 
         <div class="section top-margin">
-            <md-select multiple="{{true}}" class="flex right-margin" placeholder="Hatt kurs">
+            <md-select multiple="{{true}}" class="flex right-margin" placeholder="Hatt kurs" [(ngModel)]="sok.inkluderKurs.ids">
                 <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>
-            <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs">
+            <md-select multiple="{{true}}" class="flex left-margin small-screen-top-margin" placeholder="Ikke hatt kurs" [(ngModel)]="sok.ekskluderKurs.ids">
                 <md-option *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>
         </div>

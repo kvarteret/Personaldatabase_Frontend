@@ -61,4 +61,10 @@ export class KursComponent implements OnInit {
             };
         });
     }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
+    }
 }

@@ -60,7 +60,9 @@ export class NewPaarorendeComponent implements OnInit {
         }
     }
 
+
+    // NAVIGATION
     back() {
-        this.router.navigate(['/frame/edit-person']);
+        this.router.navigate(['frame/edit-person']);
     }
 }

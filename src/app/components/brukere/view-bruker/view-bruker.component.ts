@@ -40,11 +40,12 @@ export class ViewBrukerComponent implements OnInit {
             });
     }
 
-    back() {
-        this.router.navigate(['frame/users']);
-    }
-
     changeRestrictions() {
         this.router.navigate(['frame/edit-restriksjoner']);
+    }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/users']);
     }
 }

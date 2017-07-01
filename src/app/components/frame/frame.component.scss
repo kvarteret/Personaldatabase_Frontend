@@ -184,6 +184,16 @@ md-list-item:hover{
   margin-right:5px; 
 }
 
+
+.account-status{
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12px;
+  text-align: center;
+  color:$color-light;
+    margin-left:5px; 
+  margin-right:5px; 
+}
+
 .border-top{
   border-top:1px solid $color-secondary-1; 
 }
@@ -207,9 +217,7 @@ md-list-item:hover{
     height:30px; 
     min-width:30px; 
     margin-right: 15px;
-    border-radius:2px;  
-    margin-left:0; 
-    background-color:rgba(black, .12);  
+    border-radius:2px;   
     flex: 0 1 auto;
     align-content: auto; 
 }

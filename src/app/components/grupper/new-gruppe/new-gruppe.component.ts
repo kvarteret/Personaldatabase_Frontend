@@ -31,7 +31,10 @@ export class NewGruppeComponent implements OnInit {
             });
     }
 
+
+
+    // NAVIGATION
     back() {
-        this.router.navigate(['/frame/groups']);
+        this.router.navigate(['frame/groups']);
     }
 }

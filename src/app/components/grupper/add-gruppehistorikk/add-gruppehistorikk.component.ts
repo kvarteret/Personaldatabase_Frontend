@@ -112,10 +112,6 @@ export class AddGruppehistorikkComponent implements OnInit {
             });
     }
 
-    back() {
-        this.router.navigate(['/frame/gruppe-view']);
-    }
-
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
@@ -250,5 +246,11 @@ export class AddGruppehistorikkComponent implements OnInit {
                 .catch(error => {
                 });
         }
+    }
+
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/gruppe-view']);
     }
 }

@@ -42,10 +42,6 @@ export class NewPersonalComponent implements OnInit {
 
   }
 
-  back() {
-    this.router.navigate(['frame/personel']);
-  }
-
   _keyPress(event: any) {
     const pattern = /[0-9\+\-\ ]/;
     let string;
@@ -58,6 +54,11 @@ export class NewPersonalComponent implements OnInit {
           event.preventDefault();
         }
       }
+    }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/personel']);
     }
 }
 

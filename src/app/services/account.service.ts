@@ -320,16 +320,12 @@ export class AccountService {
         return this.getAuthLevel() === AccountStatus.TILSKUER;
     }
 
-    isValidGroupAdmin(personalId: number, groupId: number) {
+    isValidGroupAdmin(personalId: number, groupId: number, associatedGroups: any[]) {
     if (this.isAdmin()) {
             return true;
         }
         if (this.isGruppeadmin()) {
-            let groups = [];
-            this.getAssociatedGrupper(personalId).then(response => {
-                groups = response.json();
-            });
-            groups.forEach(group => {
+            associatedGroups.forEach(group => {
                 if (group.id_gruppe === groupId) {
                     return true;
                 }

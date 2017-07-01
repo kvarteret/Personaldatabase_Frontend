@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from './../../services/account.service';
+import { KursService } from '../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
+import { ScreenService } from './../../services/screen.service';
 import { Personal } from './../../models/personal';
 import { Grupper } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
@@ -24,6 +26,7 @@ export class PersonellComponent implements OnInit {
     personell: Personal[] = null;
     sok: AvansertSok = new AvansertSok();
     grupper: Grupper[];
+    smallScreen: boolean;
     kurs: Kurs[];
     searchPersonell: Personal[] = null;
     searchPersonellSubset: Personal[] = null;
@@ -39,7 +42,8 @@ export class PersonellComponent implements OnInit {
         private ps: PersonalService,
         private gs: GrupperService,
         private as: AccountService,
-        // When kursService: private ks: KursService,
+        private ks: KursService,
+        private ss: ScreenService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -53,12 +57,22 @@ export class PersonellComponent implements OnInit {
         this.gs.grupper.subscribe(result => {
             this.grupper = result;
         });
+
+        this.ks.getAllKurs();
+        this.ks.kurs.subscribe(result => {
+            this.kurs = result;
+            console.log(this.kurs);
+        });
+
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-
         this.setDatePickerVariables();
 
         this.isTilskuer = this.as.isTilskuer();
+
+        this.ss.smallScreen.subscribe(response => {
+            this.smallScreen = response;
+        });
     }
 
     openAdvancedOptions() {
@@ -68,8 +82,6 @@ export class PersonellComponent implements OnInit {
     search() {
         this.hasSearched = false;
         this.filter = false;
-        console.log(this.sok);
-        console.log(this.sok.inkluderNaavaerendeGrupper.ids);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
@@ -128,10 +140,6 @@ export class PersonellComponent implements OnInit {
         this.router.navigate(['frame/new-person']);
     }
 
-    back() {
-        this.router.navigate(['/frame']);
-    }
-
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
@@ -178,7 +186,7 @@ export class PersonellComponent implements OnInit {
         this.startDate2 = new Date(year - 20, 0, 1);
     }
 
-     fetchProfileThumb() {
+    fetchProfileThumb() {
         for (let i = 0; i < this.searchPersonellSubset.length; i++) {
             const k = i;
             this.searchPersonellSubset[i].personal_bilde = '';
@@ -194,6 +202,11 @@ export class PersonellComponent implements OnInit {
                 .catch(error => {
                 });
         }
+    }
+
+    // NAVIGATION
+    back() {
+        this.router.navigate(['frame/hjem']);
     }
 
 }

@@ -46,6 +46,7 @@ export class NewInternkortComponent implements OnInit {
 
     }
 
+    // NAVIGATION
     back() {
         this.router.navigate(['frame/edit-person']);
     }

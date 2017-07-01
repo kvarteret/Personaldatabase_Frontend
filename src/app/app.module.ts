@@ -1,5 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpModule } from '@angular/http';
 import { MaterialModule, MdNativeDateModule } from '@angular/material';
@@ -51,6 +52,7 @@ import { AccountService } from './services/account.service';
 import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
+import { ScreenService } from './services/screen.service';
 
 import { StatusPipe } from './pipes/status-pipe';
 
@@ -132,7 +134,9 @@ import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-ac
     ServerService,
     KursService,
     VervService,
-    StatusPipe
+    ScreenService,
+    StatusPipe,
+    [{provide: LocationStrategy, useClass: HashLocationStrategy}],
   ],
   bootstrap: [AppComponent]
 })

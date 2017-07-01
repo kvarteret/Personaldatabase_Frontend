@@ -27,6 +27,8 @@ export class AddBrukerComponent {
             });
     }
 
+
+    // NAVIGATION
     back() {
         this.router.navigate(['frame/users']);
     }
