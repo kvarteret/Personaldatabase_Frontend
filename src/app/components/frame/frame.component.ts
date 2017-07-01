@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { AccountService } from './../../services/account.service';
 import { GrupperService } from './../../services/grupper.service';
 import { PersonalService } from './../../services/personal.service';
+import { ScreenService } from './../../services/screen.service';
 import { Account, AccountStatus } from './../../models/account';
 import { Personal } from './../../models/personal';
 
@@ -29,12 +30,14 @@ export class FrameComponent implements OnInit {
         public snackBar: MdSnackBar,
         private as: AccountService,
         private gs: GrupperService,
-        private ps: PersonalService
+        private ps: PersonalService,
+        private ss: ScreenService
     ) {
         this.assignCopy();
         this.gs.getAllGrupper();
         this.ps.getPersonell();
         this.as.checkForLoggedInAccount();
+        this.ss.checkForScreenSize();
     }
 
     ngOnInit() {
@@ -50,17 +53,18 @@ export class FrameComponent implements OnInit {
     }
 
     onResize(event) {
-
         const innerWidth = event.target.innerWidth;
         this.widthValue = innerWidth;
-        if (innerWidth <= 899) {
+        if (innerWidth <= 1149) {
             this.sidenav.close();
             this.sidenav.mode = 'over';
+            this.ss.alterSmallScreenBool(true);
         }
 
-        if (innerWidth >= 900) {
+        if (innerWidth >= 1150) {
             this.sidenav.mode = 'side';
             this.sidenav.open();
+            this.ss.alterSmallScreenBool(false);
         }
     }
         redirect(destination: string) {
@@ -134,7 +138,6 @@ export class FrameComponent implements OnInit {
         }
 
         logOut() {
-            // logg ut av app.
             this.as.logout();
             this.router.navigate(['login']);
             this.snackBar.open('Du er logget ut', null, {

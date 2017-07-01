@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
@@ -6,6 +6,7 @@ import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
 import { KursService } from '../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
+import { ScreenService } from './../../services/screen.service';
 import { Personal } from './../../models/personal';
 import { Grupper } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
@@ -24,6 +25,7 @@ export class PersonellComponent implements OnInit {
     personell: Personal[] = null;
     sok: AvansertSok = new AvansertSok();
     grupper: Grupper[];
+    smallScreen: boolean;
     kurs: Kurs[];
     searchPersonell: Personal[] = null;
     searchPersonellSubset: Personal[] = null;
@@ -38,6 +40,7 @@ export class PersonellComponent implements OnInit {
         private ps: PersonalService,
         private gs: GrupperService,
         private ks: KursService,
+        private ss: ScreenService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -53,15 +56,17 @@ export class PersonellComponent implements OnInit {
         });
 
         this.ks.getAllKurs();
-        this.ks.kurs.subscribe( result => {
+        this.ks.kurs.subscribe(result => {
             this.kurs = result;
             console.log(this.kurs);
         });
 
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-
         this.setDatePickerVariables();
+        this.ss.smallScreen.subscribe(response => {
+            this.smallScreen = response;
+        });
     }
 
     openAdvancedOptions() {
@@ -176,7 +181,7 @@ export class PersonellComponent implements OnInit {
     }
 
 
-     fetchProfileThumb() {
+    fetchProfileThumb() {
         for (let i = 0; i < this.searchPersonellSubset.length; i++) {
             const k = i;
             this.searchPersonellSubset[i].personal_bilde = '';
@@ -193,7 +198,6 @@ export class PersonellComponent implements OnInit {
                 });
         }
     }
-
 
     // NAVIGATION
     back() {

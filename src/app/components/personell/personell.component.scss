@@ -55,7 +55,9 @@
 }
 
 .section{
-    display:flex; 
+    display:flex !important;
+    flex:1;
+    max-width:900px;  
 }
 
 .top-margin{
@@ -87,25 +89,10 @@ margin-top:25px;
     margin-right:25px; 
 }
 
-@media(max-width:600px){
-.born-section, .kurs-section, .pingvin-section, .grupper-section{
-    display:flex;
-    flex-direction: column; 
-}
-
-.left-margin, .right-margin{
-    margin-left:0;
-    margin-right:0; 
-}
-
-.small-screen-top-margin{
-    margin-top: 25px; 
-}
-
-}
 
 .add-person-button{  
   margin-top:25px; 
+  background-color:$color-secondary-0;
 }   
 
 md-mini-fab{
@@ -144,4 +131,22 @@ md-grid-tile{
 
 md-checkbox{
     margin-right:15px; 
+}
+
+.caret-icon{
+    color:$color-secondary-0;
+}
+
+@media(max-width:900px) {
+    .left-margin, .right-margin {
+        margin:0;
+    }
+    .section{
+        display: flex;
+        flex-direction: column !important;
+        flex:1;
+    }
+    .top-margin-when-small{
+        margin-top:25px;
+    }
 }

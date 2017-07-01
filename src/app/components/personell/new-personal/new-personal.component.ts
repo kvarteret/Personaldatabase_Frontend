@@ -58,7 +58,7 @@ export class NewPersonalComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/personal']);
+        this.router.navigate(['frame/personel']);
     }
 }
 
