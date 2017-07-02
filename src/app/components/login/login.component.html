@@ -18,7 +18,7 @@
         <button *ngIf="!loggingIn" md-raised-button class="top-margin block-button" (click)="logIn('')">Logg inn</button>
         <button *ngIf="loggingIn" md-raised-buton class="top-margin block-button">
           <div class="spinner-align">
-            <md-progress-spinner *ngIf="loggingIn" class="spinner" mode="indeterminate" item-width="40px"></md-progress-spinner>
+            <md-progress-spinner *ngIf="loggingIn" class="spinner" color="{{'#ffffff'}}" mode="indeterminate" item-width="40px"></md-progress-spinner>
           </div>
           </button>
         <p class="forgot-password" (click)="forgotPassword = !forgotPassword">Glemt passord</p>

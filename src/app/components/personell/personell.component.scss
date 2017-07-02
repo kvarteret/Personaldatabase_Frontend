@@ -19,11 +19,6 @@
     color:$color-light; 
     margin-left:25px;
 }
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
-    color:$color-light; 
-}
 
 .hidden{
     visibility:hidden; 
@@ -113,9 +108,11 @@ md-grid-tile{
     width:30px;   
     margin-right: 15px; 
     border-radius:2px; 
+    margin-top:15px;
     margin-left:0; 
     flex: 0 1 auto;
-    align-content: auto; 
+    align-content: flex-start; 
+    align-self: flex-start;
 }
 
 .profile-icon{
@@ -123,10 +120,12 @@ md-grid-tile{
     min-width:30px; 
     margin-right: 15px;
     border-radius:2px;  
+    margin-top:15px;
     margin-left:0; 
     background-color:rgba(black, .12);  
     flex: 0 1 auto;
-    align-content: auto; 
+    align-content: flex-start; 
+    align-self: flex-start;
 }
 
 md-checkbox{

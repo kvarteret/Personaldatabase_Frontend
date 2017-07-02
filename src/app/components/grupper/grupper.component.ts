@@ -27,6 +27,7 @@ export class GrupperComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.gs.checkForGrupper();
         this.gs.getAllGrupper();
         this.gs.grupper.subscribe(response => {
             this.grupper = response;
@@ -36,6 +37,8 @@ export class GrupperComponent implements OnInit {
     }
 
     sortGrupper(grupper: Grupper[]) {
+        console.log('vi er i sortGrupper');
+        console.log(grupper);
         this.activeGrupper = [];
         this.inactiveGrupper = [];
         for (let i = 0; i < grupper.length; i++) {

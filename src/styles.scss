@@ -196,12 +196,12 @@ md-list{
 .title-section-header{
     font-family:'Quicksand', sans-serif;
     font-size:16px; 
-        align-self: center; 
+    flex-wrap: wrap;
 }
 
 
 
-@media(max-width:900px) {
+@media(max-width:1150px) {
 
 .item-action{
     display:flex; 
@@ -348,4 +348,30 @@ md-list-item{
 
 .back-icon:focus, .back-icon:active{
         outline: 0; 
+}
+
+
+.left-width{
+    min-width:63%;
+    max-width:63%;
+    margin-right:2%;
+}
+.right-width{
+    max-width: 35%;
+    min-width: 35%; 
+}
+
+.hidden-overflow{
+    overflow: hidden;
+}
+
+.primary{
+    background-color:$color-primary-0; 
+    margin-left:25px; 
+    color:$color-light; 
+}
+
+.primary-small{
+    background-color:$color-primary-0;
+    color:$color-light;
 }

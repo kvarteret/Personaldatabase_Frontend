@@ -42,17 +42,15 @@ export class GrupperService {
         this._grupper = new BehaviorSubject<Grupper[]>(null);
         this.grupper = this._grupper.asObservable();
         this.CheckForSelectedGruppe();
-        this.getAllGrupper();
 
     }
 
     getAllGrupper() {
-        return this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
+        this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(grupper => {
                 const decoded = grupper.json();
                 this.setGrupper(decoded);
-                return decoded;
             })
             .catch(error => {
                 console.log(error);
@@ -60,9 +58,19 @@ export class GrupperService {
     }
 
     setGrupper(grupper: Grupper[]) {
+        console.log(grupper);
         this.dataStore.grupper = grupper;
         this._grupper.next(Object.assign({}, this.dataStore).grupper);
+        sessionStorage.setItem('Grupper', JSON.stringify(this.dataStore.grupper));
     };
+
+    checkForGrupper() {
+        const sessionGrupper = JSON.parse(sessionStorage.getItem('Grupper'));
+        if (sessionGrupper !== null ) {
+            this.setGrupper(sessionGrupper);
+        }
+
+    }
 
 
     selectGruppe(gruppe: Grupper) {

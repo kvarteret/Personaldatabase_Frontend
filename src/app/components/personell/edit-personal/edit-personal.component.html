@@ -15,10 +15,10 @@
 
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
-                    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" [readonly]="isTilskuer" />
                 </md-input-container>
             </div>
             <md-input-container class="input-container">
@@ -27,18 +27,20 @@
             </md-input-container>
             <md-datepicker class="datepicker" #picker2></md-datepicker>
             <md-input-container class="input-container">
-                <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"/>
+                <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"
+                />
             </md-input-container>
             <md-input-container class="input-container">
-                <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" [readonly]="isTilskuer"/>
+                <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" [readonly]="isTilskuer" />
             </md-input-container>
 
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
-                    <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"
+                    />
                 </md-input-container>
             </div>
 
@@ -58,7 +60,7 @@
                 <button md-raised-button class="block-button" (click)="addPaarorende()">Legg til pårørende</button>
             </div>
             <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
-            <md-list class="full-width">
+            <md-list *ngIf="!smallScreen" class="full-width">
                 <md-list-item class="item" *ngFor="let paarorende of personal.paarorende">
                     <div class="item-title">
                         <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
@@ -67,6 +69,17 @@
                     <div class="item-action">
                         <button md-raised-button class="secondary" (click)="editPaarorende(paarorende)">Endre</button>
                         <button md-raised-button class="primary" (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Slett</button>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <md-list *ngIf="smallScreen" class="full-width top-margin-small">
+                <md-list-item class="item full-width small-bottom-margin" *ngFor="let paarorende of personal.paarorende">
+                    <div class="full-width">
+                        <div (click)="editPaarorende(paarorende)">
+                            <p class="full-width" md-line class="item-title-section title-section-header">{{paarorende.navn}}</p>
+                            <p class="full-width" md-line>tlf: {{paarorende.telefon}}</p>
+                        </div>
+                        <button md-line md-raised-button class="primary-small full-width" (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Slett</button>
                     </div>
                 </md-list-item>
             </md-list>
@@ -93,7 +106,7 @@
             <div [hidden]="isTilskuer">
                 <button md-raised-button class="block-button" (click)="newHistorie()">Legg til Historie</button>
             </div>
-            <md-list dense class="full-width top-margin-small">
+            <md-list *ngIf="!smallScreen" dense class="full-width top-margin-small">
                 <md-list-item class="item" *ngFor="let historie of personalHistorie">
                     <div class="item-title" (click)="editHistorie(historie)">
                         <p class="item-title-section title-section-header" (click)="editHistorie(historie)">{{historie.gruppenavn}}</p>
@@ -116,11 +129,27 @@
                     </div>
                 </md-list-item>
             </md-list>
+            <md-list *ngIf="smallScreen" dense class="full-width top-margin-small">
+                <md-list-item class="item full-width" *ngFor="let historie of personalHistorie">
+                    <div class="full-width">
+                        <div (click)="editHistorie(historie)">
+                            <p class="full-width" md-line class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
+                            <p class="full-width" md-line>{{historie.verv}}</p>
+                            <p class="full-width" md-line>{{historie.semester}}</p>
+                            <p class="full-width" md-line>{{historie.pingvinPoeng}} Pingvinpoeng</p>
+                            <p class="full-width" md-line>{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            <p class="full-width" md-line><b>Total Poengsum: {{pingvinTotal}}</b></p>
+                        </div>
+                        <button md-line md-raised-button class="primary-small full-width" (click)="removePersonalHistorie(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
+                    </div>
+                </md-list-item>
+            </md-list>
             <p>&nbsp;</p>
+
         </md-tab>
         <md-tab label="Kurs">
             <h3 class="center">Kurs</h3>
-            <md-list class="full-width top-margin-small">
+            <md-list *ngIf="!smallScreen" class="full-width height top-margin-small">
                 <md-list-item class="item" *ngFor="let kurs of personalKurs" (click)="navigateToKurs(kurs)">
                     <div class="item-title">
                         <p class="item-title-section title-section-header">{{kurs.kursnavn}}</p>
@@ -128,6 +157,15 @@
                     </div>
                 </md-list-item>
             </md-list>
+            <md-list *ngIf="smallScreen" class="full-width height top-margin-small">
+                <md-list-item class="item" *ngFor="let kurs of personalKurs" (click)="navigateToKurs(kurs)">
+                    <div class="item-title">
+                        <p md-line>{{kurs.kursnavn}}</p>
+                        <p md-line>{{kurs.semester}}</p>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <p>&nbsp;</p>
         </md-tab>
 
         <md-tab label="Filer">
@@ -137,12 +175,12 @@
             <div [hidden]="isTilskuer">
                 <button md-raised-button class="block-button" (click)="clickFileLoader()">Legg til fil</button>
             </div>
-            <md-list class="full-width top-margin-small" *ngIf="filer.length !== 0">
-                <md-list-item class="item" *ngFor="let fil of filer" (click)="downloadFil(fil)">
-                    <div class="item-title">
-                        <p class="item-title-section title-section-header">{{fil.filename}}</p>
+            <md-list class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
+                <md-list-item *ngFor="let fil of filer" (click)="downloadFil(fil)">
+                    <div class="item-title full-height left-width">
+                        <p class="item-title-section hidden-overflow title-section-header">{{fil.filename}}</p>
                     </div>
-                    <div class="item-action">
+                    <div class="item-action right-width">
                         <button md-raised-button class="primary" (click)="removeFil(fil)">Slett</button>
                     </div>
                 </md-list-item>

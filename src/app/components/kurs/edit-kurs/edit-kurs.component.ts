@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
+import { ScreenService } from './../../../services/screen.service';
 import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
 import { Grupper } from './../../../models/grupper';
@@ -23,6 +24,7 @@ export class EditKursComponent implements OnInit {
     limitedDisplay = true;
     expandedDisplay = false;
     disableButton = false;
+    smallScreen: boolean;
 
     constructor(
         private router: Router,
@@ -30,7 +32,8 @@ export class EditKursComponent implements OnInit {
         public dialog: MdDialog,
         private ks: KursService,
         private ps: PersonalService,
-        private gs: GrupperService
+        private gs: GrupperService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
@@ -44,6 +47,9 @@ export class EditKursComponent implements OnInit {
         this.ks.getKursHistorie(this.kurs).then( response => {
             this.historie = response.json();
             this.limitDisplay();
+        });
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
         });
     }
 
