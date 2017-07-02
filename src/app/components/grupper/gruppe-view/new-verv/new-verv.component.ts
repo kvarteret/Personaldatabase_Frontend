@@ -27,7 +27,7 @@ export class NewVervComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.CheckForSelectedGruppe();
+        this.gs.checkForSelectedGruppe();
         this.gs.selectedGruppe.subscribe(response => {
             this.gruppe = response;
         });

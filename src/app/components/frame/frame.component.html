@@ -1,6 +1,5 @@
 <md-sidenav-container class="container" (window:resize)="onResize($event)">
-  <md-sidenav #sidenav mode="side" opened="false" disableClose="true" class="sidenav card-2">
-
+  <md-sidenav #sidenav mode="side" [opened]="false" class="sidenav card-2">
     <div class="profile-circle card-1 no-select" (click)="redirect('profile')">
       <md-icon class="profile-icon no-select">security</md-icon>
     </div>
@@ -37,7 +36,6 @@
     </md-list>
 
   </md-sidenav>
-
   <div class="sidenav-content">
     <md-toolbar class="card-1 no-select">
       <md-icon md-icon-button (click)="sidenav.toggle()">menu</md-icon>

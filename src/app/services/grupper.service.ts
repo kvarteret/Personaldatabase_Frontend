@@ -21,10 +21,8 @@ export class GrupperService {
     selectedGruppe: Observable<Gruppe>;
     private _selectedGruppe: BehaviorSubject<Gruppe>;
 
-
     grupper: Observable<Gruppe[]>;
     private _grupper: BehaviorSubject<Gruppe[]>;
-
 
     constructor(
         private http: Http,
@@ -41,18 +39,15 @@ export class GrupperService {
 
         this._grupper = new BehaviorSubject<Gruppe[]>(null);
         this.grupper = this._grupper.asObservable();
-        this.CheckForSelectedGruppe();
-        this.getAllGrupper();
-
+        this.checkForSelectedGruppe();
     }
 
     getAllGrupper() {
-        return this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
+        this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
             .toPromise()
             .then(grupper => {
                 const decoded = grupper.json();
                 this.setGrupper(decoded);
-                return decoded;
             })
             .catch(error => {
                 console.log(error);
@@ -62,8 +57,15 @@ export class GrupperService {
     setGrupper(grupper: Gruppe[]) {
         this.dataStore.grupper = grupper;
         this._grupper.next(Object.assign({}, this.dataStore).grupper);
+        sessionStorage.setItem('Grupper', JSON.stringify(this.dataStore.grupper));
     };
 
+    checkForGrupper() {
+        const sessionGrupper = JSON.parse(sessionStorage.getItem('Grupper'));
+        if (sessionGrupper !== null ) {
+            this.setGrupper(sessionGrupper);
+        }
+    }
 
     selectGruppe(gruppe: Gruppe) {
         this.dataStore.selectedGruppe = gruppe;
@@ -71,7 +73,7 @@ export class GrupperService {
         sessionStorage.setItem('SelectedGruppe', JSON.stringify(gruppe));
     }
 
-    CheckForSelectedGruppe() {
+    checkForSelectedGruppe() {
         const sessionGruppe = JSON.parse(sessionStorage.getItem('SelectedGruppe'));
         if (sessionGruppe != null) {
             this.dataStore.selectedGruppe = sessionGruppe;
@@ -153,8 +155,6 @@ export class GrupperService {
     }
 
     getGruppeHistorie(gruppe: Gruppe) {
-        console.log(gruppe);
-        console.log(gruppe.id);
         return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();

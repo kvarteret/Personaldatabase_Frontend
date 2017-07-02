@@ -36,14 +36,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
 
     ngOnInit() {
         this.ks.CheckForSelectedKurs();
-        this.gs.getAllGrupper()
-            .then(response => {
-                this.sortGrupper(response);
-                this.ks.selectedKurs.subscribe(result => {
-                    this.kurs = result;
-                    this.getAssociated(this.kurs);
-                });
-            });
+        this.gs.getAllGrupper();
 
     }
 

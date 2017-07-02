@@ -27,6 +27,7 @@ export class GrupperComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.gs.checkForGrupper();
         this.gs.getAllGrupper();
         this.gs.grupper.subscribe(response => {
             this.grupper = response;

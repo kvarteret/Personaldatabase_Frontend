@@ -20,3 +20,13 @@ export class GrupperUpdate {
     aktiv_til_og_med: number = null;
     id_overgruppe: number = null;
 }
+
+export class GruppeAssoc {
+    id: number;
+    navn: string;
+
+    constructor(id: number, navn: string) {
+        this.id = id;
+        this.navn = navn;
+    }
+}

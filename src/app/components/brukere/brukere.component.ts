@@ -4,6 +4,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
+import { ScreenService } from './../../services/screen.service';
 import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
 
 @Component({
@@ -14,21 +15,26 @@ import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/del
 export class BrukereComponent implements OnInit {
     accountList: Account[] = [];
     isAdmin: boolean;
+    smallScreen: boolean;
 
     constructor(
         private router: Router,
         public dialog: MdDialog,
         public snackBar: MdSnackBar,
-        private as: AccountService
+        private as: AccountService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
         this.as.getAllAccounts();
-        this.as.AccountList.subscribe(result => {
+        this.as.accountList.subscribe(result => {
             this.accountList = result;
             console.log(this.accountList);
         });
         this.isAdmin = this.as.isAdmin();
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
+        });
     }
 
     openDeleteAccountDialog(account: Account) {
@@ -44,7 +50,7 @@ export class BrukereComponent implements OnInit {
     }
 
     deleteAccount(account: Account) {
-        this.as.DeleteAccount(account)
+        this.as.deleteAccount(account)
             .then(response => {
                 this.snackBar.open('Brukeren er slettet.', null, {
                     duration: 2000

@@ -37,7 +37,7 @@
             </div>
 
             <div *ngIf="!showEverything">
-                <h4>{{secondSemester}}<button md-raised-button class="secondary" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
+                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
                 <md-list dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
                         <div class="item-title" (click)="editHistorie(historie)">
@@ -120,7 +120,7 @@
                         <div class="item-action">
                             <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="!verv.editable">Endre</button>
                             <button md-raised-button class="primary" (click)="deleteGruppeVerv(verv)" *ngIf="!verv.editable">Slett</button>
-                            <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="verv.editable">Ikke endre</button>
+                            <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="verv.editable">Avbryt</button>
                             <button md-raised-button class="secondary" (click)="submit(verv)" *ngIf="verv.editable">Lagre</button>
                         </div>
                     </md-list-item>

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { Gruppe } from './../../../models/grupper';
+import { Gruppe, GruppeAssoc } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service';
@@ -20,6 +20,7 @@ import { AccountService } from 'app/services/account.service';
 })
 
 export class GruppeViewComponent implements OnInit {
+
     gruppe: Gruppe;
     activeGroup = false;
     isValidGroupAdmin: boolean;
@@ -88,7 +89,12 @@ export class GruppeViewComponent implements OnInit {
             }
         });
         this.expandedThird = false;
-        this.isValidGroupAdmin = this.checkIfValidGroupAdmin();
+
+        this.as.getAssocGrupperForCurrentUser()
+        .then(response => {
+            this.isValidGroupAdmin = this.as.isValidGroupAdmin(this.gruppe.id, response.json());
+            console.log('isValidGroupAdmin = ' + this.isValidGroupAdmin);
+        });
     }
 
     stringifySemester(semester: number) {
@@ -276,14 +282,6 @@ export class GruppeViewComponent implements OnInit {
     visitKurs(kurs: Kurs) {
         this.ks.selectKurs(kurs);
         this.router.navigate(['frame/edit-course']);
-    }
-
-    // AUTHORITY
-    checkIfValidGroupAdmin(): boolean {
-        this.as.getAssocGrupperForCurrentUser().then(response => {
-            return this.as.isValidGroupAdmin(this.gruppe.id, response.json());
-        });
-        return false;
     }
 
     // NAVIGATION

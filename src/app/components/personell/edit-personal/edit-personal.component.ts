@@ -11,10 +11,11 @@ import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from '../../../services/kurs.service';
 import { AccountService } from './../../../services/account.service';
+import { ScreenService } from './../../../services/screen.service';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
-import { Gruppe } from 'app/models/grupper';
+import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 
 @Component({
     selector: 'app-edit-personal',
@@ -31,11 +32,12 @@ export class EditPersonalComponent implements OnInit {
     pingvinTotal = 0;
     file: File;
     gruppeHistorie: Historie[] = [];
-    associatedGrupper: Gruppe[] = [];
+    associatedGrupper: GruppeAssoc[] = [];
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
     filer: any[] = [];
     isTilskuer: boolean;
+    smallScreen: boolean;
 
     constructor(
         private ps: PersonalService,
@@ -43,6 +45,7 @@ export class EditPersonalComponent implements OnInit {
         private hs: HistorieService,
         private ks: KursService,
         private as: AccountService,
+        private ss: ScreenService,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -61,10 +64,11 @@ export class EditPersonalComponent implements OnInit {
             this.checkForGender(this.personal);
             this.getAllFiles(this.personal);
         });
-        this.as.getAssocGrupperForCurrentUser().then(response => {
-            this.associatedGrupper = response.json();
-        });
+
         this.isTilskuer = this.as.isTilskuer();
+        this.ss.smallScreen.subscribe(response => {
+            this.smallScreen = response;
+        });
     }
 
     checkForGender(personal: Personal) {

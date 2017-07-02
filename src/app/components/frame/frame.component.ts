@@ -41,7 +41,7 @@ export class FrameComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.as.LoggedInAccount.subscribe(result => {
+        this.as.loggedInAccount.subscribe(result => {
             this.account = result;
             this.status = AccountStatus.accountStatusToRoleName(this.account.status);
         });

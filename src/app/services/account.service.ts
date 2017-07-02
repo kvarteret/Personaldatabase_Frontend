@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 import { ServerService } from './server.service';
 import { Constants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
-import { Gruppe } from 'app/models/grupper';
+import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 
 
 @Injectable()
@@ -18,18 +18,18 @@ export class AccountService {
 
     private dataStore: {
         selectedAccount: Account,
-        AccountList: Account[],
-        LoggedInAccount: Account,
+        accountList: Account[],
+        loggedInAccount: Account
     };
 
     selectedAccount: Observable<Account>;
     private _selectedAccount: BehaviorSubject<Account>;
 
-    AccountList: Observable<Account[]>;
-    private _AccountList: BehaviorSubject<Account[]>;
+    accountList: Observable<Account[]>;
+    private _accountList: BehaviorSubject<Account[]>;
 
-    LoggedInAccount: Observable<Account>;
-    private _LoggedInAccount: BehaviorSubject<Account>;
+    loggedInAccount: Observable<Account>;
+    private _loggedInAccount: BehaviorSubject<Account>;
 
     constructor(
         private http: Http,
@@ -39,8 +39,8 @@ export class AccountService {
     ) {
         this.dataStore = {
             selectedAccount: null,
-            AccountList: [],
-            LoggedInAccount: null
+            accountList: [],
+            loggedInAccount: null
         };
 
         this.server = this.ss.server;
@@ -48,11 +48,11 @@ export class AccountService {
         this._selectedAccount = new BehaviorSubject<Account>(null);
         this.selectedAccount = this._selectedAccount.asObservable();
 
-        this._AccountList = new BehaviorSubject<Account[]>(null);
-        this.AccountList = this._AccountList.asObservable();
+        this._accountList = new BehaviorSubject<Account[]>(null);
+        this.accountList = this._accountList.asObservable();
 
-        this._LoggedInAccount = new BehaviorSubject<Account>(null);
-        this.LoggedInAccount = this._LoggedInAccount.asObservable();
+        this._loggedInAccount = new BehaviorSubject<Account>(null);
+        this.loggedInAccount = this._loggedInAccount.asObservable();
     }
 
     /**
@@ -88,8 +88,8 @@ export class AccountService {
                 loggedInAccount.rememberMe = account.rememberMe;
                 this.setLoggedInAccount(loggedInAccount);
                 localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
-                this.dataStore.LoggedInAccount = loggedInAccount;
-                this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
+                this.dataStore.loggedInAccount = loggedInAccount;
+                this._loggedInAccount.next(Object.assign({}, this.dataStore).loggedInAccount);
                 return true;
             })
             .catch(error => {
@@ -116,23 +116,23 @@ export class AccountService {
 
     checkForLoggedInAccount() {
         const account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
-        this.dataStore.LoggedInAccount = account;
-        this._LoggedInAccount.next(Object.assign({}, this.dataStore).LoggedInAccount);
+        this.dataStore.loggedInAccount = account;
+        this._loggedInAccount.next(Object.assign({}, this.dataStore).loggedInAccount);
     }
 
     setLoggedInAccount(account: Account) {
         sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
     }
 
-    setAccounts(Accounts) {
-        this.dataStore.AccountList = Accounts;
-        this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
+    setAccounts(accounts) {
+        this.dataStore.accountList = accounts;
+        this._accountList.next(Object.assign({}, this.dataStore).accountList);
     };
 
-    selectAccount(Account: Account) {
-        this.dataStore.selectedAccount = Account;
+    selectAccount(account: Account) {
+        this.dataStore.selectedAccount = account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
-        sessionStorage.setItem('SelectedAccount', JSON.stringify(Account));
+        sessionStorage.setItem('SelectedAccount', JSON.stringify(account));
     }
 
     checkForSelectedAccount() {
@@ -157,7 +157,7 @@ export class AccountService {
         const obj = {
             oldpassword: oldPassword,
             newpassword: newPassword,
-            username: this.dataStore.LoggedInAccount.username
+            username: this.dataStore.loggedInAccount.username
         };
 
         const body = JSON.stringify(obj);
@@ -168,6 +168,12 @@ export class AccountService {
             });
     }
 
+    getAssocGrupperForCurrentUser() {
+        const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + user.id, this.ss.useGetAuthReqOpts())
+            .toPromise()
+            .catch();
+    }
 
     /**
      * Functionality for other accounts, not logged in.
@@ -218,13 +224,12 @@ export class AccountService {
             });
     }
 
-
     updateAccount(account: Account) {
         const result = false;
-        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
-            if (account.id === this.dataStore.AccountList[i].id) {
-                this.dataStore.AccountList[i] = account;
-                this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
+        for (let i = 0; i < this.dataStore.accountList.length; i++) {
+            if (account.id === this.dataStore.accountList[i].id) {
+                this.dataStore.accountList[i] = account;
+                this._accountList.next(Object.assign({}, this.dataStore).accountList);
             }
         }
 
@@ -251,11 +256,11 @@ export class AccountService {
             });
     }
 
-    DeleteAccount(account: Account) {
+    deleteAccount(account: Account) {
         const result = false;
-        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
-            if (account.id === this.dataStore.AccountList[i].id) {
-                this.dataStore.AccountList.splice(i, 1);
+        for (let i = 0; i < this.dataStore.accountList.length; i++) {
+            if (account.id === this.dataStore.accountList[i].id) {
+                this.dataStore.accountList.splice(i, 1);
             }
         }
         return this.deleteAccountBackend(account);
@@ -279,23 +284,16 @@ export class AccountService {
     }
 
     updateAfterStatusChange(newRole) {
-        for (let i = 0; i < this.dataStore.AccountList.length; i++) {
-            if (newRole.UserId === this.dataStore.AccountList[i].id) {
-                this.dataStore.AccountList[i].id = newRole.UserId;
-                this._AccountList.next(Object.assign({}, this.dataStore).AccountList);
+        for (let i = 0; i < this.dataStore.accountList.length; i++) {
+            if (newRole.UserId === this.dataStore.accountList[i].id) {
+                this.dataStore.accountList[i].id = newRole.UserId;
+                this._accountList.next(Object.assign({}, this.dataStore).accountList);
             }
         }
     }
 
     getAssociatedGrupper(id: number) {
         return this.http.get(this.server + 'grupper/getassociatedgrupper/' + id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
-    }
-
-    getAssocGrupperForCurrentUser() {
-        const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + user.id, this.ss.useGetAuthReqOpts())
             .toPromise()
             .catch();
     }
@@ -311,7 +309,7 @@ export class AccountService {
             .catch();
     }
 
-    getAuthLevel() {
+    private getAuthLevel() {
         const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
         return user.status;
     }
@@ -328,17 +326,18 @@ export class AccountService {
         return this.getAuthLevel() === AccountStatus.TILSKUER;
     }
 
-    isValidGroupAdmin(groupId: number, associatedGroups: Gruppe[]) {
+    isValidGroupAdmin(groupId: number, associatedGroups: GruppeAssoc[]) {
     if (this.isAdmin()) {
             return true;
         }
+        let success = false;
         if (this.isGruppeadmin()) {
             associatedGroups.forEach(group => {
                 if (group.id === groupId) {
-                    return true;
+                    success = true;
                 }
             });
         }
-        return false;
+        return success;
     }
 }

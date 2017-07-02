@@ -3,93 +3,107 @@
 </button>
 <h1 class="center">Personell</h1>
 <div class="width">
-  <div class="search-inline" *ngIf="hasSearched">
-    <md-input-container class="input-container search">
-      <input class="flex" type="text" mdInput placeholder="Filtrer på personell" #key (input)="filterNames(key.value)" />
-      <md-icon md-suffix class="icon" class="caret-icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
-      <md-icon md-suffix class="icon" class="caret-icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
-    </md-input-container>
-  </div>
-
-  <div class="expandedOptions" *ngIf="advancedOptions">
-
-    <div class="section top-margin-small">
-      <md-input-container class="input-container right-margin">
-        <input mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
-        <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
-      </md-input-container>
-      <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
-      <md-input-container class="input-container left-margin">
-        <input mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
-        <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
-      </md-input-container>
-      <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
+    <div class="search-inline" *ngIf="hasSearched">
+        <md-input-container class="input-container search">
+            <input class="flex" type="text" mdInput placeholder="Filtrer på personell" #key (input)="filterNames(key.value)" />
+            <md-icon md-suffix class="icon" class="caret-icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
+            <md-icon md-suffix class="icon" class="caret-icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
+        </md-input-container>
     </div>
 
-    <div class="section">
-      <md-input-container class="input-container right-margin">
-        <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver" />
-      </md-input-container>
-      <md-input-container class="input-container left-margin">
-        <input mdInput placeholder="Pingvin-poengsum under" [(ngModel)]="sok.pingvinPoengUnder" />
-      </md-input-container>
-    </div>
+    <div class="expandedOptions" *ngIf="advancedOptions">
 
-    <div class="section top-margin">
-      <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
-        <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-      <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Er ikke medlem i gruppe" [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
-        <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-    </div>
-    <div class="section top-margin">
-      <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
-        <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-      <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Ikke vært medlem i gruppe" [(ngModel)]="sok.ekskluderGrupper.ids">
-        <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
-      </md-select>
-    </div>
-    <div class="section top-margin">
-      <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Hatt kurs" [(ngModel)]="sok.inkluderKurs.ids">
-        <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
-      </md-select>
-      <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Ikke hatt kurs" [(ngModel)]="sok.ekskluderKurs.ids">
-        <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
-      </md-select>
-    </div>
-  </div>
-  <button md-raised-button class="block-button top-margin-small" (click)="search()">Søk</button>
-  <button md-mini-fab class="add-person-button" *ngIf="isAdmin" (click)="newPersonal()"><md-icon>add</md-icon></button>
-
-  <div *ngIf="hasSearched">
-    <h4 class="center">Resultat</h4>
-    <md-list dense class="center full-width">
-      <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
-        <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" (click)="editPersonal(personal)" />
-        <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
-        <div class="item-title" *ngIf="!smallScreen" (click)="editPersonal(personal)">
-          <p class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
-          <p class="item-title-section-smaller">{{personal.telefon}}</p>
-          <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
-          <p *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
-          <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
+        <div class="section top-margin-small">
+            <md-input-container class="input-container right-margin">
+                <input mdInput [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
+                <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
+            </md-input-container>
+            <md-datepicker class="datepicker" #picker1 startView="year" [startAt]="startDate"></md-datepicker>
+            <md-input-container class="input-container left-margin">
+                <input mdInput [mdDatepicker]="picker2" placeholder="Født før" [(ngModel)]="sok.fodselFor">
+                <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
+            </md-input-container>
+            <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
         </div>
-        <div class="item-title" *ngIf="smallScreen" (click)="editPersonal(personal)">
-          <p md-line class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
-          <p md-line class="item-title-section-smaller">{{personal.telefon}}</p>
-          <p md-line *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
-          <p md-line *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
-          <p md-line class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
-        </div>
-        <div class="item-action">
-          <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)" [disabled]="isTilskuer">Slett</button>
-        </div>
-      </md-list-item>
-    </md-list>
 
-  <div *ngIf="hasSearched">
-    <button md-raised-button class="block-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
-  </div>
+        <div class="section">
+            <md-input-container class="input-container right-margin">
+                <input mdInput placeholder="Pingvin-poengsum over" [(ngModel)]="sok.pingvinPoengOver" />
+            </md-input-container>
+            <md-input-container class="input-container left-margin">
+                <input mdInput placeholder="Pingvin-poengsum under" [(ngModel)]="sok.pingvinPoengUnder" />
+            </md-input-container>
+        </div>
+
+        <div class="section top-margin">
+            <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
+                <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+            </md-select>
+            <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Er ikke medlem i gruppe"
+                [(ngModel)]="sok.ekskluderNaavaerendeGrupper.ids">
+                <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+            </md-select>
+        </div>
+        <div class="section top-margin">
+            <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
+                <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+            </md-select>
+            <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Ikke vært medlem i gruppe"
+                [(ngModel)]="sok.ekskluderGrupper.ids">
+                <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
+            </md-select>
+        </div>
+        <div class="section top-margin">
+            <md-select multiple="{{true}}" class="input-container right-margin" placeholder="Hatt kurs" [(ngModel)]="sok.inkluderKurs.ids">
+                <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
+            </md-select>
+            <md-select multiple="{{true}}" class="input-container left-margin top-margin-when-small" placeholder="Ikke hatt kurs" [(ngModel)]="sok.ekskluderKurs.ids">
+                <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
+            </md-select>
+        </div>
+    </div>
+    <button md-raised-button class="block-button top-margin-small" (click)="search()">Søk</button>
+    <button md-mini-fab class="add-person-button" *ngIf="isAdmin" (click)="newPersonal()"><md-icon>add</md-icon></button>
+
+    <div *ngIf="hasSearched">
+        <h4 class="center">Resultat</h4>
+        <md-list *ngIf="!smallScreen" dense class="center full-width">
+            <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
+                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" (click)="editPersonal(personal)"
+                />
+                <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+                <div class="item-title" (click)="editPersonal(personal)">
+                    <p class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+                    <p class="item-title-section-smaller">{{personal.telefon}}</p>
+                    <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
+                    <p *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
+                    <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
+                </div>
+                <div class="item-action">
+                    <button md-raised-button class="primary" (click)="openDeletePersonalDialog(personal)" [disabled]="isTilskuer">Slett</button>
+                </div>
+            </md-list-item>
+        </md-list>
+        <md-list *ngIf="smallScreen" dense class="center full-width">
+            <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
+                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" (click)="editPersonal(personal)"
+                />
+                <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+                <div class="item-title">
+                    <div (click)="editPersonal(personal)">
+                        <p md-line class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+                        <p md-line class="item-title-section-smaller">{{personal.telefon}}</p>
+                        <p md-line *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
+                        <p md-line *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
+                        <p md-line class="item-title-section-smaller">{{personal.pingvinPoengSum}} Pingvinpoeng</p>
+                    </div>
+                    <button md-line md-raised-button class="full-width primary-small" (click)="openDeletePersonalDialog(personal)" [disabled]="isTilskuer">Slett</button>
+                </div>
+            </md-list-item>
+        </md-list>
+
+        <div *ngIf="hasSearched">
+            <button md-raised-button class="block-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+        </div>
+    </div>
 </div>

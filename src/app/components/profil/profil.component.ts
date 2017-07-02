@@ -27,7 +27,7 @@ export class ProfilComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.as.LoggedInAccount.subscribe(
+        this.as.loggedInAccount.subscribe(
             result => {
                 this.account = result;
                 this.status = this.statusPipe.convert(this.account.status);

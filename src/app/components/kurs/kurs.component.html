@@ -8,8 +8,8 @@
     </div>
     <md-list dense>
         <md-list-item class="item" *ngFor="let kurs of kurs">
-            <p class="item-title title-section-header" (click)="editKurs(kurs)">{{kurs.navn}}</p>
-            <div class="item-action">
+            <p class="item-title title-section-header  left-width" (click)="editKurs(kurs)">{{kurs.navn}}</p>
+            <div class="item-action right-width">
                 <button md-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)" [disabled]="!isAdmin">Slett</button>
             </div>
         </md-list-item>

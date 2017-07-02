@@ -6,6 +6,7 @@ import { DeleteKursDialogComponent } from './../../dialogs/delete-kurs/delete-ku
 import { Kurs } from './../../models/kurs';
 import { KursService } from './../../services/kurs.service';
 import { AccountService } from 'app/services/account.service';
+import { ScreenService } from 'app/services/screen.service';
 
 @Component({
     selector: 'app-kurs',
@@ -15,13 +16,14 @@ import { AccountService } from 'app/services/account.service';
 export class KursComponent implements OnInit {
     kurs: Kurs[] = [];
     isAdmin: boolean;
-
+    smallScreen: boolean;
     constructor(
         public dialog: MdDialog,
         public snackBar: MdSnackBar,
         private router: Router,
         private ks: KursService,
-        private as: AccountService
+        private as: AccountService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
@@ -30,6 +32,9 @@ export class KursComponent implements OnInit {
             this.kurs = result;
         });
         this.isAdmin = this.as.isAdmin();
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
+        });
     }
 
     newKurs() {

@@ -46,14 +46,8 @@ export class EditRestriksjonerComponent implements OnInit {
             this.checkForGroupAdmin();
         });
 
-        this.gs.getAllGrupper()
-            .then(response => {
-                for (let i = 0; i < response.length; i++) {
-                    if (response[i].aktiv) {
-                        that.grupper.push(response[i]);
-                    }
-                }
-            });
+        this.gs.getAllGrupper();
+
         this.isAdmin = this.as.isAdmin();
     }
 

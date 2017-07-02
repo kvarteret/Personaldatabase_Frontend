@@ -57,7 +57,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
     ngOnInit() {
 
         this.ps.CheckForSelectedPersonal();
-        this.gs.CheckForSelectedGruppe();
+        this.gs.checkForSelectedGruppe();
         this.gs.grupper.subscribe(
             result => {
                 this.grupper = result;
