@@ -28,7 +28,8 @@ export class EditPersonalComponent implements OnInit {
     @ViewChild('imgLoader') imgLoader: ElementRef;
     personal: Personal;
     genderCheck = false;
-    profileImg;
+    profileImg: string;
+    loadingImg: boolean;
     pingvinTotal = 0;
     file: File;
     gruppeHistorie: Historie[] = [];
@@ -50,13 +51,15 @@ export class EditPersonalComponent implements OnInit {
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
         public sanitizer: DomSanitizer
-    ) { }
+    ) {
+        this.profileImg = '';
+    }
 
     ngOnInit() {
         this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
+            console.log('profileImg er ' + this.profileImg);
             this.personal = result;
-            this.personal.personal_bilde = '';
             this.getProfileImg();
             this.getPersonalGrupper();
             this.getPersonalHistorie();
@@ -163,29 +166,34 @@ export class EditPersonalComponent implements OnInit {
         this.ps.uploadProfileImg(img, this.personal)
             .then(
             response => {
+                this.profileImg = '';
                 this.getProfileImg();
             })
             .catch(
             error => {
+                this.profileImg = '';
                 this.getProfileImg();
             });
     }
 
     getProfileImg() {
-        this.ps.getProfileImg(this.personal, false)
-            .then(
-            response => {
-                const obj = response.json();
-                if (obj != null) {
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        this.personal.personal_bilde = 'data:image/jpg;base64,' + obj.base64;
-                    } else if (obj.filetype === 'png') {
-                        this.personal.personal_bilde = 'data:image/PNG;base64,' + obj.base64;
-                    } else {
-                        this.profileImg = '';
+        console.log(this.profileImg);
+        if (this.profileImg === '') {
+            this.ps.getProfileImg(this.personal, false)
+                .then(
+                response => {
+                    const obj = response.json();
+                    if (obj != null) {
+                        if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                            this.profileImg = 'data:image/jpg;base64,' + obj.base64;
+                        } else if (obj.filetype === 'png') {
+                            this.profileImg = 'data:image/PNG;base64,' + obj.base64;
+                        } else {
+                            this.profileImg = '';
+                        }
                     }
-                }
-            });
+                });
+        }
     }
 
 
