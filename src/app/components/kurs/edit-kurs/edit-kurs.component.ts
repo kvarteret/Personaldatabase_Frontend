@@ -7,7 +7,7 @@ import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
 import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 @Component({
     selector: 'app-edit-kurs',
     templateUrl: './edit-kurs.component.html',
@@ -18,7 +18,7 @@ export class EditKursComponent implements OnInit {
     kurs: Kurs = new Kurs;
     personell: Personal[] = [];
     historie: HistorieListItemForKurs[] = [];
-    grupper: Grupper[] = [];
+    grupper: Gruppe[] = [];
     limitedHistorie: HistorieListItemForKurs[] = [];
     limitedDisplay = true;
     expandedDisplay = false;
@@ -53,7 +53,7 @@ export class EditKursComponent implements OnInit {
                 this.grupper = response;
             });
     }
-    showGruppe(gruppe: Grupper) {
+    showGruppe(gruppe: Gruppe) {
         this.gs.selectGruppe(gruppe);
         this.router.navigate(['/frame/gruppe-view']);
     }

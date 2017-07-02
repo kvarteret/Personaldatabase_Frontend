@@ -1,0 +1,30 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { MdSnackBar, MdDialog } from '@angular/material';
+import { Account } from '../../models/account';
+import { Observable } from 'rxjs/Observable';
+import { AccountService } from './../../services/account.service';
+import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
+
+@Component({
+    selector: 'app-access-denied',
+    templateUrl: './access-denied.component.html',
+    styleUrls: ['./access-denied.component.scss']
+})
+export class AccessDeniedComponent implements OnInit {
+    accountList: Account[] = [];
+    isAdmin: boolean;
+
+    constructor(
+        private router: Router,
+        private as: AccountService
+    ) { }
+
+    ngOnInit() {
+
+    }
+
+    back() {
+        this.router.navigate(['frame']);
+    }
+}

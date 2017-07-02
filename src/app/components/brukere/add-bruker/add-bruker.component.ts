@@ -12,12 +12,12 @@ import { AccountService } from './../../../services/account.service';
 
 export class AddBrukerComponent {
     account: RegisterAccount = new RegisterAccount;
+    isAdmin: boolean;
 
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
         private as: AccountService
-
     ) { }
 
     registerAccount() {
@@ -25,6 +25,7 @@ export class AddBrukerComponent {
             .then(result => {
                 this.router.navigate(['/frame/users']);
             });
+        this.isAdmin = this.as.isAdmin();
     }
 
 

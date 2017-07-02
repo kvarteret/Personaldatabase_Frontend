@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 
 import { Account, AccountStatus, ChangeUserRoleModel } from '../../models/account';
-import { Grupper } from './../../models/grupper';
+import { Gruppe } from './../../models/grupper';
 
 import { AccountService } from '../../services/account.service';
 import { GrupperService } from '../../services/grupper.service';
@@ -18,13 +18,14 @@ import { ServerService } from '../../services/server.service';
 })
 export class EditRestriksjonerComponent implements OnInit {
     account: Account = null;
-    grupper: Grupper[] = [];
-    selectedGrupper: Grupper[] = [];
-    accessibleGrupper: Grupper[] = [];
+    grupper: Gruppe[] = [];
+    selectedGrupper: Gruppe[] = [];
+    accessibleGrupper: Gruppe[] = [];
     groupAdmin = false;
     selectedAccountStatus;
     status: string[] = [];
     loadedStatus: AccountStatus;
+    isAdmin: boolean;
 
     constructor(
         private as: AccountService,
@@ -53,6 +54,7 @@ export class EditRestriksjonerComponent implements OnInit {
                     }
                 }
             });
+        this.isAdmin = this.as.isAdmin();
     }
 
     setLoadedStatus(account: Account) {
@@ -73,7 +75,6 @@ export class EditRestriksjonerComponent implements OnInit {
                     duration: 5000
                 });
             });
-
     }
 
     selectAccountStatus(status: string) {
@@ -81,7 +82,7 @@ export class EditRestriksjonerComponent implements OnInit {
 
     }
 
-    selectGruppe(gruppe: Grupper) {
+    selectGruppe(gruppe: Gruppe) {
         if (this.selectedGrupper.includes(gruppe)) {
             this.selectedGrupper.splice(this.selectedGrupper.indexOf(gruppe));
         } else {
@@ -98,6 +99,7 @@ export class EditRestriksjonerComponent implements OnInit {
                 this.filterGrupper();
             });
     }
+
     checkForGroupAdmin() {
         if (AccountStatus.roleNameToAccountStatus(this.selectedAccountStatus) === AccountStatus.GRUPPEADMIN) {
             this.groupAdmin = true;

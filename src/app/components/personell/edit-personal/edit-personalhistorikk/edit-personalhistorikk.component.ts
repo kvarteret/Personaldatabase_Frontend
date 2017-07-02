@@ -9,7 +9,7 @@ import { HistorieService } from '../../../../services/historie.service';
 import { VervService } from '../../../../services/verv.service';
 import { AccountService } from '../../../../services/account.service';
 import { Personal } from '../../../../models/personal';
-import { Grupper } from '../../../../models/grupper';
+import { Gruppe } from '../../../../models/grupper';
 import { Kurs } from '../../../../models/kurs';
 import { AvansertSok } from '../../../../models/avansert_sok';
 import { Historie } from '../../../../models/historie';

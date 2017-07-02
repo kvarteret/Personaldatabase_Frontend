@@ -3,19 +3,19 @@
 </button>
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
-    <button md-raised-button class="block-button margin-bottom" (click)="changeRestrictions()">Endre restriksjoner</button>
+    <button md-raised-button class="block-button margin-bottom" *ngIf="isAdmin" (click)="changeRestrictions()">Endre restriksjoner</button>
     <md-input-container class="input-container">
-        <input disabled [(ngModel)]="account.username" mdInput placeholder="Brukernavn" />
+        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" readonly/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input disabled mdInput [(ngModel)]="status" placeholder="Brukertype"/>
+        <input mdInput [(ngModel)]="status" placeholder="Brukertype" readonly/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.name" mdInput placeholder="Navn" />
+        <input [(ngModel)]="account.name" mdInput placeholder="Navn" [readonly]="!isAdmin"/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.email" mdInput placeholder="E-post" />
+        <input [(ngModel)]="account.email" mdInput placeholder="E-post" [readonly]="!isAdmin"/>
     </md-input-container>
     
-    <button md-raised-button class="block-button" (click)="updateAccount()">Oppdater bruker</button>
+    <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="updateAccount()">Oppdater bruker</button>
 </div>

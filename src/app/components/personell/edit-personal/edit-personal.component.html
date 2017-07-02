@@ -9,16 +9,15 @@
             </div>
             <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
             <button md-raised-button class="primary profile-image-button" (click)="clickImgLoader()">Endre profilbilde</button>
-            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"
-            />
+            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"/>
             <h1 class="center">Brukerprofil</h1>
 
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
-                    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" [readonly]="isTilskuer" />
                 </md-input-container>
             </div>
             <md-input-container class="input-container">
@@ -30,12 +29,12 @@
                 <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"/>
             </md-input-container>
             <md-input-container class="input-container">
-                <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" [readonly]="isTilskuer"/>
+                <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" [readonly]="isTilskuer" />
             </md-input-container>
 
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
-                    <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
                     <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"/>
@@ -48,15 +47,9 @@
             </md-radio-group>
             <br/>
             <br/>
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button full" (click)="savePersonal()">
-    <md-icon class="icon">save</md-icon>
-    </button>
-            </div>
+            <button md-raised-button class="block-button full" (click)="savePersonal()" *ngIf="!isTilskuer"><md-icon class="icon">save</md-icon></button>
             <h4 class="center-when-small">Pårørende</h4>
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button" (click)="addPaarorende()">Legg til pårørende</button>
-            </div>
+            <button md-raised-button class="block-button" (click)="addPaarorende()" *ngIf="!isTilskuer">Legg til pårørende</button>
             <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
             <md-list class="full-width">
                 <md-list-item class="item" *ngFor="let paarorende of personal.paarorende">
@@ -72,9 +65,7 @@
             </md-list>
 
             <h4 class="center-when-small">Internkort</h4>
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button" (click)="addInternkort()">Legg til internkort</button>
-            </div>
+            <button md-raised-button class="block-button" (click)="addInternkort()" *ngIf="!isTilskuer">Legg til internkort</button>
             <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Brukeren har ingen registrerte internkort</p>
             <md-list class="full-width">
                 <md-list-item class="item" *ngFor="let internkort of personal.personal_kort">
@@ -90,9 +81,7 @@
         </md-tab>
         <md-tab label="Historie">
             <h3 class="center">Personalhistorie</h3>
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button" (click)="newHistorie()">Legg til Historie</button>
-            </div>
+            <button md-raised-button class="block-button" (click)="newHistorie()" *ngIf="!isTilskuer">Legg til Historie</button>
             <md-list dense class="full-width top-margin-small">
                 <md-list-item class="item" *ngFor="let historie of personalHistorie">
                     <div class="item-title" (click)="editHistorie(historie)">
@@ -132,11 +121,8 @@
 
         <md-tab label="Filer">
             <h3 class="center">Filer</h3>
-            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)"
-            />
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button" (click)="clickFileLoader()">Legg til fil</button>
-            </div>
+            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)"/>
+            <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
             <md-list class="full-width top-margin-small" *ngIf="filer.length !== 0">
                 <md-list-item class="item" *ngFor="let fil of filer" (click)="downloadFil(fil)">
                     <div class="item-title">

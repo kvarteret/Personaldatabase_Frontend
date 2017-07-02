@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
@@ -16,7 +16,7 @@ import { Verv } from '../../../models/verv';
 })
 
 export class EditGruppeInfoComponent implements OnInit {
-    gruppe: Grupper;
+    gruppe: Gruppe;
     success: boolean;
     currentSemester: number;
     yearList: number[];

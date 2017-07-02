@@ -8,7 +8,7 @@ import { HistorieService } from '../../../../services/historie.service';
 import { VervService } from '../../../../services/verv.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from '../../../../models/personal';
-import { Grupper } from '../../../../models/grupper';
+import { Gruppe } from '../../../../models/grupper';
 import { Kurs } from '../../../../models/kurs';
 import { AvansertSok } from '../../../../models/avansert_sok';
 import { Historie } from '../../../../models/historie';
@@ -23,7 +23,7 @@ import { DeletePersonalDialogComponent } from './../../../../dialogs/delete-pers
 })
 export class AddPersonalhistorikkComponent implements OnInit {
 
-    selectedGruppe: Grupper;
+    selectedGruppe: Gruppe;
     selectedPersonal: Personal;
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
@@ -35,7 +35,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
     historieListe: Historie[] = [];
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
-    grupper: Grupper[] = [];
+    grupper: Gruppe[] = [];
     selectedSemester: string;
     selectedVerv: Verv;
     signert_kontrakt = false;
@@ -78,7 +78,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
             });
     }
 
-    selectGruppe(gruppe: Grupper) {
+    selectGruppe(gruppe: Gruppe) {
         this.selectedGruppe = gruppe;
         this.vervListe = [];
         this.selectedVerv = null;

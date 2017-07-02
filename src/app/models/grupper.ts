@@ -1,4 +1,4 @@
-export class Grupper {
+export class Gruppe {
     id: number;
     navn: string;
     beskrivelse: string;

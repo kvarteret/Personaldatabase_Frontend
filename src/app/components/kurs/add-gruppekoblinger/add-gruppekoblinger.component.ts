@@ -9,7 +9,7 @@ import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from './../../../models/personal';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { Kurs } from './../../../models/kurs';
 import { Historie } from './../../../models/historie';
 import { Verv } from './../../../models/verv';
@@ -24,8 +24,8 @@ import { DeletePersonalDialogComponent } from './../../../dialogs/delete-persona
 export class AddGruppeKoblingerComponent implements OnInit {
     grupper: any[] = [];
     kurs: Kurs;
-    selectedGrupper: Grupper[] = [];
-    associatedGrupper: Grupper[] = [];
+    selectedGrupper: Gruppe[] = [];
+    associatedGrupper: Gruppe[] = [];
 
     constructor(
         private router: Router,
@@ -66,7 +66,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
         }
     }
 
-    popSelected(gruppe: Grupper) {
+    popSelected(gruppe: Gruppe) {
         for (let i = 0; i < this.associatedGrupper.length; i++) {
             if (this.associatedGrupper[i] === gruppe) {
                 this.gs.removeGruppeKurs(gruppe, this.kurs)
@@ -80,7 +80,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
         }
     }
 
-    popRest(gruppe: Grupper) {
+    popRest(gruppe: Gruppe) {
         for (let i = 0; i < this.grupper.length; i++) {
             if (this.grupper[i] === gruppe) {
                 this.openSuccessAdditionSnack();

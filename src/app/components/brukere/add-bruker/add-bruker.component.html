@@ -4,16 +4,16 @@
 <h1 class="center">Ny bruker</h1>
 <div class="width">
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.name" mdInput placeholder="Navn" />
+        <input [(ngModel)]="account.name" mdInput placeholder="Navn" [readonly]="!isAdmin"/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" />
+        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" [readonly]="!isAdmin"/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.email" mdInput placeholder="E-post" />
+        <input [(ngModel)]="account.email" mdInput placeholder="E-post" [readonly]="!isAdmin"/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" />
+        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" [readonly]="!isAdmin"/>
     </md-input-container>
-    <button md-raised-button class="block-button" (click)="registerAccount()">Opprett bruker</button>
+    <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="registerAccount()">Opprett bruker</button>
 </div>

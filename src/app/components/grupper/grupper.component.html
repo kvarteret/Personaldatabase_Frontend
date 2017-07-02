@@ -3,9 +3,7 @@
 </button>
 <div class="width">
     <h1 class="center">Grupper</h1>
-    <div [hidden]="!isAdmin">
-        <button md-raised-button class="block-button" (click)="newGruppe()">Legg til ny gruppe</button>
-    </div>
+    <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="newGruppe()">Legg til ny gruppe</button>
 
     <h4 class="center-when-small">Aktive grupper</h4>
     <md-list dense class="full-width">

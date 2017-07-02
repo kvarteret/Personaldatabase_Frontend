@@ -15,6 +15,7 @@ import {
 } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
+import { AccessDeniedComponent } from './components/access-denied/access-denied.component';
 import { LoginComponent } from './components/login/login.component';
 import { HjemComponent } from './components/hjem/hjem.component';
 import { PersonellComponent } from './components/personell/personell.component';
@@ -63,11 +64,11 @@ import { DeletePersonalDialogComponent } from './dialogs/delete-personal/delete-
 import { DeleteInternkortDialogComponent } from './dialogs/delete-internkort/delete-internkort.component';
 import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-account.component';
 
-
 @NgModule({
   declarations: [
     AppComponent,
     FrameComponent,
+    AccessDeniedComponent,
     LoginComponent,
     PasswordResetComponent,
     HjemComponent,

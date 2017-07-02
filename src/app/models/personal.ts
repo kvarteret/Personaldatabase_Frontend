@@ -1,4 +1,4 @@
-import { Grupper } from './grupper';
+import { Gruppe } from './grupper';
 import { Paarorende } from './paarorende';
 import { PersonalKort } from './Personal_kort';
 import { PersonalBilde } from './personal_bilde';
@@ -19,7 +19,7 @@ export class Personal {
     opprettet: Date;
     personal_kort: PersonalKort[] = null;
     paarorende: Paarorende[];
-    grupper: Grupper[];
+    grupper: Gruppe[];
     personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;

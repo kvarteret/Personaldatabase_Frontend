@@ -9,7 +9,7 @@ import { KursService } from '../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { ScreenService } from './../../services/screen.service';
 import { Personal } from './../../models/personal';
-import { Grupper } from './../../models/grupper';
+import { Gruppe } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
 
@@ -25,7 +25,7 @@ export class PersonellComponent implements OnInit {
     advancedOptions = true;
     personell: Personal[] = null;
     sok: AvansertSok = new AvansertSok();
-    grupper: Grupper[];
+    grupper: Gruppe[];
     smallScreen: boolean;
     kurs: Kurs[];
     searchPersonell: Personal[] = null;

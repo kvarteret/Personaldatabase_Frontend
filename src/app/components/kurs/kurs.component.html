@@ -3,10 +3,8 @@
 </button>
 <div class="width">
     <h1 class="center">Kurs</h1>
-    <div [hidden]="!isAdmin">
-        <div class="button-container">
-            <button md-raised-button class="block-button" (click)="newKurs()">Legg til nytt kurs</button>
-        </div>
+    <div class="button-container" *ngIf="isAdmin">
+        <button md-raised-button class="block-button" (click)="newKurs()">Legg til nytt kurs</button>
     </div>
     <md-list dense>
         <md-list-item class="item" *ngFor="let kurs of kurs">

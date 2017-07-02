@@ -1,4 +1,4 @@
-import { Grupper } from './grupper';
+import { Gruppe } from './grupper';
 import { Kurs } from './kurs';
 import { SokeListe } from './sokeListe';
 

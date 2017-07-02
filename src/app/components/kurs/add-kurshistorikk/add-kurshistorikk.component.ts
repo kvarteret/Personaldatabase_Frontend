@@ -6,7 +6,7 @@ import { PersonalService } from '../../../services/personal.service';
 import { KursService } from '../../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from '../../../models/personal';
-import { Grupper } from '../../../models/grupper';
+import { Gruppe } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
 import { HistorieKurs } from '../../../models/historie_kurs';
@@ -23,7 +23,7 @@ export class AddKurshistorikkComponent implements OnInit {
     advancedOptions = true;
     personell: Personal[] = null;
     sok: AvansertSok = new AvansertSok();
-    grupper: Grupper[];
+    grupper: Gruppe[];
     selectedKurs: Kurs;
     kurs: Kurs[];
     searchPersonell: Personal[] = [];

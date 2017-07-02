@@ -3,7 +3,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { Verv } from './../../../../models/verv';
-import { Grupper } from './../../../../models/grupper';
+import { Gruppe } from './../../../../models/grupper';
 import { GrupperService } from './../../../../services/grupper.service';
 import { VervService } from './../../../../services/verv.service';
 
@@ -15,7 +15,7 @@ import { VervService } from './../../../../services/verv.service';
 
 export class NewVervComponent implements OnInit {
     verv: Verv = new Verv;
-    gruppe: Grupper;
+    gruppe: Gruppe;
 
     constructor(
         private router: Router,

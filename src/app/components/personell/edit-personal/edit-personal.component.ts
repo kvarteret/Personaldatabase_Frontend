@@ -14,7 +14,7 @@ import { AccountService } from './../../../services/account.service';
 import { Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
-import { Grupper } from 'app/models/grupper';
+import { Gruppe } from 'app/models/grupper';
 
 @Component({
     selector: 'app-edit-personal',
@@ -31,7 +31,7 @@ export class EditPersonalComponent implements OnInit {
     pingvinTotal = 0;
     file: File;
     gruppeHistorie: Historie[] = [];
-    associatedGrupper: Grupper[] = [];
+    associatedGrupper: Gruppe[] = [];
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
     filer: any[] = [];
@@ -61,7 +61,7 @@ export class EditPersonalComponent implements OnInit {
             this.checkForGender(this.personal);
             this.getAllFiles(this.personal);
         });
-        this.as.getAssociatedGrupper(this.personal.id).then(response => {
+        this.as.getAssocGrupperForCurrentUser().then(response => {
             this.associatedGrupper = response.json();
         });
         this.isTilskuer = this.as.isTilskuer();
@@ -305,7 +305,7 @@ export class EditPersonalComponent implements OnInit {
 
     // AUTHORITY
     isValidGroupAdmin(groupId: number): boolean {
-        return this.as.isValidGroupAdmin(this.personal.id, groupId, this.associatedGrupper);
+        return this.as.isValidGroupAdmin(groupId, this.associatedGrupper);
     }
 
     // NAVIGATION

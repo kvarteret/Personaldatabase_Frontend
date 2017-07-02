@@ -9,11 +9,11 @@
             <p class="beskrivelse" *ngIf="activegroup">Gruppen er aktiv</p>
             <p class="beskrivelse" *ngIf="!activegroup">Gruppen er inaktiv</p>
             <div class="center">
-                <button md-raised-button class="block-button" (click)="editGruppeInfo()">Rediger gruppe</button>
+                <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
                 <p></p>
             </div>
             <div class="center">
-                <button md-raised-button class="block-button" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
+                <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
             </div>
 
             <div *ngIf="!showEverything">

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 
@@ -11,7 +11,7 @@ import { GrupperService } from './../../../services/grupper.service';
 })
 
 export class NewGruppeComponent implements OnInit {
-    gruppe: Grupper = new Grupper;
+    gruppe: Gruppe = new Gruppe;
 
     constructor(
         private router: Router,
@@ -30,8 +30,6 @@ export class NewGruppeComponent implements OnInit {
                 this.router.navigate(['frame/gruppe-view']);
             });
     }
-
-
 
     // NAVIGATION
     back() {

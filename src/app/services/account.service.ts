@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { ServerService } from './server.service';
 import { Constants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
+import { Gruppe } from 'app/models/grupper';
 
 
 @Injectable()
@@ -292,6 +293,13 @@ export class AccountService {
             .catch();
     }
 
+    getAssocGrupperForCurrentUser() {
+        const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + user.id, this.ss.useGetAuthReqOpts())
+            .toPromise()
+            .catch();
+    }
+
     handleError(error: any): Promise<any> {
         console.error('An error occurred', error);
         return Promise.reject(error.message || error);
@@ -320,13 +328,13 @@ export class AccountService {
         return this.getAuthLevel() === AccountStatus.TILSKUER;
     }
 
-    isValidGroupAdmin(personalId: number, groupId: number, associatedGroups: any[]) {
+    isValidGroupAdmin(groupId: number, associatedGroups: Gruppe[]) {
     if (this.isAdmin()) {
             return true;
         }
         if (this.isGruppeadmin()) {
             associatedGroups.forEach(group => {
-                if (group.id_gruppe === groupId) {
+                if (group.id === groupId) {
                     return true;
                 }
             });

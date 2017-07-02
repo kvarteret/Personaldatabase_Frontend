@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service';
@@ -11,6 +11,7 @@ import { Verv } from './../../../models/verv';
 import { Kurs } from './../../../models/kurs';
 import { Historie } from './../../../models/historie';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
+import { AccountService } from 'app/services/account.service';
 
 @Component({
     selector: 'app-gruppe-view',
@@ -19,8 +20,9 @@ import { HistorieListItemGruppe } from './../../../models/historie_list_item_gru
 })
 
 export class GruppeViewComponent implements OnInit {
-    gruppe: Grupper;
-    activegroup = false;
+    gruppe: Gruppe;
+    activeGroup = false;
+    isValidGroupAdmin: boolean;
     gruppeHistorikk: HistorieListItemGruppe[];
     currentSemesterHistorikk: HistorieListItemGruppe[] = [];
     secondSemesterHistorikk: HistorieListItemGruppe[] = [];
@@ -45,7 +47,6 @@ export class GruppeViewComponent implements OnInit {
     kurs: Kurs[] = [];
     selectedKurs: Kurs = null;
 
-
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
@@ -53,7 +54,8 @@ export class GruppeViewComponent implements OnInit {
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
-        private ks: KursService
+        private ks: KursService,
+        private as: AccountService
     ) { }
 
     ngOnInit() {
@@ -62,7 +64,6 @@ export class GruppeViewComponent implements OnInit {
                 const semester = response.json();
                 this.stringifySemester(semester);
             });
-
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
             this.gs.getGruppeHistorie(this.gruppe)
@@ -80,15 +81,14 @@ export class GruppeViewComponent implements OnInit {
 
             this.gs.getAssociatedKurs(this.gruppe.id).then(response => {
                 this.kurs = response.json();
-                console.log(this.kurs);
             });
 
-
             if (this.gruppe.aktiv) {
-                this.activegroup = true;
+                this.activeGroup = true;
             }
         });
         this.expandedThird = false;
+        this.isValidGroupAdmin = this.checkIfValidGroupAdmin();
     }
 
     stringifySemester(semester: number) {
@@ -278,6 +278,13 @@ export class GruppeViewComponent implements OnInit {
         this.router.navigate(['frame/edit-course']);
     }
 
+    // AUTHORITY
+    checkIfValidGroupAdmin(): boolean {
+        this.as.getAssocGrupperForCurrentUser().then(response => {
+            return this.as.isValidGroupAdmin(this.gruppe.id, response.json());
+        });
+        return false;
+    }
 
     // NAVIGATION
     back() {

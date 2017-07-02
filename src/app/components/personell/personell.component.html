@@ -61,9 +61,7 @@
     </div>
   </div>
   <button md-raised-button class="block-button top-margin-small" (click)="search()">Søk</button>
-  <div [hidden]="isTilskuer">
-    <button md-mini-fab class="add-person-button" (click)="newPersonal()"><md-icon>add</md-icon></button>
-  </div>
+  <button md-mini-fab class="add-person-button" *ngIf="isAdmin" (click)="newPersonal()"><md-icon>add</md-icon></button>
 
   <div *ngIf="hasSearched">
     <h4 class="center">Resultat</h4>

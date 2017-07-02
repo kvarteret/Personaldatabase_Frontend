@@ -5,9 +5,7 @@
     <h1 class="center">Brukere</h1>
     <div class="center full-width">
         <p>Merk at kun administratorer har mulighet til å fjerne brukere.</p>
-        <div [hidden]="!isAdmin">
-            <button md-raised-button class="block-button" (click)="addBruker()">Legg til bruker</button>
-        </div>
+        <button md-raised-button class="block-button" (click)="addBruker()" *ngIf="isAdmin">Legg til bruker</button>
     </div>
     <md-list dense class="center full-width">
         <md-list-item class="item full-width" *ngFor="let account of accountList">

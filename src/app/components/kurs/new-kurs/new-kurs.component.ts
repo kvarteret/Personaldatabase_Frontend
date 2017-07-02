@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { KursAdd } from './../../../models/kurs';
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { KursService } from './../../../services/kurs.service';
 import { GrupperService } from './../../../services/grupper.service';

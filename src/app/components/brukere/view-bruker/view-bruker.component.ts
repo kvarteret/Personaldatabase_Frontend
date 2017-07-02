@@ -14,6 +14,8 @@ import { StatusPipe } from './../../../pipes/status-pipe';
 export class ViewBrukerComponent implements OnInit {
     account: Account = new Account;
     status: String = '';
+    isAdmin: boolean;
+
     constructor(
         private router: Router,
         public snackBar: MdSnackBar,
@@ -28,6 +30,7 @@ export class ViewBrukerComponent implements OnInit {
                 this.account = response;
                 this.status = this.pipe.convert(this.account.status);
             });
+        this.isAdmin = this.as.isAdmin();
     }
 
     updateAccount() {

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 
-import { Grupper } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
@@ -16,7 +16,7 @@ import { Verv } from '../../../models/verv';
     styleUrls: ['./semester-transfer.component.scss']
 })
 export class SemesterTransferComponent implements OnInit {
-    gruppe: Grupper;
+    gruppe: Gruppe;
     gruppePersonell: HistorieListItemGruppe[] = [];
     toSemesterNumber: number;
     vervListe: Verv[];

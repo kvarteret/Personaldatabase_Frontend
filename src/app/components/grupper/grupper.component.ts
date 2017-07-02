@@ -3,7 +3,7 @@ import { MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delete-gruppe.component';
-import { Grupper } from './../../models/grupper';
+import { Gruppe } from './../../models/grupper';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from 'app/services/account.service';
 
@@ -13,9 +13,9 @@ import { AccountService } from 'app/services/account.service';
     styleUrls: ['./grupper.component.scss']
 })
 export class GrupperComponent implements OnInit {
-    grupper: Grupper[];
-    activeGrupper: Grupper[] = [];
-    inactiveGrupper: Grupper[] = [];
+    grupper: Gruppe[];
+    activeGrupper: Gruppe[] = [];
+    inactiveGrupper: Gruppe[] = [];
     isAdmin: boolean;
 
     constructor(
@@ -35,7 +35,7 @@ export class GrupperComponent implements OnInit {
         this.isAdmin = this.as.isAdmin();
     }
 
-    sortGrupper(grupper: Grupper[]) {
+    sortGrupper(grupper: Gruppe[]) {
         this.activeGrupper = [];
         this.inactiveGrupper = [];
         for (let i = 0; i < grupper.length; i++) {
@@ -47,7 +47,7 @@ export class GrupperComponent implements OnInit {
         }
     }
 
-    showGruppe(gruppe: Grupper): any {
+    showGruppe(gruppe: Gruppe): any {
         this.gs.selectGruppe(gruppe);
         this.router.navigate(['frame/gruppe-view']);
     }
@@ -56,7 +56,7 @@ export class GrupperComponent implements OnInit {
         this.router.navigate(['/frame/new-group']);
     }
 
-    deleteGruppe(gruppe: Grupper) {
+    deleteGruppe(gruppe: Gruppe) {
         this.gs.removeGruppe(gruppe)
             .then(response => {
                 this.gs.getAllGrupper();

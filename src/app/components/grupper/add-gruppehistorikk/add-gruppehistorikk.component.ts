@@ -8,7 +8,7 @@ import { HistorieService } from '../../../services/historie.service';
 import { VervService } from '../../../services/verv.service';
 import { Observable } from 'rxjs/Observable';
 import { Personal } from '../../../models/personal';
-import { Grupper } from '../../../models/grupper';
+import { Gruppe } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
 import { Historie } from '../../../models/historie';
@@ -27,7 +27,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     advancedOptions = true;
     personell: Personal[] = null;
     sok: AvansertSok = new AvansertSok();
-    selectedGroup: Grupper;
+    selectedGroup: Gruppe;
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
     searchPersonellSubset: Personal[] = [];
@@ -38,7 +38,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     historieListe: Historie[] = [];
     selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
-    grupper: Grupper[] = [];
+    grupper: Gruppe[] = [];
     selectedSemester: string;
     selectedVerv: Verv;
     signert_kontrakt = false;
