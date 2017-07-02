@@ -204,8 +204,10 @@ export class GruppeViewComponent implements OnInit {
     }
 
     editHistorie(historie: HistorieListItemGruppe) {
-        sessionStorage.setItem('selectedHistorie', JSON.stringify(historie));
-        this.router.navigate(['frame/edit-gruppe-historikk']);
+        if (this.isValidGroupAdmin) {
+            sessionStorage.setItem('selectedHistorie', JSON.stringify(historie));
+            this.router.navigate(['frame/edit-gruppe-historikk']);
+        }
     }
 
     removeHistorie(historie: HistorieListItemGruppe, semester: number) {

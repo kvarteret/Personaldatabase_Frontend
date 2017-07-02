@@ -119,7 +119,6 @@ export class SemesterTransferComponent implements OnInit {
         }
     }
 
-
     // NAVIGATION
     back() {
         this.router.navigate(['frame/gruppe-view']);

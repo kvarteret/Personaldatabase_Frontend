@@ -5,7 +5,7 @@ import { Observable } from 'rxjs/Observable';
 import { MdSnackBar } from '@angular/material';
 
 @Injectable()
-export class AuthGuard implements CanActivate {
+export class AdminGuard implements CanActivate {
 
     constructor(
         private as: AccountService,
@@ -14,6 +14,23 @@ export class AuthGuard implements CanActivate {
 
     canActivate() {
         if (!this.as.isAdmin()) {
+            this.router.navigate(['access-denied']);
+            return false;
+        }
+        return true;
+    }
+}
+
+@Injectable()
+export class GruppeadminGuard implements CanActivate {
+
+    constructor(
+        private as: AccountService,
+        private router: Router
+    ) { }
+
+    canActivate() {
+        if (!this.as.isGruppeadmin() && !this.as.isAdmin()) {
             this.router.navigate(['access-denied']);
             return false;
         }

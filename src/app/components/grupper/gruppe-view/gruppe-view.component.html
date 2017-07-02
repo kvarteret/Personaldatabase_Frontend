@@ -28,7 +28,7 @@
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 1)">Slett</button>
+                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 1)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>
@@ -48,7 +48,7 @@
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 2)">Slett</button>
+                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 2)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>
@@ -70,7 +70,7 @@
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 3)">Slett</button>
+                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 3)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>
@@ -93,7 +93,7 @@
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 4)">Slett</button>
+                            <button md-raised-button class="primary" (click)="removeHistorie(historie, 4)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>

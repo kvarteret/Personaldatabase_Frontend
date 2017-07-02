@@ -8,7 +8,8 @@ import { KursService } from './../../../services/kurs.service';
 import { ScreenService } from './../../../services/screen.service';
 import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
-import { Gruppe } from './../../../models/grupper';
+import { Gruppe, GruppeAssoc } from './../../../models/grupper';
+import { AccountService } from 'app/services/account.service';
 @Component({
     selector: 'app-edit-kurs',
     templateUrl: './edit-kurs.component.html',
@@ -16,6 +17,7 @@ import { Gruppe } from './../../../models/grupper';
 })
 
 export class EditKursComponent implements OnInit {
+
     kurs: Kurs = new Kurs;
     personell: Personal[] = [];
     historie: HistorieListItemForKurs[] = [];
@@ -25,6 +27,8 @@ export class EditKursComponent implements OnInit {
     expandedDisplay = false;
     disableButton = false;
     smallScreen: boolean;
+    isAdmin: boolean;
+    isTilskuer: boolean;
 
     constructor(
         private router: Router,
@@ -33,7 +37,8 @@ export class EditKursComponent implements OnInit {
         private ks: KursService,
         private ps: PersonalService,
         private gs: GrupperService,
-        private ss: ScreenService
+        private ss: ScreenService,
+        private as: AccountService
     ) { }
 
     ngOnInit() {
@@ -51,6 +56,8 @@ export class EditKursComponent implements OnInit {
         this.ss.smallScreen.subscribe( response => {
             this.smallScreen = response;
         });
+        this.isAdmin = this.as.isAdmin();
+        this.isTilskuer = this.as.isTilskuer();
     }
 
     getGrupper(kurs: Kurs) {
@@ -123,7 +130,6 @@ export class EditKursComponent implements OnInit {
         this.limitedDisplay = true;
         this.expandedDisplay = false;
     }
-
 
     // NAVIGATION
     back() {

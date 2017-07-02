@@ -28,21 +28,26 @@
     width:100%; 
 }
 
+.selector-width{
+    width:91%; 
+}
+
+.buffer-width{
+    width:4%; 
+}
+
 .input-container{
     width:100%;  
 }
-
 
 .search-inline{
     display: flex; 
 }
 
-
 .expandedOptions{
     display:flex;
     flex: 1; 
     flex-direction: column; 
- 
 }
 
 .datepicker-left{
@@ -67,7 +72,6 @@ margin-top:25px;
     text-align:center; 
 }
 
-
 .search{
     font-size:1.5em; 
 }
@@ -76,14 +80,12 @@ margin-top:25px;
     font-size:1.5em; 
 }
 
-
 .left-margin{
     margin-left:25px; 
 }
 .right-margin{
     margin-right:25px; 
 }
-
 
 .add-person-button{  
   margin-top:25px; 

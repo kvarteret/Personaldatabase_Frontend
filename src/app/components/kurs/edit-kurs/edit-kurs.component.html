@@ -13,15 +13,14 @@
                     <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
                 </div>
                 <div class="item-action right-width">
-                    <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)">Slett</button>
+                    <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)" [disabled]="!isAdmin">Slett</button>
                 </div>
             </md-list-item>
         </md-list>
     </div>
 
     <div *ngIf="!grupper.length" class="center zero-length-list-warning">Kurset har ingen registrerte koblinger.</div>
-    <button md-raised-button class="secondary button-block" (click)="addKoblinger()">Legg til gruppekoblinger</button>
-
+    <button md-raised-button class="secondary button-block" *ngIf="isAdmin" (click)="addKoblinger()">Legg til gruppekoblinger</button>
 
     <div *ngIf="historie.length">
         <h4 class="center">Kurshistorikk</h4>
@@ -32,7 +31,7 @@
                     <p class="item-title-additional">{{historie.semesterString}}</p>
                 </div>
                 <div class="item-action">
-                    <button md-raised-button class="primary" (click)="removeKursHistorie(historie)">Slett</button>
+                    <button md-raised-button class="primary" (click)="removeKursHistorie(historie)" [disabled]="isTilskuer">Slett</button>
                 </div>
             </md-list-item>
         </md-list>
@@ -53,5 +52,5 @@
     <button *ngIf="expandedDisplay" md-raised-button class="search-button" (click)="show10()">Vis 10 første</button>
 
     <p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
-    <button md-raised-button class="secondary button-block" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
+    <button md-raised-button class="secondary button-block" *ngIf="!isTilskuer" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 </div>

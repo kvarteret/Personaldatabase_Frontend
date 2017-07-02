@@ -47,6 +47,9 @@ export class EditRestriksjonerComponent implements OnInit {
         });
 
         this.gs.getAllGrupper();
+        this.gs.grupper.subscribe(response => {
+            this.grupper = response;
+        });
 
         this.isAdmin = this.as.isAdmin();
     }

@@ -8,7 +8,7 @@
                 <md-icon class="profile-icon-icon">person</md-icon>
             </div>
             <img *ngIf="personal.personal_bilde.length != 0" class="profile-img card-1" [src]="personal.personal_bilde" />
-            <button md-raised-button class="primary profile-image-button" (click)="clickImgLoader()">Endre profilbilde</button>
+            <button md-raised-button class="primary profile-image-button" *ngIf="!isTilskuer" (click)="clickImgLoader()">Endre profilbilde</button>
             <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"
             />
             <h1 class="center">Brukerprofil</h1>
@@ -56,12 +56,12 @@
             <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
             <md-list *ngIf="!smallScreen" class="full-width">
                 <md-list-item class="item" *ngFor="let paarorende of personal.paarorende">
-                    <div class="item-title">
+                    <div class="item-title" (click)="editPaarorende(paarorende)">
                         <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
                         <p class="item-title-section-smaller">Tlf {{paarorende.telefon}}</p>
                     </div>
                     <div class="item-action">
-                        <button md-raised-button class="secondary" (click)="editPaarorende(paarorende)">Endre</button>
+                        <!--button md-raised-button class="secondary" (click)="editPaarorende(paarorende)">Endre</button-->
                         <button md-raised-button class="primary" (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Slett</button>
                     </div>
                 </md-list-item>
@@ -83,7 +83,7 @@
             <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Brukeren har ingen registrerte internkort</p>
             <md-list class="full-width">
                 <md-list-item class="item" *ngFor="let internkort of personal.personal_kort">
-                    <div class="item-title">
+                    <div class="item-title" (click)="editInternkort(internkort)">
                         <p class="item-title-section title-section-header">Kortnummer: {{internkort.kortnummer}}</p>
                     </div>
                     <div class="item-action">
@@ -115,7 +115,7 @@
                         <p class="item-title-section title-section-header"></p>
                         <p class="item-title-section-small"></p>
                         <p class="item-title-section-smaller"></p>
-                        <p class="item-title-section-small"><b>Total Poengsum: {{pingvinTotal}}</b></p>
+                        <p class="item-title-section-small"><b>{{pingvinTotal}} Pingvinpoeng</b></p>
                         <p class="item-title-section-small"></p>
                     </div>
                 </md-list-item>
@@ -159,20 +159,17 @@
             <p>&nbsp;</p>
         </md-tab>
 
-        <md-tab label="Filer">
+        <md-tab label="Filer" *ngIf="!isTilskuer">
             <h3 class="center">Filer</h3>
-            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)"
-            />
-            <div [hidden]="isTilskuer">
-                <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
-            </div>
+            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)"/>
+            <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
             <md-list class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
                 <md-list-item *ngFor="let fil of filer" (click)="downloadFil(fil)">
-                    <div class="item-title full-height left-width">
-                        <p class="item-title-section hidden-overflow title-section-header">{{fil.filename}}</p>
+                    <div class="item-title left-width">
+                        <p class="item-title-section title-section-header">{{fil.filename}}</p>
                     </div>
                     <div class="item-action right-width">
-                        <button md-raised-button class="primary" (click)="removeFil(fil)">Slett</button>
+                        <button md-raised-button class="primary" (click)="removeFil(fil)" [disabled]="isTilskuer">Slett</button>
                     </div>
                 </md-list-item>
             </md-list>

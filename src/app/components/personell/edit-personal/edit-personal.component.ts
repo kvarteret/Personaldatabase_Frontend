@@ -107,8 +107,10 @@ export class EditPersonalComponent implements OnInit {
     }
 
     editPaarorende(paaroende: Paarorende) {
-        this.ps.selectPaarorende(paaroende);
-        this.router.navigate(['/frame/edit-contact']);
+        if (!this.isTilskuer) {
+            this.ps.selectPaarorende(paaroende);
+            this.router.navigate(['/frame/edit-contact']);
+        }
     }
 
     addInternkort() {
@@ -116,8 +118,10 @@ export class EditPersonalComponent implements OnInit {
     }
 
     editInternkort(internkort) {
-        this.ps.selectInternkort(internkort);
-        this.router.navigate(['/frame/edit-interncard']);
+        if (!this.isTilskuer) {
+            this.ps.selectInternkort(internkort);
+            this.router.navigate(['/frame/edit-interncard']);
+        }
     }
 
     openDeleteInternkortDialog(internkort) {
@@ -146,6 +150,7 @@ export class EditPersonalComponent implements OnInit {
             }
         }
     }
+
     onChange(event: EventTarget, type: string) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
@@ -225,8 +230,10 @@ export class EditPersonalComponent implements OnInit {
     }
 
     editHistorie(historie: Historie) {
-        this.hs.selectHistorie(historie);
-        this.router.navigate(['/frame/edit-personalhistorikk']);
+        if (!this.isTilskuer) {
+            this.hs.selectHistorie(historie);
+            this.router.navigate(['/frame/edit-personalhistorikk']);
+        }
     }
 
     calculatePingvinPoeng() {

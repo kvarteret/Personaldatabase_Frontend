@@ -35,7 +35,7 @@ import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-
 import { AccessDeniedComponent } from 'app/components/access-denied/access-denied.component';
 
 import { ActivityGuard } from './services/guards/activity.guard';
-import { AuthGuard } from './services/guards/auth.guard';
+import { AdminGuard, GruppeadminGuard } from './services/guards/auth.guard';
 
 const routes: Routes = [
     {
@@ -81,7 +81,7 @@ const routes: Routes = [
             {
                 path: 'new-course',
                 component: NewKursComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, AdminGuard]
             },
             {
                 path: 'groups',
@@ -91,7 +91,7 @@ const routes: Routes = [
             {
                 path: 'new-group',
                 component: NewGruppeComponent,
-                canActivate: [ActivityGuard, AuthGuard]
+                canActivate: [ActivityGuard, AdminGuard]
             },
             {
                 path: 'gruppe-view',
@@ -101,12 +101,12 @@ const routes: Routes = [
             {
                 path: 'new-verv',
                 component: NewVervComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'add-gruppekoblinger',
                 component: AddGruppeKoblingerComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, AdminGuard]
             },
             {
                 path: 'personel',
@@ -121,17 +121,17 @@ const routes: Routes = [
             {
                 path: 'new-person',
                 component: NewPersonalComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'new-contact',
                 component: NewPaarorendeComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'edit-contact',
                 component: EditPaarorendeComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'new-interncard',
@@ -166,7 +166,7 @@ const routes: Routes = [
             {
                 path: 'add-user',
                 component: AddBrukerComponent,
-                canActivate: [ActivityGuard, AuthGuard]
+                canActivate: [ActivityGuard, AdminGuard]
             },
             {
                 path: 'view-user',
@@ -176,7 +176,7 @@ const routes: Routes = [
             {
                 path: 'edit-restriksjoner',
                 component: EditRestriksjonerComponent,
-                canActivate: [ActivityGuard, AuthGuard]
+                canActivate: [ActivityGuard, AdminGuard]
             },
             {
                 path: 'add-gruppehistorikk',
@@ -186,22 +186,22 @@ const routes: Routes = [
             {
                 path: 'edit-gruppe-historikk',
                 component: EditGruppeHistorikkComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'edit-gruppe-info',
                 component: EditGruppeInfoComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'add-kurshistorikk',
                 component: AddKurshistorikkComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'semester-transfer',
                 component: SemesterTransferComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             }
         ]
     },
@@ -210,7 +210,7 @@ const routes: Routes = [
 
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
-    providers: [ActivityGuard, AuthGuard],
+    providers: [ActivityGuard, AdminGuard, GruppeadminGuard],
     exports: [RouterModule]
 })
 
