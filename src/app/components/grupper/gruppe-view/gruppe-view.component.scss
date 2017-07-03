@@ -2,6 +2,7 @@
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
+
  .mat-input-ripple.mat-focused {
     background-color:$color-secondary-0;
 }
@@ -14,12 +15,13 @@
     background-color:$color-secondary-0; 
 }
 
-.secondary{
+.secondary {
     background-color:$color-secondary-0;
     color:$color-light;  
     margin-left:25px;
 }
-.primary{
+
+.primary {
     background-color:$color-primary-0; 
     color:$color-light; 
     margin-left:25px; 
@@ -28,7 +30,6 @@
 .text-inside-grid {
   left: 5px;
 }
-
 
 .full-width{
     width:100%; 
@@ -41,6 +42,7 @@
 .header{
     text-align:center; 
 }
+
 .beskrivelse{
     font-family: 'Quicksand', sans-serif; 
     text-align: center;

@@ -28,7 +28,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
     historie: Historie;
     selectedVerv: Verv = new Verv;
     verv: Verv[];
-    signert_kontrakt = false;
+    signertKontrakt = false;
 
     constructor(
         private router: Router,
@@ -81,7 +81,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
     }
 
     setSignertKontrakt(erSignert: boolean) {
-        this.signert_kontrakt = erSignert;
+        this.signertKontrakt = erSignert;
     }
 
     selectVerv(verv: Verv) {
@@ -89,7 +89,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
     }
 
     toggleSignert() {
-        this.signert_kontrakt = !this.signert_kontrakt;
+        this.signertKontrakt = !this.signertKontrakt;
     }
 
     editPersonalHistorie() {

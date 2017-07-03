@@ -141,10 +141,10 @@ export class EditPersonalComponent implements OnInit {
     }
 
     _keyPress(event: any) {
-        const pattern = /[0-9\+\-\ ]/;
+        const pattern = /[0-9\+\-]/;
         let string;
         const inputChar = String.fromCharCode(event.charCode);
-        if (this.personal.postnummerid !== undefined) { string = this.personal.postnummerid.toString(); } else { string = ''; }
+        if (this.personal.postnummerid !== null) { string = this.personal.postnummerid.toString(); } else { string = ''; }
         if (!pattern.test(inputChar)) {
             if (event.charCode === 0) {
                 return;
@@ -183,7 +183,6 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
-        console.log(this.profileImg);
         if (this.profileImg === '') {
             this.ps.getProfileImg(this.personal, false)
                 .then(

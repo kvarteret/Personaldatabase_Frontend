@@ -3,18 +3,23 @@
 </button>
 <h1 class="center">Legg til personalhistorikk</h1>
 <div class="width">
-    <md-select class="input-container small-top-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
+    <md-select class="input-container margin-top" placeholder="Årstall" [(ngModel)]="selectedYear">
         <md-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
     </md-select>
-    <md-select class="input-container small-top-margin" placeholder="Semester" (ngModel)="selectedSemester">
+    <div class="buffer-width"></div>
+    <md-select class="input-container margin-top" placeholder="Semester" [(ngModel)]="selectedSemester">
         <md-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
     </md-select>
-    <md-select class="input-container small-top-margin" placeholder="Gruppe" [(ngModel)]="selectedGruppe">
+    <div class="buffer-width"></div>
+    <md-select class="input-container margin-top" placeholder="Gruppe" (selected)="selectedGruppe">
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</md-option>
     </md-select>
-    <md-select MdInput class="input-container small-top-margin" placeholder="verv" [(ngModel)]="selectedVerv">
+    <div class="buffer-width"></div>
+    <md-select MdInput class="input-container margin-top" placeholder="Verv" (selected)="selectedVerv">
         <md-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
     </md-select>
-    <md-checkbox (click)="toggleSignert()">Signert kontrakt</md-checkbox>
-    <button md-raised-button class="block-button primary" (click)="addPersonalHistorie()">Legg til historie</button>
+    <div class="input-container margin-top">
+        <md-checkbox class="small-margin-top" style="margin-right:5px" [checked]="signertKontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
+    </div>
+    <button md-raised-button class="block-button small-margin-top" (click)="addPersonalHistorie()">Legg til historie</button>
 </div>

@@ -6,8 +6,8 @@ import { Account, AccountStatus } from 'app/models/account';
 
 @Injectable()
 export class ServerService {
-    // public server = 'http://localhost:5000/api/';
-    public server = 'http://dev.duodomain.no/api/';
+    public server = 'http://localhost:5000/api/';
+    // public server = 'http://dev.duodomain.no/api/';
 
     constructor(private http: Http) { }
 
