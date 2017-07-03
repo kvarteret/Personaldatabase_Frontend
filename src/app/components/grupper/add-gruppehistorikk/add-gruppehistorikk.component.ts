@@ -6,6 +6,8 @@ import { PersonalService } from '../../../services/personal.service';
 import { GrupperService } from '../../../services/grupper.service';
 import { HistorieService } from '../../../services/historie.service';
 import { VervService } from '../../../services/verv.service';
+import { KursService } from '../../../services/kurs.service';
+import { ScreenService } from '../../../services/screen.service';
 import { timer } from '../../../services/stopwatch';
 import { Observable } from 'rxjs/Observable';
 import { Personal, getFullName } from '../../../models/personal';
@@ -52,6 +54,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     semesterList: string[] = ['Vår', 'Høst'];
     fetchThumbs = true;
     fetchThumbsTimer = timer();
+    smallScreen: boolean;
 
     constructor(
         private router: Router,
@@ -59,6 +62,8 @@ export class AddGruppehistorikkComponent implements OnInit {
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
+        private ks: KursService,
+        private ss: ScreenService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -90,6 +95,14 @@ export class AddGruppehistorikkComponent implements OnInit {
                 this.buildYearList();
                 this.setDatePickerVariables();
             });
+        this.ks.getAllKurs();
+        this.ks.kurs.subscribe( response => {
+            this.kurs = response;
+        });
+        this.ss.smallScreen.subscribe(response => {
+            this.smallScreen = response;
+        });
+
     }
 
     openAdvancedOptions() {
