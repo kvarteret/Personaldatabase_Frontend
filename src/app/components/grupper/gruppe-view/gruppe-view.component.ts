@@ -12,6 +12,7 @@ import { Kurs } from './../../../models/kurs';
 import { Historie } from './../../../models/historie';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { AccountService } from 'app/services/account.service';
+import { ScreenService } from '../../../services/screen.service';
 
 @Component({
     selector: 'app-gruppe-view',
@@ -41,6 +42,7 @@ export class GruppeViewComponent implements OnInit {
     expandedSecond = false;
     expandedThird = false;
     showEverything = false;
+    smallScreen: boolean;
 
     vervListe: Verv[];
     displayVervListe;
@@ -56,7 +58,8 @@ export class GruppeViewComponent implements OnInit {
         private hs: HistorieService,
         private vs: VervService,
         private ks: KursService,
-        private as: AccountService
+        private as: AccountService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
@@ -93,8 +96,11 @@ export class GruppeViewComponent implements OnInit {
         this.as.getAssocGrupperForCurrentUser()
         .then(response => {
             this.isValidGroupAdmin = this.as.isValidGroupAdmin(this.gruppe.id, response.json());
-            console.log('isValidGroupAdmin = ' + this.isValidGroupAdmin);
         });
+
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
+        })
     }
 
     stringifySemester(semester: number) {
@@ -252,13 +258,17 @@ export class GruppeViewComponent implements OnInit {
         this.vs.updateVerv(verv)
             .then(result => {
                 verv.editable = false;
-                console.log(result);
                 if (result === true) { this.showVervUpdatedDialog(); } else { this.showVervNotUpdatedDialog(); }
             });
     }
 
     newVerv() {
         this.router.navigate(['/frame/new-verv']);
+    }
+
+    editVerv(verv: Verv) {
+        this.vs.selectVerv(verv);
+        this.router.navigate(['/frame/edit-verv']);
     }
 
     deleteGruppeVerv(verv: Verv) {
@@ -290,5 +300,4 @@ export class GruppeViewComponent implements OnInit {
     back() {
         this.router.navigate(['frame/groups']);
     }
-
 }

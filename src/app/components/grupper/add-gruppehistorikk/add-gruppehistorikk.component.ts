@@ -32,6 +32,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
     searchPersonellSubset: Personal[] = [];
+    filteredPersonellDisplay: Personal[] = [];
     selectedPersonellList: Personal[] = [];
     personal_historikk_list: PersonalHistorikkItem[] = [];
     disableButton = false;

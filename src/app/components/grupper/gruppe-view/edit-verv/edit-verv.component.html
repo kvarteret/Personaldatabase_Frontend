@@ -1,0 +1,16 @@
+<button class="back-button card-2" (click)="back()">
+    <md-icon class="back-icon">fast_rewind</md-icon>
+</button>
+<h1 class="center">Endre verv</h1>
+<div class="width">
+
+  <md-input-container class="input-container">
+    <input [(ngModel)]="verv.verv" mdInput placeholder="Tittel" />
+  </md-input-container>
+  <md-input-container class="input-container full-width">
+    <input [(ngModel)]="verv.pingvinpoeng" mdInput placeholder="Pingvinpoeng"/>
+  </md-input-container>
+  <br/>
+  <br/>
+  <button md-raised-button class="block-button" (click)="updateVerv()">Lagre endringer</button>
+</div>

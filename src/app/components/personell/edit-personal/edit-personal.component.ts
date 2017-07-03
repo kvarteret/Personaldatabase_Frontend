@@ -29,7 +29,6 @@ export class EditPersonalComponent implements OnInit {
     personal: Personal;
     genderCheck = false;
     profileImg: string;
-    loadingImg: boolean;
     pingvinTotal = 0;
     file: File;
     gruppeHistorie: Historie[] = [];
@@ -58,6 +57,7 @@ export class EditPersonalComponent implements OnInit {
     ngOnInit() {
         this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
+            this.profileImg = '';
             this.personal = result;
             this.getProfileImg();
             this.getPersonalGrupper();

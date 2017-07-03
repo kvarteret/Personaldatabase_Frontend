@@ -32,6 +32,7 @@ import { PasswordResetComponent } from './components/password-reset/password-res
 import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component';
 import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';
 import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
+import { EditVervComponent } from './components/grupper/gruppe-view/edit-verv/edit-verv.component';
 import { AccessDeniedComponent } from 'app/components/access-denied/access-denied.component';
 
 import { ActivityGuard } from './services/guards/activity.guard';
@@ -101,6 +102,11 @@ const routes: Routes = [
             {
                 path: 'new-verv',
                 component: NewVervComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard]
+            },
+            {
+                path: 'edit-verv',
+                component: EditVervComponent,
                 canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
