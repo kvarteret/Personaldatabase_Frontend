@@ -263,6 +263,15 @@ md-list{
 
 }
 
+.selector-width{
+    width:100%!important;
+}
+
+
+.buffer-width{
+    width:0%!important;
+}
+
 md-list-item{
     border-bottom: 1px solid rgba(black, .12);
     display:flex;

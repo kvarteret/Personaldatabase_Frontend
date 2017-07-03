@@ -119,7 +119,6 @@ export class PersonalService {
                     }
                     if (i === this.dataStore.personell.length - 1) {
                         if (personal.id !== this.dataStore.selectedPersonal[i]) {
-                            personal.fullt_navn = personal.fornavn + ' ' + personal.etternavn;
                             this.dataStore.personell.push(personal);
                             this._personell.next(Object.assign({}, this.dataStore).personell);
                         }
@@ -181,7 +180,6 @@ export class PersonalService {
 
     updatePersonal(personal: Personal) {
         delete personal.opprettet;
-        personal.fullt_navn = personal.fornavn + ' ' + personal.etternavn;
         let result = false;
         for (let i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id === this.dataStore.personell[i].id) {

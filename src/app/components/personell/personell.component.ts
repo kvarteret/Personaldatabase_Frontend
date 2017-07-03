@@ -8,7 +8,7 @@ import { AccountService } from './../../services/account.service';
 import { KursService } from '../../services/kurs.service';
 import { Observable } from 'rxjs/Observable';
 import { ScreenService } from './../../services/screen.service';
-import { Personal } from './../../models/personal';
+import { Personal, getFullName } from './../../models/personal';
 import { Gruppe } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
@@ -115,7 +115,7 @@ export class PersonellComponent implements OnInit {
 
     openPersonalDeletionSnackBar(personal: Personal) {
         console.log(personal);
-        const snackBarRef = this.snackBar.open('Personalia til ' + personal.fullt_navn + ' er slettet.');
+        const snackBarRef = this.snackBar.open('Personalia til ' + getFullName(personal) + ' er slettet.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);

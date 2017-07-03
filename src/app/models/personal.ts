@@ -7,7 +7,6 @@ export class Personal {
     id: number;
     fornavn = '';
     etternavn = '';
-    fullt_navn = '';
     brukerkonto: string = null;
     epost = '';
     arb_status: number = null;
@@ -23,6 +22,15 @@ export class Personal {
     personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;
+
+}
+
+export function getFullName(personal: Personal) {
+    return personal.fornavn.trim() + ' ' + personal.etternavn.trim();
+}
+
+export function getAllNames(personal: Personal) {
+    return getFullName(personal).split(' ');
 }
 
 export class PersonalAdd {
