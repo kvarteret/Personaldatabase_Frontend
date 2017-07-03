@@ -34,13 +34,13 @@ export class PasswordResetComponent {
                     this.snackBar.open('Forandring av passord mislyktes. Prøv igjen senere.', null, {
                         duration: 5000
                     });
-                    if (result.status === 200) {
-                        this.openSuccessSnackBar();
-                        this.settingPassword = false;
-                        this.router.navigate(['/login']);
-                    }
-                    return;
                 }
+                if (result.status === 200) {
+                    this.openSuccessSnackBar();
+                    this.settingPassword = false;
+                    this.router.navigate(['/login']);
+                }
+                return;
             })
             .catch(error => {
                 if (error.status === 400) {

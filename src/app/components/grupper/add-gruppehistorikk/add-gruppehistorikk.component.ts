@@ -131,7 +131,6 @@ export class AddGruppehistorikkComponent implements OnInit {
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
-        console.log(this.searchPersonellSubset);
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }

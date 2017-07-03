@@ -23,7 +23,6 @@ export class ScreenService implements OnInit {
 
         this._smallScreen = new BehaviorSubject<boolean>(null);
         this.smallScreen = this._smallScreen.asObservable();
-
     }
 
     ngOnInit() {

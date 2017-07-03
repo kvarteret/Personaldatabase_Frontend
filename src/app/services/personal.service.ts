@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { PersonalKort } from './../models/personal_kort';
@@ -8,6 +8,7 @@ import { AvansertSok } from './../models/avansert_sok';
 import { Verv } from './../models/verv';
 import { Historie } from './../models/historie';
 import { ServerService } from './server.service';
+import { ExtendedHttpService } from './http.service';
 
 
 import { Observable } from 'rxjs/Observable';
@@ -50,7 +51,7 @@ export class PersonalService {
     private _searchPersonell: BehaviorSubject<Personal[]>;
 
     constructor(
-        private http: Http,
+        private http: ExtendedHttpService,
         private ss: ServerService
     ) {
         this.dataStore = {
@@ -89,14 +90,11 @@ export class PersonalService {
 
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
-        this.http.get(this.server + 'personal/getall', this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'personal/getall')
             .toPromise()
             .then(personell => {
                 const decoded = personell.json();
                 this.setPersonell(decoded);
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -108,7 +106,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente/opprette/manipulere spesifikk personal.
     getPersonal(id: number) {
-        return this.http.get(this.server + 'personal/get/' + id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'personal/get/' + id)
             .toPromise()
             .then(response => {
                 const personal = response.json();
@@ -130,7 +128,7 @@ export class PersonalService {
     }
 
     selectPersonal(personal: Personal): any {
-        return this.http.get(this.server + 'personal/get/' + personal.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'personal/get/' + personal.id)
             .toPromise()
             .then(response => {
                 const selectedPersonal = response.json();
@@ -167,14 +165,11 @@ export class PersonalService {
         delete personal.opprettet;
         this.setPersonal(personal);
         const body = JSON.stringify(personal);
-        return this.http.post(this.server + 'personal/add', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'personal/add', body)
             .toPromise()
             .then(response => {
                 const id = response.json();
                 return this.getPersonal(id);
-            })
-            .catch(error => {
-                console.log('fail: ' + error);
             });
     }
 
@@ -195,13 +190,10 @@ export class PersonalService {
 
     updatePersonalBackend(personal: Personal) {
         const body = JSON.stringify(personal);
-        this.http.post(this.server + 'personal/update', body, this.ss.usePostJsonAuthReqOpts())
+        this.http.jsonPost(this.server + 'personal/update', body)
             .toPromise()
             .then(response => {
                 this.getPersonal(personal.id);
-            })
-            .catch(error => {
-                console.log('Error: ' + error);
             });
     }
 
@@ -219,27 +211,22 @@ export class PersonalService {
     };
 
     removePersonalBackend(personal: Personal) {
-        this.http.get(this.server + 'personal/remove/' + personal.id, this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'personal/remove/' + personal.id)
             .toPromise()
             .then(response => {
-            })
-            .catch(error => {
             });
     }
 
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
-        return this.http.get(this.server + 'paarorende/getall/' + personal.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'paarorende/getall/' + personal.id)
             .toPromise()
             .then(result => {
                 this.dataStore.selectedPersonal = personal;
                 this.dataStore.selectedPersonal.paarorende = result.json();
                 this.setPersonal(this.dataStore.selectedPersonal);
 
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -258,7 +245,7 @@ export class PersonalService {
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
         const body = JSON.stringify(paarorende);
-        return this.http.post(this.server + 'paarorende/add', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'paarorende/add', body)
             .toPromise()
             .then(result => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -278,7 +265,7 @@ export class PersonalService {
 
     editPaarorendeBackend(paarorende: Paarorende) {
         const body = JSON.stringify(paarorende);
-        this.http.post(this.server + 'paarorende/update', body, this.ss.usePostJsonAuthReqOpts())
+        this.http.jsonPost(this.server + 'paarorende/update', body)
             .toPromise()
             .then(response => {
             });
@@ -297,24 +284,20 @@ export class PersonalService {
     }
 
     deletePaarorendeBackend(paarorende: Paarorende) {
-        return this.http.get(this.server + 'paarorende/remove/' + paarorende.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'paarorende/remove/' + paarorende.id)
             .toPromise()
             .then(response => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
-            })
-            .catch();
+            });
     }
 
     getAllInternkort(id: number) {
-        return this.http.get(this.server + 'personal/getallkort/' + id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'personal/getallkort/' + id)
             .toPromise()
             .then(internkort => {
                 const decoded = internkort.json();
                 this.setInternkort(decoded);
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -341,7 +324,7 @@ export class PersonalService {
 
     addInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/addkort', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'personal/addkort', body)
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -350,7 +333,7 @@ export class PersonalService {
 
     updateInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.post(this.server + 'personal/updatekort', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'personal/updatekort', body)
             .toPromise()
             .then(result => {
                 return this.getAllInternkort(internkort.id_personal);
@@ -369,7 +352,7 @@ export class PersonalService {
     }
 
     deleteInternkortBackend(internkort: PersonalKort) {
-        this.http.get(this.server + 'personal/removekort/' + internkort.id, this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'personal/removekort/' + internkort.id)
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -381,7 +364,7 @@ export class PersonalService {
         if (!sok.fodselFor == null) { sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         const body = JSON.stringify(sok);
-        return this.http.post(this.server + 'search/getsearchresults', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'search/getsearchresults', body)
             .toPromise();
     }
 
@@ -392,40 +375,24 @@ export class PersonalService {
 
     addVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/add', body, this.ss.usePostJsonAuthReqOpts())
-            .toPromise()
-            .then(result => {
-                // Do something with the result.
-            })
-            .catch();
+        return this.http.jsonPost(this.server + 'verv/add', body)
+            .toPromise();
     }
 
     updateVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/update', body, this.ss.usePostJsonAuthReqOpts())
-            .toPromise()
-            .then(result => {
-                // DO something with the result.
-            })
-            .catch();
+        return this.http.jsonPost(this.server + 'verv/update', body)
+            .toPromise();
     }
 
     getAllVerv() {
-        return this.http.get(this.server + 'verv/getall', this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .then(result => {
-                // Do something with the result.
-            })
-            .catch();
+        return this.http.extendedGet(this.server + 'verv/getall')
+            .toPromise();
     }
 
     removeVerv(verv: Verv) {
-        return this.http.get(this.server + 'verv/remove/' + verv.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .then(result => {
-                // Do something with the result.
-            })
-            .catch();
+        return this.http.extendedGet(this.server + 'verv/remove/' + verv.id)
+            .toPromise();
     }
 
     selectVerv(verv: Verv) {
@@ -443,21 +410,16 @@ export class PersonalService {
     }
 
     getAllGrupper() {
-        return this.http.get(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
             .toPromise()
             .then(result => {
                 return result.json();
-            })
-            .catch();
+            });
     }
 
     GetAllHistorie() {
-        return this.http.get(this.server + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .then(result => {
-                // Do something with the result.
-            })
-            .catch();
+        return this.http.extendedGet(this.server + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id)
+            .toPromise();
     }
 
     selectHistorie(historie: Historie) {
@@ -467,52 +429,32 @@ export class PersonalService {
     }
 
     uploadProfileImg(file: File, personal: Personal): Promise<any> {
-        const formData = new FormData();
-        formData.append('file', file);
-        return this.http.post(this.server + 'personalbilde/upload/' + personal.id, formData, this.ss.usePostImageAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+        return this.http.filePost(this.server + 'personalbilde/upload/' + personal.id, file)
+        .toPromise();
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
-        return this.http.get(this.server + 'personalbilde/getbilde/' + personal.id + '/' + thumb, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'personalbilde/getbilde/' + personal.id + '/' + thumb)
+            .toPromise();
     }
 
     getAllFilerForPersonal(personal: Personal) {
-        return this.http.get(this.server + 'personalfil/getallavailable/' + personal.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'personalfil/getallavailable/' + personal.id)
+            .toPromise();
     }
 
     uploadFile(file: File, personal: Personal): Promise<any> {
-        const formData = new FormData();
-        formData.append('file', file);
-        return this.http.post(this.server + 'personalfil/upload/' + personal.id, formData, this.ss.usePostImageAuthReqOpts())
-        .toPromise()
-        .then(result => {
-            console.log(result);
-        })
-        .catch(error => {
-            console.log(error);
-        });
+        return this.http.filePost(this.server + 'personalfil/upload/' + personal.id, file)
+        .toPromise();
     }
 
     downloadFil(fil: any) {
-        return this.http.get(this.server + 'personalfil/getfile/' + fil.id, this.ss.useGetAuthReqOpts())
-        .toPromise()
-        .catch();
+        return this.http.extendedGet(this.server + 'personalfil/getfile/' + fil.id)
+        .toPromise();
     }
 
     removeFil(fil: any) {
-        return this.http.get(this.server + 'personalfil/remove/' + fil.id, this.ss.useGetAuthReqOpts())
-        .toPromise()
-        .catch();
+        return this.http.extendedGet(this.server + 'personalfil/remove/' + fil.id)
+        .toPromise();
     }
 }

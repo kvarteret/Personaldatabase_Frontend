@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { Verv } from './../models/verv';
 import { OutVerv } from './../models/outVerv';
 import { ServerService } from './server.service';
+import { ExtendedHttpService } from './http.service';
 
 
 @Injectable()
@@ -25,7 +26,7 @@ export class VervService {
     private _selectedVerv: BehaviorSubject<Verv>;
 
     constructor(
-        private http: Http,
+        private http: ExtendedHttpService,
         private ss: ServerService
     ) {
         this.dataStore = {
@@ -44,15 +45,12 @@ export class VervService {
     }
 
     getAllVervForGruppe(gruppeId: number) {
-        return this.http.get(this.server + 'verv/getallforgruppe/' + gruppeId, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'verv/getallforgruppe/' + gruppeId)
             .toPromise()
             .then(verv => {
                 const decoded = verv.json();
                 this.setVerv(decoded);
                 return decoded;
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -65,7 +63,7 @@ export class VervService {
     selectVerv(verv) {
         this.dataStore.selectedVerv = verv;
         this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
-        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv))
+        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv));
     }
 
     checkForSelectedVerv() {
@@ -83,29 +81,25 @@ export class VervService {
         outverv.verv = verv.verv;
         const body = JSON.stringify(outverv);
         console.log(body);
-        return this.http.post(this.server + 'verv/update', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'verv/update', body)
             .toPromise()
             .then(response => {
                 return response.ok;
-            })
-            .catch(error => {
-                console.log('fail: ' + error);
             });
     }
 
     addVerv(verv) {
         const obj = JSON.stringify(verv);
-        return this.http.post(this.server + 'verv/add', obj, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'verv/add', obj)
             .toPromise()
             .then(response => {
 
                 this.dataStore.verv.push(verv);
-            })
-            .catch();
+            });
     }
 
     deleteVerv(verv) {
-        return this.http.get(this.server + 'verv/remove/' + verv.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'verv/remove/' + verv.id)
             .toPromise()
             .then(response => {
                 for (let i = 0; i < this.dataStore.verv.length; i++) {
@@ -114,7 +108,6 @@ export class VervService {
                         this._verv.next(Object.assign({}, this.dataStore).verv);
                     }
                 }
-            })
-            .catch();
+            });
     }
 }

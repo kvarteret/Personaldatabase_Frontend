@@ -135,22 +135,18 @@ export class EditRestriksjonerComponent implements OnInit {
     }
 
     addGroupAdmin(gruppe) {
-        return this.http.get(this.ss.server + 'grupper/AddGroupAdmin/' + gruppe.id + '/' + this.account.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .then(response => {
-                this.popFromGrupper(gruppe);
-                this.snackBar.open('Gruppenkobling til ' + gruppe.navn + ' er lagt til.', null, {
-                    duration: 2000
-                });
+        this.gs.addGroupAdmin(gruppe.id, this.account.id).then(response => {
+            this.popFromGrupper(gruppe);
+            this.snackBar.open('Gruppekobling til ' + gruppe.navn + ' er lagt til.', null, {
+                duration: 2000
             });
+        });
     }
 
     removeGroupAdmin(gruppe) {
-        return this.http.get(this.ss.server + 'grupper/RemoveGroupAdmin/' + gruppe.id + '/' + this.account.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .then(response => {
-                this.popFromAccessibleGrupper(gruppe);
-            });
+        this.gs.removeGroupAdmin(gruppe.id, this.account.id).then(response => {
+            this.popFromAccessibleGrupper(gruppe);
+        });
     }
 
     // NAVIGATION

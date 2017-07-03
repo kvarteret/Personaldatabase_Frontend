@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpModule } from '@angular/http';
+import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
 import { MaterialModule, MdNativeDateModule } from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -55,15 +55,17 @@ import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
 import { ScreenService } from './services/screen.service';
+import { ExtendedHttpService } from 'app/services/http.service';
 
 import { StatusPipe } from './pipes/status-pipe';
-
 import { DeleteKursDialogComponent } from './dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialogComponent } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialogComponent } from './dialogs/delete-gruppe/delete-gruppe.component';
 import { DeletePersonalDialogComponent } from './dialogs/delete-personal/delete-personal.component';
 import { DeleteInternkortDialogComponent } from './dialogs/delete-internkort/delete-internkort.component';
 import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-account.component';
+
+import { Router } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -139,7 +141,14 @@ import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-ac
     VervService,
     ScreenService,
     StatusPipe,
-    [{provide: LocationStrategy, useClass: HashLocationStrategy}],
+    {
+      provide: ExtendedHttpService,
+      deps: [XHRBackend, RequestOptions, Router],
+      useFactory: (backend, options, router) => {
+        return new ExtendedHttpService(backend, options, router);
+      }
+    },
+    [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
   ],
   bootstrap: [AppComponent]
 })

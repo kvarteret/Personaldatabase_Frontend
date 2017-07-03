@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { ServerService } from './server.service';
@@ -8,6 +8,7 @@ import 'rxjs/add/operator/toPromise';
 import { Kurs, KursAdd } from './../models/kurs';
 import { HistorieListItemForGruppe, Historie } from './../models/historie';
 import { HistorieKurs } from '../models/historie_kurs';
+import { ExtendedHttpService } from 'app/services/http.service';
 
 @Injectable()
 export class KursService {
@@ -25,7 +26,7 @@ export class KursService {
     private _kurs: BehaviorSubject<Kurs[]>;
 
     constructor(
-        private http: Http,
+        private http: ExtendedHttpService,
         private ss: ServerService,
     ) {
         this.dataStore = {
@@ -43,18 +44,15 @@ export class KursService {
     }
 
     getAllKurs() {
-        this.http.get(this.server + 'kurs/getall', this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'kurs/getall')
             .toPromise()
             .then(kurs => {
                 const decoded = kurs.json();
                 this.setKurs(decoded);
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
     getKurs(id: number) {
-        return this.http.get(this.server + 'kurs/get/' + id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'kurs/get/' + id)
             .toPromise()
             .then(kurs => {
                 const decoded: Kurs = kurs.json();
@@ -90,14 +88,11 @@ export class KursService {
 
     newKursBackend(kurs: KursAdd) {
         const body = JSON.stringify(kurs);
-        return this.http.post(this.server + 'kurs/add', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'kurs/add', body)
             .toPromise()
             .then(response => {
                 const kursId = response.json();
                 return this.getKurs(kursId);
-            })
-            .catch(error => {
-                console.log('fail: ' + error);
             });
     }
 
@@ -117,12 +112,8 @@ export class KursService {
 
     updateKursBackend(kurs: Kurs) {
         const body = JSON.stringify(kurs);
-        this.http.post(this.server + 'kurs/update', body, this.ss.usePostJsonAuthReqOpts())
-            .toPromise()
-            .then(response => { })
-            .catch(error => {
-                console.log('Error: ' + error);
-            });
+        this.http.jsonPost(this.server + 'kurs/update', body)
+            .toPromise();
     }
 
     removeKurs(kurs: Kurs) {
@@ -139,52 +130,39 @@ export class KursService {
     };
 
     removeKursBackend(kurs: Kurs) {
-        return this.http.get(this.server + 'kurs/remove/' + kurs.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch(error => {
-            });
+        return this.http.extendedGet(this.server + 'kurs/remove/' + kurs.id)
+            .toPromise();
     }
 
     getKursHistorie(kurs: Kurs) {
-        return this.http.get(this.server + 'historiekurs/getallforkurs/' + kurs.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'historiekurs/getallforkurs/' + kurs.id)
+            .toPromise();
     }
 
     removeKursHistorie(id: number) {
-        return this.http.get(this.server + 'historiekurs/remove/' + id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'historiekurs/remove/' + id)
             .toPromise().then( response => {
                 console.log(response);
                 return response.ok;
-            })
-            .catch(error => {
-                console.log('Error: ' + error);
             });
     }
 
     insertKursHistorie(historie: HistorieKurs) {
         const body = JSON.stringify(historie);
-        return this.http.post(this.server + 'historiekurs/add', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'historiekurs/add', body)
             .toPromise()
             .then(response => {
                 return response.ok;
-            })
-            .catch(error => {
-                console.log('Error: ' + error);
-                return false;
             });
     }
 
     getAssociatedGrupper(kurs: Kurs) {
-        return this.http.get(this.server + 'kurs/getassociatedgrupper/' + kurs.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'kurs/getassociatedgrupper/' + kurs.id)
             .toPromise()
             .then(response => {
                 const grupper = response.json();
                 sessionStorage.setItem('AssociatedGrupper', JSON.stringify(grupper));
                 return grupper;
-            })
-            .catch(error => {
-                console.log('Error: ' + error);
             });
     }
 }
