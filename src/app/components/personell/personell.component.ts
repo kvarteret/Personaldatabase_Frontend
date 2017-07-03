@@ -6,6 +6,7 @@ import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from './../../services/account.service';
 import { KursService } from '../../services/kurs.service';
+import { timer } from '../../services/stopwatch';
 import { Observable } from 'rxjs/Observable';
 import { ScreenService } from './../../services/screen.service';
 import { Personal, getFullName } from './../../models/personal';
@@ -36,6 +37,8 @@ export class PersonellComponent implements OnInit {
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
     isTilskuer: boolean;
+    fetchThumbs = true;
+    fetchThumbsTimer = timer();
 
     constructor(
         private router: Router,
@@ -87,7 +90,7 @@ export class PersonellComponent implements OnInit {
             this.searchPersonell = decoded;
             if (this.searchPersonell != null) {
                 this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
-                this.fetchProfileThumb();
+                this.fetchProfileThumb(0);
             }
             this.hasSearched = true;
             this.advancedOptions = false;
@@ -143,10 +146,10 @@ export class PersonellComponent implements OnInit {
     next20() {
         this.searchPersonellSubset = this.searchPersonellSubset.concat(
             this.searchPersonell.slice(this.searchPersonellSubset.length, this.searchPersonellSubset.length + 20));
-        this.fetchProfileThumb();
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
+        this.fetchProfileThumb(this.searchPersonellSubset.length - 20);
     }
 
     includePersonal(personal: Personal) {
@@ -159,24 +162,58 @@ export class PersonellComponent implements OnInit {
     }
 
     filterNames(value: string) {
-        if (value === '') { this.filter = false; } else { this.filter = true; }
-        value = value.toLowerCase();
-        if (value.split(' ').length < 2 || value.split(' ')[1] === '') {
-            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-                personell => (personell.fornavn.toLowerCase().indexOf(value) > -1 ||
-                    personell.etternavn.toLowerCase().indexOf(value) > -1));
+        this.fetchThumbs = false;
+        this.fetchThumbsTimer = timer();
+        this.searchPersonellSubset = [];
+        if (value === '') {
+            this.filter = false;
+            this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+            return;
         } else {
-            const fornavn: string = value.split(' ')[0].toLowerCase();
-            const etternavn: string = (value.substring(fornavn.length + 1, value.length)).toLowerCase();
-
-            this.searchPersonellSubset = Object.assign([], this.searchPersonell).filter(
-                personell => (
-                    (personell.fornavn.toLowerCase().indexOf(fornavn) > -1 ||
-                        personell.etternavn.toLowerCase().indexOf(fornavn) > -1)) &&
-                    (personell.fornavn.toLowerCase().indexOf(etternavn) > -1 ||
-                        personell.etternavn.toLowerCase().indexOf(etternavn) > -1)
-            );
+            this.filter = true;
         }
+        value = value.trim().toLowerCase();
+
+        if (!value.includes(' ')) {
+            for (let i = 0; i < this.searchPersonell.length; i++) {
+                const person = this.searchPersonell[i];
+                if (person.fornavn.toLowerCase().startsWith(value) || person.etternavn.toLowerCase().startsWith(value)) {
+                    if (!this.searchPersonellSubset.includes(person)) {
+                        this.searchPersonellSubset.push(person);
+                    }
+                }
+                if (this.searchPersonellSubset.length === 19) {
+                    break;
+                }
+            }
+        } else {
+            const navn = value.split(' ');
+            const fornavn = navn[0].toLowerCase();
+            const etternavn = navn.slice(1, navn.length);
+
+            for (let i = 0; i < this.searchPersonell.length; i++) {
+                const person = this.searchPersonell[i];
+
+                if (person.fornavn.toLowerCase().startsWith(fornavn)) {
+                    for (let j = 0; j < etternavn.length; j++) {
+                        if (getFullName(person).toLowerCase().includes(etternavn[j].toLowerCase())) {
+                            if (!this.searchPersonellSubset.includes(person)) {
+                                this.searchPersonellSubset.push(person);
+                            }
+                        }
+                    }
+                }
+                if (this.searchPersonellSubset.length === 19) {
+                    break;
+                }
+            }
+        }
+        setTimeout(handler => {
+            if (this.fetchThumbsTimer.ms > 800) {
+                this.fetchThumbs = true;
+            }
+            this.fetchProfileThumb(0);
+        }, 1000);
     }
 
     setDatePickerVariables() {
@@ -186,21 +223,26 @@ export class PersonellComponent implements OnInit {
         this.startDate2 = new Date(year - 20, 0, 1);
     }
 
-    fetchProfileThumb() {
-        for (let i = 0; i < this.searchPersonellSubset.length; i++) {
-            const k = i;
-            this.searchPersonellSubset[i].personal_bilde = '';
-            this.ps.getProfileImg(this.searchPersonellSubset[k], true)
-                .then(response => {
-                    const obj = response.json();
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
-                    } else if (obj.filetype === 'png') {
-                        this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
-                    }
-                })
-                .catch(error => {
-                });
+    fetchProfileThumb(startIndex: number) {
+        if (this.fetchThumbs) {
+            console.log('FETCHED!');
+            for (let i = startIndex; i < this.searchPersonellSubset.length; i++) {
+                const k = i;
+                this.searchPersonellSubset[i].personal_bilde = '';
+                this.ps.getProfileImg(this.searchPersonellSubset[k], true)
+                    .then(response => {
+                        const obj = response.json();
+                        if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                            this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                        } else if (obj.filetype === 'png') {
+                            this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                        }
+                    })
+                    .catch(error => {
+                    });
+            }
+        } else {
+            console.log('NOPE!');
         }
     }
 

@@ -104,7 +104,7 @@
   <div *ngIf="hasSearched">
     <h3>Resultat</h3>
     <md-list dense class="center full-width">
-      <md-list-item class="full-width" *ngFor="let personal of filteredPersonell">
+      <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
         <md-checkbox (click)="includePersonal(personal)"></md-checkbox>
         <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" />
         <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>

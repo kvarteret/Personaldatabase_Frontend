@@ -11,7 +11,7 @@ export class ServerService {
 
     constructor(private http: Http) { }
 
-    private getBearerToken() {
+    public getBearerToken() {
         return 'bearer ' + JSON.parse(localStorage.getItem(Constants.AuthToken)).Token;
     }
 
@@ -23,20 +23,9 @@ export class ServerService {
         return header.append('Content-Type', 'application/json');
     }
 
-    private addApplicationPdfHeader(header: Headers) {
-        return header.append('Content-Type', 'application/pdf');
-    }
-
     usePostImageAuthReqOpts() {
         const header = new Headers();
         this.addAuthorizationHeader(header);
-        return new RequestOptions({ headers: header });
-    }
-
-    usePostPdfAuthReqOpts() {
-        const header = new Headers();
-        this.addAuthorizationHeader(header);
-        this.addApplicationPdfHeader(header);
         return new RequestOptions({ headers: header });
     }
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
@@ -9,6 +9,7 @@ import { ServerService } from './server.service';
 import { Constants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
+import { ExtendedHttpService } from 'app/services/http.service';
 
 
 @Injectable()
@@ -32,7 +33,7 @@ export class AccountService {
     private _loggedInAccount: BehaviorSubject<Account>;
 
     constructor(
-        private http: Http,
+        private http: ExtendedHttpService,
         private router: Router,
         private ss: ServerService,
         public snackBar: MdSnackBar
@@ -81,7 +82,7 @@ export class AccountService {
 
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/login', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'account/login', body)
             .toPromise()
             .then(response => {
                 const loggedInAccount: Account = response.json();
@@ -91,24 +92,19 @@ export class AccountService {
                 this.dataStore.loggedInAccount = loggedInAccount;
                 this._loggedInAccount.next(Object.assign({}, this.dataStore).loggedInAccount);
                 return true;
-            })
-            .catch(error => {
-                console.log(error);
-                return false;
             });
     }
 
     logout() {
         const obj = {};
         const body = JSON.stringify(obj);
-        this.http.post(this.server + 'account/logout', body, this.ss.usePostJsonAuthReqOpts())
+        this.http.jsonPost(this.server + 'account/logout', body)
             .toPromise()
             .then(result => {
                 localStorage.removeItem(Constants.AuthToken);
                 this.router.navigate(['/login']);
             });
     }
-
 
     /**
      * Functionality for the logged-in user.
