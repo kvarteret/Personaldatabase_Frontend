@@ -11,7 +11,7 @@ import { RoutingModule } from './routing.module';
 import {
   MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
   MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-  MdDatepickerModule, MdSelectModule, MdGridListModule
+  MdDatepickerModule, MdSelectModule, MdGridListModule, MdSnackBar
 } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';

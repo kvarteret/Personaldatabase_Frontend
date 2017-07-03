@@ -111,7 +111,7 @@ export class AddKurshistorikkComponent implements OnInit {
         if (this.searchPersonellSubset.length === this.searchPersonell.length) {
             this.disableButton = true;
         }
-        this.fetchProfileThumb(0);
+        this.fetchProfileThumb(this.searchPersonellSubset.length - 20);
     }
 
     insertKursHistorikk(personal: Personal) {

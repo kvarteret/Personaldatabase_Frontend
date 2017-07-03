@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Request, XHRBackend, RequestOptions, Response, Http, Headers } from '@angular/http';
+import { MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Constants } from 'app/constants';
 import { Observable } from 'rxjs/Observable';
@@ -14,6 +15,7 @@ export class ExtendedHttpService extends Http {
         console.log('Backend is null: ' + (backend == null));
         console.log('Options is null: ' + (defaultOptions == null));
         console.log('Router is null: ' + (router == null));
+        // console.log('SnackBar is null: ' + (snackBar == null));
     }
 
     jsonPostNoAuth(url: string, body: string) {
@@ -42,9 +44,15 @@ export class ExtendedHttpService extends Http {
         return (res: Response) => {
             if (res.status === 401) {
                 this.router.navigate(['login']);
+                // this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                //     duration: 5000
+                // });
             }
             if (res.status === 403) {
                 this.router.navigate(['access-denied']);
+                // this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                //     duration: 5000
+                // });
             }
             return Observable.throw(res);
         };
