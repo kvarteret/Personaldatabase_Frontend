@@ -62,21 +62,16 @@ export class AccountService {
 
     createToken(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/createtoken', body, this.ss.usePostAnonReqOpts())
+        return this.http.jsonPostNoAuth(this.server + 'account/createtoken', body)
             .toPromise()
             .then(response => {
+                console.log('sasd');
                 const token = response.json() && response.json().token;
                 if (token) {
                     this.token = token;
                     localStorage.setItem(Constants.AuthToken, JSON.stringify({ Token: this.token }));
                     return this.loginAccount(account);
-                } else {
-                    return false;
                 }
-
-            }).catch(error => {
-                console.log(error);
-                return false;
             });
     }
 
@@ -139,13 +134,10 @@ export class AccountService {
 
     registerAccount(account: RegisterAccount) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/register', body, this.ss.usePostAnonReqOpts())
+        return this.http.jsonPost(this.server + 'account/register', body)
             .toPromise()
             .then(result => {
                 const accountId = result.text;
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -157,18 +149,14 @@ export class AccountService {
         };
 
         const body = JSON.stringify(obj);
-        return this.http.post(this.server + 'account/changepassword', body, this.ss.usePostJsonAuthReqOpts())
-            .toPromise()
-            .catch(error => {
-                this.handleError(error);
-            });
+        return this.http.jsonPost(this.server + 'account/changepassword', body)
+            .toPromise();
     }
 
     getAssocGrupperForCurrentUser() {
         const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + user.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/getassociatedgrupper/' + user.id)
+            .toPromise();
     }
 
     /**
@@ -176,14 +164,11 @@ export class AccountService {
      */
 
     getAllAccounts() {
-        this.http.get(this.server + 'account/getall', this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'account/getall')
             .toPromise()
             .then(accounts => {
                 const decoded = accounts.json();
                 this.setAccounts(decoded);
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -194,11 +179,8 @@ export class AccountService {
 
         const body = JSON.stringify(uncoded);
         console.log(body);
-        return this.http.post(this.server + 'account/forgotpassword', body, this.ss.usePostAnonReqOpts())
-            .toPromise()
-            .catch(error => {
-                this.handleError(error);
-            });
+        return this.http.jsonPostNoAuth(this.server + 'account/forgotpassword', body)
+            .toPromise();
     }
 
     resetPassword(username: string, password: string, code: string) {
@@ -209,14 +191,10 @@ export class AccountService {
         };
 
         const body = JSON.stringify(uncoded);
-        return this.http.post(this.server + 'account/resetpassword', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'account/resetpassword', body)
             .toPromise()
             .then( response => {
                 return response;
-            })
-            .catch(error => {
-                this.handleError(error);
-                return error;
             });
     }
 
@@ -234,7 +212,7 @@ export class AccountService {
 
     updateAccountBackend(account: Account) {
         const body = JSON.stringify(account);
-        return this.http.post(this.server + 'account/update', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'account/update', body)
             .toPromise()
             .then(response => {
                 if (status = '200') {
@@ -246,9 +224,6 @@ export class AccountService {
                         duration: 5000
                     });
                 }
-            })
-            .catch(error => {
-                this.handleError(error);
             });
     }
 
@@ -263,9 +238,8 @@ export class AccountService {
     }
 
     deleteAccountBackend(account: Account) {
-        return this.http.get(this.server + 'account/remove/' + account.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'account/remove/' + account.id)
+            .toPromise();
     }
 
     /**
@@ -274,9 +248,8 @@ export class AccountService {
 
     changeAccountStatus(newRole) {
         const body = JSON.stringify(newRole);
-        return this.http.post(this.server + 'authority/changeuserstatus', body, this.ss.usePostJsonAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.jsonPost(this.server + 'authority/changeuserstatus', body)
+            .toPromise();
     }
 
     updateAfterStatusChange(newRole) {
@@ -289,9 +262,8 @@ export class AccountService {
     }
 
     getAssociatedGrupper(id: number) {
-        return this.http.get(this.server + 'grupper/getassociatedgrupper/' + id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/getassociatedgrupper/' + id)
+            .toPromise();
     }
 
     handleError(error: any): Promise<any> {
@@ -300,9 +272,8 @@ export class AccountService {
     }
 
     pingAsTilskuer() {
-        return this.http.get(this.server + 'debug/pingastilskuer', this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'debug/pingastilskuer')
+            .toPromise();
     }
 
     private getAuthLevel() {

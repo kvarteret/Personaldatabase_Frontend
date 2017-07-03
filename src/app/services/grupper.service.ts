@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Http, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { ServerService } from './server.service';
+import { ExtendedHttpService } from 'app/services/http.service';
 
 import 'rxjs/add/operator/toPromise';
 import { Gruppe } from './../models/grupper';
@@ -25,7 +26,7 @@ export class GrupperService {
     private _grupper: BehaviorSubject<Gruppe[]>;
 
     constructor(
-        private http: Http,
+        private http: ExtendedHttpService,
         private ss: ServerService
     ) {
         this.dataStore = {
@@ -43,14 +44,11 @@ export class GrupperService {
     }
 
     getAllGrupper() {
-        this.http.get(this.server + 'grupper/getall', this.ss.useGetAuthReqOpts())
+        this.http.extendedGet(this.server + 'grupper/getall')
             .toPromise()
             .then(grupper => {
                 const decoded = grupper.json();
                 this.setGrupper(decoded);
-            })
-            .catch(error => {
-                console.log(error);
             });
     }
 
@@ -82,9 +80,8 @@ export class GrupperService {
     }
 
     getGruppe(id: number) {
-        return this.http.get(this.server + 'grupper/get/' + id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/get/' + id)
+            .toPromise();
 
     }
     newGruppe(gruppe: Gruppe) {
@@ -95,7 +92,7 @@ export class GrupperService {
 
     newGruppeBackend(gruppe) {
         const body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/add', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'grupper/add', body)
             .toPromise()
             .then(response => {
                 const id = response.json();
@@ -103,9 +100,6 @@ export class GrupperService {
                 this.dataStore.grupper.push(gruppe);
                 this._grupper.next(Object.assign({}, this.dataStore).grupper);
                 this.selectGruppe(gruppe);
-            })
-            .catch(error => {
-                console.log('fail: ' + error);
             });
     }
 
@@ -125,12 +119,9 @@ export class GrupperService {
 
     updateGruppeBackend(gruppe: Gruppe) {
         const body = JSON.stringify(gruppe);
-        return this.http.post(this.server + 'grupper/update', body, this.ss.usePostJsonAuthReqOpts())
+        return this.http.jsonPost(this.server + 'grupper/update', body)
             .toPromise()
-            .then(response => { return response.ok; })
-            .catch(error => {
-                console.log('Error: ' + error);
-            });
+            .then(response => { return response.ok; });
     }
 
     removeGruppe(gruppe: Gruppe) {
@@ -146,42 +137,45 @@ export class GrupperService {
     };
 
     removeGruppeBackend(gruppe: Gruppe) {
-        return this.http.get(this.server + 'grupper/remove/' + gruppe.id, this.ss.useGetAuthReqOpts())
+        return this.http.extendedGet(this.server + 'grupper/remove/' + gruppe.id)
             .toPromise()
             .then(response => {
-            })
-            .catch(error => {
             });
     }
 
     getGruppeHistorie(gruppe: Gruppe) {
-        return this.http.get(this.server + 'historie/getallforgruppe/' + gruppe.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'historie/getallforgruppe/' + gruppe.id)
+            .toPromise();
     }
 
     addGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.get(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
+            .toPromise();
     }
 
     removeGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.get(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
+            .toPromise();
     }
 
     getAssociatedKurs(id: number) {
-        return this.http.get(this.server + 'grupper/getassociatedkurs/' + id, this.ss.useGetAuthReqOpts())
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'grupper/getassociatedkurs/' + id)
+            .toPromise();
     }
 
     getCurrentSemester() {
-        return this.http.get(this.server + 'search/getcurrentsemester')
-            .toPromise()
-            .catch();
+        return this.http.extendedGet(this.server + 'search/getcurrentsemester')
+            .toPromise();
+    }
+
+    addGroupAdmin(groupId: number, accountId: number) {
+        return this.http.extendedGet(this.ss.server + 'grupper/addgroupadmin/' + groupId + '/' + accountId)
+            .toPromise();
+    }
+
+    removeGroupAdmin(groupId: number, accountId: number) {
+        return this.http.extendedGet(this.ss.server + 'grupper/removegroupadmin/' + groupId + '/' + accountId)
+            .toPromise();
     }
 
 }
