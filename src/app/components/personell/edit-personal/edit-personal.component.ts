@@ -58,7 +58,7 @@ export class EditPersonalComponent implements OnInit {
     ngOnInit() {
         this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
-            console.log('profileImg er ' + this.profileImg);
+            this.loadingImg = true;
             this.personal = result;
             this.getProfileImg();
             this.getPersonalGrupper();
@@ -168,6 +168,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     uploadImage(img) {
+        this.loadingImg = true;
         this.ps.uploadProfileImg(img, this.personal)
             .then(
             response => {
@@ -196,6 +197,7 @@ export class EditPersonalComponent implements OnInit {
                         } else {
                             this.profileImg = '';
                         }
+                        this.loadingImg = false;
                     }
                 });
         }
