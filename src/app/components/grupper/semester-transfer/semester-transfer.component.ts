@@ -9,6 +9,7 @@ import { HistorieListItemGruppe } from './../../../models/historie_list_item_gru
 import { Historie } from '../../../models/historie';
 import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
+import { ScreenService } from '../../../services/screen.service';
 
 @Component({
     selector: 'app-semester-transfer',
@@ -24,6 +25,7 @@ export class SemesterTransferComponent implements OnInit {
     sendHistorikk: Historie[];
     currentSemester: number;
     semesterString: string;
+    smallScreen: boolean;
 
     constructor(
         private router: Router,
@@ -31,7 +33,8 @@ export class SemesterTransferComponent implements OnInit {
         public dialog: MdDialog,
         private gs: GrupperService,
         private hs: HistorieService,
-        private vs: VervService
+        private vs: VervService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
@@ -62,6 +65,9 @@ export class SemesterTransferComponent implements OnInit {
         this.newHistorikk = [];
         this.sendHistorikk = [];
         this.newHistorieList();
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
+        });
 
     }
 

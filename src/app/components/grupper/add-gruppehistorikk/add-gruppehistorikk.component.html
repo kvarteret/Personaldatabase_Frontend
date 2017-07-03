@@ -104,8 +104,8 @@
         <md-list *ngIf="!smallScreen" dense class="center full-width">
             <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
                 <md-checkbox (click)="includePersonal(personal)"></md-checkbox>
-                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb large-screen-align" (click)="editPersonal(personal)"/>
-                <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+                <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align" (click)="editPersonal(personal)"/>
+                <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
                 <div class="item-title" (click)="editPersonal(personal)">
                     <p class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
                     <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>

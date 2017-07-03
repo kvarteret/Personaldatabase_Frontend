@@ -281,7 +281,6 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     fetchProfileThumb(startIndex: number) {
         if (this.fetchThumbs) {
-            console.log('FETCHED!');
             for (let i = startIndex; i < this.searchPersonellSubset.length; i++) {
                 const k = i;
                 this.searchPersonellSubset[i].personal_bilde = '';
