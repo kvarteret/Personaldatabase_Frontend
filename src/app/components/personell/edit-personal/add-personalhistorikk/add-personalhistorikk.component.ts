@@ -38,7 +38,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
     grupper: Gruppe[] = [];
     selectedSemester: string;
     selectedVerv: Verv;
-    signert_kontrakt = false;
+    signertKontrakt = false;
     currentSemester: number;
     yearList: number[];
     selectedYear: number;
@@ -95,7 +95,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
     }
 
     toggleSignert() {
-        this.signert_kontrakt = !this.signert_kontrakt;
+        this.signertKontrakt = !this.signertKontrakt;
     }
 
     addPersonalHistorie() {
@@ -112,7 +112,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
             id_gruppe: this.selectedGruppe.id,
             id_verv: this.selectedVerv.id,
             semester: semester,
-            signert_kontrakt: this.signert_kontrakt
+            signert_kontrakt: this.signertKontrakt
         };
 
         this.hs.addPersonalHistorie(obj)

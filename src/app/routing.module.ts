@@ -136,22 +136,22 @@ const routes: Routes = [
             {
                 path: 'new-interncard',
                 component: NewInternkortComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'edit-interncard',
                 component: EditInternkortComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'add-personalhistorikk',
                 component: AddPersonalhistorikkComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'edit-personalhistorikk',
                 component: EditPersonalhistorikkComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'profile',
@@ -181,7 +181,7 @@ const routes: Routes = [
             {
                 path: 'add-gruppehistorikk',
                 component: AddGruppehistorikkComponent,
-                canActivate: [ActivityGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
                 path: 'edit-gruppe-historikk',

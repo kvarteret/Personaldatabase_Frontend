@@ -58,7 +58,6 @@ export class EditPersonalComponent implements OnInit {
     ngOnInit() {
         this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
-            console.log('profileImg er ' + this.profileImg);
             this.personal = result;
             this.getProfileImg();
             this.getPersonalGrupper();
@@ -182,7 +181,6 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
-        console.log(this.profileImg);
         if (this.profileImg === '') {
             this.ps.getProfileImg(this.personal, false)
                 .then(
