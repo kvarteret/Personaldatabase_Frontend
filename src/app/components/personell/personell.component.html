@@ -64,8 +64,8 @@
                 <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>
         </div>
+        <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     </div>
-    <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     <button md-mini-fab class="add-person-button" *ngIf="!isTilskuer" (click)="newPersonal()"><md-icon>add</md-icon></button>
 
     <div *ngIf="hasSearched">
@@ -103,9 +103,6 @@
                 </div>
             </md-list-item>
         </md-list>
-
-        <div *ngIf="hasSearched">
             <button md-raised-button class="block-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
-        </div>
     </div>
 </div>

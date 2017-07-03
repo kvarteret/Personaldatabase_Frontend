@@ -32,15 +32,15 @@ export class EditGruppeHistorikkComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.gs.checkForSelectedGruppe();
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
             this.vs.getAllVervForGruppe(this.gruppe.id);
             this.vs.verv.subscribe(subResult => {
                 this.vervListe = subResult;
+                this.selectedHistorikk = JSON.parse(sessionStorage.getItem('selectedHistorie'));
             });
         });
-        this.selectedHistorikk = JSON.parse(sessionStorage.getItem('selectedHistorie'));
-        console.log(this.selectedHistorikk);
     }
 
     showSuccessDialog() {
