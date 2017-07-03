@@ -10,12 +10,12 @@ import 'rxjs/add/observable/throw';
 @Injectable()
 export class ExtendedHttpService extends Http {
 
-    constructor(backend: XHRBackend, defaultOptions: RequestOptions, private router: Router) {
+    constructor(backend: XHRBackend, defaultOptions: RequestOptions, private router: Router, private snackBar: MdSnackBar) {
         super(backend, defaultOptions);
         console.log('Backend is null: ' + (backend == null));
         console.log('Options is null: ' + (defaultOptions == null));
         console.log('Router is null: ' + (router == null));
-        // console.log('SnackBar is null: ' + (snackBar == null));
+        console.log('SnackBar is null: ' + (snackBar == null));
     }
 
     jsonPostNoAuth(url: string, body: string) {
@@ -44,15 +44,15 @@ export class ExtendedHttpService extends Http {
         return (res: Response) => {
             if (res.status === 401) {
                 this.router.navigate(['login']);
-                // this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
-                //     duration: 5000
-                // });
+                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                    duration: 5000
+                });
             }
             if (res.status === 403) {
                 this.router.navigate(['access-denied']);
-                // this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
-                //     duration: 5000
-                // });
+                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                    duration: 5000
+                });
             }
             return Observable.throw(res);
         };

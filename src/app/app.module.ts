@@ -9,9 +9,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import { RoutingModule } from './routing.module';
 import {
-  MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
-  MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-  MdDatepickerModule, MdSelectModule, MdGridListModule, MdSnackBar
+    MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
+    MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
+    MdDatepickerModule, MdSelectModule, MdGridListModule, MdSnackBar
 } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
@@ -68,89 +68,91 @@ import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-ac
 import { Router } from '@angular/router';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    FrameComponent,
-    AccessDeniedComponent,
-    LoginComponent,
-    PasswordResetComponent,
-    HjemComponent,
-    PersonellComponent,
-    EditPersonalComponent,
-    NewPersonalComponent,
-    NewPaarorendeComponent,
-    EditPaarorendeComponent,
-    NewInternkortComponent,
-    EditInternkortComponent,
-    AddPersonalhistorikkComponent,
-    EditPersonalhistorikkComponent,
-    GrupperComponent,
-    GruppeViewComponent,
-    EditGruppeHistorikkComponent,
-    EditGruppeInfoComponent,
-    NewGruppeComponent,
-    KursComponent,
-    NewKursComponent,
-    EditKursComponent,
-    ProfilComponent,
-    BrukereComponent,
-    AddBrukerComponent,
-    ViewBrukerComponent,
-    EditRestriksjonerComponent,
-    AddGruppehistorikkComponent,
-    NewVervComponent,
-    EditVervComponent,
-    DeleteKursDialogComponent,
-    DeletePaarorendeDialogComponent,
-    DeleteGruppeDialogComponent,
-    DeletePersonalDialogComponent,
-    DeleteInternkortDialogComponent,
-    DeleteAccountDialogComponent,
-    AddGruppehistorikkComponent,
-    AddGruppeKoblingerComponent,
-    AddKurshistorikkComponent,
-    SemesterTransferComponent,
-    StatusPipe
-  ],
-  imports: [
-    RoutingModule,
-    MdNativeDateModule,
-    BrowserModule,
-    FormsModule,
-    HttpModule,
-    MaterialModule,
-    MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
-    BrowserAnimationsModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-    MdDatepickerModule, MdSelectModule, MdGridListModule
-  ],
-  entryComponents: [
-    DeleteKursDialogComponent,
-    DeletePaarorendeDialogComponent,
-    DeleteGruppeDialogComponent,
-    DeletePersonalDialogComponent,
-    DeleteInternkortDialogComponent,
-    DeleteAccountDialogComponent
-  ],
-  providers: [
-    PersonalService,
-    GrupperService,
-    AccountService,
-    HistorieService,
-    ServerService,
-    KursService,
-    VervService,
-    ScreenService,
-    StatusPipe,
-    {
-      provide: ExtendedHttpService,
-      deps: [XHRBackend, RequestOptions, Router],
-      useFactory: (backend, options, router) => {
-        return new ExtendedHttpService(backend, options, router);
-      }
-    },
-    [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
-  ],
-  bootstrap: [AppComponent]
+    declarations: [
+        AppComponent,
+        FrameComponent,
+        AccessDeniedComponent,
+        LoginComponent,
+        PasswordResetComponent,
+        HjemComponent,
+        PersonellComponent,
+        EditPersonalComponent,
+        NewPersonalComponent,
+        NewPaarorendeComponent,
+        EditPaarorendeComponent,
+        NewInternkortComponent,
+        EditInternkortComponent,
+        AddPersonalhistorikkComponent,
+        EditPersonalhistorikkComponent,
+        GrupperComponent,
+        GruppeViewComponent,
+        EditGruppeHistorikkComponent,
+        EditGruppeInfoComponent,
+        NewGruppeComponent,
+        KursComponent,
+        NewKursComponent,
+        EditKursComponent,
+        ProfilComponent,
+        BrukereComponent,
+        AddBrukerComponent,
+        ViewBrukerComponent,
+        EditRestriksjonerComponent,
+        AddGruppehistorikkComponent,
+        NewVervComponent,
+        EditVervComponent,
+        DeleteKursDialogComponent,
+        DeletePaarorendeDialogComponent,
+        DeleteGruppeDialogComponent,
+        DeletePersonalDialogComponent,
+        DeleteInternkortDialogComponent,
+        DeleteAccountDialogComponent,
+        AddGruppehistorikkComponent,
+        AddGruppeKoblingerComponent,
+        AddKurshistorikkComponent,
+        SemesterTransferComponent,
+        StatusPipe
+    ],
+    imports: [
+        RoutingModule,
+        MdNativeDateModule,
+        BrowserModule,
+        FormsModule,
+        HttpModule,
+        MaterialModule,
+        MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
+        BrowserAnimationsModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
+        MdDatepickerModule, MdSelectModule, MdGridListModule
+    ],
+    entryComponents: [
+        DeleteKursDialogComponent,
+        DeletePaarorendeDialogComponent,
+        DeleteGruppeDialogComponent,
+        DeletePersonalDialogComponent,
+        DeleteInternkortDialogComponent,
+        DeleteAccountDialogComponent
+    ],
+    providers: [
+        PersonalService,
+        GrupperService,
+        AccountService,
+        HistorieService,
+        ServerService,
+        KursService,
+        VervService,
+        ScreenService,
+        StatusPipe,
+        {
+            provide: ExtendedHttpService,
+            useFactory: httpServiceFactory,
+            deps: [XHRBackend, RequestOptions, Router, MdSnackBar]
+        },
+        [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
+    ],
+    bootstrap: [AppComponent]
 })
 
 export class AppModule { }
+
+export function httpServiceFactory(backend: XHRBackend, options: RequestOptions, router: Router, snackBar: MdSnackBar) {
+    return new ExtendedHttpService(backend, options, router, snackBar);
+};
