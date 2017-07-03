@@ -14,6 +14,7 @@ import { AvansertSok } from '../../../models/avansert_sok';
 import { HistorieKurs } from '../../../models/historie_kurs';
 
 import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
+import { Constants } from 'app/constants';
 
 @Component({
     selector: 'app-add-kurshistorikk',
@@ -94,7 +95,6 @@ export class AddKurshistorikkComponent implements OnInit {
     search() {
         this.hasSearched = false;
         this.disableButton = false;
-        console.log(this.sok);
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
@@ -203,11 +203,11 @@ export class AddKurshistorikkComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > 800) {
+            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, 1000);
+        }, Constants.thumbTimerDelay);
     }
 
     buildYearList() {

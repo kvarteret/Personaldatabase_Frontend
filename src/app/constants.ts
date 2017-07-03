@@ -9,4 +9,8 @@ export class Constants {
     static ADMIN = 'Administrator';
     static GRUPPEADMIN = 'Gruppeadministrator';
     static TILSKUER = 'Tilskuer';
+
+
+    static thumbTimerBuffer = 900;
+    static thumbTimerDelay = 1200;
 }

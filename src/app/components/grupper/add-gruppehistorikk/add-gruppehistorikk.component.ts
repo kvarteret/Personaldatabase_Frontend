@@ -19,6 +19,7 @@ import { Verv } from '../../../models/verv';
 import { PersonalHistorikkItem } from '../../../models/personal_historikk_item';
 
 import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
+import { Constants } from 'app/constants';
 
 @Component({
     selector: 'app-add-gruppehistorikk',
@@ -244,11 +245,11 @@ export class AddGruppehistorikkComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > 800) {
+            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, 1000);
+        }, Constants.thumbTimerDelay);
     }
 
     buildYearList() {

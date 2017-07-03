@@ -15,6 +15,7 @@ import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
 
 import { DeletePersonalDialogComponent } from './../../dialogs/delete-personal/delete-personal.component';
+import { Constants } from 'app/constants';
 
 @Component({
     selector: 'app-personell',
@@ -209,11 +210,11 @@ export class PersonellComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > 800) {
+            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, 1000);
+        }, Constants.thumbTimerDelay);
     }
 
     setDatePickerVariables() {
