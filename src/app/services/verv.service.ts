@@ -14,24 +14,32 @@ export class VervService {
     private server: string;
 
     private dataStore: {
-        verv: Verv[]
+        verv: Verv[],
+        selectedVerv: Verv
     };
 
     verv: Observable<Verv[]>;
     private _verv: BehaviorSubject<Verv[]>;
+
+    selectedVerv: Observable<Verv>;
+    private _selectedVerv: BehaviorSubject<Verv>;
 
     constructor(
         private http: Http,
         private ss: ServerService
     ) {
         this.dataStore = {
-            verv: []
+            verv: [],
+            selectedVerv: null
         };
 
         this.server = this.ss.server;
 
         this._verv = new BehaviorSubject<Verv[]>(null);
         this.verv = this._verv.asObservable();
+
+        this._selectedVerv = new BehaviorSubject<Verv>(null);
+        this.selectedVerv = this._selectedVerv.asObservable();
 
     }
 
@@ -54,8 +62,21 @@ export class VervService {
         sessionStorage.setItem('Verv', JSON.stringify(this.dataStore.verv));
     };
 
+    selectVerv(verv) {
+        this.dataStore.selectedVerv = verv;
+        this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
+        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv))
+    }
+
+    checkForSelectedVerv() {
+        const sessionVerv = JSON.parse(sessionStorage.getItem('SelectedVerv'));
+        if (sessionVerv !== null) {
+            this.dataStore.selectedVerv = sessionVerv;
+            this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
+        }
+    }
+
     updateVerv(verv: Verv) {
-        console.log(verv);
         const outverv: OutVerv = new OutVerv();
         outverv.id = verv.id;
         outverv.pingvinpoeng = verv.pingvinpoeng;

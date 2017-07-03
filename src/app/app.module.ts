@@ -46,6 +46,7 @@ import { SemesterTransferComponent } from './components/grupper/semester-transfe
 import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component';
 import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';
 import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
+import { EditVervComponent } from './components/grupper/gruppe-view/edit-verv/edit-verv.component';
 import { ServerService } from './services/server.service';
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service';
@@ -96,6 +97,7 @@ import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-ac
     EditRestriksjonerComponent,
     AddGruppehistorikkComponent,
     NewVervComponent,
+    EditVervComponent,
     DeleteKursDialogComponent,
     DeletePaarorendeDialogComponent,
     DeleteGruppeDialogComponent,

@@ -5,10 +5,10 @@
 <div class="width">
     <button md-raised-button class="block-button margin-bottom" *ngIf="isAdmin" (click)="changeRestrictions()">Endre restriksjoner</button>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" readonly/>
+        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn (Kan ikke forandres)" readonly/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input mdInput [(ngModel)]="status" placeholder="Brukertype" readonly/>
+        <input mdInput [(ngModel)]="status" placeholder="Brukertype (Kan ikke forandres)" readonly/>
     </md-input-container>
     <md-input-container class="input-container">
         <input [(ngModel)]="account.name" mdInput placeholder="Navn" [readonly]="!isAdmin"/>

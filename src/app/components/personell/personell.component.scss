@@ -26,6 +26,7 @@
 
 .full-width{
     width:100%; 
+    overflow:hidden;
 }
 
 .input-container{
@@ -102,11 +103,11 @@ md-grid-tile{
     width:30px;   
     margin-right: 15px; 
     border-radius:2px; 
-    margin-top:15px;
+    margin-top:0px;
     margin-left:0; 
     flex: 0 1 auto;
     align-content: flex-start; 
-    align-self: flex-start;
+    align-self: center;
 }
 
 .profile-icon{
@@ -114,12 +115,12 @@ md-grid-tile{
     min-width:30px; 
     margin-right: 15px;
     border-radius:2px;  
-    margin-top:15px;
+    margin-top:0px;
     margin-left:0; 
     background-color:rgba(black, .12);  
     flex: 0 1 auto;
     align-content: flex-start; 
-    align-self: flex-start;
+    align-self: center;
 }
 
 md-checkbox{
@@ -142,4 +143,31 @@ md-checkbox{
     .top-margin-when-small{
         margin-top:25px;
     }
+
+    
+.profile-thumb{
+    height:30px; 
+    width:30px;   
+    margin-right: 15px; 
+    border-radius:2px; 
+    margin-top:15px;
+    margin-left:0; 
+    flex: 0 1 auto;
+    align-content: flex-start; 
+    align-self: flex-start;
+}
+
+.profile-icon{
+    height:30px; 
+    min-width:30px; 
+    margin-right: 15px;
+    border-radius:2px;  
+    margin-top:15px;
+    margin-left:0; 
+    background-color:rgba(black, .12);  
+    flex: 0 1 auto;
+    align-content: flex-start; 
+    align-self: flex-start;
+}
+
 }

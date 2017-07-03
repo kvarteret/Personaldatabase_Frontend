@@ -18,7 +18,7 @@
 
             <div *ngIf="!showEverything">
                 <h4>{{currentSemester}}</h4>
-                <md-list dense class="center full-width">
+                <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedCurrent">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -32,13 +32,29 @@
                         </div>
                     </md-list-item>
                 </md-list>
+
+                <md-list *ngIf="smallScreen" dense class="full-width">
+                    <md-list-item class="full-width" *ngFor="let historie of limitedCurrent">
+                        <div class="item-title">
+                            <div (click)="editHistorie(historie)">
+                                <p md-line class="title-section-header">{{historie.personnavn}}</p>
+                                <p md-line class="full-width">{{historie.verv}}</p>
+                                <p md-line class="full-width">{{historie.telefon}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            </div>
+                            <button md-line md-raised-button class="primary-small full-screen" (click)="removeHistorie(historie, 1)" [disabled]="!isValidGroupAdmin">Slett</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
+
                 <button *ngIf="limitCurrent" md-raised-button class="block-button" (click)="showAll(1)">Vis alle</button>
                 <button *ngIf="expandedCurrent" md-raised-button class="block-button" (click)="showTen(1)">Vis færre</button>
             </div>
 
             <div *ngIf="!showEverything">
                 <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
-                <md-list dense class="center full-width">
+                <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -52,6 +68,21 @@
                         </div>
                     </md-list-item>
                 </md-list>
+                <md-list *ngIf="smallScreen" dense class="full-width">
+                    <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
+                        <div class="item-title">
+                            <div (click)="editHistorie(historie)">
+                                <p md-line class="title-section-header">{{historie.personnavn}}</p>
+                                <p md-line class="full-width">{{historie.verv}}</p>
+                                <p md-line class="full-width">{{historie.telefon}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            </div>
+                            <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 2)" [disabled]="!isValidGroupAdmin">Slett</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
+
                 <button *ngIf="limitSecond" md-raised-button class="block-button" (click)="showAll(2)">Vis alle</button>
                 <button *ngIf="expandedSecond" md-raised-button class="block-button" (click)="showTen(2)">Vis færre</button>
             </div>
@@ -60,7 +91,7 @@
                 <div>
                     <h4>{{thirdSemester}}</h4>
                 </div>
-                <md-list dense class="center full-width">
+                <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedThird">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -74,6 +105,22 @@
                         </div>
                     </md-list-item>
                 </md-list>
+                <md-list *ngIf="smallScreen" dense class="full-width">
+                    <md-list-item class="full-width" *ngFor="let historie of limitedThird">
+                        <div class="item-title">
+                            <div (click)="editHistorie(historie)">
+                                <p md-line class="title-section-header">{{historie.personnavn}}</p>
+                                <p md-line class="full-width">{{historie.verv}}</p>
+                                <p md-line class="full-width">{{historie.telefon}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            </div>
+                            <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 3)" [disabled]="!isValidGroupAdmin">Slett</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
+
+
                 <button *ngIf="limitThird" md-raised-button class="block-button top-margin-small" (click)="showAll(3)">Vis alle</button>
                 <button *ngIf="expandedThird" md-raised-button class="block-button" (click)="showTen(3)">Vis færre</button>
             </div>
@@ -83,7 +130,7 @@
 
             <div *ngIf="showEverything">
                 <h4>Fullstendig gruppehistorikk</h4>
-                <md-list dense class="center full-width">
+                <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -97,6 +144,20 @@
                         </div>
                     </md-list-item>
                 </md-list>
+                <md-list *ngIf="smallScreen" dense class="full-width">
+                    <md-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
+                        <div class="item-title">
+                            <div (click)="editHistorie(historie)">
+                                <p md-line class="title-section-header">{{historie.personnavn}}</p>
+                                <p md-line class="full-width">{{historie.verv}}</p>
+                                <p md-line class="full-width">{{historie.telefon}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            </div>
+                            <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 4)" [disabled]="!isValidGroupAdmin">Slett</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
             </div>
 
         </md-tab>
@@ -105,33 +166,35 @@
             <button md-raised-button class="block-button" (click)="newVerv()">Legg til nytt verv</button>
             <div>
                 <h4>Egendefinerte verv</h4>
-                <md-list dense class="center full-width">
+                <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let verv of vervListe">
-                        <div class="item-title">
+                        <div class="item-title" (click)="editVerv(verv)">
                             <p class="item-title-section title-section-header" *ngIf="!verv.editable">{{verv.verv}}</p>
-                            <md-input-container class="input-container" *ngIf="verv.editable">
-                                <input mdInput [(ngModel)]="verv.verv" />
-                            </md-input-container>
                             <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
-                            <md-input-container class="input-container" *ngIf="verv.editable">
-                                <input mdInput [(ngModel)]="verv.pingvinpoeng" />
-                            </md-input-container>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="!verv.editable">Endre</button>
-                            <button md-raised-button class="primary" (click)="deleteGruppeVerv(verv)" *ngIf="!verv.editable">Slett</button>
-                            <button md-raised-button class="secondary" (click)="editGruppeVerv(verv)" *ngIf="verv.editable">Avbryt</button>
-                            <button md-raised-button class="secondary" (click)="submit(verv)" *ngIf="verv.editable">Lagre</button>
+                            <button md-raised-button class="primary" (click)="deleteGruppeVerv(verv)">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>
+                <md-list *ngIf="smallScreen" class="full-width">
+                    <md-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
+                        <div class="item-title">
+                            <div (click)="editVerv(verv)" >
+                                <p md-line class="title-section-header full-width">{{verv.verv}}</p>
+                                <p md-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
+                            </div>
+                            <button md-line md-raised-button class="primary-small full-width" (click)="deleteGruppeVerv(verv)" *ngIf="!verv.editable">Slett</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
+
             </div>
 
         </md-tab>
         <md-tab label="Kurs">
-            <div>
                 <h1>Tilgjengelige kurs</h1>
-                <md-list>
+                <md-list *ngIf="!smallScreen">
                     <md-list-item class="item" *ngFor="let kurs of kurs">
                         <div class="item-title">
                             <p class="item-title-section title-section-header">{{kurs.navn}}</p>
@@ -142,7 +205,15 @@
                         </div>
                     </md-list-item>
                 </md-list>
-            </div>
+                <md-list *ngIf="smallScreen">
+                    <md-list-item class="item full-width" *ngFor="let kurs of kurs">
+                        <div class="item-title" (click)="visitKurs(kurs)">
+                            <p md-line class="title-section-header">{{kurs.navn}}</p>
+                            <p md-line class="wrap"> {{kurs.beskrivelse}}</p>
+                        </div>
+                    </md-list-item>
+                </md-list>
+
         </md-tab>
     </md-tab-group>
 </div>

@@ -7,7 +7,8 @@
 <div class="width">
   <div class="search-inline" *ngIf="hasSearched">
     <md-input-container class="input-container search">
-      <input class="flex" type="text" mdInput placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />
+      <!--<input class="flex" type="text" mdInput placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />-->
+      <input class="flex" type="text" mdInput placeholde="filtrer på fornavn" #key (input)="filterNames(key.value)"/>
       <md-icon md-suffix class="icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()" style="color:brown">keyboard_arrow_down</md-icon>
       <md-icon md-suffix class="icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
     </md-input-container>
@@ -102,9 +103,8 @@
 
   <div *ngIf="hasSearched">
     <h3>Resultat</h3>
-
     <md-list dense class="center full-width">
-      <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
+      <md-list-item class="full-width" *ngFor="let personal of filteredPersonell">
         <md-checkbox (click)="includePersonal(personal)"></md-checkbox>
         <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" />
         <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>

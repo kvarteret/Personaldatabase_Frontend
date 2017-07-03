@@ -36,10 +36,15 @@ export class AddGruppeKoblingerComponent implements OnInit {
 
     ngOnInit() {
         this.ks.CheckForSelectedKurs();
-        this.gs.getAllGrupper();
-        this.gs.grupper.subscribe(response => {
-            this.grupper = response;
-            // this.sortGrupper(this.grupper);
+        this.ks.selectedKurs.subscribe(response => {
+            this.kurs = response;
+            this.getAssociated(this.kurs);
+            this.gs.getAllGrupper();
+            this.gs.grupper.subscribe(result => {
+                this.sortGrupper(result);
+                this.removeUnwanted();
+
+            });
         });
     }
 
@@ -47,7 +52,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
         this.ks.getAssociatedGrupper(kurs)
             .then(response => {
                 this.associatedGrupper = response;
-                this.removeUnwanted();
+                console.log('dette er kurset koblinger: ' + this.associatedGrupper);
             });
     }
 
@@ -88,6 +93,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
     }
 
     sortGrupper(grupper) {
+        this.grupper = [];
         for (let i = 0; i < grupper.length; i++) {
             if (grupper[i].aktiv) {
                 this.grupper.push(grupper[i]);
