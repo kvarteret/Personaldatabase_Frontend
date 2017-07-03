@@ -3,11 +3,11 @@
 </button>
 <h1 class="center">Legg til personalhistorikk</h1>
 <div class="width">
-    <md-select class="input-container margin-top" placeholder="Årstall" (selected)="selectedYear">
+    <md-select class="input-container margin-top" placeholder="Årstall" [(ngModel)]="selectedYear">
         <md-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
     </md-select>
     <div class="buffer-width"></div>
-    <md-select class="input-container margin-top" placeholder="Semester" (selected)="selectedSemester">
+    <md-select class="input-container margin-top" placeholder="Semester" [(ngModel)]="selectedSemester">
         <md-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
     </md-select>
     <div class="buffer-width"></div>

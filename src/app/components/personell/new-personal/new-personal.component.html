@@ -12,7 +12,7 @@
     </md-input-container>
   </div>
        <md-input-container class="input-container" >
-        <input class="flex" mdInput [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
+        <input class="flex" mdInput readonly [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
         <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
       </md-input-container>
             <md-datepicker class="datepicker" #picker2></md-datepicker>
