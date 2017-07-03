@@ -3,6 +3,7 @@ import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { GrupperService } from '../../../services/grupper.service';
 import { PersonalService } from '../../../services/personal.service';
+import { ScreenService } from '../../../services/screen.service';
 import { KursService } from '../../../services/kurs.service';
 import { timer } from '../../../services/stopwatch';
 import { Observable } from 'rxjs/Observable';
@@ -38,6 +39,7 @@ export class AddKurshistorikkComponent implements OnInit {
     yearList: number[];
     selectedYear: number;
     semesterList: string[] = ['Vår', 'Høst'];
+    smallScreen: boolean;
     fetchThumbs = true;
     fetchThumbsTimer = timer();
 
@@ -46,6 +48,7 @@ export class AddKurshistorikkComponent implements OnInit {
         private ps: PersonalService,
         private ks: KursService,
         private gs: GrupperService,
+        private ss: ScreenService,
         public dialog: MdDialog,
         public snackBar: MdSnackBar
     ) { }
@@ -78,6 +81,9 @@ export class AddKurshistorikkComponent implements OnInit {
         this.ks.getAllKurs();
         this.ks.kurs.subscribe(response => {
             this.kurs = response;
+        });
+        this.ss.smallScreen.subscribe( response => {
+            this.smallScreen = response;
         });
     }
 

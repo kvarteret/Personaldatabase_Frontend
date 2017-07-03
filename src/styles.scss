@@ -22,6 +22,9 @@ $color-dark-4: #030202;
 
 $color-light: #fff; 
 
+/deep/ Label {
+    color:rgba(0,0,0,0.38) !important;
+}
 
 html, body, material-app, md-sidenav-container, .my-content {
   margin: 0;

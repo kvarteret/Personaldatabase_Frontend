@@ -66,8 +66,8 @@
         <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
       </md-select>
     </div>
-  </div>
   <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
+  </div>
 
 
   <div class="result-section" *ngIf="hasSearched">
