@@ -13,6 +13,7 @@ import { KursService } from '../../../services/kurs.service';
 import { AccountService } from './../../../services/account.service';
 import { ScreenService } from './../../../services/screen.service';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
@@ -40,6 +41,7 @@ export class EditPersonalComponent implements OnInit {
     smallScreen: boolean;
 
     constructor(
+        private location: Location,
         private ps: PersonalService,
         private gs: GrupperService,
         private hs: HistorieService,
@@ -78,6 +80,7 @@ export class EditPersonalComponent implements OnInit {
             this.genderCheck = true;
         }
     }
+
     deletePaarorende(paarorende: Paarorende) {
         this.ps.deletePaarorende(paarorende);
     }
@@ -134,6 +137,7 @@ export class EditPersonalComponent implements OnInit {
             if (result) { this.deleteInternkort(internkort); };
         });
     }
+
     deleteInternkort(internkort) {
         this.ps.deleteInternkort(internkort);
 
@@ -327,6 +331,6 @@ export class EditPersonalComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/personel']);
+        this.location.back();
     }
 }

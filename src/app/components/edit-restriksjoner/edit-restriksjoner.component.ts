@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Http } from '@angular/http';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { MdSnackBar } from '@angular/material';
 
@@ -28,6 +29,7 @@ export class EditRestriksjonerComponent implements OnInit {
     isAdmin: boolean;
 
     constructor(
+        private location: Location,
         private as: AccountService,
         private gs: GrupperService,
         private ss: ServerService,
@@ -151,6 +153,6 @@ export class EditRestriksjonerComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/users']);
+        this.location.back();
     }
 }

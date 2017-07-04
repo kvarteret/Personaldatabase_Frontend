@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Kurs } from './../../../models/kurs';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
@@ -31,6 +32,7 @@ export class EditKursComponent implements OnInit {
     isTilskuer: boolean;
 
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -133,7 +135,7 @@ export class EditKursComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/courses']);
+        this.location.back();
     }
 }
 

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { Historie } from './../../../models/historie';
@@ -26,6 +27,7 @@ export class EditGruppeInfoComponent implements OnInit {
     selectedSemesterNumber: number;
 
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -83,9 +85,8 @@ export class EditGruppeInfoComponent implements OnInit {
         });
     }
 
-
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/gruppe-view']);
+        this.location.back();
     }
 }

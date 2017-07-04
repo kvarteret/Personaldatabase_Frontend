@@ -9,6 +9,7 @@ import { ScreenService } from './../../services/screen.service';
 import { timer } from './../../services/stopwatch';
 import { Account, AccountStatus } from './../../models/account';
 import { Personal, getFullName } from './../../models/personal';
+import { Constants } from 'app/constants';
 
 @Component({
     selector: 'app-frame-component',
@@ -20,8 +21,8 @@ export class FrameComponent implements OnInit {
     @ViewChild('sidenav') sidenav: MdSidenav;
     account: Account;
     status: string;
-    matchedPersonel;
-    displayedPersonel;
+    matchedPersonel: Personal[] = [];
+    displayedPersonel: Personal[] = [];
     personell: Personal[] = [];
     searchValue: string;
     widthValue: number;
@@ -82,7 +83,7 @@ export class FrameComponent implements OnInit {
         this.fetchThumbsTimer = timer();
         this.displayedPersonel = [];
         if (value === '') {
-            this.displayedPersonel = this.personell.slice(0, 5);
+            this.displayedPersonel = this.personell.slice(0, 10);
             return;
         }
         value = value.trim().toLowerCase();
@@ -95,7 +96,7 @@ export class FrameComponent implements OnInit {
                         this.displayedPersonel.push(person);
                     }
                 }
-                if (this.displayedPersonel.length === 19) {
+                if (this.displayedPersonel.length === 9) {
                     break;
                 }
             }
@@ -104,8 +105,8 @@ export class FrameComponent implements OnInit {
             const fornavn = navn[0].toLowerCase();
             const etternavn = navn.slice(1, navn.length);
 
-            for (let i = 0; i < this.displayedPersonel.length; i++) {
-                const person = this.displayedPersonel[i];
+            for (let i = 0; i < this.personell.length; i++) {
+                const person = this.personell[i];
 
                 if (person.fornavn.toLowerCase().startsWith(fornavn)) {
                     for (let j = 0; j < etternavn.length; j++) {
@@ -116,17 +117,17 @@ export class FrameComponent implements OnInit {
                         }
                     }
                 }
-                if (this.displayedPersonel.length === 19) {
+                if (this.displayedPersonel.length === 9) {
                     break;
                 }
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > 800) {
+            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, 1000);
+        }, Constants.thumbTimerDelay);
     }
 
     assignCopy() {

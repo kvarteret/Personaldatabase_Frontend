@@ -2,6 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
@@ -28,6 +29,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
     associatedGrupper: Gruppe[] = [];
 
     constructor(
+        private location: Location,
         private router: Router,
         private gs: GrupperService,
         private ks: KursService,
@@ -119,9 +121,8 @@ export class AddGruppeKoblingerComponent implements OnInit {
         });
     }
 
-
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-course']);
+        this.location.back();
     }
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { DeleteKursDialogComponent } from './../../dialogs/delete-kurs/delete-kurs.component';
 import { Kurs } from './../../models/kurs';
@@ -18,6 +19,7 @@ export class KursComponent implements OnInit {
     isAdmin: boolean;
     smallScreen: boolean;
     constructor(
+        private location: Location,
         public dialog: MdDialog,
         public snackBar: MdSnackBar,
         private router: Router,
@@ -67,9 +69,8 @@ export class KursComponent implements OnInit {
         });
     }
 
-
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/hjem']);
+        this.location.back();
     }
 }

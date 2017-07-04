@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
@@ -18,6 +19,7 @@ export class BrukereComponent implements OnInit {
     smallScreen: boolean;
 
     constructor(
+        private location: Location,
         private router: Router,
         public dialog: MdDialog,
         public snackBar: MdSnackBar,
@@ -69,6 +71,6 @@ export class BrukereComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/hjem']);
+        this.location.back();
     }
 }

@@ -4,6 +4,7 @@ import { StatusPipe } from '../../pipes/status-pipe';
 import { AccountService } from '../../services/account.service';
 import { Account } from '../../models/account';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
     selector: 'app-profil',
@@ -20,6 +21,7 @@ export class ProfilComponent implements OnInit {
     };
 
     constructor(
+        private location: Location,
         private as: AccountService,
         private router: Router,
         private snackBar: MdSnackBar,
@@ -121,6 +123,6 @@ export class ProfilComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/hjem']);
+        this.location.back();
     }
 }

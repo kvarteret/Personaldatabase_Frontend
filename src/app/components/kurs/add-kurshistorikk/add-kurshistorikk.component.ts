@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { GrupperService } from '../../../services/grupper.service';
 import { PersonalService } from '../../../services/personal.service';
 import { ScreenService } from '../../../services/screen.service';
@@ -45,6 +46,7 @@ export class AddKurshistorikkComponent implements OnInit {
     fetchThumbsTimer = timer();
 
     constructor(
+        private location: Location,
         private router: Router,
         private ps: PersonalService,
         private ks: KursService,
@@ -261,6 +263,6 @@ export class AddKurshistorikkComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-course']);
+        this.location.back();
     }
 }

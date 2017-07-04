@@ -3,6 +3,7 @@ import { MdSnackBar, MdDialog } from '@angular/material';
 import { KursAdd } from './../../../models/kurs';
 import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { KursService } from './../../../services/kurs.service';
 import { GrupperService } from './../../../services/grupper.service';
 
@@ -16,6 +17,7 @@ import { GrupperService } from './../../../services/grupper.service';
 export class NewKursComponent implements OnInit {
     kurs: KursAdd = new KursAdd;
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -37,7 +39,7 @@ export class NewKursComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/courses']);
+        this.location.back();
     }
 
 }

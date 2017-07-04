@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delete-gruppe.component';
 import { Gruppe } from './../../models/grupper';
@@ -19,6 +20,7 @@ export class GrupperComponent implements OnInit {
     isAdmin: boolean;
 
     constructor(
+        private location: Location,
         public dialog: MdDialog,
         private gs: GrupperService,
         private as: AccountService,
@@ -85,6 +87,6 @@ export class GrupperComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/hjem']);
+        this.location.back();
     }
 }

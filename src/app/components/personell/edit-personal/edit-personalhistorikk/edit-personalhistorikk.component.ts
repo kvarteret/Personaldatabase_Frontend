@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 
 import { PersonalService } from '../../../../services/personal.service';
@@ -31,6 +32,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
     signertKontrakt = false;
 
     constructor(
+        private location: Location,
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
@@ -105,6 +107,6 @@ export class EditPersonalhistorikkComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-person']);
+        this.location.back();
     }
 }

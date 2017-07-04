@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Gruppe, GruppeAssoc } from './../../../models/grupper';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
 import { PersonalService } from './../../../services/personal.service';
 import { HistorieService } from './../../../services/historie.service';
@@ -51,6 +52,7 @@ export class GruppeViewComponent implements OnInit {
     selectedKurs: Kurs = null;
 
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -100,7 +102,7 @@ export class GruppeViewComponent implements OnInit {
 
         this.ss.smallScreen.subscribe( response => {
             this.smallScreen = response;
-        })
+        });
     }
 
     stringifySemester(semester: number) {
@@ -298,6 +300,6 @@ export class GruppeViewComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/groups']);
+        this.location.back();
     }
 }

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { MdSnackBar } from '@angular/material';
 import { Personal } from './../../../../models/personal';
 import { Paarorende } from './../../../../models/paarorende';
@@ -21,6 +22,7 @@ export class NewPaarorendeComponent implements OnInit {
     };
 
     constructor(
+        private location: Location,
         private ps: PersonalService,
         private router: Router,
         public snackBar: MdSnackBar
@@ -60,9 +62,8 @@ export class NewPaarorendeComponent implements OnInit {
         }
     }
 
-
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-person']);
+        this.location.back();
     }
 }

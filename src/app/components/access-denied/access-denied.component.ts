@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
@@ -16,6 +17,7 @@ export class AccessDeniedComponent implements OnInit {
     isAdmin: boolean;
 
     constructor(
+        private location: Location,
         private router: Router,
         private as: AccountService
     ) { }
@@ -25,6 +27,6 @@ export class AccessDeniedComponent implements OnInit {
     }
 
     back() {
-        this.router.navigate(['frame']);
+        this.location.back();
     }
 }

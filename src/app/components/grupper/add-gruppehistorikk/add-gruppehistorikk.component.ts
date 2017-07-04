@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { PersonalService } from '../../../services/personal.service';
 import { GrupperService } from '../../../services/grupper.service';
@@ -58,6 +59,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     smallScreen: boolean;
 
     constructor(
+        private location: Location,
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
@@ -304,6 +306,6 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/gruppe-view']);
+        this.location.back();
     }
 }

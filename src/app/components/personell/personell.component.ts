@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
@@ -42,6 +43,7 @@ export class PersonellComponent implements OnInit {
     fetchThumbsTimer = timer();
 
     constructor(
+        private location: Location,
         private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
@@ -249,7 +251,7 @@ export class PersonellComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/hjem']);
+        this.location.back();
     }
 
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
@@ -28,6 +29,7 @@ export class SemesterTransferComponent implements OnInit {
     smallScreen: boolean;
 
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -127,6 +129,6 @@ export class SemesterTransferComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/gruppe-view']);
+        this.location.back();
     }
 }

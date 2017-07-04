@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { Verv } from './../../../../models/verv';
 import { Gruppe } from './../../../../models/grupper';
@@ -18,6 +19,7 @@ export class NewVervComponent implements OnInit {
     gruppe: Gruppe;
 
     constructor(
+        private location: Location,
         private router: Router,
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
@@ -59,6 +61,6 @@ export class NewVervComponent implements OnInit {
     }
 
     back() {
-        this.router.navigate(['/frame/groups']);
+        this.location.back();
     }
 }

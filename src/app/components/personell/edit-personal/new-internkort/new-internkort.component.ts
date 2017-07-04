@@ -4,6 +4,7 @@ import { PersonalService } from './../../../../services/personal.service';
 import { Personal } from './../../../../models/personal';
 import { PersonalKort } from './../../../../models/personal_kort';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
     selector: 'app-new-internkort',
@@ -17,6 +18,7 @@ export class NewInternkortComponent implements OnInit {
     gender = 'u';
 
     constructor(
+        private location: Location,
         private ps: PersonalService,
         private router: Router,
         public snackBar: MdSnackBar,
@@ -48,6 +50,6 @@ export class NewInternkortComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-person']);
+        this.location.back();
     }
 }

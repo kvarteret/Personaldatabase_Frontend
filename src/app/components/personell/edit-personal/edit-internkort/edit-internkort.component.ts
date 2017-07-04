@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 import { PersonalService } from './../../../../services/personal.service';
 import { Personal } from './../../../../models/personal';
@@ -16,6 +17,7 @@ export class EditInternkortComponent implements OnInit {
     internkort;
 
     constructor(
+        private location: Location,
         private ps: PersonalService,
         private router: Router,
         public snackBar: MdSnackBar,
@@ -48,7 +50,7 @@ export class EditInternkortComponent implements OnInit {
 
     // NAVIGATION
     back() {
-        this.router.navigate(['frame/edit-person']);
+        this.location.back();
     }
 
 }
