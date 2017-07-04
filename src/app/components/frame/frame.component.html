@@ -49,8 +49,8 @@
 
       <md-autocomplete #auto="mdAutocomplete">
         <md-option class="autocomplete-options" *ngFor="let personal of displayedPersonel" [value]="" (click)="navigateToProfile(personal)" (enter)="navigateToProfile(personal)">
-         <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb"/> 
-         <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>
+         <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb"/> 
+         <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
          <span class="options-text">{{personal.fornavn + ' ' + personal.etternavn }} </span>
         </md-option>
       </md-autocomplete>
