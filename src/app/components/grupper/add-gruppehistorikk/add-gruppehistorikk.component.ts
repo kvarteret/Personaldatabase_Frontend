@@ -97,7 +97,7 @@ export class AddGruppehistorikkComponent implements OnInit {
                 this.setDatePickerVariables();
             });
         this.ks.getAllKurs();
-        this.ks.kurs.subscribe( response => {
+        this.ks.kurs.subscribe(response => {
             this.kurs = response;
         });
         this.ss.smallScreen.subscribe(response => {
@@ -172,29 +172,38 @@ export class AddGruppehistorikkComponent implements OnInit {
     }
 
     addHistorier() {
-        console.log('Personal Historikk List følger');
-        console.log(this.personal_historikk_list);
-        let semesterNumber: number;
-        if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
+        if (this.selectedYear !== (null || undefined && this.selectedSemester !== (null || undefined))) {
+            let semesterNumber: number;
+            if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
+            for ( let i = 0; i < this.personal_historikk_list.length; i++) {
+                const historie = new Historie();
+                const item = this.personal_historikk_list[i];
+                historie.id_gruppe = this.selectedGroup.id;
+                historie.id_personal = item.personal_id;
+                historie.id_verv = item.verv_id;
+                historie.semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
+                historie.signert_kontrakt = item.signert_kontrakt;
+                this.historieListe.push(historie);
+            }
 
-        this.personal_historikk_list.forEach(item => {
-            const historie = new Historie();
-            historie.id_gruppe = this.selectedGroup.id;
-            historie.id_personal = item.personal_id;
-            historie.id_verv = item.verv_id;
-            historie.semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
-            historie.signert_kontrakt = item.signert_kontrakt;
-            console.log(historie);
-            this.historieListe.push(historie);
-            console.log(this.historieListe);
-            this.hs.insertHistorier(this.historieListe).then(response => {
-                console.log(response);
-                if (response === true) {
-                    this.showSuccessDialog();
-                    this.router.navigate(['/frame/add-gruppehistorikk']);
-                } else if (response === false) { this.showFailDialog(); }
+            if (this.historieListe.length > 0) {
+              this.hs.insertHistorier(this.historieListe).then(response => {
+                    console.log(response);
+                    if (response === true) {
+                        this.showSuccessDialog();
+                        this.router.navigate(['/frame/add-gruppehistorikk']);
+                    } else if (response === false) { this.showFailDialog(); }
+                });
+            } else {
+                this.snackBar.open('Det er ikke valgt ny historikk.', null, {
+                    duration: 2000
+                });
+            }
+        } else {
+            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk.', null, {
+                duration: 5000
             });
-        });
+        }
     }
 
     filterNames(value: string) {

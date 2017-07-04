@@ -18,6 +18,7 @@
 
             <div *ngIf="!showEverything">
                 <h4>{{currentSemester}}</h4>
+                <p *ngIf="limitedCurrent.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedCurrent">
                         <div class="item-title" (click)="editHistorie(historie)">
@@ -53,7 +54,8 @@
             </div>
 
             <div *ngIf="!showEverything">
-                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
+                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin && limitedSecond.length != 0" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
+                <p *ngIf="limitedSecond.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
                         <div class="item-title" (click)="editHistorie(historie)">
@@ -88,9 +90,8 @@
             </div>
 
             <div *ngIf="!showEverything">
-                <div>
                     <h4>{{thirdSemester}}</h4>
-                </div>
+                    <p *ngIf="limitedThird.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedThird">
                         <div class="item-title" (click)="editHistorie(historie)">
@@ -135,7 +136,7 @@
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
-                            <p class="item-title-section-smaller">{{historie.telefon}}</p>
+                            <p class="item-title-section-smaller">{{historie.semester}}</p>
                             <p class="item-title-section-smaller">{{historie.internkort?.length + ' stk kort'}}</p>
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
@@ -150,7 +151,7 @@
                             <div (click)="editHistorie(historie)">
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
-                                <p md-line class="full-width">{{historie.telefon}}</p>
+                                <p md-line class="full-width">{{historie.semester}}</p>
                                 <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
                                 <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             </div>

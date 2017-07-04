@@ -4,7 +4,7 @@
 <div class="width">
   <h1 class="center">Overfør til {{semesterString}}</h1>
   <button md-raised-button class="block-button center" (click)="transfer()">Overfør</button>
-  <md-list class="full-width top-margin-small">
+  <md-list *ngIf="!smallScreen" class="full-width top-margin-small">
     <md-list-item class="item" *ngFor="let historie of newHistorikk">
       <div class="item-title">
         <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -17,6 +17,18 @@
       <div class="item-action">
         <button md-raised-button class="primary" (click)="splicefromNewHistorikk(historie)">Fjern</button>
       </div>
+    </md-list-item>
+  </md-list>
+
+
+  <md-list *ngIf="smallScreen" class="full-width top-margin-small">
+    <md-list-item *ngFor="let historie of newHistorikk" class="full-width top-margin-small">
+        <p md-line class="item-title-section title-section-header">{{historie.personnavn}}</p>
+        <md-select md-line placeholder="Verv i gruppe" class="item-title-section full-width top-margin-small" [(ngModel)]="historie.id_verv">
+          <md-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</md-option>
+        </md-select>
+        <md-checkbox md-line class="item-title-section top-margin-small" [(ngModel)]="historie.signert_kontrakt">Signert kontrakt</md-checkbox>
+        <button md-line md-raised-button class="primary top-margin-small" (click)="splicefromNewHistorikk(historie)">Fjern</button>
     </md-list-item>
   </md-list>
 </div>
