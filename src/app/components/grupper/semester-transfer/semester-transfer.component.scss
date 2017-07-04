@@ -40,34 +40,7 @@
     width:100%;  
 }
 
-@media(max-width:600px){
-.born-section, .kurs-section, .pingvin-section, .grupper-section{
-    display:flex;
-    flex-direction: column; 
-}
 
-.left-margin, .right-margin{
-    margin-left:0;
-    margin-right:0; 
-}
-
-.small-screen-top-margin{
-    margin-top: 25px; 
-}
-
-}
-
-.add-person-button{  
-  margin-top:25px; 
-}   
-
-md-mini-fab{
-    background-color:$color-light; 
-}
-
-md-checkbox{
-    margin-left:30px; 
-}
-md-list-item{
-    padding-top:10px; 
+.top-margin-small{
+    margin-top:15px !important;
 }

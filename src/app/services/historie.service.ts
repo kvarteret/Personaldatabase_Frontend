@@ -72,6 +72,7 @@ export class HistorieService {
 
     insertHistorier(historier: Historie[]) {
         const body = JSON.stringify(historier);
+        console.log(body);
         console.log('Making History!');
         return this.http.jsonPost(this.server + 'historie/addall', body)
             .toPromise()
