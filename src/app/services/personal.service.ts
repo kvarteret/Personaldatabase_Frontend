@@ -448,9 +448,12 @@ export class PersonalService {
         .toPromise();
     }
 
-    downloadFil(fil: any) {
-        return this.http.extendedGet(this.server + 'personalfil/getfile/' + fil.id)
-        .toPromise();
+    downloadFil(filId: number) {
+        const pdfSource = {
+            url: this.server + 'personalfil/getfile/' + filId,
+            httpHeaders: { 'Authorization': this.http.getBearerToken() }
+        };
+        return pdfSource;
     }
 
     removeFil(fil: any) {

@@ -161,7 +161,7 @@
 
         <md-tab label="Filer" *ngIf="!isTilskuer">
             <h3 class="center">Filer</h3>
-            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)"/>
+            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)" />
             <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
             <md-list class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
                 <md-list-item *ngFor="let fil of filer" (click)="downloadFil(fil)">
@@ -173,6 +173,9 @@
                     </div>
                 </md-list-item>
             </md-list>
+            <div class="profile-img">
+                <pdf-viewer *ngIf="pdfSource != null" [src]="pdfSource" page="1" original-size="true" style="display: block;"></pdf-viewer>
+            </div>
         </md-tab>
     </md-tab-group>
 </div>

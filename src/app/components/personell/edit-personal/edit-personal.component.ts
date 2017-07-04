@@ -39,6 +39,7 @@ export class EditPersonalComponent implements OnInit {
     filer: any[] = [];
     isTilskuer: boolean;
     smallScreen: boolean;
+    pdfSource: any;
 
     constructor(
         private location: Location,
@@ -306,11 +307,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     downloadFil(fil: any) {
-        this.ps.downloadFil(fil)
-            .then(response => {
-                const blob = new Blob([response], { type: fil.type });
-                const url = window.URL.createObjectURL(blob);
-            });
+        this.pdfSource = this.ps.downloadFil(fil.id);
     }
 
     removeFil(fil: any) {

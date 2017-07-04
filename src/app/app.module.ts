@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
 import { MaterialModule, MdNativeDateModule } from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { PdfViewerComponent } from 'ng2-pdf-viewer';
 
 import { AppComponent } from './app.component';
 import { RoutingModule } from './routing.module';
@@ -110,6 +111,7 @@ import { Router } from '@angular/router';
         AddGruppeKoblingerComponent,
         AddKurshistorikkComponent,
         SemesterTransferComponent,
+        PdfViewerComponent,
         StatusPipe
     ],
     imports: [
