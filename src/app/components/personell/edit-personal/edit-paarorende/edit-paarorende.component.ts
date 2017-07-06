@@ -42,7 +42,7 @@ export class EditPaarorendeComponent implements OnInit {
         if (this.paarorende.navn && this.paarorende.telefon) {
             this.ps.editPaarorende(this.paarorende);
             this.router.navigate(['frame/edit-person']);
-            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble endret.');
+            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble oppdatert.');
             setTimeout(function () {
                 snackBarRef.dismiss();
             }, 2000);

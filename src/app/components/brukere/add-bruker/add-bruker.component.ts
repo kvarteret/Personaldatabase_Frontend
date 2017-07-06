@@ -11,7 +11,7 @@ import { AccountService } from './../../../services/account.service';
     styleUrls: ['./add-bruker.component.scss']
 })
 
-export class AddBrukerComponent {
+export class AddBrukerComponent implements OnInit {
     account: RegisterAccount = new RegisterAccount;
     isAdmin: boolean;
 
@@ -22,14 +22,16 @@ export class AddBrukerComponent {
         private as: AccountService
     ) { }
 
+    ngOnInit() {
+        this.isAdmin = this.as.isAdmin();
+    }
+
     registerAccount() {
         this.as.registerAccount(this.account)
             .then(result => {
                 this.router.navigate(['/frame/users']);
             });
-        this.isAdmin = this.as.isAdmin();
     }
-
 
     // NAVIGATION
     back() {

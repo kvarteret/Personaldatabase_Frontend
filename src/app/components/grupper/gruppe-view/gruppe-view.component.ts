@@ -276,7 +276,7 @@ export class GruppeViewComponent implements OnInit {
     deleteGruppeVerv(verv: Verv) {
         this.vs.deleteVerv(verv)
             .then(response => {
-                this.snackBar.open('Vervet ble slettet.', null, {
+                this.snackBar.open('Vervet ble fjernet.', null, {
                 });
             });
     }

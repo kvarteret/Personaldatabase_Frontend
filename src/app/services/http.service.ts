@@ -48,7 +48,7 @@ export class ExtendedHttpService extends Http {
             if (accessToken) {
                 localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
                 localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
-                console.log('Access token was refreshed.')
+                console.log('Access token was refreshed.');
             }
         });
     }

@@ -54,7 +54,7 @@ export class BrukereComponent implements OnInit {
     deleteAccount(account: Account) {
         this.as.deleteAccount(account)
             .then(response => {
-                this.snackBar.open('Brukeren er slettet.', null, {
+                this.snackBar.open('Brukeren ble fjernet.', null, {
                     duration: 2000
                 });
             });

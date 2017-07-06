@@ -42,7 +42,7 @@ export class EditInternkortComponent implements OnInit {
             .then(response => {
                 this.router.navigate(['frame/edit-person']);
             });
-        const snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
+        const snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' ble lagret.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);

@@ -43,7 +43,7 @@ export class ProfilComponent implements OnInit {
     changePassword() {
         this.as.changePassword(this.password.old, this.password.new)
             .then(response => {
-                this.snackBar.open('Passordet er oppdatert.', null, {
+                this.snackBar.open('Passordet ble oppdatert.', null, {
                     duration: 5000
                 });
             })

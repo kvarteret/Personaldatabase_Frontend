@@ -12,7 +12,7 @@ import { Account, RefreshAccount } from 'app/models/account';
 export class AppComponent {
 
     constructor(private http: ExtendedHttpService) {
-        IntervalObservable.create(840000).subscribe(() => {
+        IntervalObservable.create(850000).subscribe(() => {
             const expiration = Date.parse(localStorage.getItem(TokenConstants.Expiration));
 
             if (expiration != null && Date.now() > expiration - 60000) {

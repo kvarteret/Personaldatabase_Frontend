@@ -139,7 +139,7 @@ export class EditRestriksjonerComponent implements OnInit {
     addGroupAdmin(gruppe) {
         this.gs.addGroupAdmin(gruppe.id, this.account.id).then(response => {
             this.popFromGrupper(gruppe);
-            this.snackBar.open('Gruppekobling til ' + gruppe.navn + ' er lagt til.', null, {
+            this.snackBar.open('Gruppekobling til ' + gruppe.navn + ' ble lagt til.', null, {
                 duration: 2000
             });
         });

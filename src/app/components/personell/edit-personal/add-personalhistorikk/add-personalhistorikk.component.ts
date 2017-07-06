@@ -120,7 +120,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
         this.hs.addPersonalHistorie(obj)
             .then(response => {
                 this.router.navigate(['frame/edit-person']);
-                this.snackBar.open('Personalhistorie er lagt til.', null, {
+                this.snackBar.open('Personalhistorie ble lagt til.', null, {
                     duration: 2000
                 });
             });
