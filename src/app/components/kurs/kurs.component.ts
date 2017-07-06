@@ -51,7 +51,7 @@ export class KursComponent implements OnInit {
     removeKurs(kurs: Kurs) {
         this.ks.removeKurs(kurs)
             .then(response => {
-                this.snackBar.open('Kurset er blitt slettet.', null, {
+                this.snackBar.open('Kurset ble fjernet.', null, {
                     duration: 2000
                 });
             });

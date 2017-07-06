@@ -89,13 +89,13 @@ export class PasswordResetComponent {
     }
 
     openPasswordTooShortSnackBar() {
-        this.snackBar.open('Passordet må være lengre enn 8 tegn', null, {
+        this.snackBar.open('Passordet må være lengre enn 8 tegn.', null, {
             duration: 2000,
         });
     }
 
     openPasswordNotAlphaNumericalSnackBar() {
-        this.snackBar.open('Passordet må inneholde minimum ett tall', null, {
+        this.snackBar.open('Passordet må inneholde minimum ett tall.', null, {
             duration: 2000,
         });
     }

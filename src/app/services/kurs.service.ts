@@ -12,7 +12,6 @@ import { ExtendedHttpService } from 'app/services/http.service';
 
 @Injectable()
 export class KursService {
-    private server: string;
 
     private dataStore: {
         selectedKurs: Kurs,
@@ -34,7 +33,7 @@ export class KursService {
             kurs: []
         };
 
-        this.server = this.ss.server;
+        this.ss.baseUrl = this.ss.baseUrl;
         this._selectedKurs = new BehaviorSubject<Kurs>(null);
         this.selectedKurs = this._selectedKurs.asObservable();
 
@@ -44,7 +43,7 @@ export class KursService {
     }
 
     getAllKurs() {
-        this.http.extendedGet(this.server + 'kurs/getall')
+        this.http.extendedGet(this.ss.baseUrl + 'kurs/getall')
             .toPromise()
             .then(kurs => {
                 const decoded = kurs.json();
@@ -52,7 +51,7 @@ export class KursService {
             });
     }
     getKurs(id: number) {
-        return this.http.extendedGet(this.server + 'kurs/get/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/get/' + id)
             .toPromise()
             .then(kurs => {
                 const decoded: Kurs = kurs.json();
@@ -88,7 +87,7 @@ export class KursService {
 
     newKursBackend(kurs: KursAdd) {
         const body = JSON.stringify(kurs);
-        return this.http.jsonPost(this.server + 'kurs/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
             .toPromise()
             .then(response => {
                 const kursId = response.json();
@@ -112,7 +111,7 @@ export class KursService {
 
     updateKursBackend(kurs: Kurs) {
         const body = JSON.stringify(kurs);
-        this.http.jsonPost(this.server + 'kurs/update', body)
+        this.http.jsonPost(this.ss.baseUrl + 'kurs/update', body)
             .toPromise();
     }
 
@@ -130,17 +129,17 @@ export class KursService {
     };
 
     removeKursBackend(kurs: Kurs) {
-        return this.http.extendedGet(this.server + 'kurs/remove/' + kurs.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/remove/' + kurs.id)
             .toPromise();
     }
 
     getKursHistorie(kurs: Kurs) {
-        return this.http.extendedGet(this.server + 'historiekurs/getallforkurs/' + kurs.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/getallforkurs/' + kurs.id)
             .toPromise();
     }
 
     removeKursHistorie(id: number) {
-        return this.http.extendedGet(this.server + 'historiekurs/remove/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/remove/' + id)
             .toPromise().then( response => {
                 console.log(response);
                 return response.ok;
@@ -149,7 +148,7 @@ export class KursService {
 
     insertKursHistorie(historie: HistorieKurs) {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.server + 'historiekurs/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/add', body)
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -157,7 +156,7 @@ export class KursService {
     }
 
     getAssociatedGrupper(kurs: Kurs) {
-        return this.http.extendedGet(this.server + 'kurs/getassociatedgrupper/' + kurs.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/getassociatedgrupper/' + kurs.id)
             .toPromise()
             .then(response => {
                 const grupper = response.json();

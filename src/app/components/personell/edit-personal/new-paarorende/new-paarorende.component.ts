@@ -42,7 +42,7 @@ export class NewPaarorendeComponent implements OnInit {
         if (this.paarorende.navn && this.paarorende.telefon) {
             this.ps.addPaarorende(this.paarorende);
             this.router.navigate(['frame/edit-person']);
-            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' er lagt til som kontakt');
+            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble lagt til som kontakt.');
             setTimeout(function () {
                 snackBarRef.dismiss();
             }, 2000);
@@ -53,7 +53,7 @@ export class NewPaarorendeComponent implements OnInit {
                     snackBarRef.dismiss();
                 }, 2000);
             } else {
-                const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikky fylt ut.');
+                const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
                 setTimeout(function () {
                     snackBarRef.dismiss();
                 }, 2000);

@@ -17,7 +17,6 @@ import 'rxjs/add/operator/toPromise';
 
 @Injectable()
 export class PersonalService {
-    private server: string;
 
     private dataStore: {
         selectedPersonal: Personal,
@@ -64,7 +63,6 @@ export class PersonalService {
             searchPersonell: []
         };
 
-        this.server = this.ss.server;
         this._selectedPersonal = new BehaviorSubject<Personal>(null);
         this.selectedPersonal = this._selectedPersonal.asObservable();
 
@@ -90,7 +88,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
-        this.http.extendedGet(this.server + 'personal/getall')
+        this.http.extendedGet(this.ss.baseUrl + 'personal/getall')
             .toPromise()
             .then(personell => {
                 const decoded = personell.json();
@@ -106,7 +104,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente/opprette/manipulere spesifikk personal.
     getPersonal(id: number) {
-        return this.http.extendedGet(this.server + 'personal/get/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/get/' + id)
             .toPromise()
             .then(response => {
                 const personal = response.json();
@@ -128,7 +126,7 @@ export class PersonalService {
     }
 
     selectPersonal(personal: Personal): any {
-        return this.http.extendedGet(this.server + 'personal/get/' + personal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/get/' + personal.id)
             .toPromise()
             .then(response => {
                 const selectedPersonal = response.json();
@@ -165,7 +163,7 @@ export class PersonalService {
         delete personal.opprettet;
         this.setPersonal(personal);
         const body = JSON.stringify(personal);
-        return this.http.jsonPost(this.server + 'personal/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'personal/add', body)
             .toPromise()
             .then(response => {
                 const id = response.json();
@@ -190,7 +188,7 @@ export class PersonalService {
 
     updatePersonalBackend(personal: Personal) {
         const body = JSON.stringify(personal);
-        this.http.jsonPost(this.server + 'personal/update', body)
+        this.http.jsonPost(this.ss.baseUrl + 'personal/update', body)
             .toPromise()
             .then(response => {
                 this.getPersonal(personal.id);
@@ -211,7 +209,7 @@ export class PersonalService {
     };
 
     removePersonalBackend(personal: Personal) {
-        this.http.extendedGet(this.server + 'personal/remove/' + personal.id)
+        this.http.extendedGet(this.ss.baseUrl + 'personal/remove/' + personal.id)
             .toPromise()
             .then(response => {
             });
@@ -220,7 +218,7 @@ export class PersonalService {
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
-        return this.http.extendedGet(this.server + 'paarorende/getall/' + personal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'paarorende/getall/' + personal.id)
             .toPromise()
             .then(result => {
                 this.dataStore.selectedPersonal = personal;
@@ -245,7 +243,7 @@ export class PersonalService {
 
     addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
         const body = JSON.stringify(paarorende);
-        return this.http.jsonPost(this.server + 'paarorende/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'paarorende/add', body)
             .toPromise()
             .then(result => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -265,7 +263,7 @@ export class PersonalService {
 
     editPaarorendeBackend(paarorende: Paarorende) {
         const body = JSON.stringify(paarorende);
-        this.http.jsonPost(this.server + 'paarorende/update', body)
+        this.http.jsonPost(this.ss.baseUrl + 'paarorende/update', body)
             .toPromise()
             .then(response => {
             });
@@ -284,7 +282,7 @@ export class PersonalService {
     }
 
     deletePaarorendeBackend(paarorende: Paarorende) {
-        return this.http.extendedGet(this.server + 'paarorende/remove/' + paarorende.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'paarorende/remove/' + paarorende.id)
             .toPromise()
             .then(response => {
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -292,7 +290,7 @@ export class PersonalService {
     }
 
     getAllInternkort(id: number) {
-        return this.http.extendedGet(this.server + 'personal/getallkort/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/getallkort/' + id)
             .toPromise()
             .then(internkort => {
                 const decoded = internkort.json();
@@ -324,7 +322,7 @@ export class PersonalService {
 
     addInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.jsonPost(this.server + 'personal/addkort', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'personal/addkort', body)
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -333,7 +331,7 @@ export class PersonalService {
 
     updateInternkort(internkort: PersonalKort) {
         const body = JSON.stringify(internkort);
-        return this.http.jsonPost(this.server + 'personal/updatekort', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'personal/updatekort', body)
             .toPromise()
             .then(result => {
                 return this.getAllInternkort(internkort.id_personal);
@@ -352,7 +350,7 @@ export class PersonalService {
     }
 
     deleteInternkortBackend(internkort: PersonalKort) {
-        this.http.extendedGet(this.server + 'personal/removekort/' + internkort.id)
+        this.http.extendedGet(this.ss.baseUrl + 'personal/removekort/' + internkort.id)
             .toPromise()
             .then(response => {
                 this.getAllInternkort(internkort.id_personal);
@@ -364,7 +362,7 @@ export class PersonalService {
         if (!sok.fodselFor == null) { sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         const body = JSON.stringify(sok);
-        return this.http.jsonPost(this.server + 'search/getsearchresults', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'search/getsearchresults', body)
             .toPromise();
     }
 
@@ -375,23 +373,23 @@ export class PersonalService {
 
     addVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.jsonPost(this.server + 'verv/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'verv/add', body)
             .toPromise();
     }
 
     updateVerv(verv: Verv) {
         const body = JSON.stringify(verv);
-        return this.http.jsonPost(this.server + 'verv/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
             .toPromise();
     }
 
     getAllVerv() {
-        return this.http.extendedGet(this.server + 'verv/getall')
+        return this.http.extendedGet(this.ss.baseUrl + 'verv/getall')
             .toPromise();
     }
 
     removeVerv(verv: Verv) {
-        return this.http.extendedGet(this.server + 'verv/remove/' + verv.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
             .toPromise();
     }
 
@@ -410,7 +408,7 @@ export class PersonalService {
     }
 
     getAllGrupper() {
-        return this.http.extendedGet(this.server + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
             .toPromise()
             .then(result => {
                 return result.json();
@@ -418,7 +416,7 @@ export class PersonalService {
     }
 
     GetAllHistorie() {
-        return this.http.extendedGet(this.server + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id)
             .toPromise();
     }
 
@@ -429,35 +427,35 @@ export class PersonalService {
     }
 
     uploadProfileImg(file: File, personal: Personal): Promise<any> {
-        return this.http.filePost(this.server + 'personalbilde/upload/' + personal.id, file)
+        return this.http.filePost(this.ss.baseUrl + 'personalbilde/upload/' + personal.id, file)
         .toPromise();
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
-        return this.http.extendedGet(this.server + 'personalbilde/getbilde/' + personal.id + '/' + thumb)
+        return this.http.extendedGet(this.ss.baseUrl + 'personalbilde/getbilde/' + personal.id + '/' + thumb)
             .toPromise();
     }
 
     getAllFilerForPersonal(personal: Personal) {
-        return this.http.extendedGet(this.server + 'personalfil/getallavailable/' + personal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personalfil/getallavailable/' + personal.id)
             .toPromise();
     }
 
     uploadFile(file: File, personal: Personal): Promise<any> {
-        return this.http.filePost(this.server + 'personalfil/upload/' + personal.id, file)
+        return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personal.id, file)
         .toPromise();
     }
 
     downloadFil(filId: number) {
         const pdfSource = {
-            url: this.server + 'personalfil/getfile/' + filId,
+            url: this.ss.baseUrl + 'personalfil/getfile/' + filId,
             httpHeaders: { 'Authorization': this.http.getBearerToken() }
         };
         return pdfSource;
     }
 
     removeFil(fil: any) {
-        return this.http.extendedGet(this.server + 'personalfil/remove/' + fil.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
         .toPromise();
     }
 }

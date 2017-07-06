@@ -2,32 +2,26 @@ import { Injectable } from '@angular/core';
 import { Request, XHRBackend, RequestOptions, Response, Http, Headers } from '@angular/http';
 import { MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
-import { Constants } from 'app/constants';
 import { Observable } from 'rxjs/Observable';
 import 'rxjs/add/operator/catch';
 import 'rxjs/add/observable/throw';
+
+import { Constants, TokenConstants, AuthFeedbackConstants } from 'app/constants';
+import { Account, RefreshAccount } from 'app/models/account';
 
 @Injectable()
 export class ExtendedHttpService extends Http {
 
     constructor(backend: XHRBackend, defaultOptions: RequestOptions, private router: Router, private snackBar: MdSnackBar) {
         super(backend, defaultOptions);
-        console.log('Backend is null: ' + (backend == null));
-        console.log('Options is null: ' + (defaultOptions == null));
-        console.log('Router is null: ' + (router == null));
-        console.log('SnackBar is null: ' + (snackBar == null));
     }
 
     jsonPostNoAuth(url: string, body: string) {
-        const thing = super.post(url, body, this.usePostAnonReqOpts()).catch(this.catchErrors());
-        console.log(thing);
-        return thing;
+        return super.post(url, body, this.usePostAnonReqOpts()).catch(this.catchErrors());
     }
 
     jsonPost(url: string, body: string) {
-        const thing = super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
-        console.log(thing);
-        return thing;
+        return super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
     }
 
     filePost(url: string, file: File) {
@@ -40,17 +34,36 @@ export class ExtendedHttpService extends Http {
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
     }
 
+    refreshToken() {
+        const refreshToken = localStorage.getItem(TokenConstants.RefreshToken);
+
+        const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+
+        const body = JSON.stringify(new RefreshAccount(user.username, refreshToken));
+
+        this.jsonPostNoAuth(Constants.baseUrl + 'account/createtoken', body)
+        .toPromise()
+        .then(response => {
+            const accessToken = response.json() && response.json().access_token;
+            if (accessToken) {
+                localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
+                localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
+                console.log('Access token was refreshed.')
+            }
+        });
+    }
+
     private catchErrors() {
         return (res: Response) => {
             if (res.status === 401) {
                 this.router.navigate(['login']);
-                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
                     duration: 5000
                 });
             }
             if (res.status === 403) {
                 this.router.navigate(['access-denied']);
-                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                this.snackBar.open(AuthFeedbackConstants.AccessDenied, null, {
                     duration: 5000
                 });
             }
@@ -59,7 +72,15 @@ export class ExtendedHttpService extends Http {
     }
 
     public getBearerToken() {
-        return 'bearer ' + JSON.parse(localStorage.getItem(Constants.AuthToken)).Token;
+        return 'bearer ' + JSON.parse(localStorage.getItem(TokenConstants.AccessToken));
+    }
+
+    public getRefreshToken() {
+        return JSON.parse(localStorage.getItem(TokenConstants.RefreshToken));
+    }
+
+    public getAccessExpiration() {
+        return Date.parse(localStorage.getItem(TokenConstants.Expiration));
     }
 
     private addAuthorizationHeader(header: Headers) {

@@ -41,7 +41,7 @@ export class NewInternkortComponent implements OnInit {
                 this.router.navigate(['frame/edit-person']);
 
             });
-        const snackBarRef = this.snackBar.open('Internkort ' + internkort.kortnummer + ' er lagret.');
+        const snackBarRef = this.snackBar.open('Internkort ' + internkort.kortnummer + ' ble lagret.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);

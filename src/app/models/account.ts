@@ -15,6 +15,18 @@ export class LoginAccount {
     rememberMe: boolean;
 }
 
+export class RefreshAccount {
+    username: string;
+    refreshToken: string;
+    rememberMe: boolean;
+
+    constructor(username: string, refreshToken: string) {
+        this.username = username;
+        this.refreshToken = refreshToken;
+        this.rememberMe = true;
+    }
+}
+
 export class RegisterAccount {
     username: string;
     name: string;
@@ -28,7 +40,7 @@ export enum AccountStatus {
     TILSKUER
 }
 
-export class ChangeUserRoleModel{
+export class ChangeUserRoleModel {
     Status: string;
     UserId: number;
 }

@@ -39,7 +39,7 @@ export class ViewBrukerComponent implements OnInit {
         const account = this.account;
         this.as.updateAccount(account).then(
             response => {
-                this.snackBar.open('Profilen er blitt oppdatert', null, {
+                this.snackBar.open('Profilen er blitt oppdatert.', null, {
                     duration: 2000
                 });
             });

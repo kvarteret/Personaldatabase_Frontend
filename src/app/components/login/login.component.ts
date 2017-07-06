@@ -4,7 +4,7 @@ import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
 import { ServerService } from './../../services/server.service';
 import { LoginAccount } from './../../models/account';
-import { Constants } from 'app/constants';
+import { Constants, TokenConstants } from 'app/constants';
 
 @Component({
     selector: 'app-login',
@@ -36,7 +36,7 @@ export class LoginComponent implements OnInit {
             this.credentials.username = user.username;
             this.rememberMe = user.rememberMe;
         }
-        if (localStorage.getItem(Constants.AuthToken) !== (undefined || null)) {
+        if (localStorage.getItem(TokenConstants.AccessToken) !== (undefined || null)) {
             this.router.navigate(['/frame']);
         };
     }
@@ -71,7 +71,7 @@ export class LoginComponent implements OnInit {
 
     openResetSnackBar() {
         this.forgotPassword = false;
-        this.snackBar.open('Du vil nå motta en mail på epost-adressen tilknyttet brukeren.', null, {
+        this.snackBar.open('Du vil nå motta en mail på epostadressen tilknyttet brukeren.', null, {
             duration: 5000
         });
     }

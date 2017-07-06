@@ -69,7 +69,7 @@ export class GrupperComponent implements OnInit {
                 });
             })
             .catch(error => {
-                this.snackBar.open('Noe gikk feil! Prøv igjen senere.', null, {
+                this.snackBar.open('Noe gikk galt. Prøv igjen senere.', null, {
                     duration: 2000
                 });
             });

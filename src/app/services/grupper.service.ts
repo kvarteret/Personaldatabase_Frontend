@@ -12,7 +12,6 @@ import { HistorieListItemForGruppe } from './../models/historie';
 
 @Injectable()
 export class GrupperService {
-    private server: string;
 
     private dataStore: {
         selectedGruppe: Gruppe,
@@ -34,7 +33,6 @@ export class GrupperService {
             grupper: []
         };
 
-        this.server = this.ss.server;
         this._selectedGruppe = new BehaviorSubject<Gruppe>(null);
         this.selectedGruppe = this._selectedGruppe.asObservable();
 
@@ -44,7 +42,7 @@ export class GrupperService {
     }
 
     getAllGrupper() {
-        this.http.extendedGet(this.server + 'grupper/getall')
+        this.http.extendedGet(this.ss.baseUrl + 'grupper/getall')
             .toPromise()
             .then(grupper => {
                 const decoded = grupper.json();
@@ -80,7 +78,7 @@ export class GrupperService {
     }
 
     getGruppe(id: number) {
-        return this.http.extendedGet(this.server + 'grupper/get/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/get/' + id)
             .toPromise();
 
     }
@@ -92,7 +90,7 @@ export class GrupperService {
 
     newGruppeBackend(gruppe) {
         const body = JSON.stringify(gruppe);
-        return this.http.jsonPost(this.server + 'grupper/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'grupper/add', body)
             .toPromise()
             .then(response => {
                 const id = response.json();
@@ -119,7 +117,7 @@ export class GrupperService {
 
     updateGruppeBackend(gruppe: Gruppe) {
         const body = JSON.stringify(gruppe);
-        return this.http.jsonPost(this.server + 'grupper/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'grupper/update', body)
             .toPromise()
             .then(response => { return response.ok; });
     }
@@ -137,44 +135,44 @@ export class GrupperService {
     };
 
     removeGruppeBackend(gruppe: Gruppe) {
-        return this.http.extendedGet(this.server + 'grupper/remove/' + gruppe.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/remove/' + gruppe.id)
             .toPromise()
             .then(response => {
             });
     }
 
     getGruppeHistorie(gruppe: Gruppe) {
-        return this.http.extendedGet(this.server + 'historie/getallforgruppe/' + gruppe.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforgruppe/' + gruppe.id)
             .toPromise();
     }
 
     addGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.extendedGet(this.server + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
             .toPromise();
     }
 
     removeGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.extendedGet(this.server + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
             .toPromise();
     }
 
     getAssociatedKurs(id: number) {
-        return this.http.extendedGet(this.server + 'grupper/getassociatedkurs/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedkurs/' + id)
             .toPromise();
     }
 
     getCurrentSemester() {
-        return this.http.extendedGet(this.server + 'search/getcurrentsemester')
+        return this.http.extendedGet(this.ss.baseUrl + 'search/getcurrentsemester')
             .toPromise();
     }
 
     addGroupAdmin(groupId: number, accountId: number) {
-        return this.http.extendedGet(this.ss.server + 'grupper/addgroupadmin/' + groupId + '/' + accountId)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupadmin/' + groupId + '/' + accountId)
             .toPromise();
     }
 
     removeGroupAdmin(groupId: number, accountId: number) {
-        return this.http.extendedGet(this.ss.server + 'grupper/removegroupadmin/' + groupId + '/' + accountId)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupadmin/' + groupId + '/' + accountId)
             .toPromise();
     }
 

@@ -46,13 +46,13 @@ export class EditGruppeHistorikkComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble endret', null, {
+        this.snackBar.open('Historikken ble endret.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Historikken ble ikke endret', null, {
+        this.snackBar.open('Historikken ble ikke endret.', null, {
             duration: 2000
         });
     }

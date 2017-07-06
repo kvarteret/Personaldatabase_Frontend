@@ -102,13 +102,13 @@ export class EditKursComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble fjernet', null, {
+        this.snackBar.open('Historikken ble fjernet.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Historikken ble ikke fjernet', null, {
+        this.snackBar.open('Historikken ble ikke fjernet.', null, {
             duration: 2000
         });
     }

@@ -99,12 +99,12 @@ export class EditPersonalComponent implements OnInit {
         const result = this.ps.updatePersonal(this.personal);
         if (result) {
             const snackBarRef = this.snackBar.open(
-                'Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' er lagret.');
+                'Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' ble lagret.');
             setTimeout(function () {
                 snackBarRef.dismiss();
             }, 2000);
         } else {
-            const snackBarRef = this.snackBar.open('Noe gikk gale! Prøv igjen senere.');
+            const snackBarRef = this.snackBar.open('Noe gikk galt. Prøv igjen senere.');
         }
     }
 

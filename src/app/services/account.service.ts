@@ -6,7 +6,7 @@ import 'rxjs/add/operator/toPromise';
 import { Account, RegisterAccount, LoginAccount, AccountStatus, ChangeUserRoleModel } from './../models/account';
 import { Router } from '@angular/router';
 import { ServerService } from './server.service';
-import { Constants } from 'app/constants';
+import { Constants, TokenConstants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
@@ -14,8 +14,6 @@ import { ExtendedHttpService } from 'app/services/http.service';
 
 @Injectable()
 export class AccountService {
-    private server: string;
-    public token: string;
 
     private dataStore: {
         selectedAccount: Account,
@@ -44,8 +42,6 @@ export class AccountService {
             loggedInAccount: null
         };
 
-        this.server = this.ss.server;
-
         this._selectedAccount = new BehaviorSubject<Account>(null);
         this.selectedAccount = this._selectedAccount.asObservable();
 
@@ -62,14 +58,17 @@ export class AccountService {
 
     createToken(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.jsonPostNoAuth(this.server + 'account/createtoken', body)
+        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/createtoken', body)
             .toPromise()
             .then(response => {
-                console.log('sasd');
-                const token = response.json() && response.json().token;
-                if (token) {
-                    this.token = token;
-                    localStorage.setItem(Constants.AuthToken, JSON.stringify({ Token: this.token }));
+                const refreshToken = response.json() && response.json().refresh_token;
+                if (refreshToken) {
+                    localStorage.setItem(TokenConstants.RefreshToken, refreshToken);
+                }
+                const accessToken = response.json() && response.json().access_token;
+                if (accessToken) {
+                    localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
+                    localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
                     return this.loginAccount(account);
                 }
             });
@@ -77,7 +76,7 @@ export class AccountService {
 
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
-        return this.http.jsonPost(this.server + 'account/login', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'account/login', body)
             .toPromise()
             .then(response => {
                 const loggedInAccount: Account = response.json();
@@ -93,10 +92,12 @@ export class AccountService {
     logout() {
         const obj = {};
         const body = JSON.stringify(obj);
-        this.http.jsonPost(this.server + 'account/logout', body)
+        this.http.jsonPost(this.ss.baseUrl + 'account/logout', body)
             .toPromise()
             .then(result => {
-                localStorage.removeItem(Constants.AuthToken);
+                localStorage.removeItem(TokenConstants.AccessToken);
+                localStorage.removeItem(TokenConstants.RefreshToken);
+                localStorage.removeItem(TokenConstants.Expiration);
                 this.router.navigate(['/login']);
             });
     }
@@ -134,7 +135,7 @@ export class AccountService {
 
     registerAccount(account: RegisterAccount) {
         const body = JSON.stringify(account);
-        return this.http.jsonPost(this.server + 'account/register', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'account/register', body)
             .toPromise()
             .then(result => {
                 const accountId = result.text;
@@ -149,13 +150,13 @@ export class AccountService {
         };
 
         const body = JSON.stringify(obj);
-        return this.http.jsonPost(this.server + 'account/changepassword', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'account/changepassword', body)
             .toPromise();
     }
 
     getAssocGrupperForCurrentUser() {
         const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-        return this.http.extendedGet(this.server + 'grupper/getassociatedgrupper/' + user.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + user.id)
             .toPromise();
     }
 
@@ -164,7 +165,7 @@ export class AccountService {
      */
 
     getAllAccounts() {
-        this.http.extendedGet(this.server + 'account/getall')
+        this.http.extendedGet(this.ss.baseUrl + 'account/getall')
             .toPromise()
             .then(accounts => {
                 const decoded = accounts.json();
@@ -179,7 +180,7 @@ export class AccountService {
 
         const body = JSON.stringify(uncoded);
         console.log(body);
-        return this.http.jsonPostNoAuth(this.server + 'account/forgotpassword', body)
+        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/forgotpassword', body)
             .toPromise();
     }
 
@@ -191,7 +192,7 @@ export class AccountService {
         };
 
         const body = JSON.stringify(uncoded);
-        return this.http.jsonPost(this.server + 'account/resetpassword', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'account/resetpassword', body)
             .toPromise()
             .then( response => {
                 return response;
@@ -212,15 +213,15 @@ export class AccountService {
 
     updateAccountBackend(account: Account) {
         const body = JSON.stringify(account);
-        return this.http.jsonPost(this.server + 'account/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'account/update', body)
             .toPromise()
             .then(response => {
                 if (status = '200') {
-                    this.snackBar.open('Brukeren er oppdatert.', null, {
+                    this.snackBar.open('Brukeren ble oppdatert.', null, {
                         duration: 5000
                     });
                 } else {
-                    this.snackBar.open('Noe gikk gale, prøv igjen senere.', null, {
+                    this.snackBar.open('Noe gikk galt. Prøv igjen senere.', null, {
                         duration: 5000
                     });
                 }
@@ -238,7 +239,7 @@ export class AccountService {
     }
 
     deleteAccountBackend(account: Account) {
-        return this.http.extendedGet(this.server + 'account/remove/' + account.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id)
             .toPromise();
     }
 
@@ -248,7 +249,7 @@ export class AccountService {
 
     changeAccountStatus(newRole) {
         const body = JSON.stringify(newRole);
-        return this.http.jsonPost(this.server + 'authority/changeuserstatus', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'authority/changeuserstatus', body)
             .toPromise();
     }
 
@@ -262,7 +263,7 @@ export class AccountService {
     }
 
     getAssociatedGrupper(id: number) {
-        return this.http.extendedGet(this.server + 'grupper/getassociatedgrupper/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + id)
             .toPromise();
     }
 
@@ -272,7 +273,7 @@ export class AccountService {
     }
 
     pingAsTilskuer() {
-        return this.http.extendedGet(this.server + 'debug/pingastilskuer')
+        return this.http.extendedGet(this.ss.baseUrl + 'debug/pingastilskuer')
             .toPromise();
     }
 

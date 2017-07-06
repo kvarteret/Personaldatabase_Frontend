@@ -110,13 +110,13 @@ export class AddGruppeKoblingerComponent implements OnInit {
     }
 
     openSuccessRemovalSnack() {
-        this.snackBar.open('Gruppekoblingen er fjernet.', null, {
+        this.snackBar.open('Gruppekoblingen ble fjernet.', null, {
             duration: 2000
         });
     }
 
     openSuccessAdditionSnack() {
-        this.snackBar.open('Gruppekoblingen er lagt til.', null, {
+        this.snackBar.open('Gruppekoblingen ble lagt til.', null, {
             duration: 2000
         });
     }

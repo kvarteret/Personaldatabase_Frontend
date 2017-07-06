@@ -174,7 +174,7 @@ export class FrameComponent implements OnInit {
     logOut() {
         this.as.logout();
         this.router.navigate(['login']);
-        this.snackBar.open('Du er logget ut', null, {
+        this.snackBar.open('Du er nå logget ut.', null, {
             duration: 2000
         });
     }

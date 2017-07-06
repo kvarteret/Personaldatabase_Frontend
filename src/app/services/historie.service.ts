@@ -11,7 +11,6 @@ import { ExtendedHttpService } from './http.service';
 
 @Injectable()
 export class HistorieService {
-    private server: string;
 
     private dataStore: {
         selectedHistorie: Historie,
@@ -37,8 +36,6 @@ export class HistorieService {
             Historier: [],
             personalHistorier: []
         };
-
-        this.server = this.ss.server;
 
         this._historier = new BehaviorSubject<Historie[]>(null);
         this.Historier = this._historier.asObservable();
@@ -74,7 +71,7 @@ export class HistorieService {
         const body = JSON.stringify(historier);
         console.log(body);
         console.log('Making History!');
-        return this.http.jsonPost(this.server + 'historie/addall', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
             .toPromise()
             .then(response => {
                 const idList = response.json();
@@ -87,7 +84,7 @@ export class HistorieService {
     updateHistorie(historie) {
         const body = JSON.stringify(historie);
         console.log('Making History!');
-        return this.http.jsonPost(this.server + 'historie/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -96,7 +93,7 @@ export class HistorieService {
 
     deleteHistorie(historie_id: number) {
         console.log('Making History!');
-        return this.http.extendedGet(this.server + 'historie/remove/' + historie_id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -104,7 +101,7 @@ export class HistorieService {
     }
 
     getAllPersonalHistorie(id: number) {
-        return this.http.extendedGet(this.server + 'historie/getallforpersonal/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal/' + id)
             .toPromise()
             .then(
             response => {
@@ -117,12 +114,12 @@ export class HistorieService {
 
     addPersonalHistorie(historie) {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.server + 'historie/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie/add', body)
             .toPromise();
     }
 
     getAllPersonalKurs(personal: Personal) {
-        return this.http.extendedGet(this.server + 'historieKurs/getallforpersonal/' + personal.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'historieKurs/getallforpersonal/' + personal.id)
             .toPromise();
     }
 }

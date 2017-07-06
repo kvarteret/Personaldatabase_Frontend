@@ -3,6 +3,7 @@ import { CanActivate, CanActivateChild, Router, ActivatedRouteSnapshot, RouterSt
 import { AccountService } from './../account.service';
 import { Observable } from 'rxjs/Observable';
 import { MdSnackBar } from '@angular/material';
+import { AuthFeedbackConstants } from 'app/constants';
 
 @Injectable()
 export class ActivityGuard implements CanActivate {
@@ -22,7 +23,7 @@ export class ActivityGuard implements CanActivate {
                     return true;
                 }
                 this.router.navigate(['login']);
-                this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
                     duration: 5000
                 });
                 return false;
@@ -30,7 +31,13 @@ export class ActivityGuard implements CanActivate {
             .catch(response => {
                 if (response.status = 401) {
                     this.router.navigate(['login']);
-                    this.snackBar.open('Brukeren ble logget ut på grunn av inaktivitet.', null, {
+                    this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
+                        duration: 5000
+                    });
+                }
+                if (response.status = 403) {
+                    this.router.navigate(['access-denied']);
+                    this.snackBar.open(AuthFeedbackConstants.AccessDenied, null, {
                         duration: 5000
                     });
                 }

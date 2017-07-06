@@ -236,13 +236,13 @@ export class GruppeViewComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble fjernet', null, {
+        this.snackBar.open('Historikken ble fjernet.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Historikken ble ikke fjernet', null, {
+        this.snackBar.open('Historikken ble ikke fjernet.', null, {
             duration: 2000
         });
     }
@@ -276,19 +276,19 @@ export class GruppeViewComponent implements OnInit {
     deleteGruppeVerv(verv: Verv) {
         this.vs.deleteVerv(verv)
             .then(response => {
-                this.snackBar.open('Vervet ble slettet', null, {
+                this.snackBar.open('Vervet ble slettet.', null, {
                 });
             });
     }
 
     showVervUpdatedDialog() {
-        this.snackBar.open('Vervet ble oppdatert', null, {
+        this.snackBar.open('Vervet ble oppdatert.', null, {
             duration: 2000
         });
     }
 
     showVervNotUpdatedDialog() {
-        this.snackBar.open('Vervet ble ikke oppdatert', null, {
+        this.snackBar.open('Vervet ble ikke oppdatert.', null, {
             duration: 2000
         });
     }

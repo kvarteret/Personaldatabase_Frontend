@@ -7,13 +7,12 @@ import { Account, AccountStatus } from 'app/models/account';
 
 @Injectable()
 export class ServerService {
-    // public server = 'http://localhost:5000/api/';
-    public server = 'http://dev.duodomain.no/api/';
+    baseUrl = Constants.baseUrl;
 
     constructor(private http: ExtendedHttpService) { }
 
     pingAsTilskuer() {
-        return this.http.extendedGet(this.server + 'debug/pingastilskuer')
+        return this.http.extendedGet(this.baseUrl + 'debug/pingastilskuer')
             .toPromise()
             .then(result => {
                 console.log(result);
@@ -21,7 +20,7 @@ export class ServerService {
     }
 
     pingAsGroupAdmin() {
-        return this.http.extendedGet(this.server + 'debug/pingasgruppeadmin')
+        return this.http.extendedGet(this.baseUrl + 'debug/pingasgruppeadmin')
             .toPromise()
             .then(result => {
                 console.log(result);
@@ -29,7 +28,7 @@ export class ServerService {
     }
 
     pingGroupAsGroupAdmin(groupId: number) {
-        return this.http.extendedGet(this.server + 'debug/pinggroupasgruppeadmin/' + groupId)
+        return this.http.extendedGet(this.baseUrl + 'debug/pinggroupasgruppeadmin/' + groupId)
             .toPromise()
             .then(result => {
                 console.log(result);
@@ -37,7 +36,7 @@ export class ServerService {
     }
 
     pingAsAdmin() {
-        return this.http.extendedGet(this.server + 'debug/pingasadmin')
+        return this.http.extendedGet(this.baseUrl + 'debug/pingasadmin')
             .toPromise()
             .then(result => {
                 console.log(result);

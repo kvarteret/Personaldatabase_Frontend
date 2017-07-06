@@ -202,7 +202,7 @@ export class AddGruppehistorikkComponent implements OnInit {
                 });
             }
         } else {
-            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk.', null, {
+            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', null, {
                 duration: 5000
             });
         }
@@ -273,13 +273,13 @@ export class AddGruppehistorikkComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til', null, {
+        this.snackBar.open('Historikken ble lagt til.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Historikken ble ikke lagt til', null, {
+        this.snackBar.open('Historikken ble ikke lagt til.', null, {
             duration: 2000
         });
     }

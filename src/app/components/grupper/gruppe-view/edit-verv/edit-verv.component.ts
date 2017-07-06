@@ -47,13 +47,13 @@ export class EditVervComponent implements OnInit {
             this.vs.updateVerv(this.verv)
                 .then(
                 response => {
-                    this.snackBar.open('Vervet er oppdatert', null, {
+                    this.snackBar.open('Vervet ble oppdatert.', null, {
                         duration: 2000
                     });
                     this.router.navigate(['/frame/gruppe-view']);
                 });
         } else {
-            this.snackBar.open('Noe gikk feil. Pingvinpoeng må være spesifisert [tall]', null, {
+            this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {
                 duration: 2000
             });
         }

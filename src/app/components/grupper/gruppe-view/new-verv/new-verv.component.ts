@@ -47,13 +47,13 @@ export class NewVervComponent implements OnInit {
             this.vs.addVerv(obj)
                 .then(
                 response => {
-                    this.snackBar.open('Vervet er lagt til', null, {
+                    this.snackBar.open('Vervet ble lagt til.', null, {
                         duration: 2000
                     });
                     this.router.navigate(['/frame/gruppe-view']);
                 });
         } else {
-            this.snackBar.open('Noe gikk feil. Pingvinpoeng må være spesifisert [tall]', null, {
+            this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {
                 duration: 2000
             });
         }

@@ -47,24 +47,22 @@ export class EditGruppeInfoComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Gruppeinformasjonen ble oppdatert', null, {
+        this.snackBar.open('Gruppeinformasjonen ble oppdatert.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Gruppeinformasjonen ble ikke oppdatert', null, {
+        this.snackBar.open('Gruppeinformasjonen ble ikke oppdatert.', null, {
             duration: 2000
         });
     }
 
     buildYearList() {
         const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
-        console.log(currentYear);
         for (let i = currentYear; i >= 1990; i--) {
             this.yearList.push(i);
         }
-        console.log(this.yearList);
     }
 
     buildSemesterString() {
@@ -74,13 +72,11 @@ export class EditGruppeInfoComponent implements OnInit {
     }
 
     submit() {
-        console.log(this.gruppe);
         if (!this.gruppe.aktiv) {
             this.buildSemesterString();
             this.gruppe.aktiv_til_og_med = this.selectedSemesterNumber;
         }
         this.gs.updateGruppeBackend(this.gruppe).then(response => {
-            console.log(response);
             if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
         });
     }

@@ -124,7 +124,7 @@ export class AddKurshistorikkComponent implements OnInit {
 
     insertKursHistorikk(personal: Personal) {
         if ((this.selectedYear || this.selectedSemester) === undefined) {
-            this.snackBar.open('Du har ikke spesifisert år eller semester du ønsker å legge historikk til.', null, {
+            this.snackBar.open('Du har ikke spesifisert år eller semester du ønsker å legge historikk til for.', null, {
                 duration: 2000
             });
             return;
@@ -220,7 +220,7 @@ export class AddKurshistorikkComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til', null, {
+        this.snackBar.open('Historikken ble lagt til.', null, {
             duration: 2000
         });
     }

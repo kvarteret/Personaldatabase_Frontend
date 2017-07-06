@@ -121,14 +121,14 @@ export class PersonellComponent implements OnInit {
 
     openPersonalDeletionSnackBar(personal: Personal) {
         console.log(personal);
-        const snackBarRef = this.snackBar.open('Personalia til ' + getFullName(personal) + ' er slettet.');
+        const snackBarRef = this.snackBar.open('Personalia til ' + getFullName(personal) + ' ble fjernet.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);
     }
 
     openPersonalDeletionFailureSnackBar(personal) {
-        const snackBarRef = this.snackBar.open('noe gikk gale! Prøv igjen senere');
+        const snackBarRef = this.snackBar.open('Noe gikk galt. Prøv igjen senere.');
         setTimeout(function () {
             snackBarRef.dismiss();
         }, 2000);

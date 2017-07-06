@@ -12,7 +12,6 @@ import { ExtendedHttpService } from './http.service';
 
 @Injectable()
 export class VervService {
-    private server: string;
 
     private dataStore: {
         verv: Verv[],
@@ -34,8 +33,6 @@ export class VervService {
             selectedVerv: null
         };
 
-        this.server = this.ss.server;
-
         this._verv = new BehaviorSubject<Verv[]>(null);
         this.verv = this._verv.asObservable();
 
@@ -45,7 +42,7 @@ export class VervService {
     }
 
     getAllVervForGruppe(gruppeId: number) {
-        return this.http.extendedGet(this.server + 'verv/getallforgruppe/' + gruppeId)
+        return this.http.extendedGet(this.ss.baseUrl + 'verv/getallforgruppe/' + gruppeId)
             .toPromise()
             .then(verv => {
                 const decoded = verv.json();
@@ -81,7 +78,7 @@ export class VervService {
         outverv.verv = verv.verv;
         const body = JSON.stringify(outverv);
         console.log(body);
-        return this.http.jsonPost(this.server + 'verv/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
             .toPromise()
             .then(response => {
                 return response.ok;
@@ -90,7 +87,7 @@ export class VervService {
 
     addVerv(verv) {
         const obj = JSON.stringify(verv);
-        return this.http.jsonPost(this.server + 'verv/add', obj)
+        return this.http.jsonPost(this.ss.baseUrl + 'verv/add', obj)
             .toPromise()
             .then(response => {
 
@@ -99,7 +96,7 @@ export class VervService {
     }
 
     deleteVerv(verv) {
-        return this.http.extendedGet(this.server + 'verv/remove/' + verv.id)
+        return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
             .toPromise()
             .then(response => {
                 for (let i = 0; i < this.dataStore.verv.length; i++) {

@@ -108,13 +108,13 @@ export class SemesterTransferComponent implements OnInit {
     }
 
     showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til', null, {
+        this.snackBar.open('Historikken ble lagt til.', null, {
             duration: 2000
         });
     }
 
     showFailDialog() {
-        this.snackBar.open('Historikken ble ikke lagt til', null, {
+        this.snackBar.open('Historikken ble ikke lagt til.', null, {
             duration: 2000
         });
     }
