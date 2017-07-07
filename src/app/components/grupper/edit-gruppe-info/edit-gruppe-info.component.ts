@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
+import { ScreenService } from 'app/services/screen.service';
 import { Historie } from './../../../models/historie';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { VervService } from '../../../services/verv.service';
@@ -15,7 +16,6 @@ import { Verv } from '../../../models/verv';
     templateUrl: './edit-gruppe-info.component.html',
     styleUrls: ['./edit-gruppe-info.component.scss']
 })
-
 export class EditGruppeInfoComponent implements OnInit {
     gruppe: Gruppe;
     success: boolean;
@@ -25,6 +25,7 @@ export class EditGruppeInfoComponent implements OnInit {
     selectedYear: number;
     selectedSemester: string;
     selectedSemesterNumber: number;
+    smallScreen: boolean;
 
     constructor(
         private location: Location,
@@ -32,6 +33,7 @@ export class EditGruppeInfoComponent implements OnInit {
         public snackBar: MdSnackBar,
         public dialog: MdDialog,
         private gs: GrupperService,
+        private ss: ScreenService
     ) { }
 
     ngOnInit() {
@@ -44,6 +46,10 @@ export class EditGruppeInfoComponent implements OnInit {
                 this.yearList = [];
                 this.buildYearList();
             });
+
+        this.ss.smallScreen.subscribe(response => {
+            this.smallScreen = response;
+        });
     }
 
     showSuccessDialog() {

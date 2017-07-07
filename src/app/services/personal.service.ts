@@ -454,8 +454,8 @@ export class PersonalService {
         return pdfSource;
     }
 
-    downloadPdf(filId: number) {
-        return this.http.fileGet(this.ss.baseUrl + 'personalfil/getfile/' + filId);
+    downloadFile(file: any) {
+        return this.http.fileGet(this.ss.baseUrl + 'personalfil/getfile/' + file.id, file);
     }
 
     removeFil(fil: any) {

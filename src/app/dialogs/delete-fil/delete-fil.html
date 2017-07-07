@@ -1,0 +1,10 @@
+<div class="background flex-container">
+  <md-dialog-content>
+    <p class="center">Er du sikker på at du vil slette mediainnhold?</p>
+  </md-dialog-content>
+  <md-dialog-actions class="parent">
+      <button md-button md-dialog-close class="child-1">Nei</button>
+      <!-- Can optionally provide a result for the closing dialog. -->
+      <button md-button [md-dialog-close]="true" class="child-2">Ja</button>
+  </md-dialog-actions>
+</div>

@@ -48,9 +48,8 @@
                 <md-radio-button value="m" [checked]="genderCheck" [disabled]="isTilskuer">Mann</md-radio-button>
                 <md-radio-button value="k" [checked]="!genderCheck" class="radio-margin-female" [disabled]="isTilskuer">Kvinne</md-radio-button>
             </md-radio-group>
-            <br/>
-            <br/>
-            <button md-raised-button class="block-button full" (click)="savePersonal()" *ngIf="!isTilskuer"><md-icon class="icon">save</md-icon></button>
+            
+            <button md-raised-button class="block-button margin-top" (click)="savePersonal()" *ngIf="!isTilskuer"><md-icon class="icon">save</md-icon></button>
             <h4 class="center-when-small">Pårørende</h4>
             <button md-raised-button class="block-button" (click)="addPaarorende()" *ngIf="!isTilskuer">Legg til pårørende</button>
             <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Brukeren har ingen registrerte pårørende</p>
@@ -161,19 +160,19 @@
 
         <md-tab label="Filer" *ngIf="!isTilskuer">
             <h3 class="center">Filer</h3>
-            <p class="center" *ngIf="pdfSource != null" >Klikk på bildet for å laste ned filen.</p>
-            <div class="pdf-preview" *ngIf="pdfSource != null" (click)="downloadPdf()">
+            <!--<p class="center" *ngIf="pdfSource != null" >Klikk på bildet for å laste ned filen.</p>
+            <div class="pdf-preview" *ngIf="pdfSource != null" (click)="downloadFile()">
                 <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
-            </div>
+            </div>-->
             <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)" />
             <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
             <md-list class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
-                <md-list-item *ngFor="let fil of filer" (click)="previewPdf(fil)">
+                <md-list-item *ngFor="let fil of filer">
                     <div class="item-title left-width">
-                        <p class="item-title-section title-section-header">{{fil.filename}}</p>
+                        <p class="item-title-section title-section-header" (click)="previewFile(fil)">{{fil.filename}}</p>
                     </div>
                     <div class="item-action right-width">
-                        <button md-raised-button class="primary" (click)="removeFil(fil)" [disabled]="isTilskuer">Slett</button>
+                        <button md-raised-button class="primary" (click)="openDeleteFileDialog(fil)" [disabled]="isTilskuer">Slett</button>
                     </div>
                 </md-list-item>
             </md-list>

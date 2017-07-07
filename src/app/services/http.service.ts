@@ -34,17 +34,32 @@ export class ExtendedHttpService extends Http {
         return super.post(url, formData, this.usePostImageAuthReqOpts()).catch(this.catchErrors());
     }
 
-    fileGet(url: string) {
+    fileGet(url: string, file: any) {
         this.shouldRefreshToken();
         return super.get(url, this.useGetFileAuthReqOpts())
             .map((res: Response) => res.blob())
             .subscribe(
             data => {
-                console.log(data);
-                const blob = new Blob([data], { type: 'application/pdf' });
-                console.log(blob);
+                const blob = new Blob([data], this.getMimeTypeFromExtension(file.filetype));
                 saveAs(blob, 'file.pdf');
-            }, err => this.catchErrors());
+            }, err => {
+                console.log(err);
+                this.catchErrors();
+            });
+    }
+
+    private getMimeTypeFromExtension(fileExtension: string): BlobPropertyBag {
+        let mimeType: BlobPropertyBag;
+        if (fileExtension === '.pdf') {
+            mimeType = { type: 'application/pdf' };
+        }
+        if (fileExtension === '.jpg' || fileExtension === '.jpeg') {
+            mimeType = { type: 'images/jpeg' };
+        }
+        if (fileExtension === '.png') {
+            mimeType = { type: 'images/png' };
+        }
+        return mimeType;
     }
 
     extendedGet(url: string) {
@@ -99,6 +114,7 @@ export class ExtendedHttpService extends Http {
                     duration: 5000
                 });
             }
+            console.log(res.text());
             return Observable.throw(res);
         };
     }

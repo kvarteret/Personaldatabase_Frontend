@@ -17,6 +17,7 @@ import { Location } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
+import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.component';
 
 @Component({
     selector: 'app-edit-personal',
@@ -32,7 +33,7 @@ export class EditPersonalComponent implements OnInit {
     profileImg: string;
     pingvinTotal = 0;
     file: File;
-    previewFileId: number;
+    viewedFile: any;
     gruppeHistorie: Historie[] = [];
     associatedGrupper: GruppeAssoc[] = [];
     personalHistorie: Historie[] = [];
@@ -300,13 +301,28 @@ export class EditPersonalComponent implements OnInit {
         this.fileLoader.nativeElement.click();
     }
 
-    previewPdf(fil: any) {
-        this.pdfSource = this.ps.previewPdf(fil.id);
-        this.previewFileId = fil.id;
+    previewFile(fil: any) {
+        // this.pdfSource = this.ps.previewPdf(fil.id); This does not work at the moment
+
+        this.snackBar.open('Jobber med å få fiksa dette problemet.', null, {
+            duration: 2000
+        });
+
+        this.viewedFile = fil;
+        this.downloadFile();
     }
 
-    downloadPdf() {
-        this.ps.downloadPdf(this.previewFileId);
+    downloadFile() {
+        this.ps.downloadFile(this.viewedFile);
+    }
+
+    openDeleteFileDialog(fil: any) {
+        const dialogRef = this.dialog.open(DeleteFilDialogComponent, {
+            data: fil
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) { this.removeFil(fil); };
+        });
     }
 
     removeFil(fil: any) {

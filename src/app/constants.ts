@@ -7,8 +7,8 @@ export class Constants {
     static GRUPPEADMIN = 'Gruppeadministrator';
     static TILSKUER = 'Tilskuer';
 
-    static baseUrl = 'http://localhost:5000/api/';
-    // static baseUrl = 'http://dev.duodomain.no/api/';
+    // static baseUrl = 'http://localhost:5000/api/';
+    static baseUrl = 'http://dev.duodomain.no/api/';
 
     static thumbTimerBuffer = 900;
     static thumbTimerDelay = 1200;

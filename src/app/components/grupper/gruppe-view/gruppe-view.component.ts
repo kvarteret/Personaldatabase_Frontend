@@ -100,7 +100,7 @@ export class GruppeViewComponent implements OnInit {
             this.isValidGroupAdmin = this.as.isValidGroupAdmin(this.gruppe.id, response.json());
         });
 
-        this.ss.smallScreen.subscribe( response => {
+        this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
     }

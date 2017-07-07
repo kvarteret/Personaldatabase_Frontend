@@ -8,6 +8,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
 
 import { AppComponent } from './app.component';
+import { Router } from '@angular/router';
 import { RoutingModule } from './routing.module';
 import {
     MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
@@ -65,8 +66,7 @@ import { DeleteGruppeDialogComponent } from './dialogs/delete-gruppe/delete-grup
 import { DeletePersonalDialogComponent } from './dialogs/delete-personal/delete-personal.component';
 import { DeleteInternkortDialogComponent } from './dialogs/delete-internkort/delete-internkort.component';
 import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-account.component';
-
-import { Router } from '@angular/router';
+import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.component';
 
 @NgModule({
     declarations: [
@@ -107,6 +107,7 @@ import { Router } from '@angular/router';
         DeletePersonalDialogComponent,
         DeleteInternkortDialogComponent,
         DeleteAccountDialogComponent,
+        DeleteFilDialogComponent,
         AddGruppehistorikkComponent,
         AddGruppeKoblingerComponent,
         AddKurshistorikkComponent,
@@ -131,7 +132,8 @@ import { Router } from '@angular/router';
         DeleteGruppeDialogComponent,
         DeletePersonalDialogComponent,
         DeleteInternkortDialogComponent,
-        DeleteAccountDialogComponent
+        DeleteAccountDialogComponent,
+        DeleteFilDialogComponent
     ],
     providers: [
         PersonalService,
@@ -148,7 +150,7 @@ import { Router } from '@angular/router';
             useFactory: httpServiceFactory,
             deps: [XHRBackend, RequestOptions, Router, MdSnackBar]
         },
-        [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
+        [{ provide: LocationStrategy, useClass: HashLocationStrategy }]
     ],
     bootstrap: [AppComponent]
 })

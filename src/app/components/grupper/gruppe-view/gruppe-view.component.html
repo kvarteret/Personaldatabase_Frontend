@@ -6,10 +6,11 @@
         <md-tab label="Generelt" class="left-align">
             <h2 class="header">{{gruppe.navn}}</h2>
             <p class="beskrivelse"><i>{{gruppe.beskrivelse}}</i></p>
-            <p class="beskrivelse" *ngIf="activeGroup">Gruppen er aktiv</p>
-            <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er inaktiv</p>
+            <p class="beskrivelse" *ngIf="activeGroup">Gruppen er <b>aktiv</b></p>
+            <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er <b>inaktiv</b></p>
+
             <div class="center">
-                <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
+                <button md-raised-button class="block-button small-margin-top" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
             </div>
             <div class="center">
                 <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>

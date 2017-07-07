@@ -51,11 +51,11 @@ export class EditKursComponent implements OnInit {
                 this.getGrupper(this.kurs);
             });
 
-        this.ks.getKursHistorie(this.kurs).then( response => {
+        this.ks.getKursHistorie(this.kurs).then(response => {
             this.historie = response.json();
             this.limitDisplay();
         });
-        this.ss.smallScreen.subscribe( response => {
+        this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
         this.isAdmin = this.as.isAdmin();
@@ -68,9 +68,16 @@ export class EditKursComponent implements OnInit {
                 this.grupper = response;
             });
     }
+
     showGruppe(gruppe: Gruppe) {
         this.gs.selectGruppe(gruppe);
         this.router.navigate(['/frame/gruppe-view']);
+    }
+
+    editKursInfo() {
+        this.snackBar.open('Her vil det komme en side for å kunne redigere kurs.', null, {
+            duration: 2000
+        });
     }
 
     addKurshistorikk() {
