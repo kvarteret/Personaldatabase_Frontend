@@ -10,7 +10,6 @@
             <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er inaktiv</p>
             <div class="center">
                 <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
-                <p></p>
             </div>
             <div class="center">
                 <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
@@ -25,7 +24,7 @@
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
                             <p class="item-title-section-smaller">{{historie.telefon}}</p>
-                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' stk kort'}}</p>
+                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
@@ -41,7 +40,7 @@
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
                                 <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
                                 <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-screen" (click)="removeHistorie(historie, 1)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -49,12 +48,13 @@
                     </md-list-item>
                 </md-list>
 
-                <button *ngIf="limitCurrent" md-raised-button class="block-button" (click)="showAll(1)">Vis alle</button>
-                <button *ngIf="expandedCurrent" md-raised-button class="block-button" (click)="showTen(1)">Vis færre</button>
+                <button *ngIf="limitCurrent" md-raised-button class="block-button margin-top" (click)="showAll(1)">Vis alle</button>
+                <button *ngIf="expandedCurrent" md-raised-button class="block-button margin-top" (click)="showTen(1)">Vis færre</button>
             </div>
 
             <div *ngIf="!showEverything">
-                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin && limitedSecond.length != 0" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
+                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin && limitedSecond.length != 0"
+                        (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
                 <p *ngIf="limitedSecond.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
@@ -62,7 +62,7 @@
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
                             <p class="item-title-section-smaller">{{historie.telefon}}</p>
-                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' stk kort'}}</p>
+                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
@@ -77,7 +77,7 @@
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
                                 <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
                                 <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 2)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -85,20 +85,20 @@
                     </md-list-item>
                 </md-list>
 
-                <button *ngIf="limitSecond" md-raised-button class="block-button" (click)="showAll(2)">Vis alle</button>
-                <button *ngIf="expandedSecond" md-raised-button class="block-button" (click)="showTen(2)">Vis færre</button>
+                <button *ngIf="limitSecond" md-raised-button class="block-button margin-top" (click)="showAll(2)">Vis alle</button>
+                <button *ngIf="expandedSecond" md-raised-button class="block-button margin-top" (click)="showTen(2)">Vis færre</button>
             </div>
 
             <div *ngIf="!showEverything">
-                    <h4>{{thirdSemester}}</h4>
-                    <p *ngIf="limitedThird.length === 0">Ingen registrert historikk.</p>
+                <h4>{{thirdSemester}}</h4>
+                <p *ngIf="limitedThird.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedThird">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
                             <p class="item-title-section-smaller">{{historie.telefon}}</p>
-                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' stk kort'}}</p>
+                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
@@ -113,7 +113,7 @@
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
                                 <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
                                 <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 3)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -122,12 +122,12 @@
                 </md-list>
 
 
-                <button *ngIf="limitThird" md-raised-button class="block-button top-margin-small" (click)="showAll(3)">Vis alle</button>
-                <button *ngIf="expandedThird" md-raised-button class="block-button" (click)="showTen(3)">Vis færre</button>
+                <button *ngIf="limitThird" md-raised-button class="block-button margin-top" (click)="showAll(3)">Vis alle</button>
+                <button *ngIf="expandedThird" md-raised-button class="block-button margin-top" (click)="showTen(3)">Vis færre</button>
             </div>
 
-            <button *ngIf="!showEverything" style="margin-top:40px" md-raised-button class="block-button" (click)="showAllHistory()">Vis all historikk</button>
-            <button *ngIf="showEverything" style="margin-top:40px" md-raised-button class="block-button" (click)="showAllHistory()">Vis 3 semestere</button>
+            <button *ngIf="!showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis all historikk</button>
+            <button *ngIf="showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis 3 semestere</button>
 
             <div *ngIf="showEverything">
                 <h4>Fullstendig gruppehistorikk</h4>
@@ -137,7 +137,7 @@
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
                             <p class="item-title-section-smaller">{{historie.semester}}</p>
-                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' stk kort'}}</p>
+                            <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
                             <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                         </div>
                         <div class="item-action">
@@ -152,7 +152,7 @@
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
                                 <p md-line class="full-width">{{historie.semester}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' stk kort'}}</p>
+                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
                                 <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 4)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -163,7 +163,7 @@
 
         </md-tab>
         <md-tab label="Verv">
-            <h1>Verv i {{gruppe.navn}}</h1>
+            <h2 class="header">Verv i {{gruppe.navn}}</h2>
             <button md-raised-button class="block-button" (click)="newVerv()">Legg til nytt verv</button>
             <div>
                 <h4>Egendefinerte verv</h4>
@@ -181,7 +181,7 @@
                 <md-list *ngIf="smallScreen" class="full-width">
                     <md-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
                         <div class="item-title">
-                            <div (click)="editVerv(verv)" >
+                            <div (click)="editVerv(verv)">
                                 <p md-line class="title-section-header full-width">{{verv.verv}}</p>
                                 <p md-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
                             </div>
@@ -194,26 +194,26 @@
 
         </md-tab>
         <md-tab label="Kurs">
-                <h1>Tilgjengelige kurs</h1>
-                <md-list *ngIf="!smallScreen">
-                    <md-list-item class="item" *ngFor="let kurs of kurs">
-                        <div class="item-title">
-                            <p class="item-title-section title-section-header">{{kurs.navn}}</p>
-                            <p class="item-title-section-large beskrivelse-padding"> {{kurs.beskrivelse}}</p>
-                        </div>
-                        <div class="item-action">
-                            <button md-raised-button class="secondary" (click)="visitKurs(kurs)">Gå til kurs</button>
-                        </div>
-                    </md-list-item>
-                </md-list>
-                <md-list *ngIf="smallScreen">
-                    <md-list-item class="item full-width" *ngFor="let kurs of kurs">
-                        <div class="item-title" (click)="visitKurs(kurs)">
-                            <p md-line class="title-section-header">{{kurs.navn}}</p>
-                            <p md-line class="wrap"> {{kurs.beskrivelse}}</p>
-                        </div>
-                    </md-list-item>
-                </md-list>
+            <h2 class="header">Tilgjengelige kurs</h2>
+            <md-list *ngIf="!smallScreen">
+                <md-list-item class="item" *ngFor="let kurs of kurs">
+                    <div class="item-title">
+                        <p class="item-title-section title-section-header">{{kurs.navn}}</p>
+                        <p class="item-title-section-large beskrivelse-padding"> {{kurs.beskrivelse}}</p>
+                    </div>
+                    <div class="item-action">
+                        <button md-raised-button class="secondary" (click)="visitKurs(kurs)">Gå til kurs</button>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <md-list *ngIf="smallScreen">
+                <md-list-item class="item full-width" *ngFor="let kurs of kurs">
+                    <div class="item-title" (click)="visitKurs(kurs)">
+                        <p md-line class="title-section-header">{{kurs.navn}}</p>
+                        <p md-line class="wrap"> {{kurs.beskrivelse}}</p>
+                    </div>
+                </md-list-item>
+            </md-list>
 
         </md-tab>
     </md-tab-group>

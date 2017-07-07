@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
+import { Headers, RequestOptions, Response, Jsonp, ResponseContentType } from '@angular/http';
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { PersonalKort } from './../models/personal_kort';
@@ -428,7 +428,7 @@ export class PersonalService {
 
     uploadProfileImg(file: File, personal: Personal): Promise<any> {
         return this.http.filePost(this.ss.baseUrl + 'personalbilde/upload/' + personal.id, file)
-        .toPromise();
+            .toPromise();
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
@@ -443,10 +443,10 @@ export class PersonalService {
 
     uploadFile(file: File, personal: Personal): Promise<any> {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personal.id, file)
-        .toPromise();
+            .toPromise();
     }
 
-    downloadFil(filId: number) {
+    previewPdf(filId: number) {
         const pdfSource = {
             url: this.ss.baseUrl + 'personalfil/getfile/' + filId,
             httpHeaders: { 'Authorization': this.http.getBearerToken() }
@@ -454,8 +454,12 @@ export class PersonalService {
         return pdfSource;
     }
 
+    downloadPdf(filId: number) {
+        return this.http.fileGet(this.ss.baseUrl + 'personalfil/getfile/' + filId);
+    }
+
     removeFil(fil: any) {
         return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
-        .toPromise();
+            .toPromise();
     }
 }

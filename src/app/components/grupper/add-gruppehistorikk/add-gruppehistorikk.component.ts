@@ -36,18 +36,14 @@ export class AddGruppehistorikkComponent implements OnInit {
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
     searchPersonellSubset: Personal[] = [];
-    filteredPersonellDisplay: Personal[] = [];
     selectedPersonellList: Personal[] = [];
-    personal_historikk_list: PersonalHistorikkItem[] = [];
+    personalHistorikkList: PersonalHistorikkItem[] = [];
     disableButton = false;
     filter = false;
     historieListe: Historie[] = [];
-    selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
     grupper: Gruppe[] = [];
     selectedSemester: string;
-    selectedVerv: Verv;
-    signert_kontrakt = false;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
     currentSemester: number;
@@ -155,15 +151,15 @@ export class AddGruppehistorikkComponent implements OnInit {
         item.personal_id = personal.id;
         item.personal_fornavn = personal.fornavn;
         item.personal_etternavn = personal.etternavn;
-        this.personal_historikk_list.push(item);
-        console.log(this.personal_historikk_list);
+        this.personalHistorikkList.push(item);
+        console.log(this.personalHistorikkList);
         console.log(this.vervListe);
     }
 
     removeFromPersonalHistorikk(personal: Personal) {
-        this.personal_historikk_list.forEach(historie => {
+        this.personalHistorikkList.forEach(historie => {
             if (historie.personal_id === personal.id) {
-                this.personal_historikk_list.splice(this.personal_historikk_list.indexOf(historie), 1);
+                this.personalHistorikkList.splice(this.personalHistorikkList.indexOf(historie), 1);
                 this.toggleSignert(historie);
             }
         });
@@ -177,9 +173,9 @@ export class AddGruppehistorikkComponent implements OnInit {
         if (this.selectedYear !== (null || undefined && this.selectedSemester !== (null || undefined))) {
             let semesterNumber: number;
             if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
-            for ( let i = 0; i < this.personal_historikk_list.length; i++) {
+            for ( let i = 0; i < this.personalHistorikkList.length; i++) {
                 const historie = new Historie();
-                const item = this.personal_historikk_list[i];
+                const item = this.personalHistorikkList[i];
                 historie.id_gruppe = this.selectedGroup.id;
                 historie.id_personal = item.personal_id;
                 historie.id_verv = item.verv_id;
@@ -193,7 +189,7 @@ export class AddGruppehistorikkComponent implements OnInit {
                     console.log(response);
                     if (response === true) {
                         this.showSuccessDialog();
-                        this.router.navigate(['/frame/add-gruppehistorikk']);
+                        this.location.back();
                     } else if (response === false) { this.showFailDialog(); }
                 });
             } else {

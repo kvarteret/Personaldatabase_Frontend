@@ -1,109 +1,109 @@
-@import './../styles.scss'; 
-
-md-toolbar{
-    background-color:$color-primary-0 !important;
+@import './../styles.scss';
+md-toolbar {
+    background-color: $color-primary-0 !important;
 }
 
-md-list-item{
-    color: $color-light !important; 
+md-list-item {
+    color: $color-light !important;
 }
 
-md-input-container{
-    color: $color-dark-0; 
+md-input-container {
+    color: $color-dark-0;
 }
 
-.quick-search{
-  color:$color-light; 
+.quick-search {
+    color: $color-light;
 }
-.quick-search:focus{
-  color:$color-light; 
+
+.quick-search:focus {
+    color: $color-light;
 }
+
 .quick-search * {
-  color:$color-light; 
+    color: $color-light;
 }
-.quick-search label:focus{
-  color:$color-light; 
+
+.quick-search label:focus {
+    color: $color-light;
 }
-#md-input-1{
-  color:$color-light;
+
+#md-input-1 {
+    color: $color-light;
 }
 
 .container {
-  width: 100%;
-  height:100%;
+    width: 100%;
+    height: 100%;
 }
 
 .sidenav {
-  padding: 20px;
-  background-color:$color-dark-0; 
+    padding: 20px;
+    background-color: $color-dark-0;
 }
 
 .sidenav-content {
-  height: 100%;
+    height: 100%;
 }
 
-.flex-logo{
-    flex:1 1 auto; 
+.flex-logo {
+    flex: 1 1 auto;
 }
 
-.margin-top{
-  margin-top:64px; 
+.margin-top {
+    margin-top: 64px;
 }
 
-.circle{
-  border:solid $color-light; 
-  border-radius:75px; 
-  border-width: 5px;
-  width:75px;
-  height:75px;
-  z-index: 9000; 
-  overflow-y: visible;  
-  background-color:$color-primary-0; 
+.circle {
+    border: solid $color-light;
+    border-radius: 75px;
+    border-width: 5px;
+    width: 75px;
+    height: 75px;
+    z-index: 9000;
+    overflow-y: visible;
+    background-color: $color-primary-0;
 }
 
-.logo{
-  overflow: hidden; 
-  width:75px;
-  height:75px;  
-  margin-top:-6px; 
- 
+.logo {
+    overflow: hidden;
+    width: 75px;
+    height: 75px;
+    margin-top: -6px;
 }
 
-.margin-top-offset{
-  margin-top:-15px; 
+.margin-top-offset {
+    margin-top: -15px;
 }
 
 @media (max-width: 600px) {
-  
-  .logo {
-    display: none;
-  }
-
-  .margin-top-offset{
-    margin-top:-9px; 
-  }
+    .logo {
+        display: none;
+    }
+    .margin-top-offset {
+        margin-top: -9px;
+    }
 }
 
-.margins{
-  margin-top:50px; 
-  margin-left:25px;
-  margin-right:25px;
-  margin-bottom:25px;  
+.margins {
+    margin-top: 50px;
+    margin-left: 25px;
+    margin-right: 25px;
+    margin-bottom: 25px;
 }
 
-.card-container{ 
-  width:100%; 
+.card-container {
+    width: 100%;
 }
 
-.filler{
-  width:5%; 
+.filler {
+    width: 5%;
 }
 
-md-checkbox{
-  color: $color-primary-0; 
+md-checkbox {
+    color: $color-primary-0;
 }
 
-.add-person-button{
-  color:$color-light;
-  background-color:$color-secondary-0; 
+.add-person-button {
+    color: $color-light;
+    background-color: $color-secondary-0;
 }

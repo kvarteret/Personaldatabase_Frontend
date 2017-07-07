@@ -67,8 +67,10 @@ export class AccountService {
                 }
                 const accessToken = response.json() && response.json().access_token;
                 if (accessToken) {
+                    const expiration = response.json().expiration;
                     localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
-                    localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
+                    localStorage.setItem(TokenConstants.Expiration, expiration);
+                    this.http.calculateExpirationDuration();
                     return this.loginAccount(account);
                 }
             });

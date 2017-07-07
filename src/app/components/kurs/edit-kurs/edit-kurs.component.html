@@ -20,7 +20,7 @@
     </div>
 
     <div *ngIf="!grupper.length" class="center zero-length-list-warning">Kurset har ingen registrerte koblinger.</div>
-    <button md-raised-button class="secondary button-block" *ngIf="isAdmin" (click)="addKoblinger()">Legg til gruppekoblinger</button>
+    <button md-raised-button class="block-button margin-top" *ngIf="isAdmin" (click)="addKoblinger()">Legg til gruppekoblinger</button>
 
     <div *ngIf="historie.length">
         <h4 class="center">Kurshistorikk</h4>
@@ -48,9 +48,9 @@
         </md-list>
     </div>
 
-    <button *ngIf="limitedDisplay" md-raised-button class="search-button" [disabled]="disableButton" (click)="showAll()">Vis alle</button>
-    <button *ngIf="expandedDisplay" md-raised-button class="search-button" (click)="show10()">Vis 10 første</button>
+    <button *ngIf="limitedDisplay" md-raised-button class="search-button top-margin-small" [disabled]="disableButton" (click)="showAll()">Vis alle</button>
+    <button *ngIf="expandedDisplay" md-raised-button class="search-button top-margin-small" (click)="show10()">Vis 10 første</button>
 
     <p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
-    <button md-raised-button class="secondary button-block" *ngIf="!isTilskuer" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
+    <button md-raised-button class="block-button margin-top" *ngIf="!isTilskuer" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 </div>

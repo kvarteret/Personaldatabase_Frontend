@@ -1,84 +1,78 @@
-@import './../../../../styles.scss'; 
+@import './../../../../styles.scss';
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
 
- .mat-input-ripple.mat-focused {
-    background-color:$color-secondary-0;
+.mat-input-ripple.mat-focused {
+    background-color: $color-secondary-0;
 }
 
-.radio-margin-female{
-    margin-left:25px; 
+.radio-margin-female {
+    margin-left: 25px;
 }
 
-.add-button{
-    background-color:$color-secondary-0; 
+.add-button {
+    background-color: $color-secondary-0;
 }
 
 .secondary {
-    background-color:$color-secondary-0;
-    color:$color-light;  
-    margin-left:25px;
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
 .primary {
-    background-color:$color-primary-0; 
-    color:$color-light; 
-    margin-left:25px; 
+    background-color: $color-primary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
 .text-inside-grid {
-  left: 5px;
+    left: 5px;
 }
 
-.full-width{
-    width:100%; 
+.full-width {
+    width: 100%;
 }
 
-.input-container{
-    width:100%;  
-}
-
-.header{
-    text-align:center; 
-}
-
-.beskrivelse{
-    font-family: 'Quicksand', sans-serif; 
+.header {
     text-align: center;
-    margin-left:50px;
-    margin-right:50px; 
 }
 
-md-grid-tile{
-    margin:0; 
+.beskrivelse {
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    margin-left: 50px;
+    margin-right: 50px;
 }
 
-.left-align{
-    text-align: left !important; 
+md-grid-tile {
+    margin: 0;
 }
 
-.beskrivelse-padding{
-    padding-top:5px;
-    padding-bottom: 5px; 
+.left-align {
+    text-align: left !important;
+}
+
+.beskrivelse-padding {
+    padding-top: 5px;
+    padding-bottom: 5px;
 }
 
 @media(max-width:1150px) {
-    md-list-item{
-        margin-top:15px;
-        padding-bottom:20px;
-        max-width:100%;
-        display:flex;
+    md-list-item {
+        margin-top: 15px;
+        padding-bottom: 20px;
+        max-width: 100%;
+        display: flex;
         flex-wrap: wrap;
     }
-
-    md-list{
-        display:flex;
+    md-list {
+        display: flex;
         flex-wrap: wrap;
         max-width: 100%;
     }
-    
-.wrap{
-    overflow:hidden;
-}
+    .wrap {
+        overflow: hidden;
+    }
 }

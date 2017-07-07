@@ -22,7 +22,6 @@ export class Personal {
     personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;
-
 }
 
 export function getFullName(personal: Personal) {

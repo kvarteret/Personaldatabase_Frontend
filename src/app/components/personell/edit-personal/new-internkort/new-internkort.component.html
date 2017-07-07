@@ -5,8 +5,9 @@
 <div class="width">
 
     <md-input-container class="input-container right-margin">
-      <input [(ngModel)]="internkort.kortnummer" mdInput placeholder="kortnummer" />
+      <input mdInput placeholder="Kortnummer" [(ngModel)]="internkort.kortnummer"/>
     </md-input-container>
     <br/>
-  <button md-raised-button class="block-button" (click)="newInternkort()">Lagre endringer</button>
+    <br/>
+  <button md-raised-button class="block-button" (click)="newInternkort()">Opprett internkort</button>
 </div>

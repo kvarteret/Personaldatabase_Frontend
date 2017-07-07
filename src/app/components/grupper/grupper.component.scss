@@ -1,23 +1,17 @@
-@import './../../../styles.scss'; 
-
+@import './../../../styles.scss';
 //Global code.
-.secondary{
-    background-color:$color-secondary-0; 
-    margin-left:25px;
-    color:$color-light; 
-}
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
-    color:$color-light; 
+.secondary {
+    background-color: $color-secondary-0;
+    margin-left: 25px;
+    color: $color-light;
 }
 
-
-.full-width{
-    width:100%; 
+.primary {
+    background-color: $color-primary-0;
+    margin-left: 25px;
+    color: $color-light;
 }
 
-.input-container{
-    width:100%;  
+.full-width {
+    width: 100%;
 }
-

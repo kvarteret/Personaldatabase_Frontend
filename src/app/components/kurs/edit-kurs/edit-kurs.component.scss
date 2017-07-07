@@ -1,46 +1,40 @@
-@import './../../../../styles.scss'; 
-.secondary{
-    background-color:$color-secondary-0;
-    color:$color-light;  
-    margin-left:25px;
-}
-.primary{
-    background-color:$color-primary-0; 
-    color:$color-light; 
-    margin-left:25px; 
+@import './../../../../styles.scss';
+.secondary {
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
-.hidden{
-    visibility:hidden; 
+.primary {
+    background-color: $color-primary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
-.header{
-    text-align:center; 
+.hidden {
+    visibility: hidden;
 }
-.beskrivelse{
-    font-family: 'Quicksand', sans-serif; 
+
+.header {
     text-align: center;
-    margin-left:50px;
-    margin-right:50px; 
 }
 
-.button-block{
-    height:50px;
-    width: 100%; 
-    margin-top:50px; 
-    margin-left:0;
-    margin-right:0; 
-}
-
-.zero-length-list-warning{
+.beskrivelse {
+    font-family: 'Quicksand', sans-serif;
     text-align: center;
-    margin-top:25px; 
+    margin-left: 50px;
+    margin-right: 50px;
 }
 
-.search-button{
-    width:100%; 
-    min-height:50px;
-    background-color:$color-secondary-0;
-    color:$color-light; 
-    margin-top:25px; 
-} 
+.zero-length-list-warning {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.search-button {
+    width: 100%;
+    min-height: 50px;
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-top: 25px;
+}

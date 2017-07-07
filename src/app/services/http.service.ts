@@ -1,16 +1,18 @@
 import { Injectable } from '@angular/core';
-import { Request, XHRBackend, RequestOptions, Response, Http, Headers } from '@angular/http';
+import { Request, XHRBackend, RequestOptions, Response, Http, Headers, ResponseContentType } from '@angular/http';
 import { MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import 'rxjs/add/operator/catch';
 import 'rxjs/add/observable/throw';
+import { saveAs } from 'file-saver';
 
 import { Constants, TokenConstants, AuthFeedbackConstants } from 'app/constants';
 import { Account, RefreshAccount } from 'app/models/account';
 
 @Injectable()
 export class ExtendedHttpService extends Http {
+    expirationDuration: number;
 
     constructor(backend: XHRBackend, defaultOptions: RequestOptions, private router: Router, private snackBar: MdSnackBar) {
         super(backend, defaultOptions);
@@ -21,20 +23,50 @@ export class ExtendedHttpService extends Http {
     }
 
     jsonPost(url: string, body: string) {
+        this.shouldRefreshToken();
         return super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
     }
 
     filePost(url: string, file: File) {
+        this.shouldRefreshToken();
         const formData = new FormData();
         formData.append('file', file);
         return super.post(url, formData, this.usePostImageAuthReqOpts()).catch(this.catchErrors());
     }
 
+    fileGet(url: string) {
+        this.shouldRefreshToken();
+        return super.get(url, this.useGetFileAuthReqOpts())
+            .map((res: Response) => res.blob())
+            .subscribe(
+            data => {
+                console.log(data);
+                const blob = new Blob([data], { type: 'application/pdf' });
+                console.log(blob);
+                saveAs(blob, 'file.pdf');
+            }, err => this.catchErrors());
+    }
+
     extendedGet(url: string) {
+        this.shouldRefreshToken();
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
     }
 
-    refreshToken() {
+    calculateExpirationDuration() {
+        this.expirationDuration = Date.parse(localStorage.getItem(TokenConstants.Expiration)) - Date.now();
+    }
+
+    private shouldRefreshToken() {
+        this.calculateExpirationDuration();
+        console.log('Expiration duration is ' + this.expirationDuration / 60000 + ' minutes.');
+
+        if (this.expirationDuration < 300000) {
+            console.log('Refreshing token.');
+            this.refreshToken();
+        }
+    }
+
+    private refreshToken() {
         const refreshToken = localStorage.getItem(TokenConstants.RefreshToken);
 
         const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
@@ -42,15 +74,15 @@ export class ExtendedHttpService extends Http {
         const body = JSON.stringify(new RefreshAccount(user.username, refreshToken));
 
         this.jsonPostNoAuth(Constants.baseUrl + 'account/createtoken', body)
-        .toPromise()
-        .then(response => {
-            const accessToken = response.json() && response.json().access_token;
-            if (accessToken) {
-                localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
-                localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
-                console.log('Access token was refreshed.');
-            }
-        });
+            .toPromise()
+            .then(response => {
+                const accessToken = response.json() && response.json().access_token;
+                if (accessToken) {
+                    localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
+                    localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
+                    console.log('Access token was refreshed.');
+                }
+            });
     }
 
     private catchErrors() {
@@ -114,5 +146,12 @@ export class ExtendedHttpService extends Http {
         const header = new Headers();
         this.addAuthorizationHeader(header);
         return new RequestOptions({ headers: header });
+    }
+
+    useGetFileAuthReqOpts() {
+        const opts = new RequestOptions({responseType: ResponseContentType.Blob});
+        opts.headers = new Headers();
+        this.addAuthorizationHeader(opts.headers);
+        return opts;
     }
 }

@@ -32,6 +32,7 @@ export class EditPersonalComponent implements OnInit {
     profileImg: string;
     pingvinTotal = 0;
     file: File;
+    previewFileId: number;
     gruppeHistorie: Historie[] = [];
     associatedGrupper: GruppeAssoc[] = [];
     personalHistorie: Historie[] = [];
@@ -204,7 +205,6 @@ export class EditPersonalComponent implements OnInit {
         }
     }
 
-
     getPersonalGrupper() {
         this.ps.getAllGrupper()
             .then(response => {
@@ -217,7 +217,6 @@ export class EditPersonalComponent implements OnInit {
             .then(response => {
                 this.personalHistorie = response;
                 this.calculatePingvinPoeng();
-                console.log(this.personalHistorie);
             });
     }
 
@@ -260,18 +259,14 @@ export class EditPersonalComponent implements OnInit {
             .then(
             response => {
                 this.personalKurs = response.json();
-                console.log(this.personalKurs);
             });
     }
 
     navigateToKurs(kurs: KursListItemForPersonal) {
-        console.log(kurs);
         this.ks.getKurs(kurs.kursId)
             .then(response => {
                 this.router.navigate(['frame/edit-course']);
-                console.log(response);
-            }
-            );
+            });
     }
 
     getAllFiles(personal: Personal) {
@@ -282,7 +277,7 @@ export class EditPersonalComponent implements OnInit {
 
     }
 
-    selectFile(event: EventTarget) {
+    pickFile(event: EventTarget) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
         const files: FileList = target.files;
@@ -297,7 +292,6 @@ export class EditPersonalComponent implements OnInit {
             });
     }
 
-
     clickImgLoader() {
         this.imgLoader.nativeElement.click();
     }
@@ -306,8 +300,13 @@ export class EditPersonalComponent implements OnInit {
         this.fileLoader.nativeElement.click();
     }
 
-    downloadFil(fil: any) {
-        this.pdfSource = this.ps.downloadFil(fil.id);
+    previewPdf(fil: any) {
+        this.pdfSource = this.ps.previewPdf(fil.id);
+        this.previewFileId = fil.id;
+    }
+
+    downloadPdf() {
+        this.ps.downloadPdf(this.previewFileId);
     }
 
     removeFil(fil: any) {

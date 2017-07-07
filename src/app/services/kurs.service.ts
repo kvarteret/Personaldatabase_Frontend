@@ -71,7 +71,7 @@ export class KursService {
         sessionStorage.setItem('SelectedKurs', JSON.stringify(kurs));
     }
 
-    CheckForSelectedKurs() {
+    checkForSelectedKurs() {
         const sessionKurs = JSON.parse(sessionStorage.getItem('SelectedKurs'));
         if (sessionKurs != null) {
             this.dataStore.selectedKurs = sessionKurs;
@@ -82,16 +82,26 @@ export class KursService {
     newKurs(kurs: KursAdd) {
         const newKurs: Kurs = new Kurs;
         this.selectKurs(newKurs);
-        return this.newKursBackend(kurs);
+        return this.insertKursBackend(kurs);
     }
 
-    newKursBackend(kurs: KursAdd) {
+    insertKursBackend(kurs: KursAdd) {
         const body = JSON.stringify(kurs);
         return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
             .toPromise()
             .then(response => {
                 const kursId = response.json();
                 return this.getKurs(kursId);
+            });
+    }
+
+    insertHistorier(kursHistorier: HistorieKurs[]) {
+        const body = JSON.stringify(kursHistorier);
+        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/addall', body)
+            .toPromise()
+            .then(response => {
+                const idList = response.json();
+                return response.ok;
             });
     }
 

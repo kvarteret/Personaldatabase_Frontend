@@ -9,6 +9,7 @@ import { KursService } from '../../../services/kurs.service';
 import { timer } from '../../../services/stopwatch';
 import { Observable } from 'rxjs/Observable';
 import { Personal, getFullName } from '../../../models/personal';
+import { PersonalHistorikkItem } from 'app/models/personal_historikk_item';
 import { Gruppe } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
@@ -32,8 +33,11 @@ export class AddKurshistorikkComponent implements OnInit {
     kurs: Kurs[];
     searchPersonell: Personal[] = [];
     searchPersonellSubset: Personal[] = [];
+    selectedPersonellList: Personal[] = [];
+    personalHistorikkList: PersonalHistorikkItem[] = [];
     disableButton = false;
     filter = false;
+    historieListe: HistorieKurs[] = [];
     selectedSemester: string;
     startDate = new Date(1980, 0, 1);
     startDate2 = new Date(1995, 0, 1);
@@ -58,7 +62,7 @@ export class AddKurshistorikkComponent implements OnInit {
 
 
     ngOnInit() {
-        this.ks.CheckForSelectedKurs();
+        this.ks.checkForSelectedKurs();
         this.ks.selectedKurs.subscribe(result => {
             this.selectedKurs = result;
         });
@@ -122,40 +126,99 @@ export class AddKurshistorikkComponent implements OnInit {
         this.fetchProfileThumb(this.searchPersonellSubset.length - 20);
     }
 
-    insertKursHistorikk(personal: Personal) {
-        if ((this.selectedYear || this.selectedSemester) === undefined) {
-            this.snackBar.open('Du har ikke spesifisert år eller semester du ønsker å legge historikk til for.', null, {
-                duration: 2000
-            });
-            return;
+    includePersonal(personal: Personal) {
+        if (!this.selectedPersonellList.includes(personal)) {
+            this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+            this.addToPersonalHistorikk(personal);
+        } else {
+            this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal), 1);
+            this.removeFromPersonalHistorikk(personal);
         }
-
-        const historie: HistorieKurs = new HistorieKurs();
-        historie.id_kurs = this.selectedKurs.id;
-        historie.id_personal = personal.id;
-
-        let semesterNumber: number;
-        if (this.selectedSemester === 'Vår') {
-            semesterNumber = 1;
-        } else if (this.selectedSemester === 'Høst') {
-            semesterNumber = 2;
-        }
-        historie.gjennomfort_dato = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
-        this.ks.insertKursHistorie(historie)
-            .then(response => {
-
-                if (response === true) {
-                    this.showSuccessDialog();
-                    for (let i = 0; i < this.searchPersonellSubset.length; i++) {
-                        if (this.searchPersonellSubset[i].id === personal.id) {
-                            this.searchPersonellSubset.splice(i, 1);
-                        }
-                    }
-                } else if (response === false) {
-                    this.showFailDialog();
-                }
-            });
     }
+
+    addToPersonalHistorikk(personal: Personal) {
+        const item = new PersonalHistorikkItem();
+        item.personal_id = personal.id;
+        item.personal_fornavn = personal.fornavn;
+        item.personal_etternavn = personal.etternavn;
+        this.personalHistorikkList.push(item);
+    }
+
+    removeFromPersonalHistorikk(personal: Personal) {
+        this.personalHistorikkList.forEach(historie => {
+            if (historie.personal_id === personal.id) {
+                this.personalHistorikkList.splice(this.personalHistorikkList.indexOf(historie), 1);
+            }
+        });
+    }
+
+    addHistorier() {
+        if (this.selectedYear !== (null || undefined && this.selectedSemester !== (null || undefined))) {
+            let semesterNumber: number;
+            if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
+            for ( let i = 0; i < this.personalHistorikkList.length; i++) {
+                const historieKurs = new HistorieKurs();
+                const item = this.personalHistorikkList[i];
+                historieKurs.id_personal = item.personal_id;
+                historieKurs.id_kurs = this.selectedKurs.id;
+                historieKurs.gjennomfort_dato = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
+                this.historieListe.push(historieKurs);
+            }
+
+            if (this.historieListe.length > 0) {
+              this.ks.insertHistorier(this.historieListe).then(response => {
+                    console.log(response);
+                    if (response === true) {
+                        this.showSuccessDialog();
+                        this.location.back();
+                    } else if (response === false) { this.showFailDialog(); }
+                });
+            } else {
+                this.snackBar.open('Det er ikke valgt ny historikk.', null, {
+                    duration: 2000
+                });
+            }
+        } else {
+            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', null, {
+                duration: 5000
+            });
+        }
+    }
+
+    // insertKursHistorikk(personal: Personal) {
+    //     if ((this.selectedYear || this.selectedSemester) === undefined) {
+    //         this.snackBar.open('Du har ikke spesifisert år eller semester du ønsker å legge historikk til for.', null, {
+    //             duration: 2000
+    //         });
+    //         return;
+    //     }
+
+    //     const historie: HistorieKurs = new HistorieKurs();
+    //     historie.id_kurs = this.selectedKurs.id;
+    //     historie.id_personal = personal.id;
+
+    //     let semesterNumber: number;
+    //     if (this.selectedSemester === 'Vår') {
+    //         semesterNumber = 1;
+    //     } else if (this.selectedSemester === 'Høst') {
+    //         semesterNumber = 2;
+    //     }
+    //     historie.gjennomfort_semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
+    //     this.ks.insertKursHistorie(historie)
+    //         .then(response => {
+
+    //             if (response === true) {
+    //                 this.showSuccessDialog();
+    //                 for (let i = 0; i < this.searchPersonellSubset.length; i++) {
+    //                     if (this.searchPersonellSubset[i].id === personal.id) {
+    //                         this.searchPersonellSubset.splice(i, 1);
+    //                     }
+    //                 }
+    //             } else if (response === false) {
+    //                 this.showFailDialog();
+    //             }
+    //         });
+    // }
 
     filterNames(value: string) {
         this.fetchThumbs = false;

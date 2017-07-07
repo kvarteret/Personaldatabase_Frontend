@@ -3,7 +3,7 @@
 </button>
 <div class="width">
     <md-tab-group class="center-aligned-tabs height" color="accent">
-        <md-tab label="Generelt" class="left-align">
+        <md-tab label="Generelt">
             <div class="profile-icon card-1" *ngIf="profileImg.length == 0">
                 <md-icon class="profile-icon-icon">person</md-icon>
             </div>
@@ -11,7 +11,7 @@
             <button md-raised-button class="primary profile-image-button" *ngIf="!isTilskuer" (click)="clickImgLoader()">Endre profilbilde</button>
             <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"
             />
-            <h1 class="center">Brukerprofil</h1>
+            <h1 class="center">Personalia</h1>
 
             <div class="name-section">
                 <md-input-container class="input-container right-margin">
@@ -95,7 +95,7 @@
         </md-tab>
         <md-tab label="Historie">
             <h3 class="center">Personalhistorie</h3>
-            <button md-raised-button class="block-button" (click)="newHistorie()" *ngIf="!isTilskuer">Legg til Historie</button>
+            <button md-raised-button class="block-button" (click)="newHistorie()" *ngIf="!isTilskuer">Legg til historie</button>
 
             <md-list *ngIf="!smallScreen" dense class="full-width top-margin-small">
                 <md-list-item class="item" *ngFor="let historie of personalHistorie">
@@ -103,19 +103,19 @@
                         <p class="item-title-section title-section-header" (click)="editHistorie(historie)">{{historie.gruppenavn}}</p>
                         <p class="item-title-section-small" (click)="editHistorie(historie)">{{historie.verv}}</p>
                         <p class="item-title-section-smaller" (click)="editHistorie(historie)">{{historie.semester}}</p>
-                        <p class="item-title-section-smaller" (click)="editHistorie(historie)">{{historie.pingvinPoeng}} Pingvinpoeng</p>
+                        <p class="item-title-section-smaller" (click)="editHistorie(historie)">{{historie.pingvinPoeng}} pingvinpoeng</p>
                         <p class="item-title-section-small" (click)="editHistorie(historie)">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                     </div>
                     <div class="item-action">
                         <button md-raised-button class="primary" (click)="removePersonalHistorie(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
                     </div>
                 </md-list-item>
-                <md-list-item class="full-width">
+                <md-list-item class="full-width" *ngIf="personalHistorie.length > 0">
                     <div class="item-title">
                         <p class="item-title-section title-section-header"></p>
                         <p class="item-title-section-small"></p>
                         <p class="item-title-section-smaller"></p>
-                        <p class="item-title-section-small"><b>{{pingvinTotal}} Pingvinpoeng</b></p>
+                        <p class="item-title-section-small"><b>{{pingvinTotal}} pingvinpoeng</b></p>
                         <p class="item-title-section-small"></p>
                     </div>
                 </md-list-item>
@@ -127,7 +127,7 @@
                             <p class="full-width" md-line class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
                             <p class="full-width" md-line>{{historie.verv}}</p>
                             <p class="full-width" md-line>{{historie.semester}}</p>
-                            <p class="full-width" md-line>{{historie.pingvinPoeng}} Pingvinpoeng</p>
+                            <p class="full-width" md-line>{{historie.pingvinPoeng}} pingvinpoeng</p>
                             <p class="full-width" md-line>{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
                             <p class="full-width" md-line><b>Total Poengsum: {{pingvinTotal}}</b></p>
                         </div>
@@ -161,10 +161,14 @@
 
         <md-tab label="Filer" *ngIf="!isTilskuer">
             <h3 class="center">Filer</h3>
-            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="selectFile($event)" />
+            <p class="center" *ngIf="pdfSource != null" >Klikk på bildet for å laste ned filen.</p>
+            <div class="pdf-preview" *ngIf="pdfSource != null" (click)="downloadPdf()">
+                <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
+            </div>
+            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)" />
             <button md-raised-button class="block-button" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
             <md-list class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
-                <md-list-item *ngFor="let fil of filer" (click)="downloadFil(fil)">
+                <md-list-item *ngFor="let fil of filer" (click)="previewPdf(fil)">
                     <div class="item-title left-width">
                         <p class="item-title-section title-section-header">{{fil.filename}}</p>
                     </div>
@@ -173,9 +177,6 @@
                     </div>
                 </md-list-item>
             </md-list>
-            <div class="profile-img">
-                <pdf-viewer *ngIf="pdfSource != null" [src]="pdfSource" page="1" original-size="true" style="display: block;"></pdf-viewer>
-            </div>
         </md-tab>
     </md-tab-group>
 </div>

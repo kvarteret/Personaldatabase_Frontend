@@ -1,108 +1,102 @@
-@import './../../../../../styles.scss'; 
+@import './../../../../../styles.scss';
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
- .mat-input-ripple.mat-focused {
-    background-color:$color-secondary-0;
+
+.mat-input-ripple.mat-focused {
+    background-color: $color-secondary-0;
 }
 
-.radio-margin-female{
-    margin-left:25px; 
+.radio-margin-female {
+    margin-left: 25px;
 }
 
-.add-button{
-    background-color:$color-secondary-0; 
+.add-button {
+    background-color: $color-secondary-0;
 }
 
-.secondary{
-    background-color:$color-secondary-0;
-    color:$color-light;  
-    margin-left:25px;
-}
-.primary{
-    background-color:$color-primary-0; 
-    color:$color-light; 
-    margin-left:25px; 
+.secondary {
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
-
-.item{
-    margin-bottom:10px; 
+.primary {
+    background-color: $color-primary-0;
+    color: $color-light;
+    margin-left: 25px;
 }
 
-.item-action{
-    display:flex; 
-    flex: 1;  
-    flex-direction:row;
-    justify-content: flex-end; 
+.item {
+    margin-bottom: 10px;
 }
 
-.hidden{
-    visibility:hidden; 
-}
-.full-width{
-    width:100%; 
-}
-
-.input-container{
-    width:100%;  
+.item-action {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: flex-end;
 }
 
-@media(max-width:600px){
-    .hidden{
-        visibility:visible; 
+.hidden {
+    visibility: hidden;
+}
+
+.full-width {
+    width: 100%;
+}
+
+@media(max-width:600px) {
+    .hidden {
+        visibility: visible;
     }
-    .visible-when-big{
-        visibility: hidden; 
-        margin-left:-15px; 
+    .visible-when-big {
+        visibility: hidden;
+        margin-left: -15px;
     }
-
-    small{
-        display:block; 
+    small {
+        display: block;
     }
-    .item{
-        height:100px; 
-        margin-top:40px; 
+    .item {
+        height: 100px;
+        margin-top: 40px;
     }
-    .item-action{
-        display:flex; 
-        flex-direction:column; 
-        flex-wrap:nowrap; 
-        justify-content: flex-start; 
-        align-content: flex-start; 
-        align-items: flex-end; 
+    .item-action {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-items: flex-end;
     }
-
-    .secondary{
-        margin-bottom:15px; 
+    .secondary {
+        margin-bottom: 15px;
     }
-
-    .center-when-small{
-        text-align: center; 
-        margin-top:50px; 
+    .center-when-small {
+        text-align: center;
+        margin-top: 50px;
     }
 }
 
-
-.name-section{
-    display:flex;
-    flex: 1; 
+.name-section {
+    display: flex;
+    flex: 1;
 }
 
-.left-margin{
-    margin-left:25px; 
+.left-margin {
+    margin-left: 25px;
 }
 
-.right-margin{
-    margin-right: 25px; 
+.right-margin {
+    margin-right: 25px;
 }
 
-@media(max-width: 600px){
-    .left-margin, .right-margin{
-        margin: 0; 
+@media(max-width: 600px) {
+    .left-margin,
+    .right-margin {
+        margin: 0;
     }
-
-    .name-section{
-        flex-direction:column; 
+    .name-section {
+        flex-direction: column;
     }
 }

@@ -37,7 +37,7 @@ export class AddGruppeKoblingerComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.ks.CheckForSelectedKurs();
+        this.ks.checkForSelectedKurs();
         this.ks.selectedKurs.subscribe(response => {
             this.kurs = response;
             this.getAssociated(this.kurs);

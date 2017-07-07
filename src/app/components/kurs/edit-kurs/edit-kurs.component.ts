@@ -44,7 +44,7 @@ export class EditKursComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.ks.CheckForSelectedKurs();
+        this.ks.checkForSelectedKurs();
         this.ks.selectedKurs.subscribe(
             response => {
                 this.kurs = response;

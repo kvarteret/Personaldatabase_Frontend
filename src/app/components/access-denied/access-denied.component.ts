@@ -6,6 +6,7 @@ import { Account } from '../../models/account';
 import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
 import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
+import { TokenConstants } from 'app/constants';
 
 @Component({
     selector: 'app-access-denied',
@@ -22,11 +23,14 @@ export class AccessDeniedComponent implements OnInit {
         private as: AccountService
     ) { }
 
-    ngOnInit() {
-
-    }
+    ngOnInit() { }
 
     back() {
-        this.location.back();
+        if (localStorage.getItem(TokenConstants.AccessToken) == null ||
+            Date.parse(localStorage.getItem(TokenConstants.Expiration)) < Date.now()) {
+            this.router.navigate(['login']);
+        } else {
+            this.location.back();
+        }
     }
 }

@@ -1,61 +1,58 @@
-@import './../../../styles.scss'; 
+@import './../../../styles.scss';
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
- .mat-input-ripple.mat-focused {
-    background-color:$color-secondary-0;
+
+.mat-input-ripple.mat-focused {
+    background-color: $color-secondary-0;
 }
 
-.radio-margin-female{
-    margin-left:25px; 
+.radio-margin-female {
+    margin-left: 25px;
 }
 
-.add-button{
-    background-color:$color-secondary-0; 
+.add-button {
+    background-color: $color-secondary-0;
 }
 
-.secondary{
-    background-color:$color-secondary-0; 
-    margin-left:25px;
-}
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
+.secondary {
+    background-color: $color-secondary-0;
+    margin-left: 25px;
 }
 
-.hidden{
-    visibility:hidden; 
+.primary {
+    background-color: $color-primary-0;
+    margin-left: 25px;
 }
 
-.full-width{
-    width:100%; 
+.hidden {
+    visibility: hidden;
 }
 
-.input-container{
-    width:100%;  
+.full-width {
+    width: 100%;
 }
 
-
-h5{
+h5 {
     font-size: 1em;
-    font-weight: 400;  
+    font-weight: 400;
 }
 
-hr{
-    margin-left:25%; 
-    margin-right:25%; 
-    margin-bottom: 50px; 
-    margin-top:50px; 
+hr {
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 50px;
+    margin-top: 50px;
 }
 
-.block-button{
-    width:100%; 
-    background-color:$color-secondary-0; 
-    color:$color-light;
-    margin-top:25px; 
-    height:50px; 
+.block-button {
+    width: 100%;
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-top: 25px;
+    height: 50px;
 }
 
-.profileLabel{
-    margin-bottom:50px;
+.profileLabel {
+    margin-bottom: 50px;
 }

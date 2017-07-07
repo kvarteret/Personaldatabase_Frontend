@@ -1,137 +1,133 @@
-@import './../../../styles.scss'; 
+@import './../../../styles.scss';
 .mat-input-placeholder {
     color: $color-dark-0 !important;
 }
- .mat-input-ripple.mat-focused {
-    background-color:$color-secondary-0;
+
+.mat-input-ripple.mat-focused {
+    background-color: $color-secondary-0;
 }
 
-.radio-margin-female{
-    margin-left:25px; 
+.radio-margin-female {
+    margin-left: 25px;
 }
 
-.add-button{
-    background-color:$color-secondary-0; 
+.add-button {
+    background-color: $color-secondary-0;
 }
 
-.secondary{
-    background-color:$color-secondary-0; 
-    margin-left:25px;
-}
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
+.secondary {
+    background-color: $color-secondary-0;
+    margin-left: 25px;
 }
 
-
-.item{
-    margin-bottom:10px; 
+.primary {
+    background-color: $color-primary-0;
+    margin-left: 25px;
 }
 
-.item-action{
-    display:flex; 
-    flex: 1;  
-    flex-direction:row;
-    justify-content: flex-end; 
+.item {
+    margin-bottom: 10px;
 }
-.flex{
-    display:flex;
-    flex:1; 
+
+.item-action {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.flex {
+    display: flex;
+    flex: 1;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
 }
 
-.save-button{
-    flex: 1; 
-    margin-left:0;
-    height:50px;  
-}
-.hidden{
-    visibility:hidden; 
+.save-button {
+    flex: 1;
+    margin-left: 0;
+    height: 50px;
 }
 
-.width{
-    margin:auto; 
-    min-width:50%;
-    max-width:600px !important;  
+.hidden {
+    visibility: hidden;
 }
 
-.full-width{
-    width:100%; 
+.width {
+    margin: auto;
+    min-width: 50%;
+    max-width: 600px !important;
 }
 
-.input-container{
-    width:100%;  
+.full-width {
+    width: 100%;
 }
 
-@media(max-width:600px){
-    .hidden{
-        visibility:visible; 
+@media(max-width:600px) {
+    .hidden {
+        visibility: visible;
     }
-    .visible-when-big{
-        visibility: hidden; 
-        margin-left:-15px; 
+    .visible-when-big {
+        visibility: hidden;
+        margin-left: -15px;
     }
-
-    small{
-        display:block; 
+    small {
+        display: block;
     }
-    .item{
-        height:100px; 
-        margin-top:40px; 
+    .item {
+        height: 100px;
+        margin-top: 40px;
     }
-    .item-action{
-        display:flex; 
-        flex-direction:column; 
-        flex-wrap:nowrap; 
-        justify-content: flex-start; 
-        align-content: flex-start; 
-        align-items: flex-end; 
+    .item-action {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-items: flex-end;
     }
-
-    .secondary{
-        margin-bottom:15px; 
-        height:50px;
+    .secondary {
+        margin-bottom: 15px;
+        height: 50px;
         width: 100%;
-        max-width: 600px; 
+        max-width: 600px;
     }
-
-    .center-when-small{
-        text-align: center; 
-        margin-top:50px; 
+    .center-when-small {
+        text-align: center;
+        margin-top: 50px;
     }
 }
 
-h5{
+h5 {
     font-size: 1em;
-    font-weight: 400;  
+    font-weight: 400;
 }
 
-hr{
-    margin-left:25%; 
-    margin-right:25%; 
-    margin-bottom: 50px; 
-    margin-top:50px; 
+hr {
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 50px;
+    margin-top: 50px;
 }
 
-.block-button{
-    width:175px;  
-    background-color:$color-secondary-0; 
+.block-button {
+    width: 175px;
+    background-color: $color-secondary-0;
 }
 
-.profileLabel{
-    margin-bottom:50px;
+.profileLabel {
+    margin-bottom: 50px;
 }
 
-.icon{
-    font-size: 2em; 
-    margin-top:-10px; 
+.icon {
+    font-size: 2em;
+    margin-top: -10px;
 }
 
-.top-margin{
-    margin-top:50px;  
+.top-margin {
+    margin-top: 50px;
 }
 
-.bottom-margin{
-    margin-bottom:25px; 
+.bottom-margin {
+    margin-bottom: 25px;
 }
