@@ -60,6 +60,7 @@ export class LoginComponent implements OnInit {
                 }
             })
             .catch(error => {
+                this.loggingIn = false;
                 this.openSnackBar();
             });
     }

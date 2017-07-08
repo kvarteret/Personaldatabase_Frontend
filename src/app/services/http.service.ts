@@ -14,6 +14,7 @@ import { Account, RefreshAccount } from 'app/models/account';
 @Injectable()
 export class ExtendedHttpService extends Http {
     expirationDuration: number;
+    refreshingToken = false;
 
     constructor(backend: XHRBackend, defaultOptions: RequestOptions, private router: Router, private snackBar: MdSnackBar) {
         super(backend, defaultOptions);
@@ -24,19 +25,25 @@ export class ExtendedHttpService extends Http {
     }
 
     jsonPost(url: string, body: string) {
-        this.shouldRefreshToken();
+        if (this.shouldRefreshToken()) {
+            this.refreshToken();
+        }
         return super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
     }
 
     filePost(url: string, file: File) {
-        this.shouldRefreshToken();
+        if (this.shouldRefreshToken()) {
+            this.refreshToken();
+        }
         const formData = new FormData();
         formData.append('file', file);
         return super.post(url, formData, this.usePostImageAuthReqOpts()).catch(this.catchErrors());
     }
 
     fileDownload(url: string, file: any) {
-        this.shouldRefreshToken();
+        if (this.shouldRefreshToken()) {
+            this.refreshToken();
+        }
         return super.get(url, this.useGetFileAuthReqOpts())
             .map((res: Response) => res.blob())
             .subscribe(
@@ -64,12 +71,16 @@ export class ExtendedHttpService extends Http {
     }
 
     extendedGet(url: string) {
-        this.shouldRefreshToken();
+        if (this.shouldRefreshToken()) {
+            this.refreshToken();
+        }
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
     }
 
     fileGet(url: string) {
-        this.shouldRefreshToken();
+        if (this.shouldRefreshToken()) {
+            this.refreshToken();
+        }
         return new Observable((observer: Subscriber<string>) => {
             let objectUrl: string = null;
 
@@ -95,20 +106,29 @@ export class ExtendedHttpService extends Http {
         this.calculateExpirationDuration();
         console.log('Expiration duration is ' + this.expirationDuration / 60000 + ' minutes.');
 
-        if (this.expirationDuration < 300000) {
+        if (this.expirationDuration < 300000 && !this.refreshingToken) {
             console.log('Refreshing token.');
-            this.refreshToken();
+            return true;
         }
+        return false;
     }
 
-    private refreshToken() {
+    async refreshTokenAsync(): Promise<boolean> {
+        if (this.shouldRefreshToken()) {
+            return this.refreshToken();
+        }
+        return true;
+    }
+
+    private refreshToken(): Promise<boolean> {
+        this.refreshingToken = true;
+
         const refreshToken = localStorage.getItem(TokenConstants.RefreshToken);
 
         const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
 
         const body = JSON.stringify(new RefreshAccount(user.username, refreshToken));
-
-        this.jsonPostNoAuth(Constants.baseUrl + 'account/createtoken', body)
+        return this.jsonPostNoAuth(Constants.baseUrl + 'account/createtoken', body)
             .toPromise()
             .then(response => {
                 const accessToken = response.json() && response.json().access_token;
@@ -116,7 +136,15 @@ export class ExtendedHttpService extends Http {
                     localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
                     localStorage.setItem(TokenConstants.Expiration, response.json().expiration);
                     console.log('Access token was refreshed.');
+                    this.refreshingToken = false;
+                    return true;
                 }
+                this.refreshingToken = false;
+                return false;
+            })
+            .catch(error => {
+                this.refreshingToken = false;
+                return false;
             });
     }
 
@@ -134,7 +162,7 @@ export class ExtendedHttpService extends Http {
                     duration: 5000
                 });
             }
-            console.log(res.text());
+            console.error(res.text());
             return Observable.throw(res);
         };
     }

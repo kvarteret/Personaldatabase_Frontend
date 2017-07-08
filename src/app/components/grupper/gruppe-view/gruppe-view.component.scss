@@ -15,6 +15,35 @@
     background-color: $color-secondary-0;
 }
 
+.clickable-label {
+    cursor: pointer;
+    display: inline;
+    color: $color-secondary-0;
+    margin-left: 25px;
+}
+
+.list-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    margin-bottom: 5px;
+    align-self: center;
+}
+
+.red-icon {
+    @extend .list-icon;
+    color: $color-primary-0;
+}
+
+.green-icon {
+    @extend .list-icon;
+    color: $color-secondary-0;
+}
+
+.margin-right {
+    margin-right: 5px;
+}
+
 .secondary {
     background-color: $color-secondary-0;
     color: $color-light;
@@ -61,7 +90,7 @@ md-grid-tile {
 
 @media(max-width:1150px) {
     md-list-item {
-        margin-top: 15px;
+        margin-top: 0px;
         padding-bottom: 20px;
         max-width: 100%;
         display: flex;

@@ -18,7 +18,7 @@ import { Verv } from '../../../models/verv';
 
 export class EditGruppeHistorikkComponent implements OnInit {
     gruppe: Gruppe;
-    selectedHistorikk: any;
+    selectedHistorikk: Historie;
     vervListe: Verv[] = [];
     selectedVerv: Verv;
     success: boolean;
@@ -62,8 +62,8 @@ export class EditGruppeHistorikkComponent implements OnInit {
         historie.id_gruppe = this.gruppe.id;
         historie.id_personal = this.selectedHistorikk.id_personal;
         historie.id_verv = this.selectedHistorikk.id_verv;
-        const year = this.selectedHistorikk.semester.substring(0, 4);
-        const semester = this.selectedHistorikk.semester.substring(5, this.selectedHistorikk.semester.length);
+        const year = this.selectedHistorikk.semester.toString().substring(0, 4);
+        const semester = this.selectedHistorikk.semester.toString().substring(5, this.selectedHistorikk.semester.toString().length);
         console.log(semester);
         let semesterString;
         if (semester === 'Vår') { semesterString = '1'; } else { semesterString = '2'; }

@@ -24,11 +24,13 @@
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
-                            <p class="item-title-section-smaller">{{historie.telefon}}</p>
+                            <p class="item-title-section-smaller margin-right">Tlf: {{historie.telefon}}</p>
                             <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                            <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                            <md-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</md-icon>
+                            <md-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</md-icon>
                         </div>
-                        <div class="item-action">
+                        <div class="item-action"> 
                             <button md-raised-button class="primary" (click)="removeHistorie(historie, 1)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
@@ -40,9 +42,9 @@
                             <div (click)="editHistorie(historie)">
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
-                                <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                                <p md-line class="full-width">Telefon: {{historie.telefon}}</p>
+                                <p md-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                                <p md-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-screen" (click)="removeHistorie(historie, 1)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
@@ -54,17 +56,20 @@
             </div>
 
             <div *ngIf="!showEverything">
-                <h4>{{secondSemester}}<button md-raised-button class="secondary" *ngIf="isValidGroupAdmin && limitedSecond.length != 0"
-                        (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></button></h4>
+                <h4>{{secondSemester}}
+                    <p md-raised-button class="clickable-label" *ngIf="isValidGroupAdmin && limitedSecond.length != 0" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></p>
+                </h4>
                 <p *ngIf="limitedSecond.length === 0">Ingen registrert historikk.</p>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
                     <md-list-item class="full-width" *ngFor="let historie of limitedSecond">
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
-                            <p class="item-title-section-smaller">{{historie.telefon}}</p>
+                            <p class="item-title-section-smaller margin-right">Tlf: {{historie.telefon}}</p>
                             <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                            <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                            <md-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</md-icon>
+                            <md-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</md-icon>
                         </div>
                         <div class="item-action">
                             <button md-raised-button class="primary" (click)="removeHistorie(historie, 2)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -77,9 +82,9 @@
                             <div (click)="editHistorie(historie)">
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
-                                <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                                <p md-line class="full-width">Telefon: {{historie.telefon}}</p>
+                                <p md-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                                <p md-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 2)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
@@ -98,9 +103,11 @@
                         <div class="item-title" (click)="editHistorie(historie)">
                             <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                             <p class="item-title-section-small">{{historie.verv}}</p>
-                            <p class="item-title-section-smaller">{{historie.telefon}}</p>
+                            <p class="item-title-section-smaller margin-right">Tlf: {{historie.telefon}}</p>
                             <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                            <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                            <md-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</md-icon>
+                            <md-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</md-icon>
                         </div>
                         <div class="item-action">
                             <button md-raised-button class="primary" (click)="removeHistorie(historie, 3)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -113,9 +120,9 @@
                             <div (click)="editHistorie(historie)">
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
-                                <p md-line class="full-width">{{historie.telefon}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                                <p md-line class="full-width">Telefon: {{historie.telefon}}</p>
+                                <p md-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                                <p md-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 3)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
@@ -127,9 +134,6 @@
                 <button *ngIf="expandedThird" md-raised-button class="block-button margin-top" (click)="showTen(3)">Vis færre</button>
             </div>
 
-            <button *ngIf="!showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis all historikk</button>
-            <button *ngIf="showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis 3 semestere</button>
-
             <div *ngIf="showEverything">
                 <h4>Fullstendig gruppehistorikk</h4>
                 <md-list *ngIf="!smallScreen" dense class="center full-width">
@@ -139,7 +143,9 @@
                             <p class="item-title-section-small">{{historie.verv}}</p>
                             <p class="item-title-section-smaller">{{historie.semester}}</p>
                             <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                            <p class="item-title-section-small">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                            <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                            <md-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</md-icon>
+                            <md-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</md-icon>
                         </div>
                         <div class="item-action">
                             <button md-raised-button class="primary" (click)="removeHistorie(historie, 4)" [disabled]="!isValidGroupAdmin">Slett</button>
@@ -152,15 +158,18 @@
                             <div (click)="editHistorie(historie)">
                                 <p md-line class="title-section-header">{{historie.personnavn}}</p>
                                 <p md-line class="full-width">{{historie.verv}}</p>
-                                <p md-line class="full-width">{{historie.semester}}</p>
-                                <p md-line class="full-width">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p md-line class="full-width">{{historie.signert_kontrakt ? 'sign. kontrakt': 'ikke sign. kontrakt'}}</p>
+                                <p md-line class="full-width">Telefon: {{historie.telefon}}</p>
+                                <p md-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                                <p md-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                             </div>
                             <button md-line md-raised-button class="primary-small full-width" (click)="removeHistorie(historie, 4)" [disabled]="!isValidGroupAdmin">Slett</button>
                         </div>
                     </md-list-item>
                 </md-list>
             </div>
+
+            <button *ngIf="!showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis alle semestre</button>
+            <button *ngIf="showEverything" md-raised-button class="block-button" (click)="showAllHistory()">Vis 3 semestre</button>
 
         </md-tab>
         <md-tab label="Verv">

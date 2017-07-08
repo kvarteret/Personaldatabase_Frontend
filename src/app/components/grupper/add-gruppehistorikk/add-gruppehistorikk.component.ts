@@ -121,7 +121,6 @@ export class AddGruppehistorikkComponent implements OnInit {
             }
             this.hasSearched = true;
             this.advancedOptions = false;
-            console.log('IT HAS HAPPENED');
         }).catch(error => {
             console.log(error);
         });

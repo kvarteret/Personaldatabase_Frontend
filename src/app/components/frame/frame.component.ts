@@ -93,6 +93,9 @@ export class FrameComponent implements OnInit {
             case 4:
                 route = RouteConstants.Profile;
                 break;
+            case 5:
+                route = RouteConstants.Home;
+                break;
         }
         this.router.navigate([RouteConstants.Frame + '/' + route]);
     }

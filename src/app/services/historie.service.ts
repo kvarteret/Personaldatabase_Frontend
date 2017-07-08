@@ -69,21 +69,16 @@ export class HistorieService {
 
     insertHistorier(historier: Historie[]) {
         const body = JSON.stringify(historier);
-        console.log(body);
-        console.log('Making History!');
         return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
             .toPromise()
             .then(response => {
-                const idList = response.json();
-                console.log('Historie ID-list incoming');
-                console.log(idList);
-                return response.ok;
+                const idList: Array<number> = response.json();
+                return idList.length > 0;
             });
     }
 
     updateHistorie(historie) {
         const body = JSON.stringify(historie);
-        console.log('Making History!');
         return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
             .toPromise()
             .then(response => {
@@ -92,7 +87,6 @@ export class HistorieService {
     }
 
     deleteHistorie(historie_id: number) {
-        console.log('Making History!');
         return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
             .toPromise()
             .then(response => {

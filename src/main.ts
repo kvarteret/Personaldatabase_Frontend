@@ -5,7 +5,8 @@ import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 
 if (environment.production) {
-  enableProdMode();
+    enableProdMode();
+    // window.console.log = function () { }; Implement this to remove console.log() in production build
 }
 
 platformBrowserDynamic().bootstrapModule(AppModule);

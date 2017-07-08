@@ -52,10 +52,9 @@ export class SemesterTransferComponent implements OnInit {
 
         this.gs.getCurrentSemester()
             .then(response => {
-                const currentSemester: number = response.json();
-                const semesterValue = currentSemester.toString().charAt(4);
-                const year = currentSemester.toString().substr(0, 4);
-                console.log(currentSemester);
+                this.currentSemester = response.json();
+                const semesterValue = this.currentSemester.toString().charAt(4);
+                const year = this.currentSemester.toString().substr(0, 4);
                 if (semesterValue === '1') {
                     this.semesterString = year + ' Høst';
                 }
@@ -76,9 +75,10 @@ export class SemesterTransferComponent implements OnInit {
     newHistorieList() {
         this.gruppePersonell.forEach(historie => {
             const newHistorie = new HistorieListItemGruppe();
+            newHistorie.id = historie.id;
             newHistorie.id_personal = historie.id_personal;
+            newHistorie.id_verv = historie.id_verv;
             newHistorie.signert_kontrakt = false;
-            newHistorie.id_verv = null;
             newHistorie.personnavn = historie.personnavn;
             newHistorie.telefon = historie.telefon;
             this.newHistorikk.push(newHistorie);
@@ -88,22 +88,24 @@ export class SemesterTransferComponent implements OnInit {
     transfer() {
         this.newHistorikk.forEach(historikk => {
             if (historikk.id_verv != null) {
-                console.log('Creating new Historie');
                 const historie = new Historie();
-                historie.id_gruppe = this.gruppe.id;
+                historie.id = historikk.id;
                 historie.id_personal = historikk.id_personal;
+                historie.id_gruppe = this.gruppe.id;
                 historie.id_verv = historikk.id_verv;
                 historie.semester = this.currentSemester;
                 historie.signert_kontrakt = historikk.signert_kontrakt;
-                console.log(historie);
                 this.sendHistorikk.push(historie);
             }
         });
 
-        console.log(this.sendHistorikk);
         this.hs.insertHistorier(this.sendHistorikk).then(response => {
-            console.log(response);
-            if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
+            if (response) {
+                this.showSuccessDialog();
+                this.location.back();
+            } else {
+                this.showFailDialog();
+            }
         });
     }
 
@@ -120,11 +122,8 @@ export class SemesterTransferComponent implements OnInit {
     }
 
     splicefromNewHistorikk(historie) {
-        for (let i = 0; i < this.newHistorikk.length; i++) {
-            if (historie.id === this.newHistorikk[i].id) {
-                this.newHistorikk.splice(i, 1);
-            }
-        }
+        const index = this.newHistorikk.findIndex(x => x.id === historie.id);
+        this.newHistorikk.splice(index, 1);
     }
 
     // NAVIGATION

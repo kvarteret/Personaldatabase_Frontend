@@ -51,7 +51,7 @@ export class NewVervComponent implements OnInit {
                     this.snackBar.open('Vervet ble lagt til.', null, {
                         duration: 2000
                     });
-                    this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
+                    this.location.back();
                 });
         } else {
             this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {

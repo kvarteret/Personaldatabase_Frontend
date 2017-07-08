@@ -274,11 +274,6 @@ export class AccountService {
         return Promise.reject(error.message || error);
     }
 
-    pingAsTilskuer() {
-        return this.http.extendedGet(this.ss.baseUrl + 'debug/pingastilskuer')
-            .toPromise();
-    }
-
     private getAuthLevel() {
         const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
         return user.status;

@@ -129,8 +129,8 @@ md-toolbar {
 md-list-item {
     border-bottom: 1px solid rgba(black, .12);
     border-radius: 2px;
-    padding-top: 3px;
-    padding-bottom: 6px;
+    padding-top: 10px;
+    padding-bottom: 5px;
     margin-top: 0;
     margin-bottom: 0;
     height: 100%;
@@ -151,6 +151,10 @@ md-list {
     margin: auto;
     min-width: 50%;
     max-width: 900px !important;
+}
+
+.auto-width {
+    width: auto !important;
 }
 
 .center-aligned-tabs {
@@ -206,7 +210,7 @@ md-list {
 }
 
 .item-title-section-smaller {
-    width: 100px;
+    width: 110px;
     text-align: left;
     align-self: center;
     height: 100%;
@@ -260,7 +264,7 @@ md-list {
         height: auto;
     }
     .item-title-section-smaller {
-        width: autp;
+        width: auto;
         text-align: left;
         align-self: auto;
         height: auto;

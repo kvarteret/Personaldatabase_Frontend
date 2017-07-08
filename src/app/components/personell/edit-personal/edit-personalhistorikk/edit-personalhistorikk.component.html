@@ -5,8 +5,8 @@
     <div class="center">
         <h1>Endre historikk</h1>
     </div>
-    <md-select placeholder="Verv" (selected)="selectedVerv.verv" class="input-container">
-        <md-option class="full-width" *ngFor="let verv of verv" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
+    <md-select class="input-container" placeholder="Verv" [(ngModel)]="selectedVerv.id">
+        <md-option class="full-width" *ngFor="let verv of verv" [value]="verv.id" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
     </md-select>
     <div class="input-container margin-top">
         <md-checkbox class="small-margin-top" style="margin-right:5px" [checked]="signertKontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
