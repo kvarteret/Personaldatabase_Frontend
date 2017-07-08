@@ -37,31 +37,31 @@ export class NewPaarorendeComponent implements OnInit {
         });
     }
 
-    // createNewPaarorende() {
-    //     delete this.paarorende.id;
-    //     this.paarorende.id_personal = this.personal.id;
-    //     if (this.paarorende.navn && this.paarorende.telefon) {
-    //         this.ps.addPaarorende(this.paarorende);
-    //         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditContact]);
-    //         const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble lagt til som kontakt.');
-    //         setTimeout(function () {
-    //             snackBarRef.dismiss();
-    //         }, 2000);
-    //     } else {
-    //         if (!this.paarorende.navn) {
-    //             const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
-    //             setTimeout(function () {
-    //                 snackBarRef.dismiss();
-    //             }, 2000);
-    //         } else {
-    //             const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
-    //             setTimeout(function () {
-    //                 snackBarRef.dismiss();
-    //             }, 2000);
-    //         }
+    createNewPaarorende() {
+        delete this.paarorende.id;
+        this.paarorende.id_personal = this.personal.id;
+        if (this.paarorende.navn && this.paarorende.telefon) {
+            this.ps.addPaarorende(this.paarorende);
+            this.location.back();
+            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble lagt til som kontakt.');
+            setTimeout(function () {
+                snackBarRef.dismiss();
+            }, 2000);
+        } else {
+            if (!this.paarorende.navn) {
+                const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
+                setTimeout(function () {
+                    snackBarRef.dismiss();
+                }, 2000);
+            } else {
+                const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
+                setTimeout(function () {
+                    snackBarRef.dismiss();
+                }, 2000);
+            }
 
-    //     }
-    // }
+        }
+    }
 
     // NAVIGATION
     back() {

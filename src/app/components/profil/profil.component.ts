@@ -19,6 +19,7 @@ export class ProfilComponent implements OnInit {
         new: '',
         repeat: ''
     };
+    changePasswordActive: boolean;
 
     constructor(
         private location: Location,
@@ -40,15 +41,22 @@ export class ProfilComponent implements OnInit {
         this.as.updateAccount(this.account);
     }
 
+    togglePasswordChange() {
+        this.changePasswordActive = !this.changePasswordActive;
+    }
+
     changePassword() {
         this.as.changePassword(this.password.old, this.password.new)
             .then(response => {
                 this.snackBar.open('Passordet ble oppdatert.', null, {
                     duration: 5000
                 });
+                this.togglePasswordChange();
             })
             .catch(error => {
-                // SNACKBARS FOR EVERYBODY
+                this.snackBar.open('Passordet ble ikke oppdatert.', null, {
+                    duration: 5000
+                });
             });
     }
 
