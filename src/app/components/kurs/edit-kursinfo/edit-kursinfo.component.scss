@@ -1,0 +1,41 @@
+@import './../../../../styles.scss';
+.text-inside-grid {
+    position: absolute;
+    left: 5px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.left-margin {
+    margin-left: 25px;
+}
+
+.right-margin {
+    margin-right: 25px;
+}
+
+.section {
+    display: flex !important;
+    flex: 1;
+    max-width: 900px;
+}
+
+.half-width-start {
+    width: 45%;
+}
+
+.half-width-end {
+    width: 45%;
+}
+
+@media(max-width: 600px) {
+    .left-margin,
+    .right-margin {
+        margin: 0;
+    }
+    .name-section {
+        flex-direction: column;
+    }
+}

@@ -35,15 +35,44 @@
     width: 100%;
 }
 
-.pdf-preview {
-    max-width: 100%;
-    max-height: 100%;
-    border-radius: 5px;
+.preview {
     display: flex;
     justify-content: center;
     align-items: center;
     margin-top: 25px;
     margin-bottom: 25px;
+}
+
+.split-section {
+    display: flex;
+    flex: 1;
+}
+
+.left-margin {
+    margin-left: 25px;
+}
+
+.right-margin {
+    margin-right: 25px;
+}
+
+.preview-image {
+    max-height: 600px;
+    max-width: 600px;
+}
+
+@media (max-width: 600px) {
+    .preview-image {
+        max-height: 400px;
+        max-width: 400px;
+    }
+    .left-margin,
+    .right-margin {
+        margin: 0;
+    }
+    .split-section {
+        flex-direction: column;
+    }
 }
 
 .icon {

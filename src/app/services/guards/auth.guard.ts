@@ -3,6 +3,7 @@ import { CanActivate, Router } from '@angular/router';
 import { AccountService } from './../account.service';
 import { Observable } from 'rxjs/Observable';
 import { MdSnackBar } from '@angular/material';
+import { RouteConstants } from 'app/constants';
 
 @Injectable()
 export class AdminGuard implements CanActivate {
@@ -14,7 +15,7 @@ export class AdminGuard implements CanActivate {
 
     canActivate() {
         if (!this.as.isAdmin()) {
-            this.router.navigate(['access-denied']);
+            this.router.navigate([RouteConstants.AccessDenied]);
             return false;
         }
         return true;
@@ -31,7 +32,7 @@ export class GruppeadminGuard implements CanActivate {
 
     canActivate() {
         if (!this.as.isGruppeadmin() && !this.as.isAdmin()) {
-            this.router.navigate(['access-denied']);
+            this.router.navigate([RouteConstants.AccessDenied]);
             return false;
         }
         return true;

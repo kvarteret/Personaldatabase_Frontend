@@ -4,6 +4,7 @@ import { RegisterAccount } from './../../../models/account';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-bruker',
@@ -29,7 +30,7 @@ export class AddBrukerComponent implements OnInit {
     registerAccount() {
         this.as.registerAccount(this.account)
             .then(result => {
-                this.router.navigate(['/frame/users']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.Users]);
             });
     }
 

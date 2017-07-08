@@ -5,7 +5,7 @@
 <div class="width">
     <div class="search-inline" *ngIf="hasSearched">
         <md-input-container class="input-container search">
-            <input class="flex" type="text" mdInput placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />
+            <input mdInput type="text" placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />
             <md-icon md-suffix class="icon" class="caret-icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
             <md-icon md-suffix class="icon" class="caret-icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
         </md-input-container>
@@ -13,7 +13,7 @@
 
     <div class="expandedOptions" *ngIf="advancedOptions">
 
-        <div class="section top-margin-small">
+        <div class="section small-margin-top">
             <md-input-container class="input-container right-margin">
                 <input mdInput readonly [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
                 <button mdSuffix class="icon" [mdDatepickerToggle]="picker1"></button>
@@ -25,7 +25,6 @@
             </md-input-container>
             <md-datepicker class="datepicker" #picker2 startView="year" [startAt]="startDate2"></md-datepicker>
         </div>
-
         <div class="section">
             <md-input-container class="input-container right-margin">
                 <input mdInput type="number" placeholder="Pingvinpoeng over" [(ngModel)]="sok.pingvinPoengOver" />
@@ -35,7 +34,7 @@
             </md-input-container>
         </div>
 
-        <div class="section top-margin-small">
+        <div class="section small-margin-top">
             <md-select multiple="{{true}}" class="selector-width right-margin" placeholder="Er medlem i gruppe" [(ngModel)]="sok.inkluderNaavaerendeGrupper.ids">
                 <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
             </md-select>
@@ -45,7 +44,7 @@
                 <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
             </md-select>
         </div>
-        <div class="section top-margin">
+        <div class="section test-margin-top">
             <md-select multiple="{{true}}" class="selector-width right-margin" placeholder="Vært medlem i gruppe" [(ngModel)]="sok.inkluderGrupper.ids">
                 <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
             </md-select>
@@ -55,7 +54,7 @@
                 <md-option class="full-width" *ngFor="let gruppe of grupper" [value]="gruppe.id">{{ gruppe.navn }}</md-option>
             </md-select>
         </div>
-        <div class="section top-margin">
+        <div class="section test-margin-top">
             <md-select multiple="{{true}}" class="selector-width right-margin" placeholder="Hatt kurs" [(ngModel)]="sok.inkluderKurs.ids">
                 <md-option class="full-width" *ngFor="let kurs of kurs" [value]="kurs.id">{{ kurs.navn }}</md-option>
             </md-select>

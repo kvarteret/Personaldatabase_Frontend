@@ -4,7 +4,7 @@ import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
 import { ServerService } from './../../services/server.service';
 import { LoginAccount } from './../../models/account';
-import { Constants, TokenConstants } from 'app/constants';
+import { Constants, TokenConstants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-login',
@@ -37,9 +37,10 @@ export class LoginComponent implements OnInit {
             this.rememberMe = user.rememberMe;
         }
         if (localStorage.getItem(TokenConstants.AccessToken) !== (undefined || null)) {
-            this.router.navigate(['/frame']);
+            this.router.navigate([RouteConstants.Frame]);
         };
     }
+
     logIn() {
         this.loggingIn = true;
         const account = new LoginAccount();
@@ -54,7 +55,7 @@ export class LoginComponent implements OnInit {
                 } else {
                     this.loggingIn = false;
                     this.accService.loginAccount(account).then(success => {
-                        this.router.navigate(['/frame']);
+                        this.router.navigate([RouteConstants.Frame]);
                     });
                 }
             })
@@ -82,7 +83,7 @@ export class LoginComponent implements OnInit {
         this.accService.forgotPassword(this.credentials.username)
             .then(result => {
                 console.log('success');
-                this.router.navigate(['/password-reset']);
+                this.router.navigate([RouteConstants.PasswordReset]);
                 this.openResetSnackBar();
             });
     }

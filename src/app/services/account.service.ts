@@ -6,7 +6,7 @@ import 'rxjs/add/operator/toPromise';
 import { Account, RegisterAccount, LoginAccount, AccountStatus, ChangeUserRoleModel } from './../models/account';
 import { Router } from '@angular/router';
 import { ServerService } from './server.service';
-import { Constants, TokenConstants } from 'app/constants';
+import { Constants, TokenConstants, RouteConstants } from 'app/constants';
 import { MdSnackBar } from '@angular/material';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
@@ -100,7 +100,7 @@ export class AccountService {
                 localStorage.removeItem(TokenConstants.AccessToken);
                 localStorage.removeItem(TokenConstants.RefreshToken);
                 localStorage.removeItem(TokenConstants.Expiration);
-                this.router.navigate(['/login']);
+                this.router.navigate([RouteConstants.Login]);
             });
     }
 

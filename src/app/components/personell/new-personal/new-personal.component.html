@@ -3,39 +3,45 @@
 </button>
 <h1 class="center">Ny Person</h1>
 <div class="width">
-  <div class="name-section">
-    <md-input-container class="input-container right-margin">
-      <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />
-    </md-input-container>
-    <md-input-container class="input-container left-margin">
-      <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" />
-    </md-input-container>
-  </div>
-       <md-input-container class="input-container" >
-        <input class="flex" mdInput readonly [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
-        <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
-      </md-input-container>
-            <md-datepicker class="datepicker" #picker2></md-datepicker>
-  <md-input-container class="input-container">
-    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" />
-  </md-input-container>
-  <md-input-container class="input-container">
-    <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="Epost-addresse" />
-  </md-input-container>
+    <div class="split-section">
+        <md-input-container class="input-container right-margin">
+            <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />
+        </md-input-container>
+        <md-input-container class="input-container left-margin">
+            <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" />
+        </md-input-container>
+    </div>
+    <md-datepicker class="datepicker" #picker2></md-datepicker>
 
-     <div class="name-section">
-    <md-input-container class="input-container right-margin">
-      <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" />
-    </md-input-container>
-    <md-input-container class="input-container left-margin">
-      <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" />
-    </md-input-container>
-  </div>
+    <div class="split-section">
+        <md-input-container class="input-container right-margin">
+            <input class="flex" mdInput readonly [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
+            <button mdSuffix class="icon" [mdDatepickerToggle]="picker2"></button>
+        </md-input-container>
+        <md-input-container class="input-container left-margin">
+            <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" />
+        </md-input-container>
+    </div>
 
-  <md-radio-group [(ngModel)]="gender">
-    <md-radio-button value="m">Mann</md-radio-button>
-    <md-radio-button value="k" class="radio-margin-female">Kvinne</md-radio-button>
-  </md-radio-group>
+    <div class="split-section">
+        <md-input-container class="input-container right-margin">
+            <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" />
+        </md-input-container>
+        <md-input-container class="input-container left-margin">
+            <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" />
+        </md-input-container>
+    </div>
 
-  <button md-raised-button class="block-button margin-top" (click)="newPersonal()">Opprett personalia</button>
+    <md-input-container class="input-container">
+        <input type="email" [(ngModel)]="personal.epost" mdInput placeholder="E-postadresse" />
+    </md-input-container>
+
+    <div class="mini-margin-top">
+        <md-radio-group [(ngModel)]="gender">
+            <md-radio-button value="m">Mann</md-radio-button>
+            <md-radio-button value="k" class="radio-margin-female">Kvinne</md-radio-button>
+        </md-radio-group>
+    </div>
+
+    <button md-raised-button class="block-button margin-top" (click)="newPersonal()">Opprett personalia</button>
 </div>

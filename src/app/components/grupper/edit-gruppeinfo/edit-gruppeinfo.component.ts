@@ -12,9 +12,9 @@ import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
 
 @Component({
-    selector: 'app-edit-gruppe-info',
-    templateUrl: './edit-gruppe-info.component.html',
-    styleUrls: ['./edit-gruppe-info.component.scss']
+    selector: 'app-edit-gruppeinfo',
+    templateUrl: './edit-gruppeinfo.component.html',
+    styleUrls: ['./edit-gruppeinfo.component.scss']
 })
 export class EditGruppeInfoComponent implements OnInit {
     gruppe: Gruppe;

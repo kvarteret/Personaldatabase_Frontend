@@ -1,21 +1,17 @@
-@import './../../../styles.scss'; 
-
-.full-width{
-    width:100%; 
+@import './../../../styles.scss';
+.full-width {
+    width: 100%;
 }
 
-.center{
-    text-align:center; 
+.secondary {
+    background-color: $color-secondary-0;
+    margin-left: 25px;
+    color: $color-light;
 }
 
-.secondary{
-    background-color:$color-secondary-0; 
-    margin-left:25px;
-    color:$color-light; 
-}
-.primary{
-    background-color:$color-primary-0; 
-    margin-left:25px; 
-    margin-right:0; 
-    color:$color-light; 
+.primary {
+    background-color: $color-primary-0;
+    margin-left: 25px;
+    margin-right: 0;
+    color: $color-light;
 }

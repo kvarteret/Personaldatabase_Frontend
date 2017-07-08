@@ -14,6 +14,7 @@ import { Historie } from './../../../models/historie';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from '../../../services/screen.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-gruppe-view',
@@ -121,13 +122,13 @@ export class GruppeViewComponent implements OnInit {
 
     addGruppeHistorikk() {
         this.gs.selectGruppe(this.gruppe);
-        this.router.navigate(['frame/add-gruppehistorikk']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.AddGroupHistory]);
     }
 
     transferToSemester() {
         this.gs.selectGruppe(this.gruppe);
         sessionStorage.setItem('transferHistorikk', JSON.stringify(this.secondSemesterHistorikk));
-        this.router.navigate(['frame/semester-transfer']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.SemesterTransfer]);
     }
 
     calculatePreviousSemesters() {
@@ -214,7 +215,7 @@ export class GruppeViewComponent implements OnInit {
     editHistorie(historie: HistorieListItemGruppe) {
         if (this.isValidGroupAdmin) {
             sessionStorage.setItem('selectedHistorie', JSON.stringify(historie));
-            this.router.navigate(['frame/edit-gruppe-historikk']);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditGroupHistory]);
         }
     }
 
@@ -249,7 +250,7 @@ export class GruppeViewComponent implements OnInit {
 
     editGruppeInfo() {
         this.gs.selectGruppe(this.gruppe);
-        this.router.navigate(['frame/edit-gruppe-info']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditGroup]);
     }
 
     editGruppeVerv(verv: Verv) {
@@ -265,12 +266,12 @@ export class GruppeViewComponent implements OnInit {
     }
 
     newVerv() {
-        this.router.navigate(['/frame/new-verv']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewPosition]);
     }
 
     editVerv(verv: Verv) {
         this.vs.selectVerv(verv);
-        this.router.navigate(['/frame/edit-verv']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPosition]);
     }
 
     deleteGruppeVerv(verv: Verv) {
@@ -295,7 +296,7 @@ export class GruppeViewComponent implements OnInit {
 
     visitKurs(kurs: Kurs) {
         this.ks.selectKurs(kurs);
-        this.router.navigate(['frame/edit-course']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
     }
 
     // NAVIGATION

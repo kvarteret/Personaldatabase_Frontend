@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
 import { LoginAccount } from './../../models/account';
-import { Constants } from 'app/constants';
+import { Constants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-password-reset',
@@ -38,7 +38,7 @@ export class PasswordResetComponent {
                 if (result.status === 200) {
                     this.openSuccessSnackBar();
                     this.settingPassword = false;
-                    this.router.navigate(['/login']);
+                    this.router.navigate([RouteConstants.Login]);
                 }
                 return;
             })

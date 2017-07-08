@@ -3,11 +3,12 @@ import { Request, XHRBackend, RequestOptions, Response, Http, Headers, ResponseC
 import { MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
+import { Subscriber } from 'rxjs/Subscriber';
 import 'rxjs/add/operator/catch';
 import 'rxjs/add/observable/throw';
 import { saveAs } from 'file-saver';
 
-import { Constants, TokenConstants, AuthFeedbackConstants } from 'app/constants';
+import { Constants, TokenConstants, AuthFeedbackConstants, RouteConstants } from 'app/constants';
 import { Account, RefreshAccount } from 'app/models/account';
 
 @Injectable()
@@ -34,14 +35,14 @@ export class ExtendedHttpService extends Http {
         return super.post(url, formData, this.usePostImageAuthReqOpts()).catch(this.catchErrors());
     }
 
-    fileGet(url: string, file: any) {
+    fileDownload(url: string, file: any) {
         this.shouldRefreshToken();
         return super.get(url, this.useGetFileAuthReqOpts())
             .map((res: Response) => res.blob())
             .subscribe(
             data => {
                 const blob = new Blob([data], this.getMimeTypeFromExtension(file.filetype));
-                saveAs(blob, 'file.pdf');
+                saveAs(blob, file.filename);
             }, err => {
                 console.log(err);
                 this.catchErrors();
@@ -65,6 +66,25 @@ export class ExtendedHttpService extends Http {
     extendedGet(url: string) {
         this.shouldRefreshToken();
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
+    }
+
+    fileGet(url: string) {
+        this.shouldRefreshToken();
+        return new Observable((observer: Subscriber<string>) => {
+            let objectUrl: string = null;
+
+            super.get(url, this.useGetFileAuthReqOpts()).subscribe(m => {
+                    objectUrl = URL.createObjectURL(m.blob(), );
+                    observer.next(objectUrl);
+                });
+
+            return () => {
+                if (objectUrl) {
+                    URL.revokeObjectURL(objectUrl);
+                    objectUrl = null;
+                }
+            };
+        });
     }
 
     calculateExpirationDuration() {
@@ -103,13 +123,13 @@ export class ExtendedHttpService extends Http {
     private catchErrors() {
         return (res: Response) => {
             if (res.status === 401) {
-                this.router.navigate(['login']);
+                this.router.navigate([RouteConstants.Login]);
                 this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
                     duration: 5000
                 });
             }
             if (res.status === 403) {
-                this.router.navigate(['access-denied']);
+                this.router.navigate([RouteConstants.AccessDenied]);
                 this.snackBar.open(AuthFeedbackConstants.AccessDenied, null, {
                     duration: 5000
                 });

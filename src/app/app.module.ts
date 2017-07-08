@@ -29,12 +29,13 @@ import { NewInternkortComponent } from './components/personell/edit-personal/new
 import { EditInternkortComponent } from './components/personell/edit-personal/edit-internkort/edit-internkort.component';
 import { GrupperComponent } from './components/grupper/grupper.component';
 import { GruppeViewComponent } from './components/grupper/gruppe-view/gruppe-view.component';
-import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppe-historikk/edit-gruppe-historikk.component';
-import { EditGruppeInfoComponent } from './components/grupper/edit-gruppe-info/edit-gruppe-info.component';
+import { EditGruppeHistorikkComponent } from './components/grupper/edit-gruppehistorikk/edit-gruppehistorikk.component';
+import { EditGruppeInfoComponent } from './components/grupper/edit-gruppeinfo/edit-gruppeinfo.component';
 import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.component';
 import { KursComponent } from './components/kurs/kurs.component';
 import { NewKursComponent } from './components/kurs/new-kurs/new-kurs.component';
-import { EditKursComponent } from './components/kurs/edit-kurs/edit-kurs.component';
+import { KursViewComponent } from './components/kurs/kurs-view/kurs-view.component';
+import { EditKursInfoComponent } from './components/kurs/edit-kursinfo/edit-kursinfo.component';
 import { ProfilComponent } from './components/profil/profil.component';
 import { BrukereComponent } from './components/brukere/brukere.component';
 import { AddBrukerComponent } from './components/brukere/add-bruker/add-bruker.component';
@@ -60,6 +61,8 @@ import { ScreenService } from './services/screen.service';
 import { ExtendedHttpService } from 'app/services/http.service';
 
 import { StatusPipe } from './pipes/status-pipe';
+import { SecurePipe } from 'app/pipes/secure-pipe';
+
 import { DeleteKursDialogComponent } from './dialogs/delete-kurs/delete-kurs.component';
 import { DeletePaarorendeDialogComponent } from './dialogs/delete-paarorende/delete-paarorende.component';
 import { DeleteGruppeDialogComponent } from './dialogs/delete-gruppe/delete-gruppe.component';
@@ -92,7 +95,8 @@ import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.comp
         NewGruppeComponent,
         KursComponent,
         NewKursComponent,
-        EditKursComponent,
+        EditKursInfoComponent,
+        KursViewComponent,
         ProfilComponent,
         BrukereComponent,
         AddBrukerComponent,
@@ -113,7 +117,8 @@ import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.comp
         AddKurshistorikkComponent,
         SemesterTransferComponent,
         PdfViewerComponent,
-        StatusPipe
+        StatusPipe,
+        SecurePipe
     ],
     imports: [
         RoutingModule,

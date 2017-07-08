@@ -26,20 +26,19 @@ export class KursService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService,
+        private ss: ServerService
     ) {
         this.dataStore = {
             selectedKurs: null,
             kurs: []
         };
 
-        this.ss.baseUrl = this.ss.baseUrl;
         this._selectedKurs = new BehaviorSubject<Kurs>(null);
         this.selectedKurs = this._selectedKurs.asObservable();
 
         this._kurs = new BehaviorSubject<Kurs[]>(null);
         this.kurs = this._kurs.asObservable();
-
+        this.checkForSelectedKurs();
     }
 
     getAllKurs() {
@@ -50,6 +49,7 @@ export class KursService {
                 this.setKurs(decoded);
             });
     }
+
     getKurs(id: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'kurs/get/' + id)
             .toPromise()
@@ -121,8 +121,10 @@ export class KursService {
 
     updateKursBackend(kurs: Kurs) {
         const body = JSON.stringify(kurs);
-        this.http.jsonPost(this.ss.baseUrl + 'kurs/update', body)
-            .toPromise();
+        this.selectKurs(kurs);
+        return this.http.jsonPost(this.ss.baseUrl + 'kurs/update', body)
+            .toPromise()
+            .then(response => { return response.ok; });
     }
 
     removeKurs(kurs: Kurs) {

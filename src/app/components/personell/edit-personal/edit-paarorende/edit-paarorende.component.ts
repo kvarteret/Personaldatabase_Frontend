@@ -6,6 +6,7 @@ import { MdSnackBar } from '@angular/material';
 import { Personal } from './../../../../models/personal';
 import { Paarorende } from './../../../../models/paarorende';
 import { PersonalService } from './../../../../services/personal.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-paarorende',
@@ -41,7 +42,7 @@ export class EditPaarorendeComponent implements OnInit {
     editPaarorende() {
         if (this.paarorende.navn && this.paarorende.telefon) {
             this.ps.editPaarorende(this.paarorende);
-            this.router.navigate(['frame/edit-person']);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
             const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble oppdatert.');
             setTimeout(function () {
                 snackBarRef.dismiss();

@@ -16,7 +16,7 @@ import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
 
 import { DeletePersonalDialogComponent } from './../../dialogs/delete-personal/delete-personal.component';
-import { Constants } from 'app/constants';
+import { Constants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-personell',
@@ -138,12 +138,12 @@ export class PersonellComponent implements OnInit {
         console.log(personal);
         this.ps.selectPersonal(personal)
             .then(result => {
-                this.router.navigate(['frame/edit-person']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
             });
     }
 
     newPersonal() {
-        this.router.navigate(['frame/new-person']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewPerson]);
     }
 
     next20() {

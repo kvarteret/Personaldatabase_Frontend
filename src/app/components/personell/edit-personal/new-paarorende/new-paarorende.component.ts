@@ -5,6 +5,7 @@ import { MdSnackBar } from '@angular/material';
 import { Personal } from './../../../../models/personal';
 import { Paarorende } from './../../../../models/paarorende';
 import { PersonalService } from './../../../../services/personal.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-paarorende',
@@ -36,31 +37,31 @@ export class NewPaarorendeComponent implements OnInit {
         });
     }
 
-    createNewPaarorende() {
-        delete this.paarorende.id;
-        this.paarorende.id_personal = this.personal.id;
-        if (this.paarorende.navn && this.paarorende.telefon) {
-            this.ps.addPaarorende(this.paarorende);
-            this.router.navigate(['frame/edit-person']);
-            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble lagt til som kontakt.');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
-        } else {
-            if (!this.paarorende.navn) {
-                const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
-                setTimeout(function () {
-                    snackBarRef.dismiss();
-                }, 2000);
-            } else {
-                const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
-                setTimeout(function () {
-                    snackBarRef.dismiss();
-                }, 2000);
-            }
+    // createNewPaarorende() {
+    //     delete this.paarorende.id;
+    //     this.paarorende.id_personal = this.personal.id;
+    //     if (this.paarorende.navn && this.paarorende.telefon) {
+    //         this.ps.addPaarorende(this.paarorende);
+    //         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditContact]);
+    //         const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble lagt til som kontakt.');
+    //         setTimeout(function () {
+    //             snackBarRef.dismiss();
+    //         }, 2000);
+    //     } else {
+    //         if (!this.paarorende.navn) {
+    //             const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
+    //             setTimeout(function () {
+    //                 snackBarRef.dismiss();
+    //             }, 2000);
+    //         } else {
+    //             const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
+    //             setTimeout(function () {
+    //                 snackBarRef.dismiss();
+    //             }, 2000);
+    //         }
 
-        }
-    }
+    //     }
+    // }
 
     // NAVIGATION
     back() {

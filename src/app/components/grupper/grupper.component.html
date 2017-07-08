@@ -19,8 +19,8 @@
 
     <h4>Inaktive grupper</h4>
     <md-list dense class="full-width">
-        <md-list-item class="item" *ngFor="let gruppe of inactiveGrupper" (click)="showGruppe(gruppe)">
-            <div class="item-title">
+        <md-list-item class="item" *ngFor="let gruppe of inactiveGrupper">
+            <div class="item-title" (click)="showGruppe(gruppe)">
                 <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
             </div>
             <div class="item-action">

@@ -9,7 +9,7 @@ import { ScreenService } from './../../services/screen.service';
 import { timer } from './../../services/stopwatch';
 import { Account, AccountStatus } from './../../models/account';
 import { Personal, getFullName } from './../../models/personal';
-import { Constants } from 'app/constants';
+import { Constants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-frame-component',
@@ -71,11 +71,30 @@ export class FrameComponent implements OnInit {
             this.ss.alterSmallScreenBool(false);
         }
     }
-    redirect(destination: string) {
+
+    redirect(destination: number) {
         if (this.widthValue < 1150) {
             this.sidenav.close();
         }
-        this.router.navigate(['frame/' + destination]);
+        let route = null;
+        switch (destination) {
+            case 0:
+                route = RouteConstants.Personnel;
+                break;
+            case 1:
+                route = RouteConstants.Groups;
+                break;
+            case 2:
+                route = RouteConstants.Courses;
+                break;
+            case 3:
+                route = RouteConstants.Users;
+                break;
+            case 4:
+                route = RouteConstants.Profile;
+                break;
+        }
+        this.router.navigate([RouteConstants.Frame + '/' + route]);
     }
 
     filterNames(value: string) {
@@ -167,13 +186,13 @@ export class FrameComponent implements OnInit {
         console.log(personal);
         this.ps.selectPersonal(personal)
             .then(response => {
-                this.router.navigate(['/frame/edit-person']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
             });
     }
 
     logOut() {
         this.as.logout();
-        this.router.navigate(['login']);
+        this.router.navigate([RouteConstants.Login]);
         this.snackBar.open('Du er nå logget ut.', null, {
             duration: 2000
         });

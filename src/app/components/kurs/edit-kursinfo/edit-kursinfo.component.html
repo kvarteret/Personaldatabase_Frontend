@@ -1,0 +1,16 @@
+<button class="back-button card-2" (click)="back()">
+    <md-icon class="back-icon">fast_rewind</md-icon>
+</button>
+<h2 class="center">Endre kursinformasjon for {{kurs.navn}}</h2>
+
+<div class="width">
+    <md-input-container class="input-container">
+        <input mdInput placeholder="Kursnavn" [(ngModel)]="kurs.navn" />
+    </md-input-container>
+    <md-input-container class="input-container">
+        <textarea mdInput placeholder="Beskrivelse" [(ngModel)]="kurs.beskrivelse"></textarea>
+    </md-input-container>
+
+    <button md-raised-button class="block-button margin-top" (click)="submit()">Lagre endringene</button>
+
+</div>

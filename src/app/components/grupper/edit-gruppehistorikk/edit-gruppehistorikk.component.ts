@@ -11,9 +11,9 @@ import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
 
 @Component({
-    selector: 'app-edit-gruppe-historikk',
-    templateUrl: './edit-gruppe-historikk.component.html',
-    styleUrls: ['./edit-gruppe-historikk.component.scss']
+    selector: 'app-edit-gruppehistorikk',
+    templateUrl: './edit-gruppehistorikk.component.html',
+    styleUrls: ['./edit-gruppehistorikk.component.scss']
 })
 
 export class EditGruppeHistorikkComponent implements OnInit {

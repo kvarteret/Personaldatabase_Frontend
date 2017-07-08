@@ -1,74 +1,74 @@
 <md-sidenav-container class="container" (window:resize)="onResize($event)">
-  <md-sidenav #sidenav mode="side" [opened]="false" class="sidenav card-2">
-    <div class="profile-circle card-1 no-select" (click)="redirect('profile')">
-      <md-icon class="profile-icon-menu no-select">security</md-icon>
-    </div>
-    <p class="account-name">{{account.username}}</p>
-    <p class="account-status"> {{status}}</p>
-    <md-list class="no-select">
-      <md-list-item (click)="redirect('personel')">
-        <div class="align-center">
-          <md-icon class="button-icon">face</md-icon>
-          <br/> Personell
+    <md-sidenav #sidenav mode="side" [opened]="false" class="sidenav card-2">
+        <div class="profile-circle card-1 no-select" (click)="redirect(4)">
+            <md-icon class="profile-icon-menu no-select">security</md-icon>
         </div>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item class="border-top" (click)="redirect('groups')">
-        <div class="align-center">
-          <md-icon class="button-icon">people</md-icon>
-          <br/> Grupper
-        </div>
-      </md-list-item>
+        <p class="account-name">{{account.username}}</p>
+        <p class="account-status"> {{status}}</p>
+        <md-list class="no-select">
+            <md-list-item (click)="redirect(0)">
+                <div class="align-center">
+                    <md-icon class="button-icon">face</md-icon>
+                    <br/> Personell
+                </div>
+            </md-list-item>
             <md-divider></md-divider>
-      <md-list-item class="border-top" (click)="redirect('courses')">
-        <div class="align-center">
-          <md-icon class="button-icon">book</md-icon>
-          <br/> Kurs
-        </div>
-      </md-list-item>
+            <md-list-item class="border-top" (click)="redirect(1)">
+                <div class="align-center">
+                    <md-icon class="button-icon">people</md-icon>
+                    <br/> Grupper
+                </div>
+            </md-list-item>
             <md-divider></md-divider>
-      <md-list-item class="border-top" (click)="redirect('users')">
-        <div class="align-center">
-          <md-icon class="button-icon">security</md-icon>
-          <br/> Brukere
+            <md-list-item class="border-top" (click)="redirect(2)">
+                <div class="align-center">
+                    <md-icon class="button-icon">book</md-icon>
+                    <br/> Kurs
+                </div>
+            </md-list-item>
+            <md-divider></md-divider>
+            <md-list-item class="border-top" (click)="redirect(3)">
+                <div class="align-center">
+                    <md-icon class="button-icon">security</md-icon>
+                    <br/> Brukere
+                </div>
+            </md-list-item>
+        </md-list>
+
+    </md-sidenav>
+    <div class="sidenav-content">
+        <md-toolbar class="card-1 no-select">
+            <md-icon md-icon-button (click)="sidenav.toggle()">menu</md-icon>
+            <img class="logo hidden-when-small" src="./../../../assets/Logo.png" />
+            <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
+            <span class="flex-logo hidden-when-small"></span>
+            <md-input-container class=" quick-search header-font">
+                <input id="quick-search" class="quick-search" type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)"
+                    [mdAutocomplete]="auto">
+                <span mdSuffix><md-icon class="quick-search-icon">search</md-icon></span>
+            </md-input-container>
+
+            <md-autocomplete #auto="mdAutocomplete">
+                <md-option class="autocomplete-options" *ngFor="let personal of displayedPersonel" [value]="" (click)="navigateToProfile(personal)"
+                    (enter)="navigateToProfile(personal)">
+                    <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb"
+                    />
+                    <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
+                    <span class="options-text">{{personal.fornavn + ' ' + personal.etternavn }} </span>
+                </md-option>
+            </md-autocomplete>
+
+            <div class="filler"></div>
+
+            <md-menu #Menu="mdMenu">
+                <button md-menu-item (click)="redirect(4)"> Profil </button>
+                <button md-menu-item (click)="logOut()"> Logg ut </button>
+            </md-menu>
+            <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu"><md-icon class="no-select">more_vert</md-icon></button>
+
+        </md-toolbar>
+        <div class="margins">
+            <router-outlet></router-outlet>
         </div>
-      </md-list-item>
-    </md-list>
-
-  </md-sidenav>
-  <div class="sidenav-content">
-    <md-toolbar class="card-1 no-select">
-      <md-icon md-icon-button (click)="sidenav.toggle()">menu</md-icon>
-      <img class="logo hidden-when-small" (click)="redirect('')" src="./../../../assets/Logo.png" />
-      <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
-      <span class="flex-logo hidden-when-small"></span>
-      <md-input-container class=" quick-search header-font">
-        <input id="quick-search" class="quick-search" type="text" mdInput placeholder="Hurtigsøk" #key (input)="filterNames(key.value)" [mdAutocomplete]="auto">
-        <span mdSuffix><md-icon class="quick-search-icon">search</md-icon></span>
-      </md-input-container>
-
-      <md-autocomplete #auto="mdAutocomplete">
-        <md-option class="autocomplete-options" *ngFor="let personal of displayedPersonel" [value]="" (click)="navigateToProfile(personal)" (enter)="navigateToProfile(personal)">
-         <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb"/> 
-         <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
-         <span class="options-text">{{personal.fornavn + ' ' + personal.etternavn }} </span>
-        </md-option>
-      </md-autocomplete>
-
-      <div class="filler"></div>
-
-      <md-menu #Menu="mdMenu">
-        <button md-menu-item (click)="redirect('profile')"> Profil </button>
-        <button md-menu-item (click)="logOut()"> Logg ut </button>
-      </md-menu>
-      <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu">
-   <md-icon class="no-select">more_vert</md-icon>
-</button>
-
-
-    </md-toolbar>
-    <div class="margins">
-      <router-outlet></router-outlet>
     </div>
-  </div>
 </md-sidenav-container>

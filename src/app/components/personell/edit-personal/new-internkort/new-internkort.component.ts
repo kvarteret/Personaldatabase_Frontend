@@ -5,6 +5,7 @@ import { Personal } from './../../../../models/personal';
 import { PersonalKort } from './../../../../models/personal_kort';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-internkort',
@@ -38,7 +39,7 @@ export class NewInternkortComponent implements OnInit {
         delete internkort.opprettet;
         const result = this.ps.addInternkort(this.internkort)
             .then(response => {
-                this.router.navigate(['frame/edit-person']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
 
             });
         const snackBarRef = this.snackBar.open('Internkort ' + internkort.kortnummer + ' ble lagret.');

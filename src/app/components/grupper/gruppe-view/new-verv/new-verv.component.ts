@@ -7,6 +7,7 @@ import { Verv } from './../../../../models/verv';
 import { Gruppe } from './../../../../models/grupper';
 import { GrupperService } from './../../../../services/grupper.service';
 import { VervService } from './../../../../services/verv.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-verv',
@@ -50,7 +51,7 @@ export class NewVervComponent implements OnInit {
                     this.snackBar.open('Vervet ble lagt til.', null, {
                         duration: 2000
                     });
-                    this.router.navigate(['/frame/gruppe-view']);
+                    this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
                 });
         } else {
             this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {

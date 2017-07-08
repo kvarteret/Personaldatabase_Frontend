@@ -292,6 +292,14 @@ md-list {
     }
 }
 
+@media(max-width:600px) {
+    .title-section-header {
+        font-family: 'Quicksand', sans-serif;
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+}
+
 .selector-width {
     width: 91%;
 }
@@ -317,12 +325,20 @@ md-list {
     margin-bottom: 25px;
 }
 
+.test-margin-top {
+    margin-top: 30px;
+}
+
 .margin-top {
     margin-top: 25px;
 }
 
 .small-margin-top {
     margin-top: 15px;
+}
+
+.mini-margin-top {
+    margin-top: 7px;
 }
 
 .back-button {

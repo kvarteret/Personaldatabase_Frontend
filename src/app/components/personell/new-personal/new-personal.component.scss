@@ -90,7 +90,7 @@ hr {
     margin-top: 50px;
 }
 
-.name-section {
+.split-section {
     display: flex;
     flex: 1;
 }
@@ -108,7 +108,7 @@ hr {
     .right-margin {
         margin: 0;
     }
-    .name-section {
+    .split-section {
         flex-direction: column;
     }
 }

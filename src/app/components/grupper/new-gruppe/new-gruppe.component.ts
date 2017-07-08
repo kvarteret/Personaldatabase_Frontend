@@ -4,6 +4,7 @@ import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-gruppe',
@@ -29,7 +30,7 @@ export class NewGruppeComponent implements OnInit {
     newGruppe() {
         this.gs.newGruppe(this.gruppe)
             .then(response => {
-                this.router.navigate(['frame/gruppe-view']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
             });
     }
 

@@ -7,6 +7,7 @@ import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delet
 import { Gruppe } from './../../models/grupper';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from 'app/services/account.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-grupper',
@@ -52,11 +53,11 @@ export class GrupperComponent implements OnInit {
 
     showGruppe(gruppe: Gruppe): any {
         this.gs.selectGruppe(gruppe);
-        this.router.navigate(['frame/gruppe-view']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
     }
 
     newGruppe() {
-        this.router.navigate(['/frame/new-group']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewGroup]);
     }
 
     deleteGruppe(gruppe: Gruppe) {

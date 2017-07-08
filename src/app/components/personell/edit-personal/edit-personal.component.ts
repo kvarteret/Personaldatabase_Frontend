@@ -14,10 +14,12 @@ import { AccountService } from './../../../services/account.service';
 import { ScreenService } from './../../../services/screen.service';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { DomSanitizer } from '@angular/platform-browser';
 import { Historie } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.component';
+import { SecurePipe } from 'app/pipes/secure-pipe';
+import { SafeUrl } from '@angular/platform-browser/platform-browser';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-personal',
@@ -42,6 +44,7 @@ export class EditPersonalComponent implements OnInit {
     isTilskuer: boolean;
     smallScreen: boolean;
     pdfSource: any;
+    imageSource: string;
 
     constructor(
         private location: Location,
@@ -53,8 +56,7 @@ export class EditPersonalComponent implements OnInit {
         private ss: ScreenService,
         private router: Router,
         public snackBar: MdSnackBar,
-        public dialog: MdDialog,
-        public sanitizer: DomSanitizer
+        public dialog: MdDialog
     ) {
         this.profileImg = '';
     }
@@ -111,24 +113,24 @@ export class EditPersonalComponent implements OnInit {
     }
 
     addPaarorende() {
-        this.router.navigate(['frame/new-contact']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewContact]);
     }
 
     editPaarorende(paaroende: Paarorende) {
         if (!this.isTilskuer) {
             this.ps.selectPaarorende(paaroende);
-            this.router.navigate(['/frame/edit-contact']);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditContact]);
         }
     }
 
     addInternkort() {
-        this.router.navigate(['/frame/new-interncard']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewInternalCard]);
     }
 
     editInternkort(internkort) {
         if (!this.isTilskuer) {
             this.ps.selectInternkort(internkort);
-            this.router.navigate(['/frame/edit-interncard']);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditInternalCard]);
         }
     }
 
@@ -147,7 +149,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     _keyPress(event: any) {
-        const pattern = /[0-9\+\-]/;
+        const pattern = /^[0-9]*$/;
         let string;
         const inputChar = String.fromCharCode(event.charCode);
         if (this.personal.postnummerid !== null) { string = this.personal.postnummerid.toString(); } else { string = ''; }
@@ -232,18 +234,18 @@ export class EditPersonalComponent implements OnInit {
         this.gs.getGruppe(historie.id_gruppe)
             .then(response => {
                 this.gs.selectGruppe(response.json());
-                this.router.navigate(['/frame/gruppe-view']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
             });
     }
 
     newHistorie() {
-        this.router.navigate(['frame/add-personalhistorikk']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewPersonHistory]);
     }
 
     editHistorie(historie: Historie) {
         if (!this.isTilskuer) {
             this.hs.selectHistorie(historie);
-            this.router.navigate(['/frame/edit-personalhistorikk']);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPersonHistory]);
         }
     }
 
@@ -266,7 +268,7 @@ export class EditPersonalComponent implements OnInit {
     navigateToKurs(kurs: KursListItemForPersonal) {
         this.ks.getKurs(kurs.kursId)
             .then(response => {
-                this.router.navigate(['frame/edit-course']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
             });
     }
 
@@ -302,14 +304,19 @@ export class EditPersonalComponent implements OnInit {
     }
 
     previewFile(fil: any) {
-        // this.pdfSource = this.ps.previewPdf(fil.id); This does not work at the moment
-
-        this.snackBar.open('Jobber med å få fiksa dette problemet.', null, {
-            duration: 2000
-        });
-
+        if (fil.filetype.toLowerCase() === 'pdf') {
+            // Stops request if the same file is chosen
+            if (this.viewedFile != null && this.viewedFile.filename === fil.filename) {
+                return;
+            }
+            this.imageSource = null;
+            this.pdfSource = this.ps.previewPdf(fil.id);
+        }
+        if (fil.filetype.toLowerCase() === 'jpg' || fil.filetype === 'jpeg' || fil.filetype === 'png') {
+            this.pdfSource = null;
+            this.imageSource = this.ps.previewImage(fil.id);
+        }
         this.viewedFile = fil;
-        this.downloadFile();
     }
 
     downloadFile() {

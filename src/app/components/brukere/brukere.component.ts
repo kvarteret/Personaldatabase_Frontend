@@ -7,6 +7,7 @@ import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
 import { ScreenService } from './../../services/screen.service';
 import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-brukere',
@@ -61,12 +62,12 @@ export class BrukereComponent implements OnInit {
     }
 
     addBruker() {
-        this.router.navigate(['frame/add-user']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.AddUser]);
     }
 
     viewBruker(account: Account) {
         this.as.selectAccount(account);
-        this.router.navigate(['frame/view-user']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.UserView]);
     }
 
     // NAVIGATION

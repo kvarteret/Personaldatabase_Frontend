@@ -10,7 +10,6 @@ import { Historie } from './../models/historie';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
 
-
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
@@ -84,7 +83,6 @@ export class PersonalService {
         this._searchPersonell = new BehaviorSubject<Personal[]>(null);
         this.searchPersonell = this._personell.asObservable();
     }
-
 
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
@@ -454,8 +452,12 @@ export class PersonalService {
         return pdfSource;
     }
 
+    previewImage(filId: number) {
+        return this.ss.baseUrl + 'personalfil/getfile/' + filId;
+    }
+
     downloadFile(file: any) {
-        return this.http.fileGet(this.ss.baseUrl + 'personalfil/getfile/' + file.id, file);
+        return this.http.fileDownload(this.ss.baseUrl + 'personalfil/getfile/' + file.id, file);
     }
 
     removeFil(fil: any) {

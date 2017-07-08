@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { KursService } from './../../../services/kurs.service';
 import { GrupperService } from './../../../services/grupper.service';
+import { RouteConstants } from 'app/constants';
 
 
 @Component({
@@ -33,7 +34,7 @@ export class NewKursComponent implements OnInit {
     newKurs() {
         this.ks.newKurs(this.kurs)
             .then(result => {
-                this.router.navigate(['/frame/edit-course']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
             });
     }
 

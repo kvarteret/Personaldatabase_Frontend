@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
 import { StatusPipe } from './../../../pipes/status-pipe';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-view-bruker',
@@ -46,7 +47,7 @@ export class ViewBrukerComponent implements OnInit {
     }
 
     changeRestrictions() {
-        this.router.navigate(['frame/edit-restriksjoner']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditUserRestrictions]);
     }
 
     // NAVIGATION

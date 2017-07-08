@@ -8,6 +8,7 @@ import { Kurs } from './../../models/kurs';
 import { KursService } from './../../services/kurs.service';
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from 'app/services/screen.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-kurs',
@@ -40,12 +41,12 @@ export class KursComponent implements OnInit {
     }
 
     newKurs() {
-        this.router.navigate(['/frame/new-course']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.NewCourse]);
     }
 
     editKurs(kurs: Kurs) {
         this.ks.selectKurs(kurs);
-        this.router.navigate(['frame/edit-course']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
     }
 
     removeKurs(kurs: Kurs) {

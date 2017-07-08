@@ -24,3 +24,48 @@ export class AuthFeedbackConstants {
     static InvalidSession = 'Brukerøkten er ikke lenger gyldig.';
     static AccessDenied = 'Du har ikke tilgang til denne siden.';
 }
+
+export class RouteConstants {
+    static Login = 'login';
+    static PasswordReset = 'reset-passord';
+    static AccessDenied = 'ingen-tilgang';
+
+    static Frame = 'frame';
+    static Home = 'hjem';
+
+    static Personnel = 'personer';
+    static NewPerson = 'ny-person';
+    static EditPerson = 'endre-person';
+    static NewContact = 'ny-kontakt';
+    static EditContact = 'endre-kontakt';
+    static NewInternalCard = 'nytt-internkort';
+    static EditInternalCard = 'endre-internkort';
+    static NewPersonHistory = 'ny-personhistorie';
+    static EditPersonHistory = 'endre-personhistorie';
+
+    static Groups = 'grupper';
+    static GroupView = 'gruppeoversikt';
+    static NewGroup = 'ny-gruppe';
+    static EditGroup = 'endre-gruppe';
+    static GroupConnections = 'gruppekoblinger';
+    static AddGroupHistory = 'ny-gruppehistorie';
+    static EditGroupHistory = 'endre-gruppehistorie';
+
+    static Courses = 'kurs';
+    static CourseView = 'kursoversikt';
+    static NewCourse = 'nytt-kurs';
+    static EditCourse = 'endre-kurs';
+    static AddCourseHistory = 'ny-kurshistorie';
+    static EditCourseHistory = 'endre-kurshistorie';
+    static SemesterTransfer = 'semesteroverforing';
+
+    static NewPosition = 'nytt-verv';
+    static EditPosition = 'endre-verv';
+
+    static Users = 'brukere';
+    static UserView = 'brukeroversikt';
+    static Profile = 'profil';
+    static AddUser = 'ny-bruker';
+    static EditUser = 'endre-bruker';
+    static EditUserRestrictions = 'endre-brukerrolle';
+}

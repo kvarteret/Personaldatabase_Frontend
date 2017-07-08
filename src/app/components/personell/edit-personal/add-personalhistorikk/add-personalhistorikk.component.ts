@@ -16,6 +16,7 @@ import { Historie } from '../../../../models/historie';
 import { Verv } from '../../../../models/verv';
 import { PersonalHistorikkItem } from '../../../../models/personal_historikk_item';
 import { DeletePersonalDialogComponent } from './../../../../dialogs/delete-personal/delete-personal.component';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-personalhistorikk',
@@ -119,7 +120,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
 
         this.hs.addPersonalHistorie(obj)
             .then(response => {
-                this.router.navigate(['frame/edit-person']);
+                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
                 this.snackBar.open('Personalhistorie ble lagt til.', null, {
                     duration: 2000
                 });

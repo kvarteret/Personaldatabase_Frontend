@@ -11,13 +11,14 @@ import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from './../../../models/grupper';
 import { AccountService } from 'app/services/account.service';
-@Component({
-    selector: 'app-edit-kurs',
-    templateUrl: './edit-kurs.component.html',
-    styleUrls: ['./edit-kurs.component.scss']
-})
+import { RouteConstants } from 'app/constants';
 
-export class EditKursComponent implements OnInit {
+@Component({
+    selector: 'app-kurs-view',
+    templateUrl: './kurs-view.component.html',
+    styleUrls: ['./kurs-view.component.scss']
+})
+export class KursViewComponent implements OnInit {
 
     kurs: Kurs = new Kurs;
     personell: Personal[] = [];
@@ -45,8 +46,7 @@ export class EditKursComponent implements OnInit {
 
     ngOnInit() {
         this.ks.checkForSelectedKurs();
-        this.ks.selectedKurs.subscribe(
-            response => {
+        this.ks.selectedKurs.subscribe(response => {
                 this.kurs = response;
                 this.getGrupper(this.kurs);
             });
@@ -71,21 +71,20 @@ export class EditKursComponent implements OnInit {
 
     showGruppe(gruppe: Gruppe) {
         this.gs.selectGruppe(gruppe);
-        this.router.navigate(['/frame/gruppe-view']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
     }
 
     editKursInfo() {
-        this.snackBar.open('Her vil det komme en side for å kunne redigere kurs.', null, {
-            duration: 2000
-        });
+        this.ks.selectKurs(this.kurs);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditCourse]);
     }
 
     addKurshistorikk() {
-        this.router.navigate(['frame/add-kurshistorikk']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.AddCourseHistory]);
     }
 
     addKoblinger() {
-        this.router.navigate(['/frame/add-gruppekoblinger']);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupConnections]);
     }
 
     removeKursHistorie(historie: HistorieListItemForKurs) {
