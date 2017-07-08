@@ -94,12 +94,13 @@ export class AccountService {
     logout() {
         const obj = {};
         const body = JSON.stringify(obj);
-        this.http.jsonPost(this.ss.baseUrl + 'account/logout', body)
+        this.http.post(this.ss.baseUrl + 'account/logout', body)
             .toPromise()
             .then(result => {
                 localStorage.removeItem(TokenConstants.AccessToken);
                 localStorage.removeItem(TokenConstants.RefreshToken);
                 localStorage.removeItem(TokenConstants.Expiration);
+                sessionStorage.clear();
                 this.router.navigate([RouteConstants.Login]);
             });
     }

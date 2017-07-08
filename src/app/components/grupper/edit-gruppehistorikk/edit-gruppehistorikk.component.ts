@@ -18,7 +18,7 @@ import { Verv } from '../../../models/verv';
 
 export class EditGruppeHistorikkComponent implements OnInit {
     gruppe: Gruppe;
-    selectedHistorikk: Historie;
+    selectedHistorikk: any;
     vervListe: Verv[] = [];
     selectedVerv: Verv;
     success: boolean;
