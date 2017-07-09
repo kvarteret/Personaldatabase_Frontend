@@ -103,7 +103,9 @@ export class KursViewComponent implements OnInit {
                             this.limitedHistorie.splice(i, 1);
                         }
                     }
-                } else { this.showFailDialog(); }
+                } else {
+                    this.showFailDialog();
+                }
             });
     }
 

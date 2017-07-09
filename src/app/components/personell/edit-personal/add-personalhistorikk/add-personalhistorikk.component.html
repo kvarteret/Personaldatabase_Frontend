@@ -15,11 +15,11 @@
         <md-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</md-option>
     </md-select>
     <div class="buffer-width"></div>
-    <md-select MdInput class="input-container margin-top" placeholder="Verv" (selected)="selectedVerv">
+    <md-select MdInput class="input-container margin-top" placeholder="Verv" (selected)="selectedVerv" (click)="checkForSelectedGroup()">
         <md-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
     </md-select>
     <div class="input-container margin-top">
-        <md-checkbox class="small-margin-top" style="margin-right:5px" [checked]="signertKontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
+        <md-checkbox class="small-margin-top" style="margin-right:5px" [(ngModel)]="signert_kontrakt"></md-checkbox>Signert kontrakt
     </div>
     <button md-raised-button class="block-button margin-top" (click)="addPersonalHistorie()">Opprett personalhistorikk</button>
 </div>

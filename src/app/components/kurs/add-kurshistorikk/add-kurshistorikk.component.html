@@ -15,6 +15,7 @@
 
     <div class="expandedOptions" *ngIf="advancedOptions">
 
+        <h4>Avansert søk</h4>
         <div class="section top-margin-small">
             <md-input-container class="input-container right-margin">
                 <input mdInput readonly [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
@@ -69,6 +70,7 @@
         <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     </div>
 
+    <md-progress-spinner class="center" *ngIf="searching" mode="indeterminate"></md-progress-spinner>
     <div class="result-section" *ngIf="hasSearched">
         <h4>Spesifiser år og semester</h4>
         <md-select placeholder="Årstall" class="input-container" [(ngModel)]="selectedYear">
@@ -82,11 +84,11 @@
         <p *ngIf="personalHistorikkList.length === 0"> Ingen personer valgt.</p>
         <md-list class="full-width" *ngFor="let personal of personalHistorikkList">
             <md-list-item *ngIf="!smallScreen" class="item full-width">
-                <p class="item-title-section title-section-header top-margin-large">{{personal.personal_fornavn}} {{personal.personal_etternavn}}</p>
+                <p class="item-title-section title-section-header top-margin-large">{{personal.personnavn}}</p>
             </md-list-item>
 
             <md-list-item *ngIf="smallScreen" class="full-width">
-                <p class="item-title-section title-section-header">{{personal.personal_fornavn}} {{personal.personal_etternavn}}</p>
+                <p class="item-title-section title-section-header">{{personal.personnavn}}</p>
             </md-list-item>
         </md-list>
         <button md-raised-button *ngIf="personalHistorikkList.length !== 0" class="block-button" (click)="addHistorier()">Opprett historikk</button>

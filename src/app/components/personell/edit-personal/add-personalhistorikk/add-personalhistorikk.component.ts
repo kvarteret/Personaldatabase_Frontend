@@ -24,24 +24,14 @@ import { RouteConstants } from 'app/constants';
     styleUrls: ['./add-personalhistorikk.component.scss']
 })
 export class AddPersonalhistorikkComponent implements OnInit {
-
     selectedGruppe: Gruppe;
     selectedPersonal: Personal;
-    kurs: Kurs[];
-    searchPersonell: Personal[] = [];
-    searchPersonellSubset: Personal[] = [];
-    selectedPersonellList: Personal[] = [];
-    personal_historikk_list: PersonalHistorikkItem[] = [];
-    disableButton = false;
-    filter = false;
-    historieListe: Historie[] = [];
-    selectedHistorie: Historie = null;
     vervListe: Verv[] = [];
     grupper: Gruppe[] = [];
     selectedSemester: string;
     selectedVerv: Verv;
-    signertKontrakt = false;
     currentSemester: number;
+    signert_kontrakt = false;
     yearList: number[];
     selectedYear: number;
     semesterList: string[] = ['Vår', 'Høst'];
@@ -97,8 +87,12 @@ export class AddPersonalhistorikkComponent implements OnInit {
         this.selectedVerv = verv;
     }
 
-    toggleSignert() {
-        this.signertKontrakt = !this.signertKontrakt;
+    checkForSelectedGroup() {
+        if (this.selectedGruppe == null) {
+            this.snackBar.open('Velg en gruppe for å se tilhørende verv.', null, {
+                duration: 2000
+            });
+        }
     }
 
     addPersonalHistorie() {
@@ -113,27 +107,25 @@ export class AddPersonalhistorikkComponent implements OnInit {
         const obj = {
             id_personal: this.selectedPersonal.id,
             id_gruppe: this.selectedGruppe.id,
-            id_verv: this.selectedVerv.id,
+            id_verv: this.selectedVerv == null ? null : this.selectedVerv.id,
             semester: semester,
-            signert_kontrakt: this.signertKontrakt
+            signert_kontrakt: this.signert_kontrakt
         };
 
         this.hs.addPersonalHistorie(obj)
             .then(response => {
-                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
                 this.snackBar.open('Personalhistorie ble lagt til.', null, {
                     duration: 2000
                 });
+                this.back();
             });
     }
 
     buildYearList() {
         const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
-        console.log(currentYear);
         for (let i = currentYear; i >= 1990; i--) {
             this.yearList.push(i);
         }
-        console.log(this.yearList);
     }
 
     // NAVIGATION

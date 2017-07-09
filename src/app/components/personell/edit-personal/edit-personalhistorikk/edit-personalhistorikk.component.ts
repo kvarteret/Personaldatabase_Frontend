@@ -27,9 +27,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
 
     selectedPersonal: Personal;
     historie: Historie;
-    selectedVerv: Verv = new Verv;
     verv: Verv[];
-    signertKontrakt = false;
 
     constructor(
         private location: Location,
@@ -54,12 +52,9 @@ export class EditPersonalhistorikkComponent implements OnInit {
         this.hs.selectedHistorie.subscribe(
             response => {
                 this.historie = response;
-                console.log(this.historie);
-                this.setSignertKontrakt(this.historie.signert_kontrakt);
                 this.vs.getAllVervForGruppe(this.historie.id_gruppe)
                     .then(subResponse => {
                         this.verv = subResponse;
-                        this.setSelectedVerv(this.historie.id_verv);
                     });
             });
     }
@@ -68,41 +63,37 @@ export class EditPersonalhistorikkComponent implements OnInit {
         this.vs.getAllVervForGruppe(id)
             .then(response => {
                 this.verv = response;
-                this.setSelectedVerv(this.historie.id_verv);
             });
     }
 
-    setSelectedVerv(id: number) {
-        for (let i = 0; i < this.verv.length; i++) {
-            if (this.verv[i].id === id) {
-                console.log('true' + this.verv[i].verv);
-                this.selectVerv(this.verv[i]);
-                return;
-            }
-        }
+    showSuccessDialog() {
+        this.snackBar.open('Historikken ble oppdatert.', null, {
+            duration: 2000
+        });
     }
 
-    setSignertKontrakt(erSignert: boolean) {
-        this.signertKontrakt = erSignert;
+    showFailDialog() {
+        this.snackBar.open('Historikken ble ikke oppdatert.', null, {
+            duration: 2000
+        });
     }
 
-    selectVerv(verv: Verv) {
-        this.selectedVerv = verv;
-    }
-
-    toggleSignert() {
-        this.signertKontrakt = !this.signertKontrakt;
-    }
-
-    editPersonalHistorie() {
-        const obj = {
-            id_verv: this.selectedVerv.id,
-            signert_kontrakt: this.historie.signert_kontrakt,
+    submit() {
+        const updateHistorieModel = {
+            id: this.historie.id,
+            id_verv: this.historie.id_verv,
+            signert_kontrakt: this.historie.signert_kontrakt
         };
-        this.hs.updateHistorie(obj)
-            .then(response => {
-                console.log(response);
-            });
+
+        console.log(JSON.stringify(updateHistorieModel));
+        this.hs.updateHistorie(this.historie).then(response => {
+            if (response) {
+                this.showSuccessDialog();
+                this.back();
+            } else {
+                this.showFailDialog();
+            }
+        });
     }
 
     // NAVIGATION

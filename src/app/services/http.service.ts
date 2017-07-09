@@ -85,9 +85,9 @@ export class ExtendedHttpService extends Http {
             let objectUrl: string = null;
 
             super.get(url, this.useGetFileAuthReqOpts()).subscribe(m => {
-                    objectUrl = URL.createObjectURL(m.blob(), );
-                    observer.next(objectUrl);
-                });
+                objectUrl = URL.createObjectURL(m.blob(), );
+                observer.next(objectUrl);
+            });
 
             return () => {
                 if (objectUrl) {
@@ -113,7 +113,10 @@ export class ExtendedHttpService extends Http {
         return false;
     }
 
-    async refreshTokenAsync(): Promise<boolean> {
+    async refreshTokenIfNeeded(): Promise<boolean> {
+        while (this.refreshingToken) {
+            setTimeout(() => console.log('What is this?'), 250);
+        }
         if (this.shouldRefreshToken()) {
             return this.refreshToken();
         }
@@ -213,7 +216,7 @@ export class ExtendedHttpService extends Http {
     }
 
     useGetFileAuthReqOpts() {
-        const opts = new RequestOptions({responseType: ResponseContentType.Blob});
+        const opts = new RequestOptions({ responseType: ResponseContentType.Blob });
         opts.headers = new Headers();
         this.addAuthorizationHeader(opts.headers);
         return opts;

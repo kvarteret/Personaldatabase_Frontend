@@ -77,6 +77,14 @@ hr {
     margin-top: 25px;
 }
 
+.normal-select {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    padding: 3px;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
 .icon {
     font-size: 1.5em;
 }
@@ -87,6 +95,10 @@ hr {
 
 .right-margin {
     margin-right: 25px;
+}
+
+.margin-right {
+    margin-right: 30px;
 }
 
 @media(max-width:600px) {
@@ -145,7 +157,15 @@ md-grid-tile {
     align-content: auto;
 }
 
-md-checkbox {
+.disabled{
+  pointer-events: none;
+
+  > * {
+    pointer-events: none;
+  }
+}
+
+.checkbox-margin {
     margin-right: 15px;
 }
 
@@ -232,10 +252,6 @@ md-grid-tile {
     align-self: center;
 }
 
-md-checkbox {
-    margin-right: 15px;
-}
-
 .caret-icon {
     color: $color-secondary-0;
 }
@@ -276,11 +292,15 @@ md-checkbox {
     }
 }
 
-.right-small-margin {
-    margin-right: 150px;
+.vertical-padding {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
 }
 
 .small-margin-top {
-    padding-top: 10px !important;
-    padding-bottom: 10px !important;
+    padding-top: 15px !important;
+}
+
+.small-margin-bottom {
+    padding-bottom: 15px !important;
 }

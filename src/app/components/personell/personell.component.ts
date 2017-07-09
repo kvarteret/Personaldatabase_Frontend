@@ -24,6 +24,7 @@ import { Constants, RouteConstants } from 'app/constants';
     styleUrls: ['./personell.component.scss']
 })
 export class PersonellComponent implements OnInit {
+    searching = false;
     hasSearched = false;
     advancedOptions = true;
     personell: Personal[] = null;
@@ -86,6 +87,7 @@ export class PersonellComponent implements OnInit {
     }
 
     search() {
+        this.searching = true;
         this.hasSearched = false;
         this.filter = false;
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
@@ -95,10 +97,9 @@ export class PersonellComponent implements OnInit {
                 this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
                 this.fetchProfileThumb(0);
             }
+            this.searching = false;
             this.hasSearched = true;
             this.advancedOptions = false;
-            console.log('IT HAS HAPPENED');
-            console.log(this.searchPersonell);
         })
             .catch(error => {
                 console.log(error);

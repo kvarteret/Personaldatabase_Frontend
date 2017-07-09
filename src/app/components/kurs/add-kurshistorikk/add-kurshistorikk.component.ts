@@ -24,6 +24,7 @@ import { Constants } from 'app/constants';
     styleUrls: ['./add-kurshistorikk.component.scss']
 })
 export class AddKurshistorikkComponent implements OnInit {
+    searching = false;
     hasSearched = false;
     advancedOptions = true;
     personell: Personal[] = null;
@@ -89,7 +90,7 @@ export class AddKurshistorikkComponent implements OnInit {
         this.ks.kurs.subscribe(response => {
             this.kurs = response;
         });
-        this.ss.smallScreen.subscribe( response => {
+        this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
     }
@@ -99,6 +100,7 @@ export class AddKurshistorikkComponent implements OnInit {
     }
 
     search() {
+        this.searching = true;
         this.hasSearched = false;
         this.disableButton = false;
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
@@ -108,13 +110,12 @@ export class AddKurshistorikkComponent implements OnInit {
                 this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
                 this.fetchProfileThumb(0);
             }
+            this.searching = false;
             this.hasSearched = true;
             this.advancedOptions = false;
-            console.log('IT HAS HAPPENED');
-        })
-            .catch(error => {
-                console.log(error);
-            });
+        }).catch(error => {
+            console.log(error);
+        });
     }
 
     next20() {
@@ -138,15 +139,14 @@ export class AddKurshistorikkComponent implements OnInit {
 
     addToPersonalHistorikk(personal: Personal) {
         const item = new PersonalHistorikkItem();
-        item.personal_id = personal.id;
-        item.personal_fornavn = personal.fornavn;
-        item.personal_etternavn = personal.etternavn;
+        item.id_personal = personal.id;
+        item.personnavn = personal.fornavn + ' ' + personal.etternavn;
         this.personalHistorikkList.push(item);
     }
 
     removeFromPersonalHistorikk(personal: Personal) {
         this.personalHistorikkList.forEach(historie => {
-            if (historie.personal_id === personal.id) {
+            if (historie.id_personal === personal.id) {
                 this.personalHistorikkList.splice(this.personalHistorikkList.indexOf(historie), 1);
             }
         });
@@ -156,21 +156,21 @@ export class AddKurshistorikkComponent implements OnInit {
         if (this.selectedYear !== (null || undefined && this.selectedSemester !== (null || undefined))) {
             let semesterNumber: number;
             if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
-            for ( let i = 0; i < this.personalHistorikkList.length; i++) {
+            for (let i = 0; i < this.personalHistorikkList.length; i++) {
                 const historieKurs = new HistorieKurs();
                 const item = this.personalHistorikkList[i];
-                historieKurs.id_personal = item.personal_id;
+                historieKurs.id_personal = item.id_personal;
                 historieKurs.id_kurs = this.selectedKurs.id;
                 historieKurs.gjennomfort_dato = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
                 this.historieListe.push(historieKurs);
             }
 
             if (this.historieListe.length > 0) {
-              this.ks.insertHistorier(this.historieListe).then(response => {
+                this.ks.insertHistorier(this.historieListe).then(response => {
                     console.log(response);
                     if (response === true) {
                         this.showSuccessDialog();
-                        this.location.back();
+                        this.back();
                     } else if (response === false) { this.showFailDialog(); }
                 });
             } else {
@@ -184,41 +184,6 @@ export class AddKurshistorikkComponent implements OnInit {
             });
         }
     }
-
-    // insertKursHistorikk(personal: Personal) {
-    //     if ((this.selectedYear || this.selectedSemester) === undefined) {
-    //         this.snackBar.open('Du har ikke spesifisert år eller semester du ønsker å legge historikk til for.', null, {
-    //             duration: 2000
-    //         });
-    //         return;
-    //     }
-
-    //     const historie: HistorieKurs = new HistorieKurs();
-    //     historie.id_kurs = this.selectedKurs.id;
-    //     historie.id_personal = personal.id;
-
-    //     let semesterNumber: number;
-    //     if (this.selectedSemester === 'Vår') {
-    //         semesterNumber = 1;
-    //     } else if (this.selectedSemester === 'Høst') {
-    //         semesterNumber = 2;
-    //     }
-    //     historie.gjennomfort_semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
-    //     this.ks.insertKursHistorie(historie)
-    //         .then(response => {
-
-    //             if (response === true) {
-    //                 this.showSuccessDialog();
-    //                 for (let i = 0; i < this.searchPersonellSubset.length; i++) {
-    //                     if (this.searchPersonellSubset[i].id === personal.id) {
-    //                         this.searchPersonellSubset.splice(i, 1);
-    //                     }
-    //                 }
-    //             } else if (response === false) {
-    //                 this.showFailDialog();
-    //             }
-    //         });
-    // }
 
     filterNames(value: string) {
         this.fetchThumbs = false;
@@ -303,7 +268,7 @@ export class AddKurshistorikkComponent implements OnInit {
 
     fetchProfileThumb(startIndex: number) {
         if (this.fetchThumbs) {
-            console.log('FETCHED!');
+            console.log('Fetching thumbs!');
             for (let i = startIndex; i < this.searchPersonellSubset.length; i++) {
                 const k = i;
                 this.searchPersonellSubset[i].personal_bilde = '';
@@ -315,12 +280,10 @@ export class AddKurshistorikkComponent implements OnInit {
                         } else if (obj.filetype === 'png') {
                             this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
                         }
-                    })
-                    .catch(error => {
                     });
             }
         } else {
-            console.log('NOPE!');
+            console.log('Too fast!');
         }
     }
 

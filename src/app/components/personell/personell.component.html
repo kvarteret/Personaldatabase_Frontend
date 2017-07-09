@@ -3,6 +3,10 @@
 </button>
 <h1 class="center">Personell</h1>
 <div class="width">
+    
+    <!-- button md-mini-fab class="add-person-button" *ngIf="!isTilskuer" (click)="newPersonal()"><md-icon>add</md-icon></button-->
+    <button md-raised-button class="block-button small-margin-top" (click)="newPersonal()">Ny person</button>
+
     <div class="search-inline" *ngIf="hasSearched">
         <md-input-container class="input-container search">
             <input mdInput type="text" placeholder="Filtrer på navn" #key (input)="filterNames(key.value)" />
@@ -13,6 +17,7 @@
 
     <div class="expandedOptions" *ngIf="advancedOptions">
 
+        <h4>Avansert søk</h4>
         <div class="section small-margin-top">
             <md-input-container class="input-container right-margin">
                 <input mdInput readonly [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
@@ -65,8 +70,8 @@
         </div>
         <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     </div>
-    <button md-mini-fab class="add-person-button" *ngIf="!isTilskuer" (click)="newPersonal()"><md-icon>add</md-icon></button>
 
+    <md-progress-spinner class="center" *ngIf="searching" mode="indeterminate"></md-progress-spinner>
     <div *ngIf="hasSearched">
         <h4>Resultat</h4>
         <md-list *ngIf="!smallScreen" dense class="center full-width">

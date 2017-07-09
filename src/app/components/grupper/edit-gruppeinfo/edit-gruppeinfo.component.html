@@ -10,21 +10,22 @@
     <md-input-container class="input-container">
         <textarea mdInput placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
     </md-input-container>
-    <div *ngIf="gruppe.aktiv && !smallScreen" style="height:6px"></div>
+    <div *ngIf="!gruppe.aktiv && !smallScreen" class="small-margin-top"></div>
+    <!--div *ngIf="gruppe.aktiv && !smallScreen" style="height:6px"></div-->
     <md-checkbox *ngIf="gruppe.aktiv" [(ngModel)]="gruppe.aktiv">Aktiv</md-checkbox>
-    <md-checkbox class="right-margin" *ngIf="!gruppe.aktiv" [(ngModel)]="gruppe.aktiv">Aktiv frem til </md-checkbox>
+    <md-checkbox  *ngIf="!gruppe.aktiv"class="right-margin" [(ngModel)]="gruppe.aktiv">Aktiv frem til </md-checkbox>
     <md-select *ngIf="!gruppe.aktiv && !smallScreen" class="right-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
         <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
     </md-select>
     <md-select *ngIf="!gruppe.aktiv && !smallScreen" placeholder="Semester" [(ngModel)]="selectedSemester">
         <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
     </md-select>
-    <div *ngIf="smallScreen" class="small-margin-top section">
-        <md-select class="half-width-start" placeholder="Årstall" [(ngModel)]="selectedYear" *ngIf="!gruppe.aktiv">
+    <div *ngIf="smallScreen && !gruppe.aktiv" class="section" style="margin-top: 35px;">
+        <md-select *ngIf="!gruppe.aktiv" class="half-width-start" placeholder="Årstall" [(ngModel)]="selectedYear">
             <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
         </md-select>
-        <div style="width:10%"></div>
-        <md-select class="half-width-end" placeholder="Semester" [(ngModel)]="selectedSemester" *ngIf="!gruppe.aktiv">
+        <div class="half-width-buffer"></div>
+        <md-select *ngIf="!gruppe.aktiv" class="half-width-end" placeholder="Semester" [(ngModel)]="selectedSemester">
             <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
         </md-select>
     </div>

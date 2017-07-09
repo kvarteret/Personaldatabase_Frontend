@@ -28,6 +28,7 @@ import { Constants } from 'app/constants';
     styleUrls: ['./add-gruppehistorikk.component.scss']
 })
 export class AddGruppehistorikkComponent implements OnInit {
+    searching = false;
     hasSearched = false;
     advancedOptions = true;
     personell: Personal[] = null;
@@ -109,6 +110,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     }
 
     search() {
+        this.searching = true;
         this.hasSearched = false;
         this.disableButton = false;
         console.log(this.sok);
@@ -119,6 +121,7 @@ export class AddGruppehistorikkComponent implements OnInit {
                 this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
                 this.fetchProfileThumb(0);
             }
+            this.searching = false;
             this.hasSearched = true;
             this.advancedOptions = false;
         }).catch(error => {
@@ -137,7 +140,7 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     includePersonal(personal: Personal) {
         if (!this.selectedPersonellList.includes(personal)) {
-            this.selectedPersonellList[this.selectedPersonellList.length] = personal;
+            this.selectedPersonellList.push(personal);
             this.addToPersonalHistorikk(personal);
         } else {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal), 1);
@@ -145,27 +148,21 @@ export class AddGruppehistorikkComponent implements OnInit {
         }
     }
 
+    personIsIncluded(personal: Personal) {
+        return this.selectedPersonellList.find(x => x.id === personal.id) !== undefined;
+    }
+
     addToPersonalHistorikk(personal: Personal) {
         const item = new PersonalHistorikkItem();
-        item.personal_id = personal.id;
-        item.personal_fornavn = personal.fornavn;
-        item.personal_etternavn = personal.etternavn;
+        item.id_personal = personal.id;
+        item.personnavn = personal.fornavn + ' ' + personal.etternavn;
+        item.signert_kontrakt = false;
         this.personalHistorikkList.push(item);
-        console.log(this.personalHistorikkList);
-        console.log(this.vervListe);
     }
 
     removeFromPersonalHistorikk(personal: Personal) {
-        this.personalHistorikkList.forEach(historie => {
-            if (historie.personal_id === personal.id) {
-                this.personalHistorikkList.splice(this.personalHistorikkList.indexOf(historie), 1);
-                this.toggleSignert(historie);
-            }
-        });
-    }
-
-    toggleSignert(item: PersonalHistorikkItem) {
-        item.signert_kontrakt = !item.signert_kontrakt;
+        const index = this.personalHistorikkList.findIndex(x => x.id_personal === personal.id);
+        this.personalHistorikkList.splice(index, 1);
     }
 
     addHistorier() {
@@ -176,8 +173,8 @@ export class AddGruppehistorikkComponent implements OnInit {
                 const historie = new Historie();
                 const item = this.personalHistorikkList[i];
                 historie.id_gruppe = this.selectedGroup.id;
-                historie.id_personal = item.personal_id;
-                historie.id_verv = item.verv_id;
+                historie.id_personal = item.id_personal;
+                historie.id_verv = item.id_verv;
                 historie.semester = Number.parseInt(this.selectedYear.toString() + semesterNumber.toString());
                 historie.signert_kontrakt = item.signert_kontrakt;
                 this.historieListe.push(historie);
@@ -188,7 +185,7 @@ export class AddGruppehistorikkComponent implements OnInit {
                     console.log(response);
                     if (response === true) {
                         this.showSuccessDialog();
-                        this.location.back();
+                        this.back();
                     } else if (response === false) { this.showFailDialog(); }
                 });
             } else {

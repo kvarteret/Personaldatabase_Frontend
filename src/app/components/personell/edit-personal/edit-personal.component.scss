@@ -15,6 +15,28 @@
     background-color: $color-secondary-0;
 }
 
+.list-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    margin-bottom: 5px;
+    align-self: center;
+}
+
+.red-icon {
+    @extend .list-icon;
+    color: $color-primary-0;
+}
+
+.green-icon {
+    @extend .list-icon;
+    color: $color-secondary-0;
+}
+
+.no-underline {
+    border: transparent !important;
+}
+
 .secondary {
     background-color: $color-secondary-0;
     margin-left: 25px;

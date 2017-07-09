@@ -102,7 +102,7 @@ export class SemesterTransferComponent implements OnInit {
         this.hs.insertHistorier(this.sendHistorikk).then(response => {
             if (response) {
                 this.showSuccessDialog();
-                this.location.back();
+                this.back();
             } else {
                 this.showFailDialog();
             }

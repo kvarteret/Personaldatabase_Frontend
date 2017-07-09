@@ -1,7 +1,7 @@
 export class PersonalHistorikkItem {
-    personal_id: number;
-    personal_fornavn: string;
-    personal_etternavn: string;
-    verv_id: number;
+    id: number;
+    id_personal: number;
+    id_verv: number;
+    personnavn: string;
     signert_kontrakt: boolean;
 }

@@ -5,7 +5,7 @@ import { Observable } from 'rxjs/Observable';
 
 import { AccountService } from './../account.service';
 import { AuthFeedbackConstants, RouteConstants } from 'app/constants';
-import { ExtendedHttpService } from "app/services/http.service";
+import { ExtendedHttpService } from 'app/services/http.service';
 
 @Injectable()
 export class ActivityGuard implements CanActivate {
@@ -20,7 +20,7 @@ export class ActivityGuard implements CanActivate {
     canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
         const url: string = state.url;
 
-        return this.http.refreshTokenAsync().then(
+        return this.http.refreshTokenIfNeeded().then(
             response => {
                 if (response) {
                     return true;

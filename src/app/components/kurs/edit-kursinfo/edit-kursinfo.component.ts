@@ -47,7 +47,12 @@ export class EditKursInfoComponent implements OnInit {
 
     submit() {
         this.ks.updateKursBackend(this.kurs).then(response => {
-            if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
+            if (response) {
+                this.showSuccessDialog();
+                this.back();
+            } else {
+                this.showFailDialog();
+            }
         });
     }
 

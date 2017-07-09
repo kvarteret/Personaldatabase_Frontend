@@ -62,19 +62,23 @@ export class EditGruppeHistorikkComponent implements OnInit {
         historie.id_gruppe = this.gruppe.id;
         historie.id_personal = this.selectedHistorikk.id_personal;
         historie.id_verv = this.selectedHistorikk.id_verv;
+
         const year = this.selectedHistorikk.semester.toString().substring(0, 4);
         const semester = this.selectedHistorikk.semester.toString().substring(5, this.selectedHistorikk.semester.toString().length);
-        console.log(semester);
         let semesterString;
         if (semester === 'Vår') { semesterString = '1'; } else { semesterString = '2'; }
-        console.log(semesterString);
+
         historie.semester = Number.parseInt(year + semesterString);
         historie.signert_kontrakt = this.selectedHistorikk.signert_kontrakt;
         historie.id = this.selectedHistorikk.id;
-        console.log(historie);
+
         this.hs.updateHistorie(historie).then(response => {
-            console.log(response);
-            if (response) { this.showSuccessDialog(); } else { this.showFailDialog(); }
+            if (response) {
+                this.showSuccessDialog();
+                this.back();
+            } else {
+                this.showFailDialog();
+            }
         });
     }
 

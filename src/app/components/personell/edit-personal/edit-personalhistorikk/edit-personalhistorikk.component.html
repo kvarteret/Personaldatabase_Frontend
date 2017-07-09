@@ -5,12 +5,12 @@
     <div class="center">
         <h1>Endre historikk</h1>
     </div>
-    <md-select class="input-container" placeholder="Verv" [(ngModel)]="selectedVerv.id">
-        <md-option class="full-width" *ngFor="let verv of verv" [value]="verv.id" (click)="selectVerv(verv)">{{ verv.verv }}</md-option>
+    <md-select class="input-container" placeholder="Verv" [(ngModel)]="historie.id_verv">
+        <md-option class="full-width" *ngFor="let verv of verv" [value]="verv.id">{{ verv.verv }}</md-option>
     </md-select>
     <div class="input-container margin-top">
-        <md-checkbox class="small-margin-top" style="margin-right:5px" [checked]="signertKontrakt" (click)="toggleSignert()"></md-checkbox>Signert kontrakt
+        <md-checkbox class="small-margin-top" style="margin-right:5px" [(ngModel)]="historie.signert_kontrakt"></md-checkbox>Signert kontrakt
     </div>
-    <button md-raised-button class="block-button margin-top" (click)="editPersonalHistorie()">Endre Historikk</button>
+    <button md-raised-button class="block-button margin-top" (click)="submit()">Lagre endringer</button>
 
 </div>

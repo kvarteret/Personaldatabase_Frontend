@@ -45,6 +45,7 @@ export class GruppeViewComponent implements OnInit {
     expandedThird = false;
     showEverything = false;
     smallScreen: boolean;
+    loadingData = true;
 
     vervListe: Verv[];
     displayVervListe;
@@ -79,6 +80,8 @@ export class GruppeViewComponent implements OnInit {
                     this.calculatePreviousSemesters();
                     this.sortBySemester();
                     this.limitDisplay();
+
+                    this.loadingData = false;
                 });
 
             this.vs.getAllVervForGruppe(this.gruppe.id);
@@ -94,7 +97,6 @@ export class GruppeViewComponent implements OnInit {
                 this.activeGroup = true;
             }
         });
-        this.expandedThird = false;
 
         this.as.getAssocGrupperForCurrentUser()
         .then(response => {
@@ -232,7 +234,9 @@ export class GruppeViewComponent implements OnInit {
                         this.limitedThird.splice(this.limitedThird.indexOf(historie), 1);
                     }
                     this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
-                } else { this.showFailDialog(); }
+                } else {
+                    this.showFailDialog();
+                }
             });
     }
 

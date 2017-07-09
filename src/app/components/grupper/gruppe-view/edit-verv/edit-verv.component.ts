@@ -51,7 +51,7 @@ export class EditVervComponent implements OnInit {
                     this.snackBar.open('Vervet ble oppdatert.', null, {
                         duration: 2000
                     });
-                    this.location.back();
+                    this.back();
                 });
         } else {
             this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {

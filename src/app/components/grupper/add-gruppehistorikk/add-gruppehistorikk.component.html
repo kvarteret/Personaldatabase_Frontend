@@ -15,6 +15,7 @@
 
     <div class="expandedOptions" *ngIf="advancedOptions">
 
+        <h4>Avansert søk</h4>
         <div class="section top-margin-small">
             <md-input-container class="input-container right-margin">
                 <input mdInput readonly [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
@@ -69,6 +70,7 @@
         <button md-raised-button class="block-button top-margin" (click)="search()">Søk</button>
     </div>
 
+    <md-progress-spinner class="center" *ngIf="searching" mode="indeterminate"></md-progress-spinner>
     <div class="result-section" *ngIf="hasSearched">
         <h4>Spesifiser år og semester</h4>
         <md-select placeholder="Årstall" class="input-container" [(ngModel)]="selectedYear">
@@ -82,30 +84,37 @@
         <p *ngIf="personalHistorikkList.length === 0"> Ingen personer valgt.</p>
         <md-list class="full-width" *ngFor="let personal of personalHistorikkList">
             <md-list-item *ngIf="!smallScreen" class="item full-width">
-                <p class="item-title-section title-section-header">{{personal.personal_fornavn}} {{personal.personal_etternavn}}</p>
-                <md-select class="item-title-section right-small-margin" placeholder="Verv i gruppe" [(ngModel)]="personal.verv_id">
-                    <md-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</md-option>
-                </md-select>
-                <md-checkbox class="item-action" class="item-title-section" (click)="toggleSignert(personal)"> Signert kontrakt</md-checkbox>
+                <div class="item-title">
+                    <p class="item-title-section title-section-header">{{personal.personnavn}}</p>
+                    <select class="item-title-section normal-select margin-right" placeholder="Verv" [(ngModel)]="personal.id_verv">
+                        <option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</option>
+                    </select>
+                    <md-checkbox class="item-title-section-small" [(ngModel)]="personal.signert_kontrakt"> Signert kontrakt</md-checkbox>
+                </div>
             </md-list-item>
 
-            <md-list-item *ngIf="smallScreen" class="full-width">
-                <p md-line class="item-title-section title-section-header">{{personal.personal_fornavn}} {{personal.personal_etternavn}}</p>
-                <md-select md-line class="small-margin-top" placeholder="Verv i gruppe" [(ngModel)]="personal.verv_id">
+            <md-list-item *ngIf="smallScreen" class="full-width small-margin-bottom vertical-padding">
+                <p md-line class="item-title-section title-section-header">{{personal.personnavn}}</p>
+                <md-select md-line class="item-title-section full-width" placeholder="Verv" style="margin-top:12px;" [(ngModel)]="personal.id_verv">
                     <md-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</md-option>
                 </md-select>
-                <md-checkbox md-line class="small-margin-top" (click)="toggleSignert(personal)"> Signert kontrakt</md-checkbox>
+                <md-checkbox md-line class="item-title-section-small small-margin-top" [(ngModel)]="personal.signert_kontrakt">Signert kontrakt</md-checkbox>
             </md-list-item>
         </md-list>
-        <button md-raised-button *ngIf="personalHistorikkList.length !== 0" class="block-button" (click)="addHistorier()">Opprett historikk</button>
+
+        <button md-raised-button *ngIf="personalHistorikkList.length > 0" class="block-button margin-top" (click)="addHistorier()">Legg til historier</button>
+
     </div>
 
     <div *ngIf="hasSearched">
         <h4>Resultat</h4>
         <md-list *ngIf="!smallScreen" dense class="center full-width">
-            <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
-                <md-checkbox (click)="includePersonal(personal)"></md-checkbox>
-                <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"/>
+            <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset" (click)="includePersonal(personal)">
+                <div class="checkbox-margin disabled">
+                    <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
+                </div>
+                <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"
+                />
                 <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
                 <div class="item-title">
                     <p class="item-title-section left-width title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
@@ -116,9 +125,11 @@
             </md-list-item>
         </md-list>
         <md-list *ngIf="smallScreen" dense class="center full-width">
-            <md-list-item class="full-width vertical-padding" *ngFor="let personal of searchPersonellSubset">
-                <md-checkbox class="to-top" (click)="includePersonal(personal)"></md-checkbox>
-                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb"/>
+            <md-list-item class="full-width vertical-padding" *ngFor="let personal of searchPersonellSubset" (click)="includePersonal(personal)">
+                <div class="to-top checkbox-margin disabled">
+                    <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
+                </div>
+                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" />
                 <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>
                 <div class="item-title">
                     <div>
