@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DateAdapter } from '@angular/material';
 import { Location } from '@angular/common';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
@@ -15,14 +16,20 @@ import { RouteConstants, EntityNameConstants } from 'app/constants';
 export class NewPersonalComponent implements OnInit {
     personal = new Personal();
     gender = 'u';
+    startDate: Date;
 
     constructor(
         private location: Location,
         private ps: PersonalService,
-        public snackBar: SnackBarService
-    ) { }
+        private snackBar: SnackBarService,
+        private dateAdapter: DateAdapter<Date>
+    ) {
+        this.dateAdapter.setLocale('nb-NO');
+    }
 
-    ngOnInit() { }
+    ngOnInit() {
+        this.setDatePickerStart();
+    }
 
     newPersonal() {
         this.personal.kjonn = this.gender;
@@ -48,6 +55,11 @@ export class NewPersonalComponent implements OnInit {
                 event.preventDefault();
             }
         }
+    }
+
+    setDatePickerStart() {
+        const year = new Date(Date.now()).getFullYear();
+        this.startDate = new Date(year - 25, 0, 1);
     }
 
     // NAVIGATION

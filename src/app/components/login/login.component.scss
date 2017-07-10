@@ -1,4 +1,7 @@
 @import './../../../styles.scss';
+
+$column-width: 400px;
+
 sup {
     font-size: 0.5em;
 }
@@ -26,15 +29,14 @@ sup {
 }
 
 .column {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    margin-bottom: 50px;
-    flex: 1;
-    max-width: 400px;
-    margin: 0 auto;
     align-items: center;
-    margin-bottom: 50px;
+    margin: 0 auto;
     padding-bottom: 50px;
+    padding-top: 20px;
+    width: $column-width;
 }
 
 .progress {
@@ -79,7 +81,7 @@ sup {
 }
 
 .top-margin {
-    margin-top: 25px;
+    margin-top: 25px !important;
 }
 
 .top-margin-small {
@@ -97,12 +99,14 @@ sup {
 }
 
 .button-margin {
-    margin: 0;
+    margin-bottom: 0;
 }
 
-.spinner {
+md-progress-spinner {
+    margin-top: 0px;
     width: 30px;
     height: 30px;
+    color: white;
 }
 
 .spinner-align {
@@ -122,4 +126,16 @@ sup {
 
 .forgot-password:hover {
     color: $color-secondary-3;
+}
+
+.block-button {
+    color: $color-light;
+    background-color: $color-secondary-0;
+    width: 100%;
+    height: 50px;
+}
+
+.block-button,
+.margin-bottom {
+    margin: 0;
 }

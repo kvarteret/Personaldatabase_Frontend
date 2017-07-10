@@ -9,7 +9,7 @@
         <input [(ngModel)]="kurs.navn" mdInput placeholder="Kursets navn" />
     </md-input-container>
     <md-input-container class="input-container">
-        <textarea [(ngModel)]="kurs.beskrivelse" mdInput placeholder="Beskrivelse"></textarea>
+        <textarea class="textarea" [(ngModel)]="kurs.beskrivelse" mdInput placeholder="Beskrivelse"></textarea>
     </md-input-container>
 
     <button md-raised-button class="block-button small-margin-top" (click)="newKurs()">Opprett kurs</button>

@@ -8,12 +8,11 @@
         <input mdInput placeholder="Gruppenavn" [(ngModel)]="gruppe.navn" />
     </md-input-container>
     <md-input-container class="input-container">
-        <textarea mdInput placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
+        <textarea mdInput class="textarea" placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
     </md-input-container>
     <div *ngIf="!gruppe.aktiv && !smallScreen" class="small-margin-top"></div>
-    <!--div *ngIf="gruppe.aktiv && !smallScreen" style="height:6px"></div-->
     <md-checkbox *ngIf="gruppe.aktiv" [(ngModel)]="gruppe.aktiv">Aktiv</md-checkbox>
-    <md-checkbox  *ngIf="!gruppe.aktiv"class="right-margin" [(ngModel)]="gruppe.aktiv">Aktiv frem til </md-checkbox>
+    <md-checkbox *ngIf="!gruppe.aktiv" class="right-margin" [(ngModel)]="gruppe.aktiv">Aktiv frem til </md-checkbox>
     <md-select *ngIf="!gruppe.aktiv && !smallScreen" class="right-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
         <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
     </md-select>

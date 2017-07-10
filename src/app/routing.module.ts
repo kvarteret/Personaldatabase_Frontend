@@ -69,7 +69,8 @@ const routes: Routes = [
             },
             {
                 path: RouteConstants.Home,
-                component: HjemComponent
+                component: HjemComponent,
+                canActivate: [ActivityGuard]
             },
             {
                 path: RouteConstants.Courses,

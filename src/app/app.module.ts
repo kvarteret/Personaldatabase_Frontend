@@ -3,9 +3,10 @@ import { NgModule } from '@angular/core';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
-import { MaterialModule, MdNativeDateModule } from '@angular/material';
+import { MaterialModule } from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
+import 'hammerjs';
 
 import { AppComponent } from './app.component';
 import { Router } from '@angular/router';
@@ -13,7 +14,8 @@ import { RoutingModule } from './routing.module';
 import {
     MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
     MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-    MdDatepickerModule, MdSelectModule, MdGridListModule, MdSnackBar
+    MdDatepickerModule, MdNativeDateModule, MdSelectModule, MdGridListModule, MdSnackBar,
+    DateAdapter
 } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
@@ -60,6 +62,7 @@ import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
 import { ScreenService } from './services/screen.service';
 import { ExtendedHttpService } from './services/http.service';
+import { NorwegianDateAdapter } from 'app/services/date.service';
 
 import { StatusPipe } from './pipes/status-pipe';
 import { SecurePipe } from 'app/pipes/secure-pipe';
@@ -111,14 +114,13 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
     ],
     imports: [
         RoutingModule,
-        MdNativeDateModule,
         BrowserModule,
         FormsModule,
         HttpModule,
         MaterialModule,
         MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
         BrowserAnimationsModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-        MdDatepickerModule, MdSelectModule, MdGridListModule
+        MdDatepickerModule, MdNativeDateModule, MdSelectModule, MdGridListModule
     ],
     entryComponents: [
         DeleteDialogComponent
@@ -139,7 +141,8 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
             useFactory: httpServiceFactory,
             deps: [XHRBackend, RequestOptions, Router, MdSnackBar]
         },
-        [{ provide: LocationStrategy, useClass: HashLocationStrategy }]
+        [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
+        {provide: DateAdapter, useClass: NorwegianDateAdapter},
     ],
     bootstrap: [AppComponent]
 })

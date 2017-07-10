@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DateAdapter } from '@angular/material';
 import { Location } from '@angular/common';
 
 import { PersonalService } from '../../../services/personal.service';
@@ -60,9 +61,11 @@ export class AddGruppehistorikkComponent implements OnInit {
         private vs: VervService,
         private ks: KursService,
         private ss: ScreenService,
-        public snackBar: SnackBarService
-    ) { }
-
+        private snackBar: SnackBarService,
+        private dateAdapter: DateAdapter<Date>
+    ) {
+        this.dateAdapter.setLocale('nb-NO');
+    }
 
     ngOnInit() {
         this.ps.personell.subscribe(result => {

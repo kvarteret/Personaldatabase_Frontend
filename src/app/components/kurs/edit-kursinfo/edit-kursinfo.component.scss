@@ -19,7 +19,7 @@
 .section {
     display: flex !important;
     flex: 1;
-    max-width: 900px;
+    max-width: $section-width;
 }
 
 .half-width-start {

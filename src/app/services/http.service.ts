@@ -156,18 +156,28 @@ export class ExtendedHttpService extends Http {
     private catchErrors() {
         return (res: Response) => {
             if (res.status === 401) {
-                this.router.navigate([RouteConstants.Login]);
-                this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
-                    duration: 5000
-                });
+                if (this.shouldRefreshToken()) {
+                    return this.refreshToken();
+                } else {
+                    this.router.navigate([RouteConstants.Login]);
+                    this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
+                        duration: 5000
+                    });
+                    console.error(AuthFeedbackConstants.InvalidSession);
+                    return;
+                }
             }
             if (res.status === 403) {
                 this.router.navigate([RouteConstants.AccessDenied]);
                 this.snackBar.open(AuthFeedbackConstants.AccessDenied, null, {
                     duration: 5000
                 });
+                console.error(AuthFeedbackConstants.AccessDenied);
+                return;
             }
-            console.error(res.text());
+            if (res.text() != null && res.text().length > 0) {
+                console.error(res.text());
+            }
             return Observable.throw(res);
         };
     }

@@ -9,28 +9,26 @@
             </div>
             <img *ngIf="profileImg.length != 0" class="profile-img card-1" [src]="profileImg" />
             <button md-raised-button class="primary profile-image-button" *ngIf="!isTilskuer" (click)="clickImgLoader()">Endre profilbilde</button>
-            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"
-            />
+            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"/>
             <h1 class="center">Personalia</h1>
 
             <div class="split-section">
                 <md-input-container class="input-container right-margin">
-                    <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" [readonly]="isTilskuer" />
+                    <input mdInput [(ngModel)]="personal.fornavn" placeholder="Fornavn" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.etternavn" mdInput placeholder="Etternavn" [readonly]="isTilskuer" />
+                    <input mdInput [(ngModel)]="personal.etternavn" placeholder="Etternavn" [readonly]="isTilskuer" />
                 </md-input-container>
             </div>
-            <md-datepicker class="datepicker" #picker2></md-datepicker>
+            <md-datepicker #picker class="datepicker" startView="year" [startAt]="startDate"></md-datepicker>
 
             <div class="split-section">
-                <md-input-container class="input-container right-margin">
-                    <input class="flex" mdInput readonly [mdDatepicker]="picker2" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
-                    <button mdSuffix class="icon" [mdDatepickerToggle]="picker2" [disabled]="isTilskuer"></button>
+                <md-input-container class="input-container right-margin" >
+                    <input mdInput readonly [mdDatepicker]="picker" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
+                    <button mdSuffix class="input-icon" [mdDatepickerToggle]="picker" [disabled]="isTilskuer"></button>
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"
-                    />
+                    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"/>
                 </md-input-container>
             </div>
 
@@ -39,8 +37,7 @@
                     <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"
-                    />
+                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"/>
                 </md-input-container>
             </div>
 

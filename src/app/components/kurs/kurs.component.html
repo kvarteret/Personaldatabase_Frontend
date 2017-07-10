@@ -4,8 +4,8 @@
 <div class="width">
     <h1 class="center">Kurs</h1>
     
-    <p class="center full-width" *ngIf="!isTilskuer">Trykk på et kurs for å se kursoversikt og redigeringsmuligheter.</p>
-    <p class="center full-width" *ngIf="isTilskuer">Trykk på et kurs for å se kursoversikt.</p>
+    <p class="center full-width" *ngIf="isAdmin">Trykk på et kurs for å se kursoversikt og redigeringsmuligheter.</p>
+    <p class="center full-width" *ngIf="!isAdmin">Trykk på et kurs for å se kursoversikt.</p>
 
     <button md-raised-button class="block-button small-margin-top" (click)="newKurs()" *ngIf="isAdmin">Legg til nytt kurs</button>
     <md-list dense>

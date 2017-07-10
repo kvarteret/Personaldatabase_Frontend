@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MdDialog, DateAdapter } from '@angular/material';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { KursListItemForPersonal } from '../../../models/kurs';
@@ -15,11 +15,11 @@ import { Location } from '@angular/common';
 import { Historie } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { PersonalKort } from 'app/models/personal_kort';
+import { PersonalFil } from 'app/models/personal_fil';
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 import { SafeUrl } from '@angular/platform-browser/platform-browser';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
-import { PersonalFil } from "app/models/personal_fil";
 
 @Component({
     selector: 'app-edit-personal',
@@ -31,8 +31,9 @@ export class EditPersonalComponent implements OnInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
     @ViewChild('imgLoader') imgLoader: ElementRef;
     personal: Personal;
+    startDate: Date;
     genderCheck = false;
-    profileImg: string;
+    profileImg = '';
     pingvinTotal = 0;
     file: File;
     viewedFile: any;
@@ -55,16 +56,16 @@ export class EditPersonalComponent implements OnInit {
         private as: AccountService,
         private ss: ScreenService,
         private router: Router,
-        public snackBar: SnackBarService,
-        public dialog: MdDialog
+        private snackBar: SnackBarService,
+        private dialog: MdDialog,
+        private dateAdapter: DateAdapter<Date>
     ) {
-        this.profileImg = '';
+        this.dateAdapter.setLocale('nb-NO');
     }
 
     ngOnInit() {
         this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
-            this.profileImg = '';
             this.personal = result;
             this.getProfileImg();
             this.getPersonalGrupper();
@@ -72,6 +73,7 @@ export class EditPersonalComponent implements OnInit {
             this.getKursForPersonal(this.personal);
             this.checkForGender(this.personal);
             this.getAllFiles(this.personal);
+            this.setDatePickerStart();
         });
 
         this.isTilskuer = this.as.isTilskuer();
@@ -101,6 +103,15 @@ export class EditPersonalComponent implements OnInit {
                 });
             };
         });
+    }
+
+    setDatePickerStart() {
+        const fodselsdato = this.personal.fodselsdato;
+        if (fodselsdato != null) {
+            this.startDate = new Date(fodselsdato.getFullYear(), fodselsdato.getMonth(), fodselsdato.getDate());
+        } else {
+            this.startDate = new Date(new Date(Date.now()).getFullYear() - 25, 0, 1);
+        }
     }
 
     updatePersonal() {
@@ -198,6 +209,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
+        console.log('What: ' + this.profileImg);
         if (this.profileImg === '') {
             this.ps.getProfileImg(this.personal, false).then(
                 response => {
@@ -210,6 +222,8 @@ export class EditPersonalComponent implements OnInit {
                         } else {
                             this.profileImg = '';
                         }
+                    } else {
+                        console.log('Profile image was null.');
                     }
                 });
         }

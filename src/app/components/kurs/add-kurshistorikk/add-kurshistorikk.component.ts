@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DateAdapter } from '@angular/material';
 import { Location } from '@angular/common';
 import { GrupperService } from '../../../services/grupper.service';
 import { PersonalService } from '../../../services/personal.service';
@@ -53,9 +54,11 @@ export class AddKurshistorikkComponent implements OnInit {
         private ks: KursService,
         private gs: GrupperService,
         private ss: ScreenService,
-        private snackBar: SnackBarService
-    ) { }
-
+        private snackBar: SnackBarService,
+        private dateAdapter: DateAdapter<Date>
+    ) {
+        this.dateAdapter.setLocale('nb-NO');
+    }
 
     ngOnInit() {
         this.ks.checkForSelectedKurs();

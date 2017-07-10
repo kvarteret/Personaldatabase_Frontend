@@ -48,7 +48,7 @@
 .section {
     display: flex !important;
     flex: 1;
-    max-width: 900px;
+    max-width: $section-width;
 }
 
 .top-margin {
@@ -57,10 +57,6 @@
 
 .top-margin-small {
     margin-top: 10px;
-}
-
-.icon {
-    font-size: 1.5em;
 }
 
 .left-margin {

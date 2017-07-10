@@ -177,8 +177,6 @@
         </md-tab>
         <md-tab label="Verv">
             <h2 class="header">Verv i {{gruppe.navn}}</h2>
-            <button md-raised-button class="block-button" (click)="newVerv()">Legg til nytt verv</button>
-            <div>
                 <h4>Egendefinerte verv</h4>
                 <md-list dense *ngIf="!smallScreen" class="center full-width">
                     <md-list-item class="full-width" *ngFor="let verv of vervListe">
@@ -187,7 +185,7 @@
                             <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
                         </div>
                         <div class="item-action">
-                            <button md-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)">Fjern</button>
+                            <button md-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)" [disabled]="!isValidGroupAdmin">Fjern</button>
                         </div>
                     </md-list-item>
                 </md-list>
@@ -198,14 +196,13 @@
                                 <p md-line class="title-section-header full-width">{{verv.verv}}</p>
                                 <p md-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
                             </div>
-                            <button md-line md-raised-button class="primary-small full-width" (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable">Fjern</button>
+                            <button md-line md-raised-button class="primary-small full-width" (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable" [disabled]="!isValidGroupAdmin">Fjern</button>
                         </div>
                     </md-list-item>
                 </md-list>
-
-            </div>
-
+            <button md-raised-button class="block-button margin-top" (click)="newVerv()" *ngIf="isValidGroupAdmin">Legg til nytt verv</button>
         </md-tab>
+
         <md-tab label="Kurs">
             <h2 class="header">Tilgjengelige kurs</h2>
             <md-list dense *ngIf="!smallScreen">

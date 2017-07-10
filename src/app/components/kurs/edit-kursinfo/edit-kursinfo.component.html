@@ -8,7 +8,7 @@
         <input mdInput placeholder="Kursnavn" [(ngModel)]="kurs.navn" />
     </md-input-container>
     <md-input-container class="input-container">
-        <textarea mdInput placeholder="Beskrivelse" [(ngModel)]="kurs.beskrivelse"></textarea>
+        <textarea class="textarea" mdInput placeholder="Beskrivelse" [(ngModel)]="kurs.beskrivelse"></textarea>
     </md-input-container>
 
     <button md-raised-button class="block-button margin-top" (click)="submit()">Lagre endringene</button>

@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MdDialog, MdDatepicker, DateAdapter } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -38,8 +38,8 @@ export class PersonellComponent implements OnInit {
     selectedPersonellList: Personal[] = null;
     disableButton = false;
     filter = false;
-    startDate = new Date(1980, 0, 1);
-    startDate2 = new Date(1995, 0, 1);
+    startDate: Date;
+    startDate2: Date;
     isTilskuer: boolean;
     fetchThumbs = true;
     fetchThumbsTimer = timer();
@@ -53,8 +53,11 @@ export class PersonellComponent implements OnInit {
         private ks: KursService,
         private ss: ScreenService,
         private dialog: MdDialog,
-        private snackBar: SnackBarService
-    ) { }
+        private snackBar: SnackBarService,
+        private dateAdapter: DateAdapter<Date>
+    ) {
+        this.dateAdapter.setLocale('nb-NO');
+    }
 
     ngOnInit() {
         this.ps.personell.subscribe(result => {
@@ -69,12 +72,11 @@ export class PersonellComponent implements OnInit {
         this.ks.getAllKurs();
         this.ks.kurs.subscribe(result => {
             this.kurs = result;
-            console.log(this.kurs);
         });
 
         this.ps.searchPersonell = null;
         this.selectedPersonellList = [];
-        this.setDatePickerVariables();
+        this.setDatePickerStart();
 
         this.isTilskuer = this.as.isTilskuer();
 
@@ -101,10 +103,9 @@ export class PersonellComponent implements OnInit {
             this.searching = false;
             this.hasSearched = true;
             this.advancedOptions = false;
-        })
-            .catch(error => {
-                console.log(error);
-            });
+        }).catch(error => {
+            console.log(error);
+        });
     }
 
     openDeletePersonalDialog(personal: Personal) {
@@ -127,7 +128,6 @@ export class PersonellComponent implements OnInit {
     }
 
     editPersonal(personal) {
-        console.log(personal);
         this.ps.selectPersonal(personal)
             .then(result => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
@@ -153,7 +153,6 @@ export class PersonellComponent implements OnInit {
         } else {
             this.selectedPersonellList.splice(this.selectedPersonellList.indexOf(personal), 1);
         }
-        console.log(this.selectedPersonellList);
     }
 
     filterNames(value: string) {
@@ -211,9 +210,8 @@ export class PersonellComponent implements OnInit {
         }, Constants.thumbTimerDelay);
     }
 
-    setDatePickerVariables() {
-        const today: Date = new Date(Date.now());
-        const year = today.getFullYear();
+    setDatePickerStart() {
+        const year = new Date(Date.now()).getFullYear();
         this.startDate = new Date(year - 25, 0, 1);
         this.startDate2 = new Date(year - 20, 0, 1);
     }
@@ -245,5 +243,4 @@ export class PersonellComponent implements OnInit {
     back() {
         this.location.back();
     }
-
 }

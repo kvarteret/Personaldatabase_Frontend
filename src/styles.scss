@@ -21,6 +21,8 @@ $color-light: #fff;
     color: rgba(0, 0, 0, 0.38) !important;
 }
 
+$section-width: 900px;
+
 html,
 body,
 material-app,
@@ -147,7 +149,7 @@ md-list {
     padding-top: 0;
 }
 
-md-progress-spinner{
+md-progress-spinner {
     width: 100%;
     margin-top: 50px;
     align-self: center;
@@ -156,7 +158,7 @@ md-progress-spinner{
 .width {
     margin: auto;
     min-width: 50%;
-    max-width: 900px !important;
+    max-width: $section-width !important;
 }
 
 .auto-width {
@@ -175,6 +177,11 @@ md-progress-spinner{
     align-self: center;
     align-content: stretch;
     align-items: stretch;
+}
+
+.input-icon {
+    width: 20px;
+    height: 20px;
 }
 
 .input-container {
@@ -283,8 +290,7 @@ md-progress-spinner{
     .title-section-header {
         font-family: 'Quicksand', sans-serif;
         font-size: 16px;
-        margin: 0;
-        //margin-top: 10px;
+        margin: 0; //margin-top: 10px;
     }
     md-list-item {
         border-bottom: 1px solid rgba(black, .12);
@@ -331,6 +337,10 @@ md-progress-spinner{
 .selector-width-right {
     width: 425px;
     margin-left: 25px;
+}
+
+.textarea {
+    max-width: $section-width;
 }
 
 .secondary {
