@@ -14,6 +14,19 @@ export class Constants {
     static thumbTimerDelay = 1200;
 }
 
+export class EntityNameConstants {
+    static Profile = 'Profilen';
+    static User = 'Brukeren';
+    static Person = 'Personen';
+    static Group = 'Gruppen';
+    static Course = 'Kurset';
+    static Position = 'Vervet';
+    static History = 'Historikken';
+    static Contact = 'Pårørende';
+    static InternalCard = 'Internkortet';
+    static File = 'Filen';
+}
+
 export class TokenConstants {
     static AccessToken = 'AccessToken';
     static RefreshToken = 'RefreshToken';

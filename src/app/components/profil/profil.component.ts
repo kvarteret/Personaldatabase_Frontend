@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { Location } from '@angular/common';
 import { StatusPipe } from '../../pipes/status-pipe';
 import { AccountService } from '../../services/account.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Account } from '../../models/account';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-profil',
@@ -19,13 +19,13 @@ export class ProfilComponent implements OnInit {
         new: '',
         repeat: ''
     };
+
     changePasswordActive: boolean;
 
     constructor(
         private location: Location,
         private as: AccountService,
-        private router: Router,
-        private snackBar: MdSnackBar,
+        private snackBar: SnackBarService,
         private statusPipe: StatusPipe
     ) { }
 
@@ -48,15 +48,11 @@ export class ProfilComponent implements OnInit {
     changePassword() {
         this.as.changePassword(this.password.old, this.password.new)
             .then(response => {
-                this.snackBar.open('Passordet ble oppdatert.', null, {
-                    duration: 5000
-                });
+                this.snackBar.showCustomFeedback('Passordet ble oppdatert.', 5000);
                 this.togglePasswordChange();
             })
             .catch(error => {
-                this.snackBar.open('Passordet ble ikke oppdatert.', null, {
-                    duration: 5000
-                });
+                this.snackBar.showCustomFeedback('Passordet ble ikke oppdatert.', 5000);
             });
     }
 
@@ -84,33 +80,23 @@ export class ProfilComponent implements OnInit {
     }
 
     openInconsistencySnackBar() {
-        this.snackBar.open('Feltene stemmer ikke overens!', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Feltene stemmer ikke overens!');
     }
 
     openPasswordTooShortSnackBar() {
-        this.snackBar.open('Passordet må være lengre enn 8 tegn.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må være lengre enn 8 tegn.');
     }
 
     openPasswordNotAlphaNumericalSnackBar() {
-        this.snackBar.open('Passordet må inneholde minimum ett tall.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må inneholde minimum ett tall.');
     }
 
     openNoUpperCaseSnackBar() {
-        this.snackBar.open('Passordet må inneholde minimum én stor bokstav.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må inneholde minimum én stor bokstav.');
     }
 
     openSuccessSnackBar() {
-        this.snackBar.open('Du kan nå logge inn med det nye passordet!', null, {
-            duration: 5000
-        });
+        this.snackBar.showCustomFeedback('Du kan nå logge inn med det nye passordet!', 5000);
     }
 
     countNumericalChars(str) {

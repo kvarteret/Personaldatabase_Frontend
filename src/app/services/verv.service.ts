@@ -4,8 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 import { Router } from '@angular/router';
-import { Verv } from './../models/verv';
-import { OutVerv } from './../models/outVerv';
+import { Verv, OutVerv } from './../models/verv';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
 
@@ -71,13 +70,8 @@ export class VervService {
         }
     }
 
-    updateVerv(verv: Verv) {
-        const outverv: OutVerv = new OutVerv();
-        outverv.id = verv.id;
-        outverv.pingvinpoeng = verv.pingvinpoeng;
-        outverv.verv = verv.verv;
-        const body = JSON.stringify(outverv);
-        console.log(body);
+    updateVerv(verv: Verv): Promise<boolean> {
+        const body = JSON.stringify(new OutVerv(verv));
         return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
             .toPromise()
             .then(response => {
@@ -85,25 +79,34 @@ export class VervService {
             });
     }
 
-    addVerv(verv) {
+    addVerv(verv): Promise<boolean> {
         const obj = JSON.stringify(verv);
         return this.http.jsonPost(this.ss.baseUrl + 'verv/add', obj)
             .toPromise()
             .then(response => {
-
-                this.dataStore.verv.push(verv);
+                if (response.ok) {
+                    this.dataStore.verv.push(verv);
+                    return true;
+                }
             });
     }
 
-    deleteVerv(verv) {
+    private removeVervFromDataStore(verv: Verv): void {
+        for (let i = 0; i < this.dataStore.verv.length; i++) {
+            if (verv.id === this.dataStore.verv[i].id) {
+                this.dataStore.verv.splice(i, 1);
+                this._verv.next(Object.assign({}, this.dataStore).verv);
+            }
+        }
+    }
+
+    deleteVerv(verv): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
             .toPromise()
             .then(response => {
-                for (let i = 0; i < this.dataStore.verv.length; i++) {
-                    if (verv.id === this.dataStore.verv[i].id) {
-                        this.dataStore.verv.splice(i, 1);
-                        this._verv.next(Object.assign({}, this.dataStore).verv);
-                    }
+                if (response.ok) {
+                    this.removeVervFromDataStore(verv);
+                    return true;
                 }
             });
     }

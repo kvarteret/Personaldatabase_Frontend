@@ -1,0 +1,57 @@
+import { Injectable } from '@angular/core';
+import { MdSnackBar } from '@angular/material';
+
+@Injectable()
+export class SnackBarService {
+    private standardDuration = 2000;
+
+    constructor(private snackBar: MdSnackBar) { }
+
+    showAddSuccessFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble lagt til.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showAddFailureFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble ikke lagt til.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showUpdateSuccessFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble endret.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showUpdateFailureFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble ikke endret.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showDeleteSuccessFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble fjernet.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showDeleteFailureFeedback(entityName: string) {
+        this.snackBar.open(entityName + ' ble ikke fjernet.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showMissingInputFeedback(inputName: string) {
+        this.snackBar.open(inputName + ' må vere oppgitt.', null, {
+            duration: this.standardDuration
+        });
+    }
+
+    showCustomFeedback(message: string, duration = this.standardDuration) {
+        this.snackBar.open(message, null, {
+            duration: duration
+        });
+    }
+}

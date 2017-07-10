@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Account } from '../../models/account';
-import { Observable } from 'rxjs/Observable';
 import { AccountService } from './../../services/account.service';
 import { ScreenService } from './../../services/screen.service';
-import { DeleteAccountDialogComponent } from './../../dialogs/delete-account/delete-account.component';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-brukere',
@@ -23,7 +23,7 @@ export class BrukereComponent implements OnInit {
         private location: Location,
         private router: Router,
         public dialog: MdDialog,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private as: AccountService,
         private ss: ScreenService
     ) { }
@@ -41,8 +41,8 @@ export class BrukereComponent implements OnInit {
     }
 
     openDeleteAccountDialog(account: Account) {
-        const dialogRef = this.dialog.open(DeleteAccountDialogComponent, {
-            data: account
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: account.username
         });
 
         dialogRef.afterClosed().subscribe(result => {
@@ -53,11 +53,12 @@ export class BrukereComponent implements OnInit {
     }
 
     deleteAccount(account: Account) {
-        this.as.deleteAccount(account)
-            .then(response => {
-                this.snackBar.open('Brukeren ble fjernet.', null, {
-                    duration: 2000
-                });
+        this.as.deleteAccount(account).then(success => {
+                if (success) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
+                } else {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
+                }
             });
     }
 

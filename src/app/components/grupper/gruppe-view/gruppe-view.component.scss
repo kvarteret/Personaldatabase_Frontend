@@ -41,6 +41,10 @@
 }
 
 .margin-right {
+    margin-right: 15px;
+}
+
+.small-margin-right {
     margin-right: 5px;
 }
 
@@ -84,8 +88,16 @@ md-grid-tile {
 }
 
 .beskrivelse-padding {
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+}
+
+.remove-padding {
+    padding-bottom: 5px !important;
+}
+
+.wrap {
+    text-overflow: ellipsis;
 }
 
 @media(max-width:1150px) {
@@ -100,8 +112,5 @@ md-grid-tile {
         display: flex;
         flex-wrap: wrap;
         max-width: 100%;
-    }
-    .wrap {
-        overflow: hidden;
     }
 }

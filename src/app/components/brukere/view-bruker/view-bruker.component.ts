@@ -1,11 +1,11 @@
-import { Component, OnInit, Pipe, PipeTransform } from '@angular/core';
-import { MdSnackBar } from '@angular/material';
+import { Component, OnInit } from '@angular/core';
 import { Account } from './../../../models/account';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { StatusPipe } from './../../../pipes/status-pipe';
-import { RouteConstants } from 'app/constants';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-view-bruker',
@@ -21,7 +21,7 @@ export class ViewBrukerComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private as: AccountService,
         private pipe: StatusPipe
     ) { }
@@ -38,11 +38,12 @@ export class ViewBrukerComponent implements OnInit {
 
     updateAccount() {
         const account = this.account;
-        this.as.updateAccount(account).then(
-            response => {
-                this.snackBar.open('Profilen ble oppdatert.', null, {
-                    duration: 2000
-                });
+        this.as.updateAccount(account).then(success => {
+                if (success) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
+                } else {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
+                }
             });
     }
 

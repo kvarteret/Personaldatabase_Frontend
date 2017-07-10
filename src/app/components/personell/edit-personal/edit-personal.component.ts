@@ -1,8 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
-import { DeleteKursDialogComponent } from './../../../dialogs/delete-kurs/delete-kurs.component';
-import { DeletePaarorendeDialogComponent } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
-import { DeleteInternkortDialogComponent } from './../../../dialogs/delete-internkort/delete-internkort.component';
+import { MdDialog } from '@angular/material';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { KursListItemForPersonal } from '../../../models/kurs';
@@ -12,14 +9,17 @@ import { HistorieService } from './../../../services/historie.service';
 import { KursService } from '../../../services/kurs.service';
 import { AccountService } from './../../../services/account.service';
 import { ScreenService } from './../../../services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Historie } from './../../../models/historie';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
-import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.component';
+import { PersonalKort } from 'app/models/personal_kort';
+import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 import { SafeUrl } from '@angular/platform-browser/platform-browser';
-import { RouteConstants } from 'app/constants';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
+import { PersonalFil } from "app/models/personal_fil";
 
 @Component({
     selector: 'app-edit-personal',
@@ -55,7 +55,7 @@ export class EditPersonalComponent implements OnInit {
         private as: AccountService,
         private ss: ScreenService,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog
     ) {
         this.profileImg = '';
@@ -86,30 +86,31 @@ export class EditPersonalComponent implements OnInit {
         }
     }
 
-    deletePaarorende(paarorende: Paarorende) {
-        this.ps.deletePaarorende(paarorende);
-    }
-
     openDeletePaarorendeDialog(paarorende: Paarorende) {
-        const dialogRef = this.dialog.open(DeletePaarorendeDialogComponent, {
-            data: paarorende
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: paarorende.navn
         });
         dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deletePaarorende(paarorende); };
+            if (result) {
+                this.ps.deletePaarorende(paarorende).then(success => {
+                    if (success) {
+                        this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Contact);
+                    } else {
+                        this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
+                    }
+                });
+            };
         });
     }
 
-    savePersonal() {
-        const result = this.ps.updatePersonal(this.personal);
-        if (result) {
-            const snackBarRef = this.snackBar.open(
-                'Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' ble lagret.');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
-        } else {
-            const snackBarRef = this.snackBar.open('Noe gikk galt. Prøv igjen senere.');
-        }
+    updatePersonal() {
+        this.ps.updatePersonal(this.personal).then(success => {
+            if (success) {
+                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Person);
+            } else {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
+            }
+        });
     }
 
     addPaarorende() {
@@ -134,18 +135,21 @@ export class EditPersonalComponent implements OnInit {
         }
     }
 
-    openDeleteInternkortDialog(internkort) {
-        const dialogRef = this.dialog.open(DeleteInternkortDialogComponent, {
-            data: internkort
+    openDeleteInternkortDialog(internkort: PersonalKort) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: 'kort ' + internkort.kortnummer
         });
         dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.deleteInternkort(internkort); };
+            if (result) {
+                this.ps.deleteInternkort(internkort).then(success => {
+                    if (success) {
+                        this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.InternalCard);
+                    } else {
+                        this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
+                    }
+                });
+            };
         });
-    }
-
-    deleteInternkort(internkort) {
-        this.ps.deleteInternkort(internkort);
-
     }
 
     _keyPress(event: any) {
@@ -177,10 +181,14 @@ export class EditPersonalComponent implements OnInit {
 
     uploadImage(img) {
         this.ps.uploadProfileImg(img, this.personal)
-            .then(
-            response => {
-                this.profileImg = '';
-                this.getProfileImg();
+            .then(success => {
+                if (success) {
+                    this.profileImg = '';
+                    this.getProfileImg();
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.File);
+                } else {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
+                }
             })
             .catch(
             error => {
@@ -191,8 +199,7 @@ export class EditPersonalComponent implements OnInit {
 
     getProfileImg() {
         if (this.profileImg === '') {
-            this.ps.getProfileImg(this.personal, false)
-                .then(
+            this.ps.getProfileImg(this.personal, false).then(
                 response => {
                     const obj = response.json();
                     if (obj != null) {
@@ -223,13 +230,99 @@ export class EditPersonalComponent implements OnInit {
             });
     }
 
-    removePersonalHistorie(historie: Historie) {
-        this.hs.deleteHistorie(historie.id)
-            .then(response => {
-                this.personalHistorie.splice(this.personalHistorie.indexOf(historie), 1);
-            })
-            .catch();
+    openDeleteKursHistorieDialog(historie: KursListItemForPersonal) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: historie.kursnavn
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.removeKursHistorie(historie);
+            };
+        });
     }
+
+    removeKursHistorie(historie: KursListItemForPersonal) {
+        this.ks.removeKursHistorie(historie.id).then(success => {
+            if (success) {
+                this.personalKurs.splice(this.personalKurs.indexOf(historie), 1);
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+            } else {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            }
+        });
+    }
+
+    openDeleteGruppeHistorieDialog(historie: Historie) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: EntityNameConstants.History.toLowerCase()
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.removePersonalHistorie(historie);
+            };
+        });
+    }
+
+    removePersonalHistorie(historie: Historie) {
+        this.hs.deleteHistorie(historie.id).then(success => {
+            if (success) {
+                this.personalHistorie.splice(this.personalHistorie.indexOf(historie), 1);
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+            } else {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            }
+        });
+    }
+
+    openDeleteFileDialog(fil: PersonalFil) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: fil.filename
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.removeFil(fil);
+            };
+        });
+    }
+
+    removeFil(fil: PersonalFil) {
+        this.ps.removeFil(fil)
+            .then(success => {
+                if (success) {
+                    this.filer.splice(this.filer.indexOf(fil));
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
+                } else {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
+                }
+            });
+    }
+
+    getAllFiles(personal: Personal) {
+        this.ps.getAllFilerForPersonal(personal)
+            .then(response => {
+                this.filer = response.json();
+            });
+    }
+
+    pickFile(event: EventTarget) {
+        const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
+        const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
+        const files: FileList = target.files;
+        this.file = files[0];
+        this.uploadFile(this.file);
+    }
+
+    downloadFile() {
+        this.ps.downloadFile(this.viewedFile);
+    }
+
+    uploadFile(img) {
+        this.ps.uploadFile(img, this.personal)
+            .then(response => {
+                this.getAllFiles(this.personal);
+            });
+    }
+
     goToGruppe(historie: Historie) {
         this.gs.getGruppe(historie.id_gruppe)
             .then(response => {
@@ -258,9 +351,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getKursForPersonal(personal: Personal) {
-        this.hs.getAllPersonalKurs(this.personal)
-            .then(
-            response => {
+        this.hs.getAllPersonalKurs(this.personal).then(response => {
                 this.personalKurs = response.json();
             });
     }
@@ -269,29 +360,6 @@ export class EditPersonalComponent implements OnInit {
         this.ks.getKurs(kurs.kursId)
             .then(response => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
-            });
-    }
-
-    getAllFiles(personal: Personal) {
-        this.ps.getAllFilerForPersonal(personal)
-            .then(response => {
-                this.filer = response.json();
-            });
-
-    }
-
-    pickFile(event: EventTarget) {
-        const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
-        const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
-        const files: FileList = target.files;
-        this.file = files[0];
-        this.uploadFile(this.file);
-    }
-
-    uploadFile(img) {
-        this.ps.uploadFile(img, this.personal)
-            .then(response => {
-                this.getAllFiles(this.personal);
             });
     }
 
@@ -304,11 +372,14 @@ export class EditPersonalComponent implements OnInit {
     }
 
     previewFile(fil: any) {
+        // Removes the preview if the same file is clicked
+        if (this.viewedFile != null && this.viewedFile.filename === fil.filename) {
+            this.pdfSource = null;
+            this.imageSource = null;
+            this.viewedFile = null;
+            return;
+        }
         if (fil.filetype.toLowerCase() === 'pdf') {
-            // Stops request if the same file is chosen
-            if (this.viewedFile != null && this.viewedFile.filename === fil.filename) {
-                return;
-            }
             this.imageSource = null;
             this.pdfSource = this.ps.previewPdf(fil.id);
         }
@@ -317,30 +388,6 @@ export class EditPersonalComponent implements OnInit {
             this.imageSource = this.ps.previewImage(fil.id);
         }
         this.viewedFile = fil;
-    }
-
-    downloadFile() {
-        this.ps.downloadFile(this.viewedFile);
-    }
-
-    openDeleteFileDialog(fil: any) {
-        const dialogRef = this.dialog.open(DeleteFilDialogComponent, {
-            data: fil
-        });
-        dialogRef.afterClosed().subscribe(result => {
-            if (result) { this.removeFil(fil); };
-        });
-    }
-
-    removeFil(fil: any) {
-        this.ps.removeFil(fil)
-            .then(response => {
-                for (let i = 0; i < this.filer.length; i++) {
-                    if (fil.id === this.filer[i].id) {
-                        this.filer.splice(i, 1);
-                    }
-                }
-            });
     }
 
     // AUTHORITY

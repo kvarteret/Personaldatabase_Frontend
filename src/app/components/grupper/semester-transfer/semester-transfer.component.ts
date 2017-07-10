@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
+import { Historie } from '../../../models/historie';
 import { HistorieService } from './../../../services/historie.service';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
-import { Historie } from '../../../models/historie';
-import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
+import { VervService } from '../../../services/verv.service';
 import { ScreenService } from '../../../services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-semester-transfer',
@@ -30,9 +30,7 @@ export class SemesterTransferComponent implements OnInit {
 
     constructor(
         private location: Location,
-        private router: Router,
-        public snackBar: MdSnackBar,
-        public dialog: MdDialog,
+        public snackBar: SnackBarService,
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
@@ -99,25 +97,13 @@ export class SemesterTransferComponent implements OnInit {
             }
         });
 
-        this.hs.insertHistorier(this.sendHistorikk).then(response => {
-            if (response) {
-                this.showSuccessDialog();
+        this.hs.insertHistorier(this.sendHistorikk).then(success => {
+            if (success) {
+                this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                 this.back();
             } else {
-                this.showFailDialog();
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             }
-        });
-    }
-
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke lagt til.', null, {
-            duration: 2000
         });
     }
 

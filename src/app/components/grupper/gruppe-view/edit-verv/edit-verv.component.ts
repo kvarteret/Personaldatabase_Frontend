@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -7,7 +7,8 @@ import { Verv } from './../../../../models/verv';
 import { Gruppe } from './../../../../models/grupper';
 import { GrupperService } from './../../../../services/grupper.service';
 import { VervService } from './../../../../services/verv.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-verv',
@@ -22,11 +23,10 @@ export class EditVervComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog,
         private gs: GrupperService,
         private vs: VervService
-
     ) { }
 
     ngOnInit() {
@@ -36,31 +36,27 @@ export class EditVervComponent implements OnInit {
         });
         this.vs.checkForSelectedVerv();
         this.vs.selectedVerv.subscribe(response => {
-            console.log(response);
             this.verv = response;
         });
 
     }
 
     updateVerv() {
-        console.log(this.verv);
         if (this.verv.verv !== '' && this.verv.pingvinpoeng !== null) {
-            this.vs.updateVerv(this.verv)
-                .then(
-                response => {
-                    this.snackBar.open('Vervet ble oppdatert.', null, {
-                        duration: 2000
-                    });
+            this.vs.updateVerv(this.verv).then(success => {
+                if (success) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
                     this.back();
-                });
-        } else {
-            this.snackBar.open('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', null, {
-                duration: 2000
+                } else {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
+                }
             });
+        } else {
+            this.snackBar.showCustomFeedback('Noe gikk galt. Pingvinpoeng må være spesifisert [tall].', 2000);
         }
-
     }
 
+    // NAVIGATION
     back() {
         this.location.back();
     }

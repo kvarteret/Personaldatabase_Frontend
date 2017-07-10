@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar } from '@angular/material';
 import { RegisterAccount } from './../../../models/account';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants } from 'app/constants';
 
 @Component({
@@ -19,7 +19,7 @@ export class AddBrukerComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private as: AccountService
     ) { }
 

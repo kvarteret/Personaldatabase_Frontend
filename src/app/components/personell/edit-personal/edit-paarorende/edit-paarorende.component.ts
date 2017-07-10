@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { MdSnackBar } from '@angular/material';
 
 import { Personal } from './../../../../models/personal';
 import { Paarorende } from './../../../../models/paarorende';
 import { PersonalService } from './../../../../services/personal.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-paarorende',
@@ -26,7 +26,7 @@ export class EditPaarorendeComponent implements OnInit {
         private location: Location,
         private ps: PersonalService,
         private router: Router,
-        public snackBar: MdSnackBar
+        public snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -41,22 +41,18 @@ export class EditPaarorendeComponent implements OnInit {
 
     editPaarorende() {
         if (this.paarorende.navn && this.paarorende.telefon) {
-            this.ps.editPaarorende(this.paarorende);
-            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
-            const snackBarRef = this.snackBar.open(this.paarorende.navn + ' ble oppdatert.');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
+            this.ps.updatePaarorende(this.paarorende).then(success => {
+                if (success) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Contact);
+                    this.back();
+                } else {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
+                }
+            });
         } else if (!this.paarorende.navn) {
-            const snackBarRef = this.snackBar.open('Feltet "Navn" er ikke fylt ut.');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
+            this.snackBar.showMissingInputFeedback('Navn');
         } else {
-            const snackBarRef = this.snackBar.open('Feltet "Telefonnummer" er ikke fylt ut.');
-            setTimeout(function () {
-                snackBarRef.dismiss();
-            }, 2000);
+            this.snackBar.showMissingInputFeedback('Telefonnummer');
         }
     }
 

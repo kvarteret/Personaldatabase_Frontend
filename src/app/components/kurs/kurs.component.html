@@ -3,16 +3,18 @@
 </button>
 <div class="width">
     <h1 class="center">Kurs</h1>
-    <div class="button-container" *ngIf="isAdmin">
-        <button md-raised-button class="block-button" (click)="newKurs()">Legg til nytt kurs</button>
-    </div>
+    
+    <p class="center full-width" *ngIf="!isTilskuer">Trykk på et kurs for å se kursoversikt og redigeringsmuligheter.</p>
+    <p class="center full-width" *ngIf="isTilskuer">Trykk på et kurs for å se kursoversikt.</p>
+
+    <button md-raised-button class="block-button small-margin-top" (click)="newKurs()" *ngIf="isAdmin">Legg til nytt kurs</button>
     <md-list dense>
         <md-list-item class="item" *ngFor="let kurs of kurs">
             <div class="item-title" (click)="editKurs(kurs)">
                 <p class="item-title title-section-header left-width">{{kurs.navn}}</p>
             </div>
             <div class="item-action right-width">
-                <button md-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)" [disabled]="!isAdmin">Slett</button>
+                <button md-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)" [disabled]="!isAdmin">Fjern</button>
             </div>
         </md-list-item>
     </md-list>

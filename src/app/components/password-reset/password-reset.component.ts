@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { MdSnackBar } from '@angular/material';
 import { AccountService } from './../../services/account.service';
-import { LoginAccount } from './../../models/account';
-import { Constants, RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-password-reset',
@@ -21,7 +20,7 @@ export class PasswordResetComponent {
 
     constructor(
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private accService: AccountService
     ) { }
 
@@ -29,11 +28,8 @@ export class PasswordResetComponent {
     passwordReset() {
         this.accService.resetPassword(this.username, this.password.new, this.code)
             .then(result => {
-                console.log(result);
                 if (result.status === 400) {
-                    this.snackBar.open('Forandring av passord mislyktes. Prøv igjen senere.', null, {
-                        duration: 5000
-                    });
+                    this.snackBar.showCustomFeedback('Forandring av passord mislyktes. Prøv igjen senere.', 5000);
                 }
                 if (result.status === 200) {
                     this.openSuccessSnackBar();
@@ -44,9 +40,7 @@ export class PasswordResetComponent {
             })
             .catch(error => {
                 if (error.status === 400) {
-                    this.snackBar.open('Forandring av passord mislyktes. Prøv igjen senere.', null, {
-                        duration: 5000
-                    });
+                    this.snackBar.showCustomFeedback('Forandring av passord mislyktes. Prøv igjen senere.', 5000);
                     return;
                 }
             });
@@ -83,33 +77,23 @@ export class PasswordResetComponent {
     }
 
     openInconsistencySnackBar() {
-        this.snackBar.open('Feltene stemmer ikke overens!', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Feltene stemmer ikke overens!', 2000);
     }
 
     openPasswordTooShortSnackBar() {
-        this.snackBar.open('Passordet må være lengre enn 8 tegn.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må være lengre enn 8 tegn.', 2000);
     }
 
     openPasswordNotAlphaNumericalSnackBar() {
-        this.snackBar.open('Passordet må inneholde minimum ett tall.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må inneholde minimum ett tall.', 2000);
     }
 
     openNoUpperCaseSnackBar() {
-        this.snackBar.open('Passordet må inneholde minimum én stor bokstav.', null, {
-            duration: 2000,
-        });
+        this.snackBar.showCustomFeedback('Passordet må inneholde minimum én stor bokstav.', 2000);
     }
 
     openSuccessSnackBar() {
-        this.snackBar.open('Du kan nå logge inn med det nye passordet!', null, {
-            duration: 5000
-        });
+        this.snackBar.showCustomFeedback('Du kan nå logge inn med det nye passordet!', 5000);
     }
 
     countNumericalChars(str) {

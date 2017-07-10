@@ -3,7 +3,7 @@
 </button>
 <div class="width">
     <h1 class="center">Overfør til {{semesterString}}</h1>
-    <md-list *ngIf="!smallScreen" class="full-width top-margin-small">
+    <md-list dense *ngIf="!smallScreen" class="full-width top-margin-small">
         <md-list-item class="item" *ngFor="let historie of newHistorikk">
             <div class="item-title">
                 <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
@@ -18,7 +18,7 @@
         </md-list-item>
     </md-list>
 
-    <md-list *ngIf="smallScreen" class="full-width top-margin-small">
+    <md-list dense *ngIf="smallScreen" class="full-width top-margin-small">
         <md-list-item *ngFor="let historie of newHistorikk" class="full-width top-margin-small">
             <p md-line class="item-title-section title-section-header">{{historie.personnavn}}</p>
             <md-select md-line placeholder="Verv" class="item-title-section full-width top-margin-small" [(ngModel)]="historie.id_verv">

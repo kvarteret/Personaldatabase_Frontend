@@ -1,6 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 import { PersonalService } from '../../../services/personal.service';
@@ -9,8 +7,8 @@ import { HistorieService } from '../../../services/historie.service';
 import { VervService } from '../../../services/verv.service';
 import { KursService } from '../../../services/kurs.service';
 import { ScreenService } from '../../../services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { timer } from '../../../services/stopwatch';
-import { Observable } from 'rxjs/Observable';
 import { Personal, getFullName } from '../../../models/personal';
 import { Gruppe } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
@@ -19,8 +17,7 @@ import { Historie } from '../../../models/historie';
 import { Verv } from '../../../models/verv';
 import { PersonalHistorikkItem } from '../../../models/personal_historikk_item';
 
-import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
-import { Constants } from 'app/constants';
+import { Constants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-gruppehistorikk',
@@ -57,15 +54,13 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     constructor(
         private location: Location,
-        private router: Router,
         private ps: PersonalService,
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
         private ks: KursService,
         private ss: ScreenService,
-        public dialog: MdDialog,
-        public snackBar: MdSnackBar
+        public snackBar: SnackBarService
     ) { }
 
 
@@ -181,22 +176,19 @@ export class AddGruppehistorikkComponent implements OnInit {
             }
 
             if (this.historieListe.length > 0) {
-              this.hs.insertHistorier(this.historieListe).then(response => {
-                    console.log(response);
-                    if (response === true) {
-                        this.showSuccessDialog();
+              this.hs.insertHistorier(this.historieListe).then(success => {
+                    if (success) {
+                        this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                         this.back();
-                    } else if (response === false) { this.showFailDialog(); }
+                    } else {
+                        this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                    }
                 });
             } else {
-                this.snackBar.open('Det er ikke valgt ny historikk.', null, {
-                    duration: 2000
-                });
+                this.snackBar.showCustomFeedback('Det er ikke lagt til ny historikk.');
             }
         } else {
-            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', null, {
-                duration: 5000
-            });
+            this.snackBar.showCustomFeedback('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', 5000);
         }
     }
 
@@ -262,18 +254,6 @@ export class AddGruppehistorikkComponent implements OnInit {
             this.yearList.push(i);
         }
         console.log(this.yearList);
-    }
-
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke lagt til.', null, {
-            duration: 2000
-        });
     }
 
     setDatePickerVariables() {

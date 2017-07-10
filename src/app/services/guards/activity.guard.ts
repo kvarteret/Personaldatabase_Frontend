@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { MdSnackBar } from '@angular/material';
 import { CanActivate, CanActivateChild, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 
 import { AccountService } from './../account.service';
 import { AuthFeedbackConstants, RouteConstants } from 'app/constants';
 import { ExtendedHttpService } from 'app/services/http.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 
 @Injectable()
 export class ActivityGuard implements CanActivate {
@@ -14,7 +14,7 @@ export class ActivityGuard implements CanActivate {
         private as: AccountService,
         private http: ExtendedHttpService,
         private router: Router,
-        public snackBar: MdSnackBar
+        public snackBar: SnackBarService
     ) { }
 
     canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
@@ -37,8 +37,6 @@ export class ActivityGuard implements CanActivate {
 
     private redirectToLogin() {
         this.router.navigate([RouteConstants.Login]);
-        this.snackBar.open(AuthFeedbackConstants.InvalidSession, null, {
-            duration: 5000
-        });
+        this.snackBar.showCustomFeedback(AuthFeedbackConstants.InvalidSession, 5000);
     }
 }

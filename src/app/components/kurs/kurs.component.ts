@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdSnackBar } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { DeleteKursDialogComponent } from './../../dialogs/delete-kurs/delete-kurs.component';
+import { DeleteDialogComponent } from './../../dialogs/delete-dialog/delete-dialog.component';
 import { Kurs } from './../../models/kurs';
 import { KursService } from './../../services/kurs.service';
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from 'app/services/screen.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-kurs',
@@ -22,7 +23,7 @@ export class KursComponent implements OnInit {
     constructor(
         private location: Location,
         public dialog: MdDialog,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private router: Router,
         private ks: KursService,
         private as: AccountService,
@@ -49,23 +50,13 @@ export class KursComponent implements OnInit {
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
     }
 
-    removeKurs(kurs: Kurs) {
-        this.ks.removeKurs(kurs)
-            .then(response => {
-                this.snackBar.open('Kurset ble fjernet.', null, {
-                    duration: 2000
-                });
-            });
-    }
-
     openDeleteCourseDialog(kurs: Kurs) {
-        const dialogRef = this.dialog.open(DeleteKursDialogComponent, {
-            data: kurs
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: kurs.navn
         });
-
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                this.removeKurs(kurs);
+                this.ks.removeKurs(kurs.id);
             };
         });
     }

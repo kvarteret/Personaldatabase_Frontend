@@ -1,15 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
-import { Account, RegisterAccount, LoginAccount, AccountStatus, ChangeUserRoleModel } from './../models/account';
-import { Router } from '@angular/router';
+
+import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../models/account';
 import { ServerService } from './server.service';
-import { Constants, TokenConstants, RouteConstants } from 'app/constants';
-import { MdSnackBar } from '@angular/material';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
+import { Constants, TokenConstants, RouteConstants } from 'app/constants';
 
 
 @Injectable()
@@ -33,8 +31,7 @@ export class AccountService {
     constructor(
         private http: ExtendedHttpService,
         private router: Router,
-        private ss: ServerService,
-        public snackBar: MdSnackBar
+        private ss: ServerService
     ) {
         this.dataStore = {
             selectedAccount: null,
@@ -202,48 +199,43 @@ export class AccountService {
             });
     }
 
-    updateAccount(account: Account) {
-        const result = false;
+    private updateAccountInDataStore(account: Account): void {
         for (let i = 0; i < this.dataStore.accountList.length; i++) {
             if (account.id === this.dataStore.accountList[i].id) {
                 this.dataStore.accountList[i] = account;
                 this._accountList.next(Object.assign({}, this.dataStore).accountList);
             }
         }
-
-        return this.updateAccountBackend(account);
     }
 
-    updateAccountBackend(account: Account) {
+    updateAccount(account: Account): Promise<boolean> {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/update', body)
             .toPromise()
             .then(response => {
-                if (status = '200') {
-                    this.snackBar.open('Brukeren ble oppdatert.', null, {
-                        duration: 5000
-                    });
-                } else {
-                    this.snackBar.open('Noe gikk galt. Prøv igjen senere.', null, {
-                        duration: 5000
-                    });
+                if (response.ok) {
+                    this.updateAccountInDataStore(account);
+                    return true;
                 }
             });
     }
 
-    deleteAccount(account: Account) {
-        const result = false;
+    private removeAccountFromDataStore(account: Account): void {
         for (let i = 0; i < this.dataStore.accountList.length; i++) {
             if (account.id === this.dataStore.accountList[i].id) {
                 this.dataStore.accountList.splice(i, 1);
             }
         }
-        return this.deleteAccountBackend(account);
     }
 
-    deleteAccountBackend(account: Account) {
+    deleteAccount(account: Account) {
         return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id)
-            .toPromise();
+            .toPromise().then(response => {
+                if (response.ok) {
+                    this.removeAccountFromDataStore(account);
+                    return true;
+                }
+            });
     }
 
     /**

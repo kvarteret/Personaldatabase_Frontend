@@ -3,14 +3,13 @@ import { Http } from '@angular/http';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { MdSnackBar } from '@angular/material';
-
 import { Account, AccountStatus, ChangeUserRoleModel } from '../../models/account';
 import { Gruppe } from './../../models/grupper';
 
 import { AccountService } from '../../services/account.service';
 import { GrupperService } from '../../services/grupper.service';
 import { ServerService } from '../../services/server.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 
 @Component({
     selector: 'app-edit-restriksjoner',
@@ -34,7 +33,7 @@ export class EditRestriksjonerComponent implements OnInit {
         private gs: GrupperService,
         private ss: ServerService,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         private http: Http
     ) { }
 
@@ -70,9 +69,7 @@ export class EditRestriksjonerComponent implements OnInit {
             .then(response => {
                 this.checkForGroupAdmin();
                 this.as.updateAfterStatusChange(NewUserRole);
-                this.snackBar.open('Ny restriksjon er satt.', null, {
-                    duration: 5000
-                });
+                this.snackBar.showCustomFeedback('Ny restriksjon er satt.', 2000);
             });
     }
 
@@ -93,8 +90,6 @@ export class EditRestriksjonerComponent implements OnInit {
         this.as.getAssociatedGrupper(this.account.id)
             .then(response => {
                 this.accessibleGrupper = response.json();
-                console.log(this.accessibleGrupper + ' her er det noe mer');
-                console.log(JSON.stringify(this.accessibleGrupper[1]));
                 this.filterGrupper();
             });
     }
@@ -139,9 +134,7 @@ export class EditRestriksjonerComponent implements OnInit {
     addGroupAdmin(gruppe) {
         this.gs.addGroupAdmin(gruppe.id, this.account.id).then(response => {
             this.popFromGrupper(gruppe);
-            this.snackBar.open('Gruppekobling til ' + gruppe.navn + ' ble lagt til.', null, {
-                duration: 2000
-            });
+            this.snackBar.showCustomFeedback('Gruppekobling til ' + gruppe.navn + ' ble lagt til.', 2000);
         });
     }
 

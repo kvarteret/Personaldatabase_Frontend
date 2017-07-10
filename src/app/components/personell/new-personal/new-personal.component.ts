@@ -1,13 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog, MdDatepicker } from '@angular/material';
-import { DeleteKursDialogComponent } from './../../../dialogs/delete-kurs/delete-kurs.component';
-import { DeletePaarorendeDialogComponent } from './../../../dialogs/delete-paarorende/delete-paarorende.component';
+import { Location } from '@angular/common';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { PersonalService } from './../../../services/personal.service';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-personal',
@@ -16,33 +13,27 @@ import { RouteConstants } from 'app/constants';
 })
 
 export class NewPersonalComponent implements OnInit {
-    personal: Personal;
+    personal = new Personal();
     gender = 'u';
 
     constructor(
         private location: Location,
         private ps: PersonalService,
-        private router: Router,
-        public snackBar: MdSnackBar,
-        public dialog: MdDialog
+        public snackBar: SnackBarService
     ) { }
 
-    ngOnInit() {
-        this.personal = new Personal();
-    }
+    ngOnInit() { }
 
     newPersonal() {
         this.personal.kjonn = this.gender;
-        const result = this.ps.newPersonal(this.personal)
-            .then(response => {
-                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
-
-            });
-        const snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' ble lagret.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-
+        this.ps.insertPersonal(this.personal).then(success => {
+            if (success) {
+                this.snackBar.showAddSuccessFeedback(EntityNameConstants.Person);
+                this.back();
+            } else {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
+            }
+        });
     }
 
     _keyPress(event: any) {

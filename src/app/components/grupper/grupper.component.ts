@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdSnackBar } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { DeleteGruppeDialogComponent } from './../../dialogs/delete-gruppe/delete-gruppe.component';
+import { DeleteDialogComponent } from './../../dialogs/delete-dialog/delete-dialog.component';
 import { Gruppe } from './../../models/grupper';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from 'app/services/account.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-grupper',
@@ -19,14 +20,15 @@ export class GrupperComponent implements OnInit {
     activeGrupper: Gruppe[] = [];
     inactiveGrupper: Gruppe[] = [];
     isAdmin: boolean;
+    isTilskuer: boolean;
 
     constructor(
         private location: Location,
-        public dialog: MdDialog,
+        private dialog: MdDialog,
         private gs: GrupperService,
         private as: AccountService,
         private router: Router,
-        public snackBar: MdSnackBar
+        private snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -37,6 +39,7 @@ export class GrupperComponent implements OnInit {
             this.sortGrupper(this.grupper);
         });
         this.isAdmin = this.as.isAdmin();
+        this.isTilskuer = this.as.isTilskuer();
     }
 
     sortGrupper(grupper: Gruppe[]) {
@@ -61,24 +64,23 @@ export class GrupperComponent implements OnInit {
     }
 
     deleteGruppe(gruppe: Gruppe) {
-        this.gs.removeGruppe(gruppe)
-            .then(response => {
-                this.gs.getAllGrupper();
-                this.gs.grupper.subscribe(subResponse => {
-                    this.grupper = subResponse;
-                    this.sortGrupper(this.grupper);
-                });
-            })
-            .catch(error => {
-                this.snackBar.open('Noe gikk galt. Prøv igjen senere.', null, {
-                    duration: 2000
-                });
+        this.gs.removeGruppe(gruppe).then(success => {
+                if (success) {
+                    this.gs.getAllGrupper();
+                    this.gs.grupper.subscribe(subResponse => {
+                        this.grupper = subResponse;
+                        this.sortGrupper(this.grupper);
+                    });
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Group);
+                } else {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Group);
+                }
             });
-
     }
-    openDeleteGroupDialog(gruppe: any) {
-        const dialogRef = this.dialog.open(DeleteGruppeDialogComponent, {
-            data: gruppe
+
+    openDeleteGroupDialog(gruppe: Gruppe) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: gruppe.navn
         });
 
         dialogRef.afterClosed().subscribe(result => {

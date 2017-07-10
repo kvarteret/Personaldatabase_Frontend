@@ -155,64 +155,65 @@ export class PersonalService {
         }
     }
 
-    newPersonal(personal) {
+    insertPersonal(personal): Promise<boolean> {
         delete personal.paarorende;
         delete personal.id;
         delete personal.opprettet;
-        this.setPersonal(personal);
+
         const body = JSON.stringify(personal);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/add', body)
             .toPromise()
             .then(response => {
-                const id = response.json();
-                return this.getPersonal(id);
+                if (response.ok) {
+                    this.setPersonal(personal);
+                    const id = response.json();
+                    this.getPersonal(id);
+                    return true;
+                }
             });
     }
 
-    updatePersonal(personal: Personal) {
+    private updatePersonalInDataStore(personal: Personal): void {
         delete personal.opprettet;
-        let result = false;
         for (let i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id === this.dataStore.personell[i].id) {
                 this.dataStore.personell[i] = personal;
                 this._personell.next(Object.assign(Object, this.dataStore).personell);
-                this.updatePersonalBackend(personal);
-                result = true;
-                return result;
             }
         }
-        return result;
     };
 
-    updatePersonalBackend(personal: Personal) {
+    updatePersonal(personal: Personal): Promise<boolean> {
         const body = JSON.stringify(personal);
-        this.http.jsonPost(this.ss.baseUrl + 'personal/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'personal/update', body)
             .toPromise()
             .then(response => {
-                this.getPersonal(personal.id);
+                if (response.ok) {
+                    this.updatePersonalInDataStore(personal);
+                    this.getPersonal(personal.id);
+                    return true;
+                }
             });
     }
 
-    removePersonal(personal: Personal) {
-        let result = false;
+    private removePersonalFromDataStore(personal: Personal): void {
         for (let i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id === this.dataStore.personell[i].id) {
                 this.dataStore.personell.splice(i - 1);
-                this.removePersonalBackend(personal);
-                result = true;
-                return result;
             }
         }
-        return result;
     };
 
-    removePersonalBackend(personal: Personal) {
-        this.http.extendedGet(this.ss.baseUrl + 'personal/remove/' + personal.id)
+    removePersonal(personal: Personal): Promise<boolean> {
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/remove/' + personal.id)
             .toPromise()
             .then(response => {
+                if (response.ok) {
+                    this.removePersonalFromDataStore(personal);
+                    return true;
+                }
             });
     }
-
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
@@ -222,7 +223,6 @@ export class PersonalService {
                 this.dataStore.selectedPersonal = personal;
                 this.dataStore.selectedPersonal.paarorende = result.json();
                 this.setPersonal(this.dataStore.selectedPersonal);
-
             });
     }
 
@@ -232,58 +232,59 @@ export class PersonalService {
         sessionStorage.setItem('SelectedPaarorende', JSON.stringify(paarorende));
     }
 
-    addPaarorende(paarorende: Paarorende) {
-        this.selectPaarorende(paarorende);
-        this.addPaarorendeBackend(paarorende)
-            .then(response => {
-            });
-    }
-
-    addPaarorendeBackend(paarorende: Paarorende): Promise<any> {
+    addPaarorende(paarorende: Paarorende): Promise<boolean> {
         const body = JSON.stringify(paarorende);
         return this.http.jsonPost(this.ss.baseUrl + 'paarorende/add', body)
             .toPromise()
-            .then(result => {
-                this.getAllPaarorende(this.dataStore.selectedPersonal);
+            .then(response => {
+                if (response.ok) {
+                    this.getAllPaarorende(this.dataStore.selectedPersonal);
+                    this.selectPaarorende(paarorende);
+                    return true;
+                }
             });
     }
 
-    editPaarorende(paarorende: Paarorende) {
+    private updatePaarorendeInDataStore(paarorende: Paarorende): void {
         for (let i = 0; i < this.dataStore.selectedPersonal.paarorende.length; i++) {
             if (paarorende.id = this.dataStore.selectedPersonal.paarorende[i].id) {
                 this.dataStore.selectedPersonal.paarorende[i] = paarorende;
-                this.editPaarorendeBackend(paarorende);
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-                break;
             }
         }
     }
 
-    editPaarorendeBackend(paarorende: Paarorende) {
+    updatePaarorende(paarorende: Paarorende): Promise<boolean> {
         const body = JSON.stringify(paarorende);
-        this.http.jsonPost(this.ss.baseUrl + 'paarorende/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'paarorende/update', body)
             .toPromise()
             .then(response => {
+                if (response.ok) {
+                    this.updatePaarorendeInDataStore(paarorende);
+                    return true;
+                }
             });
     }
 
-    deletePaarorende(paarorende: Paarorende) {
-        console.log(paarorende.id);
+    private deletePaarorendeFromDataStore(paarorende: Paarorende): void {
         for (let i = 0; i < this.dataStore.selectedPersonal.paarorende.length; i++) {
             if (paarorende.id = this.dataStore.selectedPersonal.paarorende[i].id) {
                 this.dataStore.selectedPersonal.paarorende.splice(i - 1);
-                this.deletePaarorendeBackend(paarorende);
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-                break;
+                return;
             }
         }
     }
 
-    deletePaarorendeBackend(paarorende: Paarorende) {
+    deletePaarorende(paarorende: Paarorende): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'paarorende/remove/' + paarorende.id)
             .toPromise()
             .then(response => {
-                this.getAllPaarorende(this.dataStore.selectedPersonal);
+                if (response.ok) {
+                    this.deletePaarorendeFromDataStore(paarorende);
+                    this.getAllPaarorende(this.dataStore.selectedPersonal);
+                    return true;
+                }
             });
     }
 
@@ -318,40 +319,49 @@ export class PersonalService {
         }
     }
 
-    addInternkort(internkort: PersonalKort) {
+    addInternkort(internkort: PersonalKort): Promise<boolean> {
         const body = JSON.stringify(internkort);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/addkort', body)
             .toPromise()
             .then(response => {
-                this.getAllInternkort(internkort.id_personal);
+                if (response.ok) {
+                    this.getAllInternkort(internkort.id_personal);
+                    return true;
+                }
             });
     }
 
-    updateInternkort(internkort: PersonalKort) {
+    updateInternkort(internkort: PersonalKort): Promise<boolean> {
         const body = JSON.stringify(internkort);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/updatekort', body)
             .toPromise()
-            .then(result => {
-                return this.getAllInternkort(internkort.id_personal);
+            .then(response => {
+                if (response.ok) {
+                    this.getAllInternkort(internkort.id_personal);
+                    return true;
+                }
             });
     }
 
-    deleteInternkort(internkort: PersonalKort) {
+    private deleteInternkortFromDataStore(internkort: PersonalKort): void {
         for (let i = 0; i < this.dataStore.selectedPersonal.personal_kort.length; i++) {
             if (internkort.id = this.dataStore.selectedPersonal.personal_kort[i].id) {
                 this.dataStore.selectedPersonal.personal_kort.splice(i - 1);
-                this.deleteInternkortBackend(internkort);
                 this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-                break;
+                return;
             }
         }
     }
 
-    deleteInternkortBackend(internkort: PersonalKort) {
-        this.http.extendedGet(this.ss.baseUrl + 'personal/removekort/' + internkort.id)
+    deleteInternkort(internkort: PersonalKort): Promise<boolean> {
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/removekort/' + internkort.id)
             .toPromise()
             .then(response => {
-                this.getAllInternkort(internkort.id_personal);
+                if (response.ok) {
+                    this.deleteInternkortFromDataStore(internkort);
+                    this.getAllInternkort(internkort.id_personal);
+                    return true;
+                }
             });
     }
 
@@ -364,47 +374,6 @@ export class PersonalService {
             .toPromise();
     }
 
-    setSearchPersonell(searchPersonell) {
-        this.dataStore.searchPersonell = searchPersonell;
-        this._searchPersonell.next(Object.assign({}, this.dataStore).searchPersonell);
-    };
-
-    addVerv(verv: Verv) {
-        const body = JSON.stringify(verv);
-        return this.http.jsonPost(this.ss.baseUrl + 'verv/add', body)
-            .toPromise();
-    }
-
-    updateVerv(verv: Verv) {
-        const body = JSON.stringify(verv);
-        return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
-            .toPromise();
-    }
-
-    getAllVerv() {
-        return this.http.extendedGet(this.ss.baseUrl + 'verv/getall')
-            .toPromise();
-    }
-
-    removeVerv(verv: Verv) {
-        return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
-            .toPromise();
-    }
-
-    selectVerv(verv: Verv) {
-        this.dataStore.selectedVerv = verv;
-        this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
-        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv));
-    }
-
-    CheckForSelectedVerv() {
-        const sessionVerv = JSON.parse(sessionStorage.getItem('SelectedVerv'));
-        if (sessionVerv != null) {
-            this.dataStore.selectedVerv = sessionVerv;
-            this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
-        }
-    }
-
     getAllGrupper() {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
             .toPromise()
@@ -413,20 +382,12 @@ export class PersonalService {
             });
     }
 
-    GetAllHistorie() {
-        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal' + this.dataStore.selectedPersonal.id)
-            .toPromise();
-    }
-
-    selectHistorie(historie: Historie) {
-        this.dataStore.selectedHistorie = historie;
-        this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie);
-        sessionStorage.setItem('SelectedHistorie', JSON.stringify(this.dataStore.selectedHistorie));
-    }
-
-    uploadProfileImg(file: File, personal: Personal): Promise<any> {
+    uploadProfileImg(file: File, personal: Personal): Promise<boolean> {
         return this.http.filePost(this.ss.baseUrl + 'personalbilde/upload/' + personal.id, file)
-            .toPromise();
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            });
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
@@ -460,8 +421,11 @@ export class PersonalService {
         return this.http.fileDownload(this.ss.baseUrl + 'personalfil/getfile/' + file.id, file);
     }
 
-    removeFil(fil: any) {
+    removeFil(fil: any): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
-            .toPromise();
+            .toPromise()
+            .then(response => {
+                return true;
+            });
     }
 }

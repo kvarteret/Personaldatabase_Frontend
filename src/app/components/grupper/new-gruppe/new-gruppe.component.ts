@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
 import { Gruppe } from './../../../models/grupper';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-new-gruppe',
@@ -13,24 +12,24 @@ import { RouteConstants } from 'app/constants';
 })
 
 export class NewGruppeComponent implements OnInit {
-    gruppe: Gruppe = new Gruppe;
+    gruppe = new Gruppe();
 
     constructor(
         private location: Location,
-        private router: Router,
-        public snackBar: MdSnackBar,
-        public dialog: MdDialog,
+        public snackBar: SnackBarService,
         private gs: GrupperService
-
     ) { }
 
-    ngOnInit() {
-    }
+    ngOnInit() { }
 
     newGruppe() {
-        this.gs.newGruppe(this.gruppe)
-            .then(response => {
-                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
+        this.gs.newGruppe(this.gruppe).then(success => {
+                if (success) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
+                    this.back();
+                } else {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
+                }
             });
     }
 

@@ -82,62 +82,66 @@ export class GrupperService {
             .toPromise();
 
     }
-    newGruppe(gruppe: Gruppe) {
-        this.dataStore.selectedGruppe = gruppe;
-        this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
-        return this.newGruppeBackend(gruppe);
+
+    private addGruppeToDataStore(gruppe: Gruppe): void {
+        this.dataStore.grupper.push(gruppe);
+        this._grupper.next(Object.assign({}, this.dataStore).grupper);
+        this.addGruppeToDataStore(gruppe);
+        this.selectGruppe(gruppe);
     }
 
-    newGruppeBackend(gruppe) {
+    newGruppe(gruppe): Promise<boolean> {
         const body = JSON.stringify(gruppe);
         return this.http.jsonPost(this.ss.baseUrl + 'grupper/add', body)
             .toPromise()
             .then(response => {
-                const id = response.json();
-                gruppe.id = id;
-                this.dataStore.grupper.push(gruppe);
-                this._grupper.next(Object.assign({}, this.dataStore).grupper);
-                this.selectGruppe(gruppe);
+                if (response.ok) {
+                    const id = response.json();
+                    gruppe.id = id;
+                    this.addGruppeToDataStore(gruppe);
+                    return true;
+                }
             });
     }
 
-    updateGruppe(gruppe: Gruppe) {
-        let result = false;
+    private updateGruppeInDataStore(gruppe: Gruppe) {
         for (let i = 0; i < this.dataStore.grupper.length; i++) {
             if (gruppe.id === this.dataStore.grupper[i].id) {
                 this.dataStore.grupper[i] = gruppe;
                 this._grupper.next(Object.assign(Object, this.dataStore).grupper);
-                this.updateGruppeBackend(gruppe);
-                result = true;
-                return result;
             }
         }
-        return result;
     };
 
-    updateGruppeBackend(gruppe: Gruppe) {
+    updateGruppe(gruppe: Gruppe): Promise<boolean> {
         const body = JSON.stringify(gruppe);
         return this.http.jsonPost(this.ss.baseUrl + 'grupper/update', body)
             .toPromise()
-            .then(response => { return response.ok; });
+            .then(response => {
+                if (response.ok) {
+                    this.updateGruppeInDataStore(gruppe);
+                    return true;
+                }
+            });
     }
 
-    removeGruppe(gruppe: Gruppe) {
-        const result = false;
+    private removeGruppeFromDataStore(gruppe: Gruppe): void {
         for (let i = 0; i < this.dataStore.grupper.length; i++) {
             if (gruppe.id === this.dataStore.grupper[i].id) {
                 this.dataStore.grupper.splice(i);
                 this._grupper.next(Object.assign({}, this.dataStore).grupper);
-                return this.removeGruppeBackend(gruppe);
             }
         }
-        return this.removeGruppeBackend(gruppe);
     };
 
-    removeGruppeBackend(gruppe: Gruppe) {
+    removeGruppe(gruppe: Gruppe): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/remove/' + gruppe.id)
             .toPromise()
             .then(response => {
+                if (response.ok) {
+                    this.removeGruppeFromDataStore(gruppe);
+                    return true;
+                }
             });
     }
 

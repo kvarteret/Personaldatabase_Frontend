@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Kurs } from './../../../models/kurs';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
 import { ScreenService } from './../../../services/screen.service';
 import { Personal } from './../../../models/personal';
 import { HistorieListItemForKurs } from './../../../models/historie';
-import { Gruppe, GruppeAssoc } from './../../../models/grupper';
+import { Gruppe } from './../../../models/grupper';
 import { AccountService } from 'app/services/account.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-kurs-view',
@@ -35,10 +36,9 @@ export class KursViewComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog,
         private ks: KursService,
-        private ps: PersonalService,
         private gs: GrupperService,
         private ss: ScreenService,
         private as: AccountService
@@ -87,12 +87,23 @@ export class KursViewComponent implements OnInit {
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupConnections]);
     }
 
+    openDeleteKursDialog(historie: HistorieListItemForKurs) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: EntityNameConstants.History.toLowerCase()
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.removeKursHistorie(historie);
+            };
+        });
+    }
+
     removeKursHistorie(historie: HistorieListItemForKurs) {
         console.log(historie);
         this.ks.removeKursHistorie(historie.id)
             .then(response => {
                 if (response === true) {
-                    this.showSuccessDialog();
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                     for (let i = 0; i < this.historie.length; i++) {
                         if (this.historie[i].id === historie.id) {
                             this.historie.splice(i, 1);
@@ -104,21 +115,9 @@ export class KursViewComponent implements OnInit {
                         }
                     }
                 } else {
-                    this.showFailDialog();
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
                 }
             });
-    }
-
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble fjernet.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke fjernet.', null, {
-            duration: 2000
-        });
     }
 
     limitDisplay() {

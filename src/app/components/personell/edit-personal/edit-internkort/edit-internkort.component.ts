@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 import { PersonalService } from './../../../../services/personal.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Personal } from './../../../../models/personal';
 import { PersonalKort } from './../../../../models/personal_kort';
-import { RouteConstants } from 'app/constants';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-internkort',
@@ -21,8 +21,7 @@ export class EditInternkortComponent implements OnInit {
         private location: Location,
         private ps: PersonalService,
         private router: Router,
-        public snackBar: MdSnackBar,
-        public dialog: MdDialog
+        public snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -39,14 +38,14 @@ export class EditInternkortComponent implements OnInit {
     newInternkort() {
         delete this.internkort.id;
         delete this.internkort.opprettet;
-        const result = this.ps.updateInternkort(this.internkort)
-            .then(response => {
-                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
-            });
-        const snackBarRef = this.snackBar.open('Personalia til ' + this.personal.fornavn + ' ' + this.personal.etternavn + ' ble lagret.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
+        this.ps.updateInternkort(this.internkort).then(success => {
+            if (success) {
+                this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
+                this.back();
+            } else {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
+            }
+        });
     }
 
     // NAVIGATION

@@ -1,15 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { ScreenService } from 'app/services/screen.service';
-import { Historie } from './../../../models/historie';
-import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
-import { VervService } from '../../../services/verv.service';
-import { Verv } from '../../../models/verv';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-gruppeinfo',
@@ -30,7 +28,7 @@ export class EditGruppeInfoComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog,
         private gs: GrupperService,
         private ss: ScreenService
@@ -57,18 +55,6 @@ export class EditGruppeInfoComponent implements OnInit {
         });
     }
 
-    showSuccessDialog() {
-        this.snackBar.open('Gruppeinformasjonen ble oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Gruppeinformasjonen ble ikke oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
     buildYearList() {
         const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
         for (let i = currentYear; i >= 1990; i--) {
@@ -87,12 +73,12 @@ export class EditGruppeInfoComponent implements OnInit {
             this.buildSemesterString();
             this.gruppe.aktiv_til_og_med = this.selectedSemesterNumber;
         }
-        this.gs.updateGruppeBackend(this.gruppe).then(response => {
-            if (response) {
-                this.showSuccessDialog();
+        this.gs.updateGruppe(this.gruppe).then(success => {
+            if (success) {
+                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
                 this.back();
             } else {
-                this.showFailDialog();
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
             }
         });
     }

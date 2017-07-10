@@ -1,20 +1,20 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
-import { Gruppe, GruppeAssoc } from './../../../models/grupper';
+import { MdDialog } from '@angular/material';
+import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
-import { PersonalService } from './../../../services/personal.service';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
 import { VervService } from './../../../services/verv.service';
 import { Verv } from './../../../models/verv';
 import { Kurs } from './../../../models/kurs';
-import { Historie } from './../../../models/historie';
 import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from '../../../services/screen.service';
-import { RouteConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { RouteConstants, EntityNameConstants } from 'app/constants';
+import { DeleteDialogComponent } from "app/dialogs/delete-dialog/delete-dialog.component";
 
 @Component({
     selector: 'app-gruppe-view',
@@ -56,7 +56,7 @@ export class GruppeViewComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog,
         private gs: GrupperService,
         private hs: HistorieService,
@@ -221,11 +221,21 @@ export class GruppeViewComponent implements OnInit {
         }
     }
 
+    openRemoveHistorieDialog(historie: HistorieListItemGruppe, semester: number) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: EntityNameConstants.History.toLowerCase()
+        });
+        dialogRef.afterClosed().subscribe(confirmed => {
+            if (confirmed) {
+                this.removeHistorie(historie, semester);
+            }
+        });
+    }
+
     removeHistorie(historie: HistorieListItemGruppe, semester: number) {
-        this.hs.deleteHistorie(historie.id)
-            .then(response => {
-                if (response) {
-                    this.showSuccessDialog();
+        this.hs.deleteHistorie(historie.id).then(success => {
+                if (success) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                     if (semester === 1) {
                         this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1);
                     } else if (semester === 2) {
@@ -235,21 +245,9 @@ export class GruppeViewComponent implements OnInit {
                     }
                     this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
                 } else {
-                    this.showFailDialog();
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
                 }
             });
-    }
-
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble fjernet.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke fjernet.', null, {
-            duration: 2000
-        });
     }
 
     editGruppeInfo() {
@@ -265,7 +263,11 @@ export class GruppeViewComponent implements OnInit {
         this.vs.updateVerv(verv)
             .then(result => {
                 verv.editable = false;
-                if (result === true) { this.showVervUpdatedDialog(); } else { this.showVervNotUpdatedDialog(); }
+                if (result) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
+                } else {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
+                }
             });
     }
 
@@ -278,24 +280,25 @@ export class GruppeViewComponent implements OnInit {
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPosition]);
     }
 
-    deleteGruppeVerv(verv: Verv) {
-        this.vs.deleteVerv(verv)
-            .then(response => {
-                this.snackBar.open('Vervet ble fjernet.', null, {
-                });
+    openRemoveGruppeVervDialog(verv: Verv) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: verv.verv
+        });
+        dialogRef.afterClosed().subscribe(confirmed => {
+            if (confirmed) {
+                this.removeGruppeVerv(verv);
+            }
+        });
+    }
+
+    removeGruppeVerv(verv: Verv) {
+        this.vs.deleteVerv(verv).then(success => {
+                if (success) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
+                } else {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
+                }
             });
-    }
-
-    showVervUpdatedDialog() {
-        this.snackBar.open('Vervet ble oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
-    showVervNotUpdatedDialog() {
-        this.snackBar.open('Vervet ble ikke oppdatert.', null, {
-            duration: 2000
-        });
     }
 
     visitKurs(kurs: Kurs) {

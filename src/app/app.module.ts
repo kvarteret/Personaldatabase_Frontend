@@ -51,6 +51,7 @@ import { EditPersonalhistorikkComponent } from './components/personell/edit-pers
 import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
 import { EditVervComponent } from './components/grupper/gruppe-view/edit-verv/edit-verv.component';
 import { ServerService } from './services/server.service';
+import { SnackBarService } from './services/snackbar.service';
 import { PersonalService } from './services/personal.service';
 import { GrupperService } from './services/grupper.service';
 import { AccountService } from './services/account.service';
@@ -58,18 +59,12 @@ import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
 import { ScreenService } from './services/screen.service';
-import { ExtendedHttpService } from 'app/services/http.service';
+import { ExtendedHttpService } from './services/http.service';
 
 import { StatusPipe } from './pipes/status-pipe';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 
-import { DeleteKursDialogComponent } from './dialogs/delete-kurs/delete-kurs.component';
-import { DeletePaarorendeDialogComponent } from './dialogs/delete-paarorende/delete-paarorende.component';
-import { DeleteGruppeDialogComponent } from './dialogs/delete-gruppe/delete-gruppe.component';
-import { DeletePersonalDialogComponent } from './dialogs/delete-personal/delete-personal.component';
-import { DeleteInternkortDialogComponent } from './dialogs/delete-internkort/delete-internkort.component';
-import { DeleteAccountDialogComponent } from './dialogs/delete-account/delete-account.component';
-import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.component';
+import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 
 @NgModule({
     declarations: [
@@ -105,18 +100,12 @@ import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.comp
         AddGruppehistorikkComponent,
         NewVervComponent,
         EditVervComponent,
-        DeleteKursDialogComponent,
-        DeletePaarorendeDialogComponent,
-        DeleteGruppeDialogComponent,
-        DeletePersonalDialogComponent,
-        DeleteInternkortDialogComponent,
-        DeleteAccountDialogComponent,
-        DeleteFilDialogComponent,
         AddGruppehistorikkComponent,
         AddGruppeKoblingerComponent,
         AddKurshistorikkComponent,
         SemesterTransferComponent,
         PdfViewerComponent,
+        DeleteDialogComponent,
         StatusPipe,
         SecurePipe
     ],
@@ -132,13 +121,7 @@ import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.comp
         MdDatepickerModule, MdSelectModule, MdGridListModule
     ],
     entryComponents: [
-        DeleteKursDialogComponent,
-        DeletePaarorendeDialogComponent,
-        DeleteGruppeDialogComponent,
-        DeletePersonalDialogComponent,
-        DeleteInternkortDialogComponent,
-        DeleteAccountDialogComponent,
-        DeleteFilDialogComponent
+        DeleteDialogComponent
     ],
     providers: [
         PersonalService,
@@ -149,6 +132,7 @@ import { DeleteFilDialogComponent } from 'app/dialogs/delete-fil/delete-fil.comp
         KursService,
         VervService,
         ScreenService,
+        SnackBarService,
         StatusPipe,
         {
             provide: ExtendedHttpService,

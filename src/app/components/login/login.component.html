@@ -17,10 +17,10 @@
                 <md-checkbox [(ngModel)]="rememberMe" class="top-margin-small">Husk meg</md-checkbox>
                 <button *ngIf="!loggingIn" md-raised-button class="top-margin block-button" (click)="logIn('')">Logg inn</button>
                 <button *ngIf="loggingIn" md-raised-buton class="top-margin block-button">
-          <div class="spinner-align">
-            <md-progress-spinner *ngIf="loggingIn" class="spinner" color="{{'#ffffff'}}" mode="indeterminate" item-width="40px"></md-progress-spinner>
-          </div>
-          </button>
+            <div class="spinner-align">
+                <md-progress-spinner *ngIf="loggingIn" class="spinner" color="{{'#ffffff'}}" mode="indeterminate" item-width="40px"></md-progress-spinner>
+            </div>
+            </button>
                 <p class="forgot-password" (click)="forgotPassword = !forgotPassword">Glemt passord</p>
             </div>
 
@@ -30,11 +30,11 @@
                     <input mdInput [(ngModel)]="credentials.username" placeholder="Brukernavn" />
                 </md-input-container>
                 <button md-raised-button class="top-margin block-button" (click)="resetPassword()">
-          <p *ngIf="!loggingIn" class="button-margin">Reset passord</p> 
-          <div class="spinner-align">
-          <md-progress-spinner *ngIf="loggingIn" class="spinner" mode="indeterminate" item-width="40px"></md-progress-spinner>
-          </div>
-          </button>
+            <p *ngIf="!loggingIn" class="button-margin">Reset passord</p> 
+            <div class="spinner-align">
+                <md-progress-spinner *ngIf="loggingIn" class="spinner" mode="indeterminate" item-width="40px"></md-progress-spinner>
+            </div>
+            </button>
                 <p class="forgot-password" (click)="forgotPassword = !forgotPassword">Avbryt</p>
             </div>
         </md-card>

@@ -1,13 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from '../../../services/grupper.service';
 import { PersonalService } from '../../../services/personal.service';
 import { ScreenService } from '../../../services/screen.service';
 import { KursService } from '../../../services/kurs.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { timer } from '../../../services/stopwatch';
-import { Observable } from 'rxjs/Observable';
 import { Personal, getFullName } from '../../../models/personal';
 import { PersonalHistorikkItem } from 'app/models/personal_historikk_item';
 import { Gruppe } from '../../../models/grupper';
@@ -15,8 +13,7 @@ import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
 import { HistorieKurs } from '../../../models/historie_kurs';
 
-import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
-import { Constants } from 'app/constants';
+import { Constants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-kurshistorikk',
@@ -52,13 +49,11 @@ export class AddKurshistorikkComponent implements OnInit {
 
     constructor(
         private location: Location,
-        private router: Router,
         private ps: PersonalService,
         private ks: KursService,
         private gs: GrupperService,
         private ss: ScreenService,
-        public dialog: MdDialog,
-        public snackBar: MdSnackBar
+        private snackBar: SnackBarService
     ) { }
 
 
@@ -137,6 +132,10 @@ export class AddKurshistorikkComponent implements OnInit {
         }
     }
 
+    personIsIncluded(personal: Personal) {
+        return this.selectedPersonellList.find(x => x.id === personal.id) !== undefined;
+    }
+
     addToPersonalHistorikk(personal: Personal) {
         const item = new PersonalHistorikkItem();
         item.id_personal = personal.id;
@@ -166,22 +165,19 @@ export class AddKurshistorikkComponent implements OnInit {
             }
 
             if (this.historieListe.length > 0) {
-                this.ks.insertHistorier(this.historieListe).then(response => {
-                    console.log(response);
-                    if (response === true) {
-                        this.showSuccessDialog();
+                this.ks.insertHistorier(this.historieListe).then(success => {
+                    if (success) {
+                        this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                         this.back();
-                    } else if (response === false) { this.showFailDialog(); }
+                    } else {
+                        this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                    }
                 });
             } else {
-                this.snackBar.open('Det er ikke valgt ny historikk.', null, {
-                    duration: 2000
-                });
+                this.snackBar.showCustomFeedback('Det er ikke valgt ny historikk.');
             }
         } else {
-            this.snackBar.open('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', null, {
-                duration: 5000
-            });
+            this.snackBar.showCustomFeedback('Husk å spesifisere hvilket år og semester du vil legge til historikk for.', 5000);
         }
     }
 
@@ -247,18 +243,6 @@ export class AddKurshistorikkComponent implements OnInit {
         }
     }
 
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble lagt til.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke lagt til. Er personen allerede registrert dette semesteret?', null, {
-            duration: 2000
-        });
-    }
-
     setDatePickerVariables() {
         const today: Date = new Date(Date.now());
         const year = today.getFullYear();
@@ -275,10 +259,12 @@ export class AddKurshistorikkComponent implements OnInit {
                 this.ps.getProfileImg(this.searchPersonellSubset[k], true)
                     .then(response => {
                         const obj = response.json();
-                        if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                            this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
-                        } else if (obj.filetype === 'png') {
-                            this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                        if (obj != null) {
+                            if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                                this.searchPersonellSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
+                            } else if (obj.filetype === 'png') {
+                                this.searchPersonellSubset[k].personal_bilde = 'data:image/PNG;base64,' + obj.base64;
+                            }
                         }
                     });
             }

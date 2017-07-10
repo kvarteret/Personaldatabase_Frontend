@@ -67,17 +67,16 @@ export class HistorieService {
         sessionStorage.setItem('Historier', JSON.stringify(historier));
     }
 
-    insertHistorier(historier: Historie[]) {
+    insertHistorier(historier: Historie[]): Promise<boolean> {
         const body = JSON.stringify(historier);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
             .toPromise()
             .then(response => {
-                const idList: Array<number> = response.json();
-                return idList.length > 0;
+                return response.ok;
             });
     }
 
-    updateHistorie(historie) {
+    updateHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
             .toPromise()
@@ -86,7 +85,7 @@ export class HistorieService {
             });
     }
 
-    deleteHistorie(historie_id: number) {
+    deleteHistorie(historie_id: number): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
             .toPromise()
             .then(response => {
@@ -106,10 +105,13 @@ export class HistorieService {
             });
     }
 
-    addPersonalHistorie(historie) {
+    addPersonalHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/add', body)
-            .toPromise();
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            });
     }
 
     getAllPersonalKurs(personal: Personal) {

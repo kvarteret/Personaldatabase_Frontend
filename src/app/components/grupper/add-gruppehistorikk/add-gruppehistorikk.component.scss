@@ -157,12 +157,11 @@ md-grid-tile {
     align-content: auto;
 }
 
-.disabled{
-  pointer-events: none;
-
-  > * {
+.disabled {
     pointer-events: none;
-  }
+    >* {
+        pointer-events: none;
+    }
 }
 
 .checkbox-margin {
@@ -293,14 +292,6 @@ md-grid-tile {
 }
 
 .vertical-padding {
-    padding-top: 15px !important;
-    padding-bottom: 15px !important;
-}
-
-.small-margin-top {
-    padding-top: 15px !important;
-}
-
-.small-margin-bottom {
-    padding-bottom: 15px !important;
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
 }

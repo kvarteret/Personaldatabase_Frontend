@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -7,16 +6,12 @@ import { PersonalService } from '../../../../services/personal.service';
 import { GrupperService } from '../../../../services/grupper.service';
 import { HistorieService } from '../../../../services/historie.service';
 import { VervService } from '../../../../services/verv.service';
-import { Observable } from 'rxjs/Observable';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Personal } from '../../../../models/personal';
 import { Gruppe } from '../../../../models/grupper';
-import { Kurs } from '../../../../models/kurs';
-import { AvansertSok } from '../../../../models/avansert_sok';
 import { Historie } from '../../../../models/historie';
 import { Verv } from '../../../../models/verv';
-import { PersonalHistorikkItem } from '../../../../models/personal_historikk_item';
-import { DeletePersonalDialogComponent } from './../../../../dialogs/delete-personal/delete-personal.component';
-import { RouteConstants } from 'app/constants';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-personalhistorikk',
@@ -43,8 +38,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
-        public dialog: MdDialog,
-        public snackBar: MdSnackBar
+        private snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -89,9 +83,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
 
     checkForSelectedGroup() {
         if (this.selectedGruppe == null) {
-            this.snackBar.open('Velg en gruppe for å se tilhørende verv.', null, {
-                duration: 2000
-            });
+            this.snackBar.showCustomFeedback('Velg en gruppe for å se tilhørende verv.');
         }
     }
 
@@ -112,13 +104,14 @@ export class AddPersonalhistorikkComponent implements OnInit {
             signert_kontrakt: this.signert_kontrakt
         };
 
-        this.hs.addPersonalHistorie(obj)
-            .then(response => {
-                this.snackBar.open('Personalhistorie ble lagt til.', null, {
-                    duration: 2000
-                });
+        this.hs.addPersonalHistorie(obj).then(success => {
+            if (success) {
+                this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                 this.back();
-            });
+            } else {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+            }
+        });
     }
 
     buildYearList() {

@@ -115,7 +115,9 @@ export class ExtendedHttpService extends Http {
 
     async refreshTokenIfNeeded(): Promise<boolean> {
         while (this.refreshingToken) {
-            setTimeout(() => console.log('What is this?'), 250);
+            setTimeout(() => {
+                console.log('What is this?');
+            }, 150);
         }
         if (this.shouldRefreshToken()) {
             return this.refreshToken();

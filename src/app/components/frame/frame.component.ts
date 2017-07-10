@@ -6,6 +6,7 @@ import { AccountService } from './../../services/account.service';
 import { GrupperService } from './../../services/grupper.service';
 import { PersonalService } from './../../services/personal.service';
 import { ScreenService } from './../../services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { timer } from './../../services/stopwatch';
 import { Account, AccountStatus } from './../../models/account';
 import { Personal, getFullName } from './../../models/personal';
@@ -31,7 +32,7 @@ export class FrameComponent implements OnInit {
 
     constructor(
         private router: Router,
-        public snackBar: MdSnackBar,
+        private snackBar: SnackBarService,
         private as: AccountService,
         private gs: GrupperService,
         private ps: PersonalService,
@@ -196,8 +197,6 @@ export class FrameComponent implements OnInit {
     logOut() {
         this.as.logout();
         this.router.navigate([RouteConstants.Login]);
-        this.snackBar.open('Du er nå logget ut.', null, {
-            duration: 2000
-        });
+        this.snackBar.showCustomFeedback('Du er nå logget ut.');
     }
 }

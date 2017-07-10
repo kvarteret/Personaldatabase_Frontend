@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
+import { Component, OnInit } from '@angular/core';
+import { MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -7,6 +7,7 @@ import { PersonalService } from './../../services/personal.service';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from './../../services/account.service';
 import { KursService } from '../../services/kurs.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { timer } from '../../services/stopwatch';
 import { Observable } from 'rxjs/Observable';
 import { ScreenService } from './../../services/screen.service';
@@ -15,8 +16,8 @@ import { Gruppe } from './../../models/grupper';
 import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
 
-import { DeletePersonalDialogComponent } from './../../dialogs/delete-personal/delete-personal.component';
-import { Constants, RouteConstants } from 'app/constants';
+import { DeleteDialogComponent } from './../../dialogs/delete-dialog/delete-dialog.component';
+import { Constants, RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-personell',
@@ -51,8 +52,8 @@ export class PersonellComponent implements OnInit {
         private as: AccountService,
         private ks: KursService,
         private ss: ScreenService,
-        public dialog: MdDialog,
-        public snackBar: MdSnackBar
+        private dialog: MdDialog,
+        private snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -107,8 +108,8 @@ export class PersonellComponent implements OnInit {
     }
 
     openDeletePersonalDialog(personal: Personal) {
-        const dialogRef = this.dialog.open(DeletePersonalDialogComponent, {
-            data: personal
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: personal.fornavn + ' ' + personal.etternavn
         });
         dialogRef.afterClosed().subscribe(result => {
             if (result) { this.deletePerson(personal); };
@@ -116,23 +117,13 @@ export class PersonellComponent implements OnInit {
     }
 
     deletePerson(personal: Personal) {
-        const result = this.ps.removePersonal(personal);
-        if (result) { this.openPersonalDeletionSnackBar(personal); } else { this.openPersonalDeletionFailureSnackBar(personal); }
-    }
-
-    openPersonalDeletionSnackBar(personal: Personal) {
-        console.log(personal);
-        const snackBarRef = this.snackBar.open('Personalia til ' + getFullName(personal) + ' ble fjernet.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
-    }
-
-    openPersonalDeletionFailureSnackBar(personal) {
-        const snackBarRef = this.snackBar.open('Noe gikk galt. Prøv igjen senere.');
-        setTimeout(function () {
-            snackBarRef.dismiss();
-        }, 2000);
+        this.ps.removePersonal(personal).then(success => {
+            if (success) {
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Person);
+            } else {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
+            }
+        });
     }
 
     editPersonal(personal) {

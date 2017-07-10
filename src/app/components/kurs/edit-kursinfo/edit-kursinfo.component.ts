@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
 import { Kurs } from 'app/models/kurs';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { KursService } from './../../../services/kurs.service';
 import { ScreenService } from 'app/services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-kursinfo',
@@ -12,14 +12,12 @@ import { ScreenService } from 'app/services/screen.service';
     styleUrls: ['./edit-kursinfo.component.scss']
 })
 export class EditKursInfoComponent implements OnInit {
-    kurs: Kurs;
+    kurs = new Kurs();
     smallScreen: boolean;
 
     constructor(
         private location: Location,
-        private router: Router,
-        public snackBar: MdSnackBar,
-        public dialog: MdDialog,
+        public snackBar: SnackBarService,
         private ks: KursService,
         private ss: ScreenService
     ) { }
@@ -33,25 +31,13 @@ export class EditKursInfoComponent implements OnInit {
         });
     }
 
-    showSuccessDialog() {
-        this.snackBar.open('Kursinformasjonen ble oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Kursinformasjonen ble ikke oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
     submit() {
-        this.ks.updateKursBackend(this.kurs).then(response => {
-            if (response) {
-                this.showSuccessDialog();
+        this.ks.updateKurs(this.kurs).then(success => {
+            if (success) {
+                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);
                 this.back();
             } else {
-                this.showFailDialog();
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Course);
             }
         });
     }

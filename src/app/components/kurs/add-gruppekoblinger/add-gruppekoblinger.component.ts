@@ -1,21 +1,12 @@
 
 import { Component, OnInit } from '@angular/core';
-import { MdDatepicker, MdDialog, MdSnackBar } from '@angular/material';
-import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { PersonalService } from './../../../services/personal.service';
 import { GrupperService } from './../../../services/grupper.service';
-import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
-import { Observable } from 'rxjs/Observable';
-import { Personal } from './../../../models/personal';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Gruppe } from './../../../models/grupper';
 import { Kurs } from './../../../models/kurs';
-import { Historie } from './../../../models/historie';
-import { Verv } from './../../../models/verv';
-
-import { DeletePersonalDialogComponent } from './../../../dialogs/delete-personal/delete-personal.component';
 
 @Component({
     selector: 'app-add-gruppekoblinger',
@@ -30,10 +21,9 @@ export class AddGruppeKoblingerComponent implements OnInit {
 
     constructor(
         private location: Location,
-        private router: Router,
         private gs: GrupperService,
         private ks: KursService,
-        public snackBar: MdSnackBar
+        private snackBar: SnackBarService
     ) { }
 
     ngOnInit() {
@@ -110,15 +100,11 @@ export class AddGruppeKoblingerComponent implements OnInit {
     }
 
     openSuccessRemovalSnack() {
-        this.snackBar.open('Gruppekoblingen ble fjernet.', null, {
-            duration: 2000
-        });
+        this.snackBar.showCustomFeedback('Gruppekoblingen ble fjernet.');
     }
 
     openSuccessAdditionSnack() {
-        this.snackBar.open('Gruppekoblingen ble lagt til.', null, {
-            duration: 2000
-        });
+        this.snackBar.showCustomFeedback('Gruppekoblingen ble lagt til.');
     }
 
     // NAVIGATION

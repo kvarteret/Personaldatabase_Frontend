@@ -284,13 +284,7 @@ md-progress-spinner{
         font-family: 'Quicksand', sans-serif;
         font-size: 16px;
         margin: 0;
-        margin-top: 10px;
-    }
-    .selector-width {
-        width: 100%!important;
-    }
-    .buffer-width {
-        width: 0%!important;
+        //margin-top: 10px;
     }
     md-list-item {
         border-bottom: 1px solid rgba(black, .12);
@@ -302,20 +296,41 @@ md-progress-spinner{
     }
 }
 
+@media(max-width:900px) {
+    .selector-width-left {
+        width: 100% !important;
+        margin-right: 0px !important;
+    }
+    .selector-width-right {
+        width: 100% !important;
+        margin-left: 0px !important;
+    }
+}
+
 @media(max-width:600px) {
     .title-section-header {
         font-family: 'Quicksand', sans-serif;
         font-size: 12px;
         flex-wrap: wrap;
     }
+    .selector-width-left {
+        width: 100% !important;
+        margin-right: 0px !important;
+    }
+    .selector-width-right {
+        width: 100% !important;
+        margin-left: 0px !important;
+    }
 }
 
-.selector-width {
-    width: 91%;
+.selector-width-left {
+    width: 425px;
+    margin-right: 25px;
 }
 
-.buffer-width {
-    width: 4%;
+.selector-width-right {
+    width: 425px;
+    margin-left: 25px;
 }
 
 .secondary {

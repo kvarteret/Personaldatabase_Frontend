@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { MdSnackBar, MdDialog } from '@angular/material';
+import { MdDialog } from '@angular/material';
 import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { Historie } from './../../../models/historie';
-import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
+import { EntityNameConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-gruppehistorikk',
@@ -26,7 +27,7 @@ export class EditGruppeHistorikkComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: MdSnackBar,
+        public snackBar: SnackBarService,
         public dialog: MdDialog,
         private gs: GrupperService,
         private hs: HistorieService,
@@ -45,18 +46,6 @@ export class EditGruppeHistorikkComponent implements OnInit {
         });
     }
 
-    showSuccessDialog() {
-        this.snackBar.open('Historikken ble oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
-    showFailDialog() {
-        this.snackBar.open('Historikken ble ikke oppdatert.', null, {
-            duration: 2000
-        });
-    }
-
     submit() {
         const historie = new Historie();
         historie.id_gruppe = this.gruppe.id;
@@ -72,12 +61,12 @@ export class EditGruppeHistorikkComponent implements OnInit {
         historie.signert_kontrakt = this.selectedHistorikk.signert_kontrakt;
         historie.id = this.selectedHistorikk.id;
 
-        this.hs.updateHistorie(historie).then(response => {
-            if (response) {
-                this.showSuccessDialog();
+        this.hs.updateHistorie(historie).then(success => {
+            if (success) {
+                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
                 this.back();
             } else {
-                this.showFailDialog();
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
             }
         });
     }

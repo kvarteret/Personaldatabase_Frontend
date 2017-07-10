@@ -1,20 +1,64 @@
 @import './../../../../styles.scss';
-.hidden {
-    visibility: hidden;
-}
-
 .full-width {
     width: 100%;
 }
 
-.datepicker-left {
-    margin-left: 25px;
+@media(max-width:600px) {
+    .hidden {
+        visibility: visible;
+    }
+    .visible-when-big {
+        visibility: hidden;
+        margin-left: -15px;
+    }
+    small {
+        display: block;
+    }
+    .item {
+        height: 100px;
+        margin-top: 40px;
+    }
+    .item-action {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-items: flex-end;
+    }
+    .secondary {
+        margin-bottom: 15px;
+    }
+    .center-when-small {
+        text-align: center;
+        margin-top: 50px;
+    }
 }
 
-.section {
+h5 {
+    font-size: 1em;
+    font-weight: 400;
+}
+
+hr {
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+
+.search-inline {
+    display: flex;
+}
+
+.expandedOptions {
     display: flex;
     flex: 1;
-    width: 100%;
+    flex-direction: column;
+}
+
+.datepicker-left {
+    margin-left: 25px;
 }
 
 .top-margin {
@@ -33,9 +77,16 @@
     margin-top: 25px;
 }
 
+.normal-select {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    padding: 3px;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
 .icon {
     font-size: 1.5em;
-    color: $color-primary-0;
 }
 
 .left-margin {
@@ -44,6 +95,10 @@
 
 .right-margin {
     margin-right: 25px;
+}
+
+.margin-right {
+    margin-right: 30px;
 }
 
 @media(max-width:600px) {
@@ -77,11 +132,6 @@ md-mini-fab {
     left: 5px;
 }
 
-.text-inside-grid2 {
-    position: absolute;
-    right: 5px;
-}
-
 md-grid-tile {
     margin-right: 5px;
 }
@@ -107,6 +157,17 @@ md-grid-tile {
     align-content: auto;
 }
 
+.disabled {
+    pointer-events: none;
+    >* {
+        pointer-events: none;
+    }
+}
+
+.checkbox-margin {
+    margin-right: 15px;
+}
+
 .search-inline {
     display: flex;
 }
@@ -125,10 +186,6 @@ md-grid-tile {
     display: flex !important;
     flex: 1;
     max-width: 900px;
-}
-
-.top-margin-large {
-    margin-top: 50px;
 }
 
 .top-margin {
@@ -194,10 +251,6 @@ md-grid-tile {
     align-self: center;
 }
 
-md-checkbox {
-    margin-right: 15px;
-}
-
 .caret-icon {
     color: $color-secondary-0;
 }
@@ -220,22 +273,25 @@ md-checkbox {
         width: 30px;
         margin-right: 15px;
         border-radius: 2px;
-        margin-top: 15px;
         margin-left: 0;
         flex: 0 1 auto;
         align-content: flex-start;
-        align-self: flex-start;
+        align-self: center;
     }
     .profile-icon {
         height: 30px;
         min-width: 30px;
         margin-right: 15px;
         border-radius: 2px;
-        margin-top: 15px;
         margin-left: 0;
         background-color: rgba(black, .12);
         flex: 0 1 auto;
         align-content: flex-start;
-        align-self: flex-start;
+        align-self: center;
     }
+}
+
+.vertical-padding {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
 }
