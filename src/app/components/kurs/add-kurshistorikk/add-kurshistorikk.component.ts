@@ -14,7 +14,7 @@ import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
 import { HistorieKurs } from '../../../models/historie_kurs';
 
-import { Constants, EntityNameConstants } from 'app/constants';
+import { Constants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-kurshistorikk',
@@ -25,7 +25,7 @@ export class AddKurshistorikkComponent implements OnInit {
     searching = false;
     hasSearched = false;
     advancedOptions = true;
-    personell: Personal[] = null;
+    personell: Personal[] = [];
     sok: AvansertSok = new AvansertSok();
     grupper: Gruppe[];
     selectedKurs: Kurs;
@@ -91,6 +91,16 @@ export class AddKurshistorikkComponent implements OnInit {
         this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
+        this.setExistingSearch();
+    }
+
+    setExistingSearch() {
+        const existingSearch = sessionStorage.getItem(SessionConstants.AdvancedSearchC);
+        if (existingSearch) {
+            this.sok = JSON.parse(existingSearch);
+            const searchPersonnel = JSON.parse(sessionStorage.getItem(SessionConstants.SearchPersonnelC));
+            this.processSearchResults(searchPersonnel);
+        }
     }
 
     openAdvancedOptions() {
@@ -101,19 +111,34 @@ export class AddKurshistorikkComponent implements OnInit {
         this.searching = true;
         this.hasSearched = false;
         this.disableButton = false;
+        this.sok.sessionKey = SessionConstants.AdvancedSearchC;
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
-            if (this.searchPersonell != null) {
-                this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
-                this.fetchProfileThumb(0);
-            }
-            this.searching = false;
-            this.hasSearched = true;
-            this.advancedOptions = false;
+            this.processSearchResults(decoded);
         }).catch(error => {
             console.log(error);
         });
+    }
+
+    processSearchResults(searchPersonnel: Personal[]) {
+        this.searchPersonell = searchPersonnel;
+        if (this.searchPersonell != null) {
+            this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+            this.fetchProfileThumb(0);
+        }
+        this.searching = false;
+        this.hasSearched = true;
+        this.advancedOptions = false;
+    }
+
+    resetSearch() {
+        this.sok = new AvansertSok();
+        this.hasSearched = false;
+        this.filter = false;
+        this.advancedOptions = true;
+        sessionStorage.removeItem(SessionConstants.AdvancedSearchC);
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelC);
     }
 
     next20() {

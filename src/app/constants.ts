@@ -1,8 +1,5 @@
 export class Constants {
-    static CurrentUser = 'CurrentUser';
-    static Username = 'Username';
-    static Password = 'Password';
-    static Authorization: 'Authorization';
+
     static ADMIN = 'Administrator';
     static GRUPPEADMIN = 'Gruppeadministrator';
     static TILSKUER = 'Tilskuer';
@@ -12,6 +9,40 @@ export class Constants {
 
     static thumbTimerBuffer = 900;
     static thumbTimerDelay = 1200;
+}
+
+export class SessionConstants {
+    static SelectedPerson = 'PersonSelected';
+    static AllPersonnel = 'PersonellAll';
+    static SelectedGroup = 'GroupSelected';
+    static AllGroups = 'GroupsAll';
+    static SelectedCourse = 'CourseSelected';
+    static AllCourses = 'CoursesAll';
+    static SelectedUser = 'UserSelected';
+    static AllUsers = 'UsersAll';
+
+    static SelectedPosition = 'PositionSelected';
+    static AllPositions = 'PositionsAll';
+
+    static SelectedInternalCard = 'InternalCardSelected';
+    static SelectedContact = 'ContactSelected';
+
+    static SelectedGroupHistory = 'GroupHistorySelected';
+    static AllGroupHistories = 'GroupHistoriesAll';
+    static AllPersonHistories = 'PersonalHistoryAll';
+
+    static AdvancedSearchP = 'AdvancedSearchP';
+    static AdvancedSearchG = 'AdvancedSearchG';
+    static AdvancedSearchC = 'AdvancedSearchC';
+
+    static SearchPersonnelP = 'SearchPersonnelP';
+    static SearchPersonnelG = 'SearchPersonnelG';
+    static SearchPersonnelC = 'SearchPersonnelC';
+
+    static AllAssociatedGroups = 'GroupsAssociatedAll';
+
+    static TransferHistory = 'TransferHistory';
+    static LoggedInUser = 'LoggedInUser';
 }
 
 export class EntityNameConstants {
@@ -27,10 +58,11 @@ export class EntityNameConstants {
     static File = 'Filen';
 }
 
-export class TokenConstants {
+export class LocalStorageConstants {
     static AccessToken = 'AccessToken';
     static RefreshToken = 'RefreshToken';
     static Expiration = 'Expiration';
+    static CurrentUser = 'CurrentUser';
 }
 
 export class AuthFeedbackConstants {

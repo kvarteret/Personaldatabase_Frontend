@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { AccountService } from './../account.service';
-import { Observable } from 'rxjs/Observable';
 import { RouteConstants } from 'app/constants';
 
 @Injectable()

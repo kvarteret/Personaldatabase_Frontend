@@ -1,6 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Component } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Headers, RequestOptions, Response, Jsonp, ResponseContentType } from '@angular/http';
+import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import 'rxjs/add/operator/toPromise';
+
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { PersonalKort } from './../models/personal_kort';
@@ -9,10 +12,10 @@ import { Verv } from './../models/verv';
 import { Historie } from './../models/historie';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
-
-import { Observable } from 'rxjs/Observable';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
+import { SessionConstants } from 'app/constants';
+import { PersonellComponent } from 'app/components/personell/personell.component';
+import { AddGruppehistorikkComponent } from 'app/components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
+import { AddKurshistorikkComponent } from 'app/components/kurs/add-kurshistorikk/add-kurshistorikk.component';
 
 @Injectable()
 export class PersonalService {
@@ -97,7 +100,7 @@ export class PersonalService {
     setPersonell(personell) {
         this.dataStore.personell = personell;
         this._personell.next(Object.assign({}, this.dataStore).personell);
-        sessionStorage.setItem('Personell', JSON.stringify(this.dataStore.personell));
+        sessionStorage.setItem(SessionConstants.AllPersonnel, JSON.stringify(this.dataStore.personell));
     };
 
     // Funksjonalitet for å hente/opprette/manipulere spesifikk personal.
@@ -136,11 +139,11 @@ export class PersonalService {
     setPersonal(personal: Personal) {
         this.dataStore.selectedPersonal = personal;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-        sessionStorage.setItem('SelectedPersonal', JSON.stringify(this.dataStore.selectedPersonal));
+        sessionStorage.setItem(SessionConstants.SelectedPerson, JSON.stringify(this.dataStore.selectedPersonal));
     }
 
     CheckForSelectedPersonal() {
-        const sessionPersonal = JSON.parse(sessionStorage.getItem('SelectedPersonal'));
+        const sessionPersonal = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedPerson));
         if (sessionPersonal != null) {
             this.dataStore.selectedPersonal = sessionPersonal;
             this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
@@ -148,7 +151,7 @@ export class PersonalService {
     }
 
     checkForSelectedPaarorende() {
-        const sessionPaarorende = JSON.parse(sessionStorage.getItem('SelectedPersonal'));
+        const sessionPaarorende = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedContact));
         if (sessionPaarorende != null) {
             this.dataStore.selectedPaarorende = sessionPaarorende;
             this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
@@ -229,7 +232,7 @@ export class PersonalService {
     selectPaarorende(paarorende: Paarorende) {
         this.dataStore.selectedPaarorende = paarorende;
         this._selectedPaarorende.next(Object.assign({}, this.dataStore).selectedPaarorende);
-        sessionStorage.setItem('SelectedPaarorende', JSON.stringify(paarorende));
+        sessionStorage.setItem(SessionConstants.SelectedContact, JSON.stringify(paarorende));
     }
 
     addPaarorende(paarorende: Paarorende): Promise<boolean> {
@@ -302,17 +305,17 @@ export class PersonalService {
     setInternkort(internkort: PersonalKort[]) {
         this.dataStore.selectedPersonal.personal_kort = internkort;
         this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-        sessionStorage.setItem('SelectedPersonal', JSON.stringify(this.dataStore.selectedPersonal));
+        sessionStorage.setItem(SessionConstants.SelectedPerson, JSON.stringify(this.dataStore.selectedPersonal));
     }
 
     selectInternkort(internkort: PersonalKort) {
         this.dataStore.selectedInternkort = internkort;
         this._selectedInternkort.next(Object.assign({}, this.dataStore).selectedInternkort);
-        sessionStorage.setItem('SelectedInternkort', JSON.stringify(internkort));
+        sessionStorage.setItem(SessionConstants.SelectedInternalCard, JSON.stringify(internkort));
     }
 
     checkForSelectedInternkort() {
-        const sessionInternkort = JSON.parse(sessionStorage.getItem('SelectedInternkort'));
+        const sessionInternkort = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedInternalCard));
         if (sessionInternkort != null) {
             this.dataStore.selectedInternkort = sessionInternkort;
             this._selectedInternkort.next(Object.assign({}, this.dataStore).selectedInternkort);
@@ -365,13 +368,36 @@ export class PersonalService {
             });
     }
 
+    private setSearchPersonell(sok: AvansertSok, searchPersonell) {
+        sessionStorage.setItem(sok.sessionKey, JSON.stringify(sok));
+        let searchPersonnelKey: string;
+        switch (sok.sessionKey) {
+            case SessionConstants.AdvancedSearchP:
+                searchPersonnelKey = SessionConstants.SearchPersonnelP;
+                break;
+            case SessionConstants.AdvancedSearchG:
+                searchPersonnelKey = SessionConstants.SearchPersonnelG;
+                break;
+            case SessionConstants.AdvancedSearchC:
+                searchPersonnelKey = SessionConstants.SearchPersonnelC;
+                break;
+        }
+        sessionStorage.setItem(searchPersonnelKey, JSON.stringify(searchPersonell));
+    }
+
     getSearchPersonell(sok: AvansertSok) {
         const dp: DatePipe = new DatePipe('nl');
         if (!sok.fodselFor == null) { sok.fodselFor = dp.transform(sok.fodselFor, 'yyyy-MM-dd') + 'T00:00:01'; }
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         const body = JSON.stringify(sok);
         return this.http.jsonPost(this.ss.baseUrl + 'search/getsearchresults', body)
-            .toPromise();
+            .toPromise()
+            .then(response => {
+                if (response.ok) {
+                    this.setSearchPersonell(sok, response.json());
+                    return response;
+                }
+            });
     }
 
     getAllGrupper() {

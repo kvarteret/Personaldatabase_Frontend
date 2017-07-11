@@ -209,7 +209,6 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
-        console.log('What: ' + this.profileImg);
         if (this.profileImg === '') {
             this.ps.getProfileImg(this.personal, false).then(
                 response => {

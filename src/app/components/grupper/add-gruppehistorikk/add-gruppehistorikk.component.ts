@@ -18,7 +18,7 @@ import { Historie } from '../../../models/historie';
 import { Verv } from '../../../models/verv';
 import { PersonalHistorikkItem } from '../../../models/personal_historikk_item';
 
-import { Constants, EntityNameConstants } from 'app/constants';
+import { Constants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-add-gruppehistorikk',
@@ -29,7 +29,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     searching = false;
     hasSearched = false;
     advancedOptions = true;
-    personell: Personal[] = null;
+    personell: Personal[] = [];
     sok: AvansertSok = new AvansertSok();
     selectedGroup: Gruppe;
     kurs: Kurs[];
@@ -68,6 +68,7 @@ export class AddGruppehistorikkComponent implements OnInit {
     }
 
     ngOnInit() {
+        // Check if there is a selected entity in the session storage
         this.ps.personell.subscribe(result => {
             this.personell = result;
         });
@@ -100,7 +101,16 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
+        this.setExistingSearch();
+    }
 
+    setExistingSearch() {
+        const existingSearch = sessionStorage.getItem(SessionConstants.AdvancedSearchG);
+        if (existingSearch != null) {
+            this.sok = JSON.parse(existingSearch);
+            const searchPersonnel = JSON.parse(sessionStorage.getItem(SessionConstants.SearchPersonnelG));
+            this.processSearchResults(searchPersonnel);
+        }
     }
 
     openAdvancedOptions() {
@@ -111,20 +121,34 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.searching = true;
         this.hasSearched = false;
         this.disableButton = false;
-        console.log(this.sok);
+        this.sok.sessionKey = SessionConstants.AdvancedSearchG;
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
-            if (this.searchPersonell != null) {
-                this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
-                this.fetchProfileThumb(0);
-            }
-            this.searching = false;
-            this.hasSearched = true;
-            this.advancedOptions = false;
+            this.processSearchResults(decoded);
         }).catch(error => {
             console.log(error);
         });
+    }
+
+    processSearchResults(searchPersonnel: Personal[]) {
+        this.searchPersonell = searchPersonnel;
+        if (this.searchPersonell != null) {
+            this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+            this.fetchProfileThumb(0);
+        }
+        this.searching = false;
+        this.hasSearched = true;
+        this.advancedOptions = false;
+    }
+
+    resetSearch() {
+        this.sok = new AvansertSok();
+        this.hasSearched = false;
+        this.filter = false;
+        this.advancedOptions = true;
+        sessionStorage.removeItem(SessionConstants.AdvancedSearchG);
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelG);
     }
 
     next20() {
@@ -167,7 +191,7 @@ export class AddGruppehistorikkComponent implements OnInit {
         if (this.selectedYear !== (null || undefined && this.selectedSemester !== (null || undefined))) {
             let semesterNumber: number;
             if (this.selectedSemester === 'Vår') { semesterNumber = 1; } else if (this.selectedSemester === 'Høst') { semesterNumber = 2; }
-            for ( let i = 0; i < this.personalHistorikkList.length; i++) {
+            for (let i = 0; i < this.personalHistorikkList.length; i++) {
                 const historie = new Historie();
                 const item = this.personalHistorikkList[i];
                 historie.id_gruppe = this.selectedGroup.id;
@@ -179,7 +203,7 @@ export class AddGruppehistorikkComponent implements OnInit {
             }
 
             if (this.historieListe.length > 0) {
-              this.hs.insertHistorier(this.historieListe).then(success => {
+                this.hs.insertHistorier(this.historieListe).then(success => {
                     if (success) {
                         this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                         this.back();
@@ -252,11 +276,9 @@ export class AddGruppehistorikkComponent implements OnInit {
 
     buildYearList() {
         const currentYear: number = Number.parseInt(this.currentSemester.toString().slice(0, 4));
-        console.log(currentYear);
         for (let i = currentYear; i >= 1990; i--) {
             this.yearList.push(i);
         }
-        console.log(this.yearList);
     }
 
     setDatePickerVariables() {
@@ -283,8 +305,6 @@ export class AddGruppehistorikkComponent implements OnInit {
                     .catch(error => {
                     });
             }
-        } else {
-            console.log('NOPE!');
         }
     }
 

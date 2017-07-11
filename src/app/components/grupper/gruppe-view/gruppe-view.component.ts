@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog } from '@angular/material';
-import { Gruppe } from './../../../models/grupper';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+
+import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
@@ -13,8 +14,8 @@ import { HistorieListItemGruppe } from './../../../models/historie_list_item_gru
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from '../../../services/screen.service';
 import { SnackBarService } from 'app/services/snackbar.service';
-import { RouteConstants, EntityNameConstants } from 'app/constants';
-import { DeleteDialogComponent } from "app/dialogs/delete-dialog/delete-dialog.component";
+import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
+import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 
 @Component({
     selector: 'app-gruppe-view',
@@ -56,8 +57,8 @@ export class GruppeViewComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public snackBar: SnackBarService,
-        public dialog: MdDialog,
+        private snackBar: SnackBarService,
+        private dialog: MdDialog,
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
@@ -129,7 +130,7 @@ export class GruppeViewComponent implements OnInit {
 
     transferToSemester() {
         this.gs.selectGruppe(this.gruppe);
-        sessionStorage.setItem('transferHistorikk', JSON.stringify(this.secondSemesterHistorikk));
+        sessionStorage.setItem(SessionConstants.TransferHistory, JSON.stringify(this.secondSemesterHistorikk));
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.SemesterTransfer]);
     }
 
@@ -216,7 +217,7 @@ export class GruppeViewComponent implements OnInit {
 
     editHistorie(historie: HistorieListItemGruppe) {
         if (this.isValidGroupAdmin) {
-            sessionStorage.setItem('selectedHistorie', JSON.stringify(historie));
+            sessionStorage.setItem(SessionConstants.SelectedGroupHistory, JSON.stringify(historie));
             this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditGroupHistory]);
         }
     }

@@ -9,12 +9,8 @@
             <p class="beskrivelse" *ngIf="activeGroup">Gruppen er <b>aktiv</b></p>
             <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er <b>inaktiv</b></p>
 
-            <div class="center">
-                <button md-raised-button class="block-button small-margin-top" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
-            </div>
-            <div class="center">
-                <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
-            </div>
+            <button md-raised-button class="block-button small-margin-top" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
+            <button md-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
 
             <md-progress-spinner class="center" *ngIf="loadingData" mode="indeterminate"></md-progress-spinner>
             <div *ngIf="!loadingData">

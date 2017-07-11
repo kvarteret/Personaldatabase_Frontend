@@ -343,6 +343,17 @@ md-progress-spinner {
     max-width: $section-width;
 }
 
+.clickable-label {
+    cursor: pointer;
+    display: inline;
+    color: $color-secondary-0;
+    margin-left: 25px;
+}
+
+.caret-icon {
+    color: $color-secondary-0 !important;
+}
+
 .secondary {
     background-color: $color-secondary-0;
     color: $color-light;

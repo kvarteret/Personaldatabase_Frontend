@@ -99,7 +99,6 @@ export class KursViewComponent implements OnInit {
     }
 
     removeKursHistorie(historie: HistorieListItemForKurs) {
-        console.log(historie);
         this.ks.removeKursHistorie(historie.id)
             .then(response => {
                 if (response === true) {

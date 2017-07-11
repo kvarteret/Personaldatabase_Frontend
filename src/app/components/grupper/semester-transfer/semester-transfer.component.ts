@@ -10,7 +10,7 @@ import { Verv } from '../../../models/verv';
 import { VervService } from '../../../services/verv.service';
 import { ScreenService } from '../../../services/screen.service';
 import { SnackBarService } from 'app/services/snackbar.service';
-import { EntityNameConstants } from 'app/constants';
+import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-semester-transfer',
@@ -38,7 +38,7 @@ export class SemesterTransferComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gruppePersonell = JSON.parse(sessionStorage.getItem('transferHistorikk'));
+        this.gruppePersonell = JSON.parse(sessionStorage.getItem(SessionConstants.TransferHistory));
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
         });

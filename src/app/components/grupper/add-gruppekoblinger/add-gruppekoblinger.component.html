@@ -10,7 +10,7 @@
         </md-list-item>
     </md-list>
 
-    <h5 class="center">Ikke-valgte koblinger </h5>
+    <h5 class="center">Mulige koblinger </h5>
     <md-list dense class="full-width">
         <md-list-item class="item" *ngFor="let gruppe of grupper" (click)="popRest(gruppe)">
                 <md-checkbox>{{gruppe.navn}}</md-checkbox>

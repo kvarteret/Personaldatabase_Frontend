@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Account } from '../../models/account';
 import { AccountService } from './../../services/account.service';
-import { TokenConstants, RouteConstants } from 'app/constants';
+import { LocalStorageConstants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-access-denied',
@@ -21,8 +21,8 @@ export class AccessDeniedComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        if (localStorage.getItem(TokenConstants.AccessToken) == null ||
-            Date.parse(localStorage.getItem(TokenConstants.Expiration)) < Date.now()) {
+        if (localStorage.getItem(LocalStorageConstants.AccessToken) == null ||
+            Date.parse(localStorage.getItem(LocalStorageConstants.Expiration)) < Date.now()) {
             this.router.navigate([RouteConstants.Login]);
         }
     }

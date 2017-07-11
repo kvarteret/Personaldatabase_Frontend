@@ -35,24 +35,24 @@ export class EditGruppeInfoComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.selectedGruppe.subscribe(result => {
-            this.gruppe = result;
-            const lastActiveSemester = this.gruppe.aktiv_til_og_med;
-            if (lastActiveSemester != null) {
-                this.selectedYear = Number.parseInt(lastActiveSemester.toString().substr(0, 4));
-                this.selectedSemester = this.semesterList[Number.parseInt(lastActiveSemester.toString().substr(4, 1)) - 1];
-            }
-        });
-        this.gs.getCurrentSemester()
-            .then(response => {
-                this.currentSemester = response.json();
-                this.yearList = [];
-                this.buildYearList();
+            this.gs.selectedGruppe.subscribe(result => {
+                this.gruppe = result;
+                const lastActiveSemester = this.gruppe.aktiv_til_og_med;
+                if (lastActiveSemester != null) {
+                    this.selectedYear = Number.parseInt(lastActiveSemester.toString().substr(0, 4));
+                    this.selectedSemester = this.semesterList[Number.parseInt(lastActiveSemester.toString().substr(4, 1)) - 1];
+                }
             });
+            this.gs.getCurrentSemester()
+                .then(response => {
+                    this.currentSemester = response.json();
+                    this.yearList = [];
+                    this.buildYearList();
+                });
 
-        this.ss.smallScreen.subscribe(response => {
-            this.smallScreen = response;
-        });
+            this.ss.smallScreen.subscribe(response => {
+                this.smallScreen = response;
+            });
     }
 
     buildYearList() {

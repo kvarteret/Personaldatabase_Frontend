@@ -9,6 +9,7 @@ import 'rxjs/add/operator/toPromise';
 import { Gruppe } from './../models/grupper';
 import { Kurs } from './../models/kurs';
 import { HistorieListItemForGruppe } from './../models/historie';
+import { SessionConstants } from 'app/constants';
 
 @Injectable()
 export class GrupperService {
@@ -53,11 +54,11 @@ export class GrupperService {
     setGrupper(grupper: Gruppe[]) {
         this.dataStore.grupper = grupper;
         this._grupper.next(Object.assign({}, this.dataStore).grupper);
-        sessionStorage.setItem('Grupper', JSON.stringify(this.dataStore.grupper));
+        sessionStorage.setItem(SessionConstants.AllGroups, JSON.stringify(this.dataStore.grupper));
     };
 
     checkForGrupper() {
-        const sessionGrupper = JSON.parse(sessionStorage.getItem('Grupper'));
+        const sessionGrupper = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedGroup));
         if (sessionGrupper !== null ) {
             this.setGrupper(sessionGrupper);
         }
@@ -66,11 +67,11 @@ export class GrupperService {
     selectGruppe(gruppe: Gruppe) {
         this.dataStore.selectedGruppe = gruppe;
         this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);
-        sessionStorage.setItem('SelectedGruppe', JSON.stringify(gruppe));
+        sessionStorage.setItem(SessionConstants.SelectedGroup, JSON.stringify(gruppe));
     }
 
     checkForSelectedGruppe() {
-        const sessionGruppe = JSON.parse(sessionStorage.getItem('SelectedGruppe'));
+        const sessionGruppe = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedGroup));
         if (sessionGruppe != null) {
             this.dataStore.selectedGruppe = sessionGruppe;
             this._selectedGruppe.next(Object.assign({}, this.dataStore).selectedGruppe);

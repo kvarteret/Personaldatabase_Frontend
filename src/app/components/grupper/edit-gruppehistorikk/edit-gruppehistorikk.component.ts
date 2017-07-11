@@ -9,7 +9,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { Historie } from './../../../models/historie';
 import { VervService } from '../../../services/verv.service';
 import { Verv } from '../../../models/verv';
-import { EntityNameConstants } from 'app/constants';
+import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-gruppehistorikk',
@@ -41,7 +41,7 @@ export class EditGruppeHistorikkComponent implements OnInit {
             this.vs.getAllVervForGruppe(this.gruppe.id);
             this.vs.verv.subscribe(subResult => {
                 this.vervListe = subResult;
-                this.selectedHistorikk = JSON.parse(sessionStorage.getItem('selectedHistorie'));
+                this.selectedHistorikk = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedGroupHistory));
             });
         });
     }

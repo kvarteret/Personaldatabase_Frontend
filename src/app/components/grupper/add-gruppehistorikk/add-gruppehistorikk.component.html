@@ -41,16 +41,16 @@
 
     </div>
 
-    <h4 *ngIf="!hasSearched">Avansert søk</h4>
-    <h4 *ngIf="hasSearched">Resultat</h4>
+    <h4>{{hasSearched ? 'Resultat' : 'Avansert søk'}}
+        <p md-raised-button class="clickable-label" (click)="resetSearch()"><small>Tilbakestill</small></p>
+    </h4>
 
-    <md-input-container class="input-container">
+    <md-input-container class="input-container" *ngIf="hasSearched">
         <input mdInput #key type="text" mdInput placeholder="Filtrer på navn" (input)="filterNames(key.value)" />
-        <md-icon md-suffix class="input-icon" class="caret-icon" *ngIf="!advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_down</md-icon>
-        <md-icon md-suffix class="input-icon" class="caret-icon" *ngIf="advancedOptions" (click)="openAdvancedOptions()">keyboard_arrow_up</md-icon>
+        <md-icon md-suffix class="input-icon caret-icon" (click)="openAdvancedOptions()">{{advancedOptions ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</md-icon>
     </md-input-container>
 
-    <div class="expandedOptions" *ngIf="advancedOptions">
+    <div class="expandedOptions" *ngIf="advancedOptions && !searching">
         <div class="section">
             <md-input-container class="input-container right-margin">
                 <input mdInput readonly [mdDatepicker]="picker1" placeholder="Født etter" [(ngModel)]="sok.fodselEtter">
@@ -104,43 +104,42 @@
 
     <md-progress-spinner class="center" *ngIf="searching" mode="indeterminate"></md-progress-spinner>
 
-    <div *ngIf="hasSearched">
-        <md-list dense class="center full-width" *ngFor="let personal of searchPersonellSubset">
-            <md-list-item *ngIf="!smallScreen" class="full-width" (click)="includePersonal(personal)">
-                <div class="checkbox-margin disabled">
-                    <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
-                </div>
-                <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"
-                />
-                <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
-                <div class="item-title">
-                    <p class="item-title-section left-width title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
-                    <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
-                    <p *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
-                    <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} pingvinpoeng</p>
-                </div>
-            </md-list-item>
-
-            <md-list-item *ngIf="smallScreen" class="full-width vertical-padding" (click)="includePersonal(personal)">
-                <div class="checkbox-margin disabled">
-                    <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
-                </div>
-                <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" />
-                <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>
-                <div class="item-title">
-                    <div>
-                        <p md-line class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
-                        <p md-line *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
-                        <p md-line *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
-                        <p md-line class="item-title-section-smaller">{{personal.pingvinPoengSum}} pingvinpoeng</p>
+    <div *ngIf="searchPersonellSubset.length">
+        <div *ngIf="hasSearched">
+            <md-list dense class="center full-width" *ngFor="let personal of searchPersonellSubset">
+                <md-list-item *ngIf="!smallScreen" class="full-width" (click)="includePersonal(personal)">
+                    <div class="checkbox-margin disabled">
+                        <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
                     </div>
-                </div>
-            </md-list-item>
-        </md-list>
-    </div>
+                    <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"
+                    />
+                    <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">person</md-icon>
+                    <div class="item-title">
+                        <p class="item-title-section left-width title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+                        <p *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
+                        <p *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
+                        <p class="item-title-section-smaller">{{personal.pingvinPoengSum}} pingvinpoeng</p>
+                    </div>
+                </md-list-item>
 
-    <div *ngIf="hasSearched">
-        <button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+                <md-list-item *ngIf="smallScreen" class="full-width vertical-padding" (click)="includePersonal(personal)">
+                    <div class="checkbox-margin disabled">
+                        <md-checkbox [checked]="personIsIncluded(personal)"></md-checkbox>
+                    </div>
+                    <img *ngIf="personal.personal_bilde != ''" [src]="personal.personal_bilde" class="profile-thumb" />
+                    <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon">person</md-icon>
+                    <div class="item-title">
+                        <div>
+                            <p md-line class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
+                            <p md-line *ngIf="personal.sisteSemester != null" class="item-title-section-small">Sist registrert {{(personal.sisteSemester)}}</p>
+                            <p md-line *ngIf="personal.sisteSemester == null" class="item-title-section-small">Ingen registert historikk</p>
+                            <p md-line class="item-title-section-smaller">{{personal.pingvinPoengSum}} pingvinpoeng</p>
+                        </div>
+                    </div>
+                </md-list-item>
+            </md-list>
+            <button md-raised-button class="search-button" [disabled]="disableButton" *ngIf="!filter" (click)="next20()">Last inn 20 neste</button>
+        </div>
     </div>
-
+    <p *ngIf="!searchPersonellSubset.length && hasSearched" class="full-width">Ingen søkeresultat.</p>
 </div>

@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
-import { Router } from '@angular/router';
+
 import { Historie } from './../models/historie';
 import { Personal } from '../models/personal';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
+import { SessionConstants } from 'app/constants';
 
 @Injectable()
 export class HistorieService {
@@ -50,11 +50,11 @@ export class HistorieService {
     selectHistorie(historie: Historie) {
         this.dataStore.selectedHistorie = historie;
         this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie);
-        sessionStorage.setItem('SelectedHistorie', JSON.stringify(historie));
+        sessionStorage.setItem(SessionConstants.SelectedGroupHistory, JSON.stringify(historie));
     }
 
     checkForSelectedHistorie() {
-        const sessionHistorie = JSON.parse(sessionStorage.getItem('SelectedHistorie'));
+        const sessionHistorie = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedGroupHistory));
         if (sessionHistorie != null) {
             this.dataStore.selectedHistorie = sessionHistorie;
             this._selectedHistorie.next(Object.assign({}, this.dataStore).selectedHistorie);
@@ -64,7 +64,7 @@ export class HistorieService {
     selectHistorier(historier: Historie[]) {
         this.dataStore.Historier = historier;
         this._historier.next(Object.assign({}, this.dataStore).Historier);
-        sessionStorage.setItem('Historier', JSON.stringify(historier));
+        sessionStorage.setItem(SessionConstants.AllGroupHistories, JSON.stringify(historier));
     }
 
     insertHistorier(historier: Historie[]): Promise<boolean> {
@@ -99,7 +99,7 @@ export class HistorieService {
             .then(
             response => {
                 this.dataStore.personalHistorier = response.json();
-                sessionStorage.setItem('PersonalHistorier', JSON.stringify(this.personalHistorier));
+                sessionStorage.setItem(SessionConstants.AllPersonHistories, JSON.stringify(this.personalHistorier));
                 this._personalHistorier.next(Object.assign({}, this.dataStore).personalHistorier);
                 return this.dataStore.personalHistorier;
             });

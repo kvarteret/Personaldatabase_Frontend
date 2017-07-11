@@ -17,7 +17,7 @@ import { Kurs } from './../../models/kurs';
 import { AvansertSok } from './../../models/avansert_sok';
 
 import { DeleteDialogComponent } from './../../dialogs/delete-dialog/delete-dialog.component';
-import { Constants, RouteConstants, EntityNameConstants } from 'app/constants';
+import { Constants, RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-personell',
@@ -28,14 +28,14 @@ export class PersonellComponent implements OnInit {
     searching = false;
     hasSearched = false;
     advancedOptions = true;
-    personell: Personal[] = null;
+    personell: Personal[] = [];
     sok: AvansertSok = new AvansertSok();
     grupper: Gruppe[];
     smallScreen: boolean;
     kurs: Kurs[];
-    searchPersonell: Personal[] = null;
-    searchPersonellSubset: Personal[] = null;
-    selectedPersonellList: Personal[] = null;
+    searchPersonell: Personal[] = [];
+    searchPersonellSubset: Personal[] = [];
+    selectedPersonellList: Personal[] = [];
     disableButton = false;
     filter = false;
     startDate: Date;
@@ -83,6 +83,16 @@ export class PersonellComponent implements OnInit {
         this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
+        this.setExistingSearch();
+    }
+
+    setExistingSearch() {
+        const existingSearch = sessionStorage.getItem(SessionConstants.AdvancedSearchP);
+        if (existingSearch) {
+            this.sok = JSON.parse(existingSearch);
+            const searchPersonnel = JSON.parse(sessionStorage.getItem(SessionConstants.SearchPersonnelP));
+            this.processSearchResults(searchPersonnel);
+        }
     }
 
     openAdvancedOptions() {
@@ -93,19 +103,33 @@ export class PersonellComponent implements OnInit {
         this.searching = true;
         this.hasSearched = false;
         this.filter = false;
+        this.sok.sessionKey = SessionConstants.AdvancedSearchP;
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
-            this.searchPersonell = decoded;
-            if (this.searchPersonell != null) {
-                this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
-                this.fetchProfileThumb(0);
-            }
-            this.searching = false;
-            this.hasSearched = true;
-            this.advancedOptions = false;
+            this.processSearchResults(decoded);
         }).catch(error => {
             console.log(error);
         });
+    }
+
+    processSearchResults(searchPersonnel: Personal[]) {
+        this.searchPersonell = searchPersonnel;
+        if (this.searchPersonell != null) {
+            this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
+            this.fetchProfileThumb(0);
+        }
+        this.searching = false;
+        this.hasSearched = true;
+        this.advancedOptions = false;
+    }
+
+    resetSearch() {
+        this.sok = new AvansertSok();
+        this.hasSearched = false;
+        this.filter = false;
+        this.advancedOptions = true;
+        sessionStorage.removeItem(SessionConstants.AdvancedSearchP);
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelP);
     }
 
     openDeletePersonalDialog(personal: Personal) {

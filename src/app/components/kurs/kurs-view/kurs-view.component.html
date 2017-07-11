@@ -8,9 +8,9 @@
     <div class="center">
         <button md-raised-button class="block-button small-margin-top" *ngIf="isAdmin" (click)="editKursInfo()">Rediger kurs</button>
     </div>
-    <button md-raised-button class="block-button" *ngIf="!isTilskuer" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 
-    <p *ngIf="!historie.length" class="center zero-length-list-warning">Kurset har ingen registrert historikk.</p>
+    <p *ngIf="!historie.length" class="center zero-length-list-warning" style="margin-bottom: 25px;">Kurset har ingen registrert historikk.</p>
+    <button md-raised-button class="block-button" *ngIf="!isTilskuer" (click)="addKurshistorikk()">Legg til kurshistorikk</button>
 
     <div *ngIf="historie.length">
         <h4 class="center">Kurshistorikk</h4>

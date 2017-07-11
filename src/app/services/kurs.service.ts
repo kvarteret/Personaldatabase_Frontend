@@ -9,7 +9,7 @@ import { HistorieListItemForGruppe, Historie } from './../models/historie';
 import { HistorieKurs } from '../models/historie_kurs';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from 'app/services/http.service';
-import { EntityNameConstants } from 'app/constants';
+import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Injectable()
 export class KursService {
@@ -69,11 +69,11 @@ export class KursService {
         this.dataStore.selectedKurs = kurs;
         this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
         this.getAssociatedGrupper(kurs);
-        sessionStorage.setItem('SelectedKurs', JSON.stringify(kurs));
+        sessionStorage.setItem(SessionConstants.SelectedCourse, JSON.stringify(kurs));
     }
 
     checkForSelectedKurs() {
-        const sessionKurs = JSON.parse(sessionStorage.getItem('SelectedKurs'));
+        const sessionKurs = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedCourse));
         if (sessionKurs != null) {
             this.dataStore.selectedKurs = sessionKurs;
             this._selectedKurs.next(Object.assign({}, this.dataStore).selectedKurs);
@@ -159,7 +159,7 @@ export class KursService {
             .toPromise()
             .then(response => {
                 const grupper = response.json();
-                sessionStorage.setItem('AssociatedGrupper', JSON.stringify(grupper));
+                sessionStorage.setItem(SessionConstants.AllAssociatedGroups, JSON.stringify(grupper));
                 return grupper;
             });
     }

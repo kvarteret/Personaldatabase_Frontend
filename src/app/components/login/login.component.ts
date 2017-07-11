@@ -4,7 +4,7 @@ import { AccountService } from './../../services/account.service';
 import { ServerService } from './../../services/server.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { LoginAccount } from './../../models/account';
-import { Constants, TokenConstants, RouteConstants } from 'app/constants';
+import { LocalStorageConstants, RouteConstants } from 'app/constants';
 
 @Component({
     selector: 'app-login',
@@ -19,7 +19,7 @@ export class LoginComponent implements OnInit {
 
     constructor(
         private router: Router,
-        public snackBar: SnackBarService,
+        private snackBar: SnackBarService,
         private accService: AccountService,
         private server: ServerService
     ) { }
@@ -30,13 +30,12 @@ export class LoginComponent implements OnInit {
 
     runStartupCheck() {
         let user;
-        if (localStorage.getItem(Constants.CurrentUser) !== (undefined || null)) {
-            user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
-            console.log(user);
+        if (localStorage.getItem(LocalStorageConstants.CurrentUser) !== (undefined || null)) {
+            user = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
             this.credentials.username = user.username;
             this.rememberMe = user.rememberMe;
         }
-        if (localStorage.getItem(TokenConstants.AccessToken) !== (undefined || null)) {
+        if (localStorage.getItem(LocalStorageConstants.AccessToken) !== (undefined || null)) {
             this.router.navigate([RouteConstants.Frame]);
         };
     }

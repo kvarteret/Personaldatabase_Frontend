@@ -27,7 +27,7 @@ import { NewGruppeComponent } from './components/grupper/new-gruppe/new-gruppe.c
 import { EditRestriksjonerComponent } from './components/edit-restriksjoner/edit-restriksjoner.component';
 import { AddGruppehistorikkComponent } from './components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from './components/kurs/add-kurshistorikk/add-kurshistorikk.component';
-import { AddGruppeKoblingerComponent } from './components/kurs/add-gruppekoblinger/add-gruppekoblinger.component';
+import { AddGruppeKoblingerComponent } from './components/grupper/add-gruppekoblinger/add-gruppekoblinger.component';
 import { SemesterTransferComponent } from './components/grupper/semester-transfer/semester-transfer.component';
 import { PasswordResetComponent } from './components/password-reset/password-reset.component';
 import { AddPersonalhistorikkComponent } from './components/personell/edit-personal/add-personalhistorikk/add-personalhistorikk.component';
@@ -38,6 +38,11 @@ import { AccessDeniedComponent } from 'app/components/access-denied/access-denie
 
 import { ActivityGuard } from './services/guards/activity.guard';
 import { AdminGuard, GruppeadminGuard } from './services/guards/auth.guard';
+import {
+    DirectAccessGuards, GroupGuard, SemesterTransferGuard, GroupHistoryGuard, UserGuard, LoggedInGuard, PositionGuard, CourseGuard,
+    InternalCardGuard, ContactGuard, PersonGuard
+} from './services/guards/direct-access.guard';
+
 import { RouteConstants } from 'app/constants';
 
 const routes: Routes = [
@@ -73,69 +78,19 @@ const routes: Routes = [
                 canActivate: [ActivityGuard]
             },
             {
-                path: RouteConstants.Courses,
-                component: KursComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
-                path: RouteConstants.EditCourse,
-                component: EditKursInfoComponent,
-                canActivate: [ActivityGuard, AdminGuard]
-            },
-            {
-                path: RouteConstants.CourseView,
-                component: KursViewComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
-                path: RouteConstants.NewCourse,
-                component: NewKursComponent,
-                canActivate: [ActivityGuard, AdminGuard]
-            },
-            {
-                path: RouteConstants.Groups,
-                component: GrupperComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
-                path: RouteConstants.NewGroup,
-                component: NewGruppeComponent,
-                canActivate: [ActivityGuard, AdminGuard]
-            },
-            {
-                path: RouteConstants.GroupView,
-                component: GruppeViewComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
-                path: RouteConstants.NewPosition,
-                component: NewVervComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path: RouteConstants.EditPosition,
-                component: EditVervComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path: RouteConstants.GroupConnections,
-                component: AddGruppeKoblingerComponent,
-                canActivate: [ActivityGuard, AdminGuard]
-            },
-            {
                 path: RouteConstants.Personnel,
                 component: PersonellComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
-                path: RouteConstants.EditPerson,
-                component: EditPersonalComponent,
                 canActivate: [ActivityGuard]
             },
             {
                 path: RouteConstants.NewPerson,
                 component: NewPersonalComponent,
                 canActivate: [ActivityGuard, GruppeadminGuard]
+            },
+            {
+                path: RouteConstants.EditPerson,
+                component: EditPersonalComponent,
+                canActivate: [ActivityGuard, PersonGuard]
             },
             {
                 path: RouteConstants.NewContact,
@@ -145,7 +100,7 @@ const routes: Routes = [
             {
                 path: RouteConstants.EditContact,
                 component: EditPaarorendeComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard, ContactGuard]
             },
             {
                 path: RouteConstants.NewInternalCard,
@@ -155,7 +110,7 @@ const routes: Routes = [
             {
                 path: RouteConstants.EditInternalCard,
                 component: EditInternkortComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
+                canActivate: [ActivityGuard, GruppeadminGuard, InternalCardGuard]
             },
             {
                 path: RouteConstants.NewPersonHistory,
@@ -165,12 +120,82 @@ const routes: Routes = [
             {
                 path: RouteConstants.EditPersonHistory,
                 component: EditPersonalhistorikkComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, GroupHistoryGuard]
+            },
+            {
+                path: RouteConstants.Courses,
+                component: KursComponent,
+                canActivate: [ActivityGuard]
+            },
+            {
+                path: RouteConstants.CourseView,
+                component: KursViewComponent,
+                canActivate: [ActivityGuard, CourseGuard]
+            },
+            {
+                path: RouteConstants.NewCourse,
+                component: NewKursComponent,
+                canActivate: [ActivityGuard, AdminGuard]
+            },
+            {
+                path: RouteConstants.EditCourse,
+                component: EditKursInfoComponent,
+                canActivate: [ActivityGuard, AdminGuard, CourseGuard]
+            },
+            {
+                path: RouteConstants.Groups,
+                component: GrupperComponent,
+                canActivate: [ActivityGuard]
+            },
+            {
+                path: RouteConstants.GroupView,
+                component: GruppeViewComponent,
+                canActivate: [ActivityGuard, GroupGuard]
+            },
+            {
+                path: RouteConstants.NewGroup,
+                component: NewGruppeComponent,
+                canActivate: [ActivityGuard, AdminGuard]
+            },
+            {
+                path: RouteConstants.EditGroup,
+                component: EditGruppeInfoComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, GroupGuard]
+            },
+            {
+                path: RouteConstants.GroupConnections,
+                component: AddGruppeKoblingerComponent,
+                canActivate: [ActivityGuard, AdminGuard, GroupGuard]
+            },
+            {
+                path: RouteConstants.AddGroupHistory,
+                component: AddGruppehistorikkComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, GroupGuard]
+            },
+            {
+                path: RouteConstants.EditGroupHistory,
+                component: EditGruppeHistorikkComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, GroupHistoryGuard]
+            },
+            {
+                path: RouteConstants.SemesterTransfer,
+                component: SemesterTransferComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, SemesterTransferGuard]
+            },
+            {
+                path: RouteConstants.AddCourseHistory,
+                component: AddKurshistorikkComponent,
                 canActivate: [ActivityGuard, GruppeadminGuard]
             },
             {
-                path: RouteConstants.Profile,
-                component: ProfilComponent,
-                canActivate: [ActivityGuard]
+                path: RouteConstants.NewPosition,
+                component: NewVervComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard]
+            },
+            {
+                path: RouteConstants.EditPosition,
+                component: EditVervComponent,
+                canActivate: [ActivityGuard, GruppeadminGuard, PositionGuard]
             },
             {
                 path: RouteConstants.Users,
@@ -178,44 +203,24 @@ const routes: Routes = [
                 canActivate: [ActivityGuard]
             },
             {
+                path: RouteConstants.UserView,
+                component: ViewBrukerComponent,
+                canActivate: [ActivityGuard, UserGuard]
+            },
+            {
                 path: RouteConstants.AddUser,
                 component: AddBrukerComponent,
                 canActivate: [ActivityGuard, AdminGuard]
             },
             {
-                path: RouteConstants.UserView,
-                component: ViewBrukerComponent,
-                canActivate: [ActivityGuard]
-            },
-            {
                 path: RouteConstants.EditUserRestrictions,
                 component: EditRestriksjonerComponent,
-                canActivate: [ActivityGuard, AdminGuard]
+                canActivate: [ActivityGuard, AdminGuard, UserGuard]
             },
             {
-                path: RouteConstants.AddGroupHistory,
-                component: AddGruppehistorikkComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path: RouteConstants.EditGroupHistory,
-                component: EditGruppeHistorikkComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path: RouteConstants.EditGroup,
-                component: EditGruppeInfoComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path:  RouteConstants.AddCourseHistory,
-                component: AddKurshistorikkComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
-            },
-            {
-                path:  RouteConstants.SemesterTransfer,
-                component: SemesterTransferComponent,
-                canActivate: [ActivityGuard, GruppeadminGuard]
+                path: RouteConstants.Profile,
+                component: ProfilComponent,
+                canActivate: [ActivityGuard, LoggedInGuard]
             }
         ]
     },
@@ -224,7 +229,12 @@ const routes: Routes = [
 
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
-    providers: [ActivityGuard, AdminGuard, GruppeadminGuard],
+    providers: [
+        ActivityGuard,
+        AdminGuard,
+        GruppeadminGuard,
+        ...DirectAccessGuards
+    ],
     exports: [RouterModule]
 })
 

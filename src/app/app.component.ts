@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IntervalObservable } from 'rxjs/observable/IntervalObservable';
 import { ExtendedHttpService } from 'app/services/http.service';
-import { Constants, TokenConstants } from 'app/constants';
+import { Constants, LocalStorageConstants } from 'app/constants';
 import { Account, RefreshAccount } from 'app/models/account';
 
 @Component({

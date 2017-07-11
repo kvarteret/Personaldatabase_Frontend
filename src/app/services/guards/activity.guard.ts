@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, CanActivateChild, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { Observable } from 'rxjs/Observable';
+import { CanActivate, Router } from '@angular/router';
 
 import { AccountService } from './../account.service';
 import { AuthFeedbackConstants, RouteConstants } from 'app/constants';
@@ -17,9 +16,7 @@ export class ActivityGuard implements CanActivate {
         public snackBar: SnackBarService
     ) { }
 
-    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-        const url: string = state.url;
-
+    canActivate() {
         return this.http.refreshTokenIfNeeded().then(
             response => {
                 if (response) {

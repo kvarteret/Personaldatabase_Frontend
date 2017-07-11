@@ -44,7 +44,6 @@ export class AddGruppeKoblingerComponent implements OnInit {
         this.ks.getAssociatedGrupper(kurs)
             .then(response => {
                 this.associatedGrupper = response;
-                console.log('dette er kurset koblinger: ' + this.associatedGrupper);
             });
     }
 

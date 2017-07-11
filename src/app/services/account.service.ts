@@ -7,7 +7,7 @@ import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../mode
 import { ServerService } from './server.service';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
-import { Constants, TokenConstants, RouteConstants } from 'app/constants';
+import { LocalStorageConstants, RouteConstants, SessionConstants } from 'app/constants';
 
 
 @Injectable()
@@ -60,13 +60,13 @@ export class AccountService {
             .then(response => {
                 const refreshToken = response.json() && response.json().refresh_token;
                 if (refreshToken) {
-                    localStorage.setItem(TokenConstants.RefreshToken, refreshToken);
+                    localStorage.setItem(LocalStorageConstants.RefreshToken, refreshToken);
                 }
                 const accessToken = response.json() && response.json().access_token;
                 if (accessToken) {
                     const expiration = response.json().expiration;
-                    localStorage.setItem(TokenConstants.AccessToken, JSON.stringify(accessToken));
-                    localStorage.setItem(TokenConstants.Expiration, expiration);
+                    localStorage.setItem(LocalStorageConstants.AccessToken, accessToken);
+                    localStorage.setItem(LocalStorageConstants.Expiration, expiration);
                     this.http.calculateExpirationDuration();
                     return this.loginAccount(account);
                 }
@@ -81,7 +81,7 @@ export class AccountService {
                 const loggedInAccount: Account = response.json();
                 loggedInAccount.rememberMe = account.rememberMe;
                 this.setLoggedInAccount(loggedInAccount);
-                localStorage.setItem(Constants.CurrentUser, JSON.stringify(loggedInAccount));
+                localStorage.setItem(LocalStorageConstants.CurrentUser, JSON.stringify(loggedInAccount));
                 this.dataStore.loggedInAccount = loggedInAccount;
                 this._loggedInAccount.next(Object.assign({}, this.dataStore).loggedInAccount);
                 return true;
@@ -94,9 +94,9 @@ export class AccountService {
         this.http.post(this.ss.baseUrl + 'account/logout', body)
             .toPromise()
             .then(result => {
-                localStorage.removeItem(TokenConstants.AccessToken);
-                localStorage.removeItem(TokenConstants.RefreshToken);
-                localStorage.removeItem(TokenConstants.Expiration);
+                localStorage.removeItem(LocalStorageConstants.AccessToken);
+                localStorage.removeItem(LocalStorageConstants.RefreshToken);
+                localStorage.removeItem(LocalStorageConstants.Expiration);
                 sessionStorage.clear();
                 this.router.navigate([RouteConstants.Login]);
             });
@@ -107,13 +107,13 @@ export class AccountService {
      */
 
     checkForLoggedInAccount() {
-        const account = JSON.parse(sessionStorage.getItem('loggedInAccount'));
+        const account = JSON.parse(sessionStorage.getItem(SessionConstants.LoggedInUser));
         this.dataStore.loggedInAccount = account;
         this._loggedInAccount.next(Object.assign({}, this.dataStore).loggedInAccount);
     }
 
     setLoggedInAccount(account: Account) {
-        sessionStorage.setItem('loggedInAccount', JSON.stringify(account));
+        sessionStorage.setItem(SessionConstants.LoggedInUser, JSON.stringify(account));
     }
 
     setAccounts(accounts) {
@@ -124,11 +124,11 @@ export class AccountService {
     selectAccount(account: Account) {
         this.dataStore.selectedAccount = account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
-        sessionStorage.setItem('SelectedAccount', JSON.stringify(account));
+        sessionStorage.setItem(SessionConstants.SelectedUser, JSON.stringify(account));
     }
 
     checkForSelectedAccount() {
-        const account = JSON.parse(sessionStorage.getItem('SelectedAccount'));
+        const account = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedUser));
         this.dataStore.selectedAccount = account;
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
     }
@@ -155,7 +155,7 @@ export class AccountService {
     }
 
     getAssocGrupperForCurrentUser() {
-        const user = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        const user = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + user.id)
             .toPromise();
     }
@@ -268,7 +268,7 @@ export class AccountService {
     }
 
     private getAuthLevel() {
-        const user: Account = JSON.parse(localStorage.getItem(Constants.CurrentUser));
+        const user: Account = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
         return user.status;
     }
 

@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
-import { Router } from '@angular/router';
+
 import { Verv, OutVerv } from './../models/verv';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
+import { SessionConstants } from 'app/constants';
 
 
 @Injectable()
@@ -53,17 +52,17 @@ export class VervService {
     setVerv(verv) {
         this.dataStore.verv = verv;
         this._verv.next(Object.assign({}, this.dataStore).verv);
-        sessionStorage.setItem('Verv', JSON.stringify(this.dataStore.verv));
+        sessionStorage.setItem(SessionConstants.AllPositions, JSON.stringify(this.dataStore.verv));
     };
 
     selectVerv(verv) {
         this.dataStore.selectedVerv = verv;
         this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);
-        sessionStorage.setItem('SelectedVerv', JSON.stringify(this.dataStore.selectedVerv));
+        sessionStorage.setItem(SessionConstants.SelectedPosition, JSON.stringify(this.dataStore.selectedVerv));
     }
 
     checkForSelectedVerv() {
-        const sessionVerv = JSON.parse(sessionStorage.getItem('SelectedVerv'));
+        const sessionVerv = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedPosition));
         if (sessionVerv !== null) {
             this.dataStore.selectedVerv = sessionVerv;
             this._selectedVerv.next(Object.assign({}, this.dataStore).selectedVerv);

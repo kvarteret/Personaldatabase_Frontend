@@ -14,6 +14,9 @@ export class AvansertSok {
     ekskluderNaavaerendeGrupper: SokeListe;
     ekskluderKurs: SokeListe;
 
+    // Utility
+    sessionKey: string;
+
     constructor() {
         this.fodselFor = '';
         this.fodselEtter = '';

@@ -95,7 +95,7 @@
         </md-tab>
         <md-tab label="Historie">
             <h3 class="center">Personalhistorie</h3>
-            <p class="center" *ngIf="personalKurs.length == 0">Personen har ingen gruppehistorikk.</p>
+            <p class="center" *ngIf="personalHistorie.length == 0">Personen har ingen gruppehistorikk.</p>
 
             <md-list dense *ngIf="!smallScreen" class="full-width top-margin-small">
                 <md-list-item class="item" *ngFor="let historie of personalHistorie">
