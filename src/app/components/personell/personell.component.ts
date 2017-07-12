@@ -154,6 +154,7 @@ export class PersonellComponent implements OnInit {
     editPersonal(personal) {
         this.ps.selectPersonal(personal)
             .then(result => {
+                sessionStorage.removeItem(SessionConstants.TabEditPersonnel);
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
             });
     }

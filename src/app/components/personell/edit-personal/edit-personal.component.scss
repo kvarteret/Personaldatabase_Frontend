@@ -95,6 +95,19 @@
     .split-section {
         flex-direction: column;
     }
+    .group-selector {
+        margin-top: 15px;
+        margin-left: 15px;
+    }
+}
+
+.add-entity-button {
+    margin: 15px;
+    background-color: $color-secondary-0;
+}
+
+.group-selector {
+    margin-top: 15px;
 }
 
 .icon {
@@ -137,6 +150,11 @@
 
 md-icon {
     margin: 0;
+}
+
+md-checkbox {
+    margin-left: 15px;
+    margin-right: 25px;
 }
 
 .profile-image-button {

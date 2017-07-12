@@ -426,9 +426,20 @@ export class PersonalService {
             .toPromise();
     }
 
-    uploadFile(file: File, personal: Personal): Promise<any> {
-        return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personal.id, file)
-            .toPromise();
+    uploadFile(file: File, personalId: number): Promise<any> {
+        return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personalId, file)
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            });
+    }
+
+    uploadFileToGruppe(file: File, personalId: number, gruppeId: number): Promise<any> {
+        return this.http.filePost(this.ss.baseUrl + 'personalfil/uploadtogruppe/' + personalId + '/' + gruppeId, file)
+            .toPromise()
+            .then(response => {
+                return response.ok;
+            });
     }
 
     previewPdf(filId: number) {
@@ -451,7 +462,7 @@ export class PersonalService {
         return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
             .toPromise()
             .then(response => {
-                return true;
+                return response.ok;
             });
     }
 }

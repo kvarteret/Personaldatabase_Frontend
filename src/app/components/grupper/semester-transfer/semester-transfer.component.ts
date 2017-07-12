@@ -3,9 +3,8 @@ import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
-import { Historie } from '../../../models/historie';
+import { Historie, HistorieListItemGruppe } from '../../../models/historie';
 import { HistorieService } from './../../../services/historie.service';
-import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { Verv } from '../../../models/verv';
 import { VervService } from '../../../services/verv.service';
 import { ScreenService } from '../../../services/screen.service';
@@ -38,7 +37,7 @@ export class SemesterTransferComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gruppePersonell = JSON.parse(sessionStorage.getItem(SessionConstants.TransferHistory));
+        this.gruppePersonell = JSON.parse(sessionStorage.getItem(SessionConstants.SelectedTransferHistory));
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
         });

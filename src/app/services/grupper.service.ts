@@ -8,7 +8,6 @@ import { ExtendedHttpService } from 'app/services/http.service';
 import 'rxjs/add/operator/toPromise';
 import { Gruppe } from './../models/grupper';
 import { Kurs } from './../models/kurs';
-import { HistorieListItemForGruppe } from './../models/historie';
 import { SessionConstants } from 'app/constants';
 
 @Injectable()

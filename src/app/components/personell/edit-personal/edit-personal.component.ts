@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { MdDialog, DateAdapter } from '@angular/material';
+import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
 import { Personal } from './../../../models/personal';
 import { Paarorende } from './../../../models/paarorende';
 import { KursListItemForPersonal } from '../../../models/kurs';
@@ -19,7 +19,7 @@ import { PersonalFil } from 'app/models/personal_fil';
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 import { SafeUrl } from '@angular/platform-browser/platform-browser';
-import { RouteConstants, EntityNameConstants } from 'app/constants';
+import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-edit-personal',
@@ -30,22 +30,28 @@ import { RouteConstants, EntityNameConstants } from 'app/constants';
 export class EditPersonalComponent implements OnInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
     @ViewChild('imgLoader') imgLoader: ElementRef;
+    @ViewChild('fileList') fileList: ElementRef;
     personal: Personal;
+    personalGrupper: Set<any> = new Set<any>();
     startDate: Date;
     genderCheck = false;
     profileImg = '';
     pingvinTotal = 0;
-    file: File;
     viewedFile: any;
     gruppeHistorie: Historie[] = [];
     associatedGrupper: GruppeAssoc[] = [];
+    associatedGruppeId: number;
+    fileHasGroupConnection: boolean;
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
-    filer: any[] = [];
+    filer: PersonalFil[] = [];
+    uploadFiler: any[] = [];
     isTilskuer: boolean;
+    isAdmin: boolean;
     smallScreen: boolean;
     pdfSource: any;
     imageSource: string;
+    tabIndex = 0;
 
     constructor(
         private location: Location,
@@ -72,14 +78,35 @@ export class EditPersonalComponent implements OnInit {
             this.getPersonalHistorie();
             this.getKursForPersonal(this.personal);
             this.checkForGender(this.personal);
+            this.as.getAssociatedGrupper(JSON.parse(sessionStorage.getItem(SessionConstants.LoggedInUser)).id).then(subResult => {
+                this.associatedGrupper = subResult;
+            });
             this.getAllFiles(this.personal);
             this.setDatePickerStart();
         });
-
+        this.isAdmin = this.as.isAdmin();
+        if (!this.isAdmin) {
+            this.fileHasGroupConnection = true;
+        }
         this.isTilskuer = this.as.isTilskuer();
         this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
+        this.setExistingIndex();
+    }
+
+    onLinkClick($event: MdTabChangeEvent) {
+        sessionStorage.setItem(SessionConstants.TabEditPersonnel, $event.index.toString());
+        if ($event.index === 3) {
+            this.setPersonalGrupper();
+        }
+    }
+
+    setExistingIndex() {
+        const existingIndex = sessionStorage.getItem(SessionConstants.TabEditPersonnel);
+        if (existingIndex != null) {
+            this.tabIndex = Number.parseInt(existingIndex);
+        }
     }
 
     checkForGender(personal: Personal) {
@@ -106,8 +133,9 @@ export class EditPersonalComponent implements OnInit {
     }
 
     setDatePickerStart() {
-        const fodselsdato = this.personal.fodselsdato;
+        let fodselsdato = this.personal.fodselsdato;
         if (fodselsdato != null) {
+            fodselsdato = new Date(fodselsdato);
             this.startDate = new Date(fodselsdato.getFullYear(), fodselsdato.getMonth(), fodselsdato.getDate());
         } else {
             this.startDate = new Date(new Date(Date.now()).getFullYear() - 25, 0, 1);
@@ -177,17 +205,12 @@ export class EditPersonalComponent implements OnInit {
         }
     }
 
-    onChange(event: EventTarget, type: string) {
+    onChange(event: EventTarget) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
         const files: FileList = target.files;
-        this.file = files[0];
-        if (type === 'image') {
-            this.uploadImage(this.file);
-        }
-        if (type === 'file') {
-            this.uploadFile(this.file);
-        }
+        const file = files[0];
+        this.uploadImage(file);
     }
 
     uploadImage(img) {
@@ -232,7 +255,17 @@ export class EditPersonalComponent implements OnInit {
         this.ps.getAllGrupper()
             .then(response => {
                 this.gruppeHistorie = response;
+                this.setPersonalGrupper();
             });
+    }
+
+    setPersonalGrupper() {
+        this.personalGrupper.clear();
+        const grupper: Gruppe[] = JSON.parse(sessionStorage.getItem(SessionConstants.AllGroups));
+        this.gruppeHistorie.forEach(historie => {
+            const gruppenavn = grupper.find(g => g.id === historie.id_gruppe).navn;
+            this.personalGrupper.add({ id: historie.id_gruppe, navn: gruppenavn });
+        });
     }
 
     getPersonalHistorie() {
@@ -245,7 +278,7 @@ export class EditPersonalComponent implements OnInit {
 
     openDeleteKursHistorieDialog(historie: KursListItemForPersonal) {
         const dialogRef = this.dialog.open(DeleteDialogComponent, {
-            data: historie.kursnavn
+            data: 'koblingen til \'' + historie.kursnavn + '\''
         });
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
@@ -302,7 +335,9 @@ export class EditPersonalComponent implements OnInit {
         this.ps.removeFil(fil)
             .then(success => {
                 if (success) {
-                    this.filer.splice(this.filer.indexOf(fil));
+                    this.filer.splice(this.filer.indexOf(fil), 1);
+                    this.imageSource = null;
+                    this.pdfSource = null;
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
                 } else {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
@@ -313,27 +348,80 @@ export class EditPersonalComponent implements OnInit {
     getAllFiles(personal: Personal) {
         this.ps.getAllFilerForPersonal(personal)
             .then(response => {
-                this.filer = response.json();
+                const filer = response.json();
+                if (this.as.isAdmin()) {
+                    this.filer = filer;
+                } else {
+                    this.filer = this.filterFiles(filer);
+                }
             });
+    }
+
+    filterFiles(filer: PersonalFil[]): PersonalFil[] {
+        const gruppeFiler = filer.filter(fil => fil.gruppekobling != null);
+        gruppeFiler.forEach(fil => {
+            if (!this.isValidGroupAdmin(fil.gruppekobling)) {
+                gruppeFiler.splice(gruppeFiler.indexOf(fil));
+            }
+        });
+        return gruppeFiler;
     }
 
     pickFile(event: EventTarget) {
         const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
         const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
         const files: FileList = target.files;
-        this.file = files[0];
-        this.uploadFile(this.file);
+        if (files.length > 0) {
+            this.uploadFiler.push(files[0]);
+        }
+    }
+
+    setUploadGroup(gruppe: GruppeAssoc) {
+        this.associatedGruppeId = gruppe.id;
+    }
+
+    removeUploadFile(file: File) {
+        this.uploadFiler.splice(this.uploadFiler.indexOf(file), 1);
+    }
+
+    uploadPersonalFiles() {
+        if (this.associatedGruppeId == null && this.fileHasGroupConnection) {
+            this.snackBar.showCustomFeedback('Du må velge en gruppekobling for opplastingen.', 3000);
+            return;
+        }
+        if (!this.isValidGroupAdmin(this.associatedGruppeId)) {
+            this.snackBar.showCustomFeedback('Du har ikke rettighetene til å laste opp filer til denne gruppen.', 3000);
+            return;
+        }
+        if (this.fileHasGroupConnection) {
+            this.uploadFiler.forEach(file => {
+                this.ps.uploadFileToGruppe(file, this.personal.id, this.associatedGruppeId)
+                    .then(success => {
+                        this.handleFileUploadResponse(success, file);
+                    });
+            });
+        } else {
+            this.uploadFiler.forEach(file => {
+                this.ps.uploadFile(file, this.personal.id)
+                    .then(success => {
+                        this.handleFileUploadResponse(success, file);
+                    });
+            });
+        }
+    }
+
+    handleFileUploadResponse(success: boolean, file: File) {
+        if (success) {
+            this.uploadFiler.splice(this.uploadFiler.indexOf(file), 1);
+            this.getAllFiles(this.personal);
+            this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
+        } else {
+            this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
+        }
     }
 
     downloadFile() {
         this.ps.downloadFile(this.viewedFile);
-    }
-
-    uploadFile(img) {
-        this.ps.uploadFile(img, this.personal)
-            .then(response => {
-                this.getAllFiles(this.personal);
-            });
     }
 
     goToGruppe(historie: Historie) {
@@ -365,8 +453,8 @@ export class EditPersonalComponent implements OnInit {
 
     getKursForPersonal(personal: Personal) {
         this.hs.getAllPersonalKurs(this.personal).then(response => {
-                this.personalKurs = response.json();
-            });
+            this.personalKurs = response.json();
+        });
     }
 
     navigateToKurs(kurs: KursListItemForPersonal) {

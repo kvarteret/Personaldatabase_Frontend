@@ -2,7 +2,7 @@
     <md-icon class="back-icon">fast_rewind</md-icon>
 </button>
 <div class="width">
-    <md-tab-group class="center-aligned-tabs" color="accent">
+    <md-tab-group class="center-aligned-tabs" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)">
         <md-tab label="Generelt" class="left-align">
             <h2 class="header">{{gruppe.navn}}</h2>
             <p class="beskrivelse"><i>{{gruppe.beskrivelse}}</i></p>
@@ -95,7 +95,7 @@
 
                 <div *ngIf="!showEverything">
                     <h4>{{thirdSemester}}</h4>
-                    <p *ngIf="limitedThird.length === 0">Ingen registrert historikk.</p>
+                    <p *ngIf="limitedThird.length === 0" class="margin-bottom">Ingen registrert historikk.</p>
                     <md-list dense *ngIf="!smallScreen" class="center full-width">
                         <md-list-item class="full-width" *ngFor="let historie of limitedThird">
                             <div class="item-title" (click)="editHistorie(historie)">
@@ -126,7 +126,6 @@
                             </div>
                         </md-list-item>
                     </md-list>
-
 
                     <button *ngIf="limitThird" md-raised-button class="block-button margin-top" (click)="showAll(3)">Vis alle</button>
                     <button *ngIf="expandedThird" md-raised-button class="block-button margin-top" (click)="showTen(3)">Vis færre</button>
@@ -173,49 +172,31 @@
         </md-tab>
         <md-tab label="Verv">
             <h2 class="header">Verv i {{gruppe.navn}}</h2>
-                <h4>Egendefinerte verv</h4>
-                <md-list dense *ngIf="!smallScreen" class="center full-width">
-                    <md-list-item class="full-width" *ngFor="let verv of vervListe">
-                        <div class="item-title" (click)="editVerv(verv)">
-                            <p class="item-title-section title-section-header margin-right" *ngIf="!verv.editable">{{verv.verv}}</p>
-                            <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
-                        </div>
-                        <div class="item-action">
-                            <button md-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                        </div>
-                    </md-list-item>
-                </md-list>
-                <md-list *ngIf="smallScreen" class="full-width">
-                    <md-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
-                        <div class="item-title">
-                            <div (click)="editVerv(verv)">
-                                <p md-line class="title-section-header full-width">{{verv.verv}}</p>
-                                <p md-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
-                            </div>
-                            <button md-line md-raised-button class="primary-small full-width" (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable" [disabled]="!isValidGroupAdmin">Fjern</button>
-                        </div>
-                    </md-list-item>
-                </md-list>
-            <button md-raised-button class="block-button margin-top" (click)="newVerv()" *ngIf="isValidGroupAdmin">Legg til nytt verv</button>
-        </md-tab>
-
-        <md-tab label="Kurs">
-            <h2 class="header">Tilgjengelige kurs</h2>
-            <md-list dense *ngIf="!smallScreen">
-                <md-list-item *ngFor="let kurs of kurs">
-                    <div class="item-title" (click)="visitKurs(kurs)">
-                        <p class="item-title-section title-section-header margin-right">{{kurs.navn}}</p>
-                        <p class="item-title-section-large beskrivelse-padding" style="width: 575px;"> {{kurs.beskrivelse}}</p>
+            <h4>Egendefinerte verv</h4>
+            <md-list dense *ngIf="!smallScreen" class="center full-width">
+                <md-list-item class="full-width" *ngFor="let verv of vervListe">
+                    <div class="item-title" (click)="editVerv(verv)">
+                        <p class="item-title-section title-section-header margin-right" *ngIf="!verv.editable">{{verv.verv}}</p>
+                        <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
+                    </div>
+                    <div class="item-action">
+                        <button md-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)" [disabled]="!isValidGroupAdmin">Fjern</button>
                     </div>
                 </md-list-item>
             </md-list>
-            <md-list dense *ngIf="smallScreen">
-                <md-list-item class="full-width remove-padding" *ngFor="let kurs of kurs">
-                    <p md-line class="item-title-section title-section-header" (click)="visitKurs(kurs)">{{kurs.navn}}</p>
-                    <p md-line class="full-width beskrivelse-padding wrap" (click)="visitKurs(kurs)">{{kurs.beskrivelse}}</p>
+            <md-list *ngIf="smallScreen" class="full-width">
+                <md-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
+                    <div class="item-title">
+                        <div (click)="editVerv(verv)">
+                            <p md-line class="title-section-header full-width">{{verv.verv}}</p>
+                            <p md-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
+                        </div>
+                        <button md-line md-raised-button class="primary-small full-width" (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable"
+                            [disabled]="!isValidGroupAdmin">Fjern</button>
+                    </div>
                 </md-list-item>
             </md-list>
-
+            <button md-raised-button class="block-button margin-top" (click)="newVerv()" *ngIf="isValidGroupAdmin">Legg til nytt verv</button>
         </md-tab>
     </md-tab-group>
 </div>

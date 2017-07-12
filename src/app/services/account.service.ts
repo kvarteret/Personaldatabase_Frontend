@@ -257,9 +257,14 @@ export class AccountService {
         }
     }
 
-    getAssociatedGrupper(id: number) {
+    getAssociatedGrupper(id: number): Promise<GruppeAssoc[]> {
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + id)
-            .toPromise();
+            .toPromise()
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+            });
     }
 
     handleError(error: any): Promise<any> {

@@ -1,5 +1,5 @@
-import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
-import { MdSidenav, MdSnackBar } from '@angular/material';
+import { Component, ViewChild, OnInit } from '@angular/core';
+import { MdSidenav } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { AccountService } from './../../services/account.service';
@@ -187,7 +187,6 @@ export class FrameComponent implements OnInit {
     }
 
     navigateToProfile(personal: Personal) {
-        console.log(personal);
         this.ps.selectPersonal(personal)
             .then(response => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);

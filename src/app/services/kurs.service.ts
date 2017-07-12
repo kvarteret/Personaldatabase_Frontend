@@ -5,7 +5,6 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 
 import { Kurs, KursAdd } from './../models/kurs';
-import { HistorieListItemForGruppe, Historie } from './../models/historie';
 import { HistorieKurs } from '../models/historie_kurs';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from 'app/services/http.service';

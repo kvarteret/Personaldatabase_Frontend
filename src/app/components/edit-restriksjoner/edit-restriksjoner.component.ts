@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 import { Account, AccountStatus, ChangeUserRoleModel } from '../../models/account';
-import { Gruppe } from './../../models/grupper';
+import { Gruppe, GruppeAssoc } from './../../models/grupper';
 
 import { AccountService } from '../../services/account.service';
 import { GrupperService } from '../../services/grupper.service';
@@ -20,7 +20,7 @@ export class EditRestriksjonerComponent implements OnInit {
     account: Account = null;
     grupper: Gruppe[] = [];
     selectedGrupper: Gruppe[] = [];
-    accessibleGrupper: Gruppe[] = [];
+    accessibleGrupper: GruppeAssoc[] = [];
     groupAdmin = false;
     selectedAccountStatus;
     status: string[] = [];
@@ -89,7 +89,7 @@ export class EditRestriksjonerComponent implements OnInit {
     getAssociatedGroups() {
         this.as.getAssociatedGrupper(this.account.id)
             .then(response => {
-                this.accessibleGrupper = response.json();
+                this.accessibleGrupper = response;
                 this.filterGrupper();
             });
     }

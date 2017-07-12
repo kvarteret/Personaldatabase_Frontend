@@ -8,7 +8,7 @@ import { Gruppe } from './../../models/grupper';
 import { GrupperService } from './../../services/grupper.service';
 import { AccountService } from 'app/services/account.service';
 import { SnackBarService } from 'app/services/snackbar.service';
-import { RouteConstants, EntityNameConstants } from 'app/constants';
+import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
     selector: 'app-grupper',
@@ -56,6 +56,7 @@ export class GrupperComponent implements OnInit {
 
     showGruppe(gruppe: Gruppe): any {
         this.gs.selectGruppe(gruppe);
+        sessionStorage.removeItem(SessionConstants.TabGroupView);
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
     }
 

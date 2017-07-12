@@ -70,7 +70,7 @@ export class GroupHistoryGuard implements CanActivate {
 export class SemesterTransferGuard implements CanActivate {
 
     canActivate() {
-        return sessionStorage.getItem(SessionConstants.TransferHistory) != null;
+        return sessionStorage.getItem(SessionConstants.SelectedTransferHistory) != null;
     }
 }
 

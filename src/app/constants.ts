@@ -12,6 +12,9 @@ export class Constants {
 }
 
 export class SessionConstants {
+    static LoggedInUser = 'LoggedInUser';
+
+    // Selected entities and entity lists
     static SelectedPerson = 'PersonSelected';
     static AllPersonnel = 'PersonellAll';
     static SelectedGroup = 'GroupSelected';
@@ -20,29 +23,27 @@ export class SessionConstants {
     static AllCourses = 'CoursesAll';
     static SelectedUser = 'UserSelected';
     static AllUsers = 'UsersAll';
-
     static SelectedPosition = 'PositionSelected';
     static AllPositions = 'PositionsAll';
-
-    static SelectedInternalCard = 'InternalCardSelected';
-    static SelectedContact = 'ContactSelected';
-
     static SelectedGroupHistory = 'GroupHistorySelected';
     static AllGroupHistories = 'GroupHistoriesAll';
+    static SelectedContact = 'ContactSelected';
+    static SelectedInternalCard = 'InternalCardSelected';
+    static SelectedTransferHistory = 'TransferHistorySelected';
     static AllPersonHistories = 'PersonalHistoryAll';
+    static AllAssociatedGroups = 'GroupsAssociatedAll';
 
+    // Tab indices
+    static TabEditPersonnel = 'TabEditPersonnel';
+    static TabGroupView = 'TabGroupView';
+
+    // Advanced search constants
     static AdvancedSearchP = 'AdvancedSearchP';
     static AdvancedSearchG = 'AdvancedSearchG';
     static AdvancedSearchC = 'AdvancedSearchC';
-
     static SearchPersonnelP = 'SearchPersonnelP';
     static SearchPersonnelG = 'SearchPersonnelG';
     static SearchPersonnelC = 'SearchPersonnelC';
-
-    static AllAssociatedGroups = 'GroupsAssociatedAll';
-
-    static TransferHistory = 'TransferHistory';
-    static LoggedInUser = 'LoggedInUser';
 }
 
 export class EntityNameConstants {
@@ -74,6 +75,7 @@ export class RouteConstants {
     static Login = 'login';
     static PasswordReset = 'reset-passord';
     static AccessDenied = 'ingen-tilgang';
+    static RedirectToEditPerson = 'redirecting';
 
     static Frame = 'frame';
     static Home = 'hjem';

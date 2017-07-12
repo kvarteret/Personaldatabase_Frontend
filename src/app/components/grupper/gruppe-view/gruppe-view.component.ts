@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MdDialog, MdTabChangeEvent } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -47,6 +47,7 @@ export class GruppeViewComponent implements OnInit {
     showEverything = false;
     smallScreen: boolean;
     loadingData = true;
+    tabIndex = 0;
 
     vervListe: Verv[];
     displayVervListe;
@@ -68,21 +69,20 @@ export class GruppeViewComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.gs.getCurrentSemester()
-            .then(response => {
-                const semester = response.json();
-                this.stringifySemester(semester);
-            });
         this.gs.selectedGruppe.subscribe(result => {
             this.gruppe = result;
             this.gs.getGruppeHistorie(this.gruppe)
                 .then(response => {
                     this.gruppeHistorikk = response.json();
-                    this.calculatePreviousSemesters();
-                    this.sortBySemester();
-                    this.limitDisplay();
-
-                    this.loadingData = false;
+                    this.gs.getCurrentSemester()
+                        .then(subResponse => {
+                            const semester = subResponse.json();
+                            this.stringifySemester(semester);
+                            this.calculatePreviousSemesters();
+                            this.sortBySemester();
+                            this.limitDisplay();
+                            this.loadingData = false;
+                        });
                 });
 
             this.vs.getAllVervForGruppe(this.gruppe.id);
@@ -100,13 +100,25 @@ export class GruppeViewComponent implements OnInit {
         });
 
         this.as.getAssocGrupperForCurrentUser()
-        .then(response => {
-            this.isValidGroupAdmin = this.as.isValidGroupAdmin(this.gruppe.id, response.json());
-        });
+            .then(response => {
+                this.isValidGroupAdmin = this.as.isValidGroupAdmin(this.gruppe.id, response.json());
+            });
 
         this.ss.smallScreen.subscribe(response => {
             this.smallScreen = response;
         });
+        this.setExistingIndex();
+    }
+
+    onLinkClick($event: MdTabChangeEvent) {
+        sessionStorage.setItem(SessionConstants.TabGroupView, $event.index.toString());
+    }
+
+    setExistingIndex() {
+        const existingIndex = sessionStorage.getItem(SessionConstants.TabGroupView);
+        if (existingIndex != null) {
+            this.tabIndex = Number.parseInt(existingIndex);
+        }
     }
 
     stringifySemester(semester: number) {
@@ -130,7 +142,7 @@ export class GruppeViewComponent implements OnInit {
 
     transferToSemester() {
         this.gs.selectGruppe(this.gruppe);
-        sessionStorage.setItem(SessionConstants.TransferHistory, JSON.stringify(this.secondSemesterHistorikk));
+        sessionStorage.setItem(SessionConstants.SelectedTransferHistory, JSON.stringify(this.secondSemesterHistorikk));
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.SemesterTransfer]);
     }
 
@@ -235,20 +247,20 @@ export class GruppeViewComponent implements OnInit {
 
     removeHistorie(historie: HistorieListItemGruppe, semester: number) {
         this.hs.deleteHistorie(historie.id).then(success => {
-                if (success) {
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
-                    if (semester === 1) {
-                        this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1);
-                    } else if (semester === 2) {
-                        this.limitedSecond.splice(this.limitedSecond.indexOf(historie), 1);
-                    } else if (semester === 3) {
-                        this.limitedThird.splice(this.limitedThird.indexOf(historie), 1);
-                    }
-                    this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            if (success) {
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+                if (semester === 1) {
+                    this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1);
+                } else if (semester === 2) {
+                    this.limitedSecond.splice(this.limitedSecond.indexOf(historie), 1);
+                } else if (semester === 3) {
+                    this.limitedThird.splice(this.limitedThird.indexOf(historie), 1);
                 }
-            });
+                this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
+            } else {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            }
+        });
     }
 
     editGruppeInfo() {
@@ -277,8 +289,10 @@ export class GruppeViewComponent implements OnInit {
     }
 
     editVerv(verv: Verv) {
-        this.vs.selectVerv(verv);
-        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPosition]);
+        if (this.isValidGroupAdmin) {
+            this.vs.selectVerv(verv);
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPosition]);
+        }
     }
 
     openRemoveGruppeVervDialog(verv: Verv) {
@@ -294,12 +308,12 @@ export class GruppeViewComponent implements OnInit {
 
     removeGruppeVerv(verv: Verv) {
         this.vs.deleteVerv(verv).then(success => {
-                if (success) {
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
-                }
-            });
+            if (success) {
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
+            } else {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
+            }
+        });
     }
 
     visitKurs(kurs: Kurs) {

@@ -2,14 +2,15 @@
     <md-icon class="back-icon">fast_rewind</md-icon>
 </button>
 <div class="width">
-    <md-tab-group class="center-aligned-tabs height" color="accent">
+    <md-tab-group class="center-aligned-tabs height" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)">
         <md-tab label="Generelt">
             <div class="profile-icon card-1" *ngIf="profileImg.length == 0">
                 <md-icon class="profile-icon-icon">person</md-icon>
             </div>
             <img *ngIf="profileImg.length != 0" class="profile-img card-1" [src]="profileImg" />
             <button md-raised-button class="primary profile-image-button" *ngIf="!isTilskuer" (click)="clickImgLoader()">Endre profilbilde</button>
-            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event, 'image')"/>
+            <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)"
+            />
             <h1 class="center">Personalia</h1>
 
             <div class="split-section">
@@ -23,12 +24,13 @@
             <md-datepicker #picker class="datepicker" startView="year" [startAt]="startDate"></md-datepicker>
 
             <div class="split-section">
-                <md-input-container class="input-container right-margin" >
+                <md-input-container class="input-container right-margin">
                     <input mdInput readonly [mdDatepicker]="picker" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
                     <button mdSuffix class="input-icon" [mdDatepickerToggle]="picker" [disabled]="isTilskuer"></button>
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" mdInput placeholder="Telefonnummer" [readonly]="isTilskuer"
+                    />
                 </md-input-container>
             </div>
 
@@ -37,7 +39,8 @@
                     <input [(ngModel)]="personal.gateadresse" mdInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
                 </md-input-container>
                 <md-input-container class="input-container left-margin">
-                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"/>
+                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" mdInput placeholder="Postnummer" [readonly]="isTilskuer"
+                    />
                 </md-input-container>
             </div>
 
@@ -167,7 +170,7 @@
 
         <md-tab label="Filer" *ngIf="!isTilskuer">
             <h3 class="center">Filer</h3>
-            <p class="center" *ngIf="filer.length == 0">Personen har ingen opplastede filer.</p>
+            <p class="center" *ngIf="!filer.length">Personen har ingen synlige filer.</p>
             <p class="center" *ngIf="pdfSource != null">Klikk på bildet for å laste ned filen.</p>
             <div class="preview" *ngIf="pdfSource != null" (click)="downloadFile()">
                 <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
@@ -175,19 +178,41 @@
             <div class="preview" *ngIf="imageSource != null" (click)="downloadFile()">
                 <img class="preview-image" [src]="imageSource | secure" alt="">
             </div>
-            <md-list dense class="full-width list-flex height top-margin-small" *ngIf="filer.length !== 0">
-                <md-list-item *ngFor="let fil of filer" (click)="previewFile(fil)">
-                    <div class="item-title left-width">
+            <md-list dense class="full-width list-flex height top-margin-small" *ngIf="filer.length">
+                <md-list-item *ngFor="let fil of filer">
+                    <div class="item-title left-width" (click)="previewFile(fil)">
                         <p class="item-title-section title-section-header">{{fil.filename}}</p>
                     </div>
                     <div class="item-action right-width">
-                        <button md-raised-button class="primary" (click)="openDeleteFileDialog(fil)" [disabled]="isTilskuer">Fjern</button>
+                        <button md-raised-button class="primary" (click)="openDeleteFileDialog(fil)">Fjern</button>
                     </div>
                 </md-list-item>
             </md-list>
+            
+            <button md-raised-button *ngIf="!uploadFiler.length" class="block-button small-margin-top" (click)="clickFileLoader()">Legg til fil</button>
             <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"
             />
-            <button md-raised-button class="block-button small-margin-top" (click)="clickFileLoader()" *ngIf="!isTilskuer">Legg til fil</button>
+
+            <div *ngIf="uploadFiler.length">
+                <h4>Filer til opplasting</h4>
+                <p *ngIf="!personalGrupper.size">Personen har ingen gruppetilhørighet.</p>
+                <md-checkbox *ngIf="personalGrupper.size" [(ngModel)]="fileHasGroupConnection" [disabled]="!isAdmin"><p>Gruppekobling</p></md-checkbox>
+                <md-select *ngIf="fileHasGroupConnection && personalGrupper.size" class="item-title-section title-section-header group-selector" placeholder="Gruppe">
+                    <md-option *ngFor="let gruppe of personalGrupper" [value]="gruppe.navn" (click)="setUploadGroup(gruppe)">{{gruppe.navn}}</md-option>
+                </md-select>
+                <md-list dense class="full-width list-flex height top-margin-small">
+                    <md-list-item *ngFor="let fil of uploadFiler">
+                        <div class="item-title left-width">
+                            <p class="item-title-section title-section-header">{{fil.name}}</p>
+                        </div>
+                        <div class="item-action right-width">
+                            <button md-raised-button class="primary" (click)="removeUploadFile(fil)">Fjern</button>
+                        </div>
+                    </md-list-item>
+                </md-list>
+            </div>
+            <button md-mini-fab class="add-entity-button" *ngIf="uploadFiler.length" (click)="clickFileLoader()"><md-icon>add</md-icon></button>
+            <button md-raised-button class="block-button" *ngIf="uploadFiler.length" (click)="uploadPersonalFiles()">Last opp filer</button>
         </md-tab>
     </md-tab-group>
 </div>

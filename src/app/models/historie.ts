@@ -11,13 +11,16 @@ export class Historie {
     opprettet: Date;
 }
 
-export class HistorieListItemForGruppe {
-    personnavn = '';
-    verv = '';
-    telefon = '';
-    internkort: PersonalKort[] = [];
-    semester = 0;
-    signert_kontrakt: boolean = null;
+export class HistorieListItemGruppe {
+    id_personal: number;
+    personnavn: string;
+    id_verv: number;
+    verv: string;
+    telefon: string;
+    internkort: PersonalKort[];
+    semester: string;
+    signert_kontrakt: boolean;
+    id: number;
 }
 
 export class HistorieListItemForKurs {
