@@ -5,12 +5,12 @@ import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
+import { HistorieListItemGruppe } from 'app/models/historie';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
 import { VervService } from './../../../services/verv.service';
 import { Verv } from './../../../models/verv';
 import { Kurs } from './../../../models/kurs';
-import { HistorieListItemGruppe } from './../../../models/historie_list_item_gruppe';
 import { AccountService } from 'app/services/account.service';
 import { ScreenService } from '../../../services/screen.service';
 import { SnackBarService } from 'app/services/snackbar.service';
