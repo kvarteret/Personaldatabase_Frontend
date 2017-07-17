@@ -28,7 +28,9 @@ export class SessionConstants {
     static SelectedGroupHistory = 'GroupHistorySelected';
     static AllGroupHistories = 'GroupHistoriesAll';
     static SelectedContact = 'ContactSelected';
+    static AllContacts = 'ContactsAll';
     static SelectedInternalCard = 'InternalCardSelected';
+    static AllInternalCard = 'InternalCardAll';
     static SelectedTransferHistory = 'TransferHistorySelected';
     static AllPersonHistories = 'PersonalHistoryAll';
     static AllAssociatedGroups = 'GroupsAssociatedAll';

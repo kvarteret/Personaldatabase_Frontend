@@ -44,6 +44,8 @@ export class EditPersonalComponent implements OnInit {
     fileHasGroupConnection: boolean;
     personalHistorie: Historie[] = [];
     personalKurs: KursListItemForPersonal[] = [];
+    internkort: PersonalKort[] = [];
+    paarorende: Paarorende[] = [];
     filer: PersonalFil[] = [];
     uploadFiler: any[] = [];
     isTilskuer: boolean;
@@ -70,12 +72,19 @@ export class EditPersonalComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.ps.CheckForSelectedPersonal();
         this.ps.selectedPersonal.subscribe(result => {
             this.personal = result;
+            this.profileImg = '';
             this.getProfileImg();
             this.getPersonalGrupper();
             this.getPersonalHistorie();
+            this.ps.paarorende.subscribe(response => {
+                this.paarorende = response;
+            });
+            this.ps.personalKort.subscribe(response => {
+                this.internkort = response;
+            });
+
             this.getKursForPersonal(this.personal);
             this.checkForGender(this.personal);
             this.as.getAssociatedGrupper(JSON.parse(sessionStorage.getItem(SessionConstants.LoggedInUser)).id).then(subResult => {
@@ -137,6 +146,22 @@ export class EditPersonalComponent implements OnInit {
     }
 
     updatePersonal() {
+        if (!this.personal.fornavn) {
+            this.snackBar.showMissingInputFeedback('Fornavn');
+            return;
+        }
+        if (!this.personal.etternavn) {
+            this.snackBar.showMissingInputFeedback('Etternavn');
+            return;
+        }
+        if (!this.personal.telefon) {
+            this.snackBar.showMissingInputFeedback('Telefon');
+            return;
+        }
+        if (!this.personal.fodselsdato) {
+            this.snackBar.showMissingInputFeedback('Fødselsdato');
+            return;
+        }
         this.ps.updatePersonal(this.personal);
     }
 
@@ -211,6 +236,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
+                console.log('going');
         if (this.profileImg === '') {
             this.ps.getProfileImg(this.personal, false).then(
                 response => {
@@ -223,8 +249,6 @@ export class EditPersonalComponent implements OnInit {
                         } else {
                             this.profileImg = '';
                         }
-                    } else {
-                        console.log('Profile image was null.');
                     }
                 });
         }

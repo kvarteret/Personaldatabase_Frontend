@@ -61,6 +61,7 @@ import { HistorieService } from './services/historie.service';
 import { KursService } from './services/kurs.service';
 import { VervService } from './services/verv.service';
 import { ScreenService } from './services/screen.service';
+import { ValidationService } from './services/validation.service';
 import { ExtendedHttpService } from './services/http.service';
 import { NorwegianDateAdapter } from 'app/services/date.service';
 
@@ -136,6 +137,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         ScreenService,
         SnackBarService,
         StatusPipe,
+        ValidationService,
         {
             provide: ExtendedHttpService,
             useFactory: httpServiceFactory,

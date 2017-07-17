@@ -22,7 +22,6 @@ $color-light: #fff;
 }
 
 $section-width: 900px;
-
 html,
 body,
 material-app,
@@ -41,6 +40,16 @@ h4,
 h5 {
     font-family: 'Quicksand', sans-serif;
     color: $color-dark-0 !important;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+md-list-item {
+    text-overflow: ellipsis;
 }
 
 sup {
@@ -238,7 +247,7 @@ md-progress-spinner {
 .title-section-header {
     font-family: 'Quicksand', sans-serif;
     font-size: 16px;
-    flex-wrap: wrap;
+    text-overflow: ellipsis;
 }
 
 @media(max-width:1150px) {
@@ -295,6 +304,7 @@ md-progress-spinner {
     md-list-item {
         border-bottom: 1px solid rgba(black, .12);
         display: flex;
+        flex-wrap: wrap;
         flex-direction: column;
         align-items: flex-start;
         height: auto;

@@ -16,9 +16,6 @@ export class Personal {
     postnummerid: number = null;
     telefon = '';
     opprettet: Date;
-    personal_kort: PersonalKort[] = null;
-    paarorende: Paarorende[];
-    grupper: Gruppe[];
     personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;

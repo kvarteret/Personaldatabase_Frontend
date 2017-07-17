@@ -27,6 +27,8 @@ export class PersonalService {
         selectedVerv: Verv,
         selectedHistorie: Historie,
         personell: Personal[],
+        paarorende: Paarorende[],
+        personalKort: PersonalKort[],
         searchPersonell: Personal[],
     };
 
@@ -48,6 +50,12 @@ export class PersonalService {
     personell: Observable<Personal[]>;
     private _personell: BehaviorSubject<Personal[]>;
 
+    paarorende: Observable<Paarorende[]>;
+    private _paarorende: BehaviorSubject<Paarorende[]>;
+
+    personalKort: Observable<PersonalKort[]>;
+    private _personalKort: BehaviorSubject<PersonalKort[]>;
+
     searchPersonell: Observable<Personal[]>;
     private _searchPersonell: BehaviorSubject<Personal[]>;
 
@@ -63,6 +71,8 @@ export class PersonalService {
             selectedVerv: null,
             selectedHistorie: null,
             personell: [],
+            paarorende: [],
+            personalKort: [],
             searchPersonell: []
         };
 
@@ -84,8 +94,16 @@ export class PersonalService {
         this._personell = new BehaviorSubject<Personal[]>(null);
         this.personell = this._personell.asObservable();
 
+        this._paarorende = new BehaviorSubject<Paarorende[]>(null);
+        this.paarorende = this._paarorende.asObservable();
+
+        this._personalKort = new BehaviorSubject<PersonalKort[]>(null);
+        this.personalKort = this._personalKort.asObservable();
+
         this._searchPersonell = new BehaviorSubject<Personal[]>(null);
         this.searchPersonell = this._personell.asObservable();
+
+        this.CheckForSelectedPersonal();
     }
 
     // Funksjonalitet for å hente og sette personell
@@ -111,29 +129,8 @@ export class PersonalService {
             .then(response => {
                 const personal = response.json();
                 this.setPersonal(personal);
-                for (let i = 0; i < this.dataStore.personell.length; i++) {
-                    if (personal.id === this.dataStore.personell[i].id) {
-                        break;
-                    }
-                    if (i === this.dataStore.personell.length - 1) {
-                        if (personal.id !== this.dataStore.selectedPersonal[i]) {
-                            this.dataStore.personell.push(personal);
-                            this._personell.next(Object.assign({}, this.dataStore).personell);
-                        }
-                    }
-                }
-                this.getAllInternkort(id);
+                this.getAllInternkort(this.dataStore.selectedPersonal);
                 this.getAllPaarorende(this.dataStore.selectedPersonal);
-            });
-    }
-
-    selectPersonal(personal: Personal): any {
-        return this.http.extendedGet(this.ss.baseUrl + 'personal/get/' + personal.id)
-            .toPromise()
-            .then(response => {
-                const selectedPersonal = response.json();
-                this.setPersonal(selectedPersonal);
-                this.getAllInternkort(selectedPersonal.id);
             });
     }
 
@@ -233,11 +230,16 @@ export class PersonalService {
         return this.http.extendedGet(this.ss.baseUrl + 'paarorende/getall/' + personal.id)
             .toPromise()
             .then(result => {
-                this.dataStore.selectedPersonal = personal;
-                this.dataStore.selectedPersonal.paarorende = result.json();
-                this.setPersonal(this.dataStore.selectedPersonal);
+                this.setPaarorende(result.json());
             });
     }
+
+    private setPaarorende(paarorende: Paarorende[]): void {
+        this.dataStore.paarorende = paarorende;
+        this._paarorende.next(Object.assign({}, this.dataStore).paarorende);
+        sessionStorage.setItem(SessionConstants.AllContacts, JSON.stringify(paarorende));
+    }
+
 
     selectPaarorende(paarorende: Paarorende) {
         this.dataStore.selectedPaarorende = paarorende;
@@ -262,10 +264,10 @@ export class PersonalService {
     }
 
     private updatePaarorendeInDataStore(paarorende: Paarorende): void {
-        for (let i = 0; i < this.dataStore.selectedPersonal.paarorende.length; i++) {
-            if (paarorende.id = this.dataStore.selectedPersonal.paarorende[i].id) {
-                this.dataStore.selectedPersonal.paarorende[i] = paarorende;
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+        for (let i = 0; i < this.dataStore.paarorende.length; i++) {
+            if (paarorende.id = this.dataStore.paarorende[i].id) {
+                this.dataStore.paarorende[i] = paarorende;
+                this._paarorende.next(Object.assign({}, this.dataStore).paarorende);
             }
         }
     }
@@ -286,10 +288,10 @@ export class PersonalService {
     }
 
     private deletePaarorendeFromDataStore(paarorende: Paarorende): void {
-        for (let i = 0; i < this.dataStore.selectedPersonal.paarorende.length; i++) {
-            if (paarorende.id = this.dataStore.selectedPersonal.paarorende[i].id) {
-                this.dataStore.selectedPersonal.paarorende.splice(i - 1);
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+        for (let i = 0; i < this.dataStore.paarorende.length; i++) {
+            if (paarorende.id = this.dataStore.paarorende[i].id) {
+                this.dataStore.paarorende.splice(i - 1);
+                this._paarorende.next(Object.assign({}, this.dataStore).paarorende);
                 return;
             }
         }
@@ -310,21 +312,20 @@ export class PersonalService {
             });
     }
 
-    getAllInternkort(id: number) {
-        return this.http.extendedGet(this.ss.baseUrl + 'personal/getallkort/' + id)
+    getAllInternkort(personal: Personal) {
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/getallkort/' + personal.id)
             .toPromise()
             .then(internkort => {
                 const decoded = internkort.json();
                 this.setInternkort(decoded);
-                this.getAllPaarorende(this.dataStore.selectedPersonal);
             });
     }
 
 
     setInternkort(internkort: PersonalKort[]) {
-        this.dataStore.selectedPersonal.personal_kort = internkort;
-        this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
-        sessionStorage.setItem(SessionConstants.SelectedPerson, JSON.stringify(this.dataStore.selectedPersonal));
+        this.dataStore.personalKort = internkort;
+        this._personalKort.next(Object.assign({}, this.dataStore).personalKort);
+        sessionStorage.setItem(SessionConstants.AllInternalCard, JSON.stringify(this.dataStore.personalKort));
     }
 
     selectInternkort(internkort: PersonalKort) {
@@ -347,7 +348,7 @@ export class PersonalService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
-                    this.getAllInternkort(internkort.id_personal);
+                    this.getAllInternkort(this.dataStore.selectedPersonal);
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
@@ -362,8 +363,8 @@ export class PersonalService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.getAllInternkort(this.dataStore.selectedPersonal);
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
-                    this.getAllInternkort(internkort.id_personal);
                     return true;
                 }
             }).catch(() => {
@@ -372,10 +373,10 @@ export class PersonalService {
     }
 
     private deleteInternkortFromDataStore(internkort: PersonalKort): void {
-        for (let i = 0; i < this.dataStore.selectedPersonal.personal_kort.length; i++) {
-            if (internkort.id = this.dataStore.selectedPersonal.personal_kort[i].id) {
-                this.dataStore.selectedPersonal.personal_kort.splice(i - 1);
-                this._selectedPersonal.next(Object.assign({}, this.dataStore).selectedPersonal);
+        for (let i = 0; i < this.dataStore.personalKort.length; i++) {
+            if (internkort.id = this.dataStore.personalKort[i].id) {
+                this.dataStore.personalKort.splice(i - 1);
+                this._personalKort.next(Object.assign({}, this.dataStore).personalKort);
                 return;
             }
         }
@@ -387,7 +388,7 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.deleteInternkortFromDataStore(internkort);
-                    this.getAllInternkort(internkort.id_personal);
+                    this.getAllInternkort(this.dataStore.selectedPersonal);
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }

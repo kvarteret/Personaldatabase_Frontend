@@ -29,6 +29,7 @@
 .full-width {
     width: 100%;
     overflow: hidden;
+    max-width:100%; 
 }
 
 .search-inline {
@@ -99,15 +100,17 @@ md-grid-tile {
 
 .profile-icon {
     height: 30px;
-    min-width: 30px;
+    width: 30px;
     margin-right: 15px;
     border-radius: 2px;
-    margin-top: 0px;
-    margin-left: 0;
     background-color: rgba(black, .12);
-    flex: 0 1 auto;
-    align-content: flex-start;
-    align-self: center;
+}
+
+.profile-icon-lul {
+    margin-left: 2px;
+    font-size: 25px;
+    margin-top: 2px;
+    display: block;
 }
 
 md-checkbox {
@@ -115,6 +118,7 @@ md-checkbox {
 }
 
 @media(max-width:900px) {
+
     .left-margin,
     .right-margin {
         margin: 0;
@@ -132,7 +136,6 @@ md-checkbox {
         width: 30px;
         margin-right: 15px;
         border-radius: 2px;
-        margin-top: 15px;
         margin-left: 0;
         flex: 0 1 auto;
         align-content: flex-start;
@@ -140,11 +143,9 @@ md-checkbox {
     }
     .profile-icon {
         height: 30px;
-        min-width: 30px;
+        width: 30px;
         margin-right: 15px;
         border-radius: 2px;
-        margin-top: 15px;
-        margin-left: 0;
         background-color: rgba(black, .12);
         flex: 0 1 auto;
         align-content: flex-start;

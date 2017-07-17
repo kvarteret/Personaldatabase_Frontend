@@ -57,9 +57,9 @@
 
             <button md-raised-button class="block-button margin-top" (click)="updatePersonal()" *ngIf="!isTilskuer">Lagre endringer</button>
             <h4 class="center-when-small">Pårørende</h4>
-            <p *ngIf="personal.paarorende == undefined || personal.paarorende.length == 0">Personen har ingen registrerte pårørende.</p>
+            <p *ngIf="paarorende == undefined || paarorende.length == 0">Personen har ingen registrerte pårørende.</p>
             <md-list *ngIf="!smallScreen" class="full-width">
-                <md-list-item class="item" *ngFor="let paarorende of personal.paarorende">
+                <md-list-item class="item" *ngFor="let paarorende of paarorende">
                     <div class="item-title" (click)="editPaarorende(paarorende)">
                         <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
                         <p class="item-title-section-smaller">Tlf {{paarorende.telefon}}</p>
@@ -70,7 +70,7 @@
                 </md-list-item>
             </md-list>
             <md-list *ngIf="smallScreen" class="full-width top-margin-small">
-                <md-list-item class="item full-width small-bottom-margin" *ngFor="let paarorende of personal.paarorende">
+                <md-list-item class="item full-width small-bottom-margin" *ngFor="let paarorende of paarorende">
                     <div class="full-width">
                         <div (click)="editPaarorende(paarorende)">
                             <p class="full-width" md-line class="item-title-section title-section-header">{{paarorende.navn}}</p>
@@ -83,9 +83,9 @@
             <button md-raised-button class="block-button small-margin-top" (click)="addPaarorende()" *ngIf="!isTilskuer">Legg til pårørende</button>
 
             <h4 class="center-when-small">Internkort</h4>
-            <p *ngIf="personal.personal_kort == undefined || personal.personal_kort.length == 0">Personen har ingen registrerte internkort.</p>
+            <p *ngIf="internkort == undefined || internkort.length == 0">Personen har ingen registrerte internkort.</p>
             <md-list class="full-width">
-                <md-list-item class="item" *ngFor="let internkort of personal.personal_kort">
+                <md-list-item class="item" *ngFor="let internkort of internkort">
                     <div class="item-title" (click)="editInternkort(internkort)">
                         <p class="item-title-section title-section-header">Kortnummer: {{internkort.kortnummer}}</p>
                     </div>

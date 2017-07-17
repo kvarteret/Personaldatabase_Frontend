@@ -36,7 +36,7 @@ sup {
     margin: 0 auto;
     padding-bottom: 50px;
     padding-top: 20px;
-    width: $column-width;
+    max-width: $column-width;
 }
 
 .progress {
