@@ -43,10 +43,7 @@ export class NewVervComponent implements OnInit {
             this.verv.id_gruppe = this.gruppe.id;
             this.vs.addVerv(new OutVerv(this.verv)).then(success => {
                     if (success) {
-                        this.snackBar.showAddSuccessFeedback(EntityNameConstants.Position);
                         this.back();
-                    } else {
-                        this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
                     }
                 });
         } else {

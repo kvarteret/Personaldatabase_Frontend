@@ -53,13 +53,7 @@ export class BrukereComponent implements OnInit {
     }
 
     deleteAccount(account: Account) {
-        this.as.deleteAccount(account).then(success => {
-                if (success) {
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
-                }
-            });
+        this.as.deleteAccount(account);
     }
 
     addBruker() {

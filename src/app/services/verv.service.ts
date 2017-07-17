@@ -5,7 +5,8 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { Verv, OutVerv } from './../models/verv';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
-import { SessionConstants } from 'app/constants';
+import { SnackBarService } from './snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 
 
 @Injectable()
@@ -24,7 +25,8 @@ export class VervService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             verv: [],
@@ -74,7 +76,11 @@ export class VervService {
         return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
+                }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
             });
     }
 
@@ -85,8 +91,11 @@ export class VervService {
             .then(response => {
                 if (response.ok) {
                     this.dataStore.verv.push(verv);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
             });
     }
 
@@ -105,8 +114,11 @@ export class VervService {
             .then(response => {
                 if (response.ok) {
                     this.removeVervFromDataStore(verv);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
             });
     }
 }

@@ -205,10 +205,7 @@ export class AddGruppehistorikkComponent implements OnInit {
             if (this.historieListe.length > 0) {
                 this.hs.insertHistorier(this.historieListe).then(success => {
                     if (success) {
-                        this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                         this.back();
-                    } else {
-                        this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
                     }
                 });
             } else {

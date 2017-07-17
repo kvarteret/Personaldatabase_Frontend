@@ -75,10 +75,7 @@ export class EditGruppeInfoComponent implements OnInit {
         }
         this.gs.updateGruppe(this.gruppe).then(success => {
             if (success) {
-                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
                 this.back();
-            } else {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
             }
         });
     }

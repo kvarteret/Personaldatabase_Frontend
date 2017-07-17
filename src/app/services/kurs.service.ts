@@ -8,6 +8,7 @@ import { Kurs, KursAdd } from './../models/kurs';
 import { HistorieKurs } from '../models/historie_kurs';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from 'app/services/http.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Injectable()
@@ -25,7 +26,8 @@ export class KursService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedKurs: null,
@@ -84,9 +86,14 @@ export class KursService {
         return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
             .toPromise()
             .then(response => {
-                const kursId = response.json();
-                this.getKurs(kursId);
-                return true;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Course);
+                    const kursId = response.json();
+                    this.getKurs(kursId);
+                    return true;
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Course);
             });
     }
 
@@ -95,7 +102,12 @@ export class KursService {
         return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/addall', body)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             });
     }
 
@@ -105,9 +117,12 @@ export class KursService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);
                     this.selectKurs(kurs);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Course);
             });
     }
 
@@ -139,8 +154,11 @@ export class KursService {
         return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/remove/' + id)
             .toPromise().then(response => {
                 if (response.ok) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             });
     }
 

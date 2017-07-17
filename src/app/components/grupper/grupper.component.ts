@@ -72,9 +72,6 @@ export class GrupperComponent implements OnInit {
                         this.grupper = subResponse;
                         this.sortGrupper(this.grupper);
                     });
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Group);
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Group);
                 }
             });
     }

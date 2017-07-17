@@ -121,13 +121,7 @@ export class EditPersonalComponent implements OnInit {
         });
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                this.ps.deletePaarorende(paarorende).then(success => {
-                    if (success) {
-                        this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Contact);
-                    } else {
-                        this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
-                    }
-                });
+                this.ps.deletePaarorende(paarorende);
             };
         });
     }
@@ -143,13 +137,7 @@ export class EditPersonalComponent implements OnInit {
     }
 
     updatePersonal() {
-        this.ps.updatePersonal(this.personal).then(success => {
-            if (success) {
-                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Person);
-            } else {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
-            }
-        });
+        this.ps.updatePersonal(this.personal);
     }
 
     addPaarorende() {
@@ -180,13 +168,7 @@ export class EditPersonalComponent implements OnInit {
         });
         dialogRef.afterClosed().subscribe(result => {
             if (result) {
-                this.ps.deleteInternkort(internkort).then(success => {
-                    if (success) {
-                        this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.InternalCard);
-                    } else {
-                        this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
-                    }
-                });
+                this.ps.deleteInternkort(internkort);
             };
         });
     }
@@ -219,9 +201,6 @@ export class EditPersonalComponent implements OnInit {
                 if (success) {
                     this.profileImg = '';
                     this.getProfileImg();
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.File);
-                } else {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
                 }
             })
             .catch(
@@ -291,9 +270,6 @@ export class EditPersonalComponent implements OnInit {
         this.ks.removeKursHistorie(historie.id).then(success => {
             if (success) {
                 this.personalKurs.splice(this.personalKurs.indexOf(historie), 1);
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             }
         });
     }
@@ -313,9 +289,6 @@ export class EditPersonalComponent implements OnInit {
         this.hs.deleteHistorie(historie.id).then(success => {
             if (success) {
                 this.personalHistorie.splice(this.personalHistorie.indexOf(historie), 1);
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             }
         });
     }
@@ -338,9 +311,6 @@ export class EditPersonalComponent implements OnInit {
                     this.filer.splice(this.filer.indexOf(fil), 1);
                     this.imageSource = null;
                     this.pdfSource = null;
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
                 }
             });
     }
@@ -414,9 +384,6 @@ export class EditPersonalComponent implements OnInit {
         if (success) {
             this.uploadFiler.splice(this.uploadFiler.indexOf(file), 1);
             this.getAllFiles(this.personal);
-            this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
-        } else {
-            this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
         }
     }
 

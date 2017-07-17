@@ -66,10 +66,7 @@ export class EditPersonalhistorikkComponent implements OnInit {
 
         this.hs.updateHistorie(this.historie).then(success => {
             if (success) {
-                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
                 this.back();
-            } else {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
             }
         });
     }

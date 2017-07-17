@@ -101,8 +101,7 @@ export class KursViewComponent implements OnInit {
     removeKursHistorie(historie: HistorieListItemForKurs) {
         this.ks.removeKursHistorie(historie.id)
             .then(response => {
-                if (response === true) {
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+                if (response) {
                     for (let i = 0; i < this.historie.length; i++) {
                         if (this.historie[i].id === historie.id) {
                             this.historie.splice(i, 1);
@@ -113,8 +112,6 @@ export class KursViewComponent implements OnInit {
                             this.limitedHistorie.splice(i, 1);
                         }
                     }
-                } else {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
                 }
             });
     }

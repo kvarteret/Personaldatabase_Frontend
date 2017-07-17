@@ -106,10 +106,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
 
         this.hs.addPersonalHistorie(obj).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                 this.back();
-            } else {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             }
         });
     }

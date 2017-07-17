@@ -7,7 +7,8 @@ import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../mode
 import { ServerService } from './server.service';
 import { Gruppe, GruppeAssoc } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
-import { LocalStorageConstants, RouteConstants, SessionConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { LocalStorageConstants, RouteConstants, SessionConstants, EntityNameConstants } from 'app/constants';
 
 
 @Injectable()
@@ -31,7 +32,8 @@ export class AccountService {
     constructor(
         private http: ExtendedHttpService,
         private router: Router,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedAccount: null,
@@ -137,8 +139,12 @@ export class AccountService {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/register', body)
             .toPromise()
-            .then(result => {
-                const accountId = result.text;
+            .then(response => {
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.User);
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.User);
             });
     }
 
@@ -214,9 +220,11 @@ export class AccountService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
                     this.updateAccountInDataStore(account);
-                    return true;
                 }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
             });
     }
 
@@ -228,13 +236,16 @@ export class AccountService {
         }
     }
 
-    deleteAccount(account: Account) {
+    deleteAccount(account: Account): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id)
             .toPromise().then(response => {
                 if (response.ok) {
                     this.removeAccountFromDataStore(account);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
             });
     }
 
@@ -265,11 +276,6 @@ export class AccountService {
                     return response.json();
                 }
             });
-    }
-
-    handleError(error: any): Promise<any> {
-        console.error('An error occurred', error);
-        return Promise.reject(error.message || error);
     }
 
     private getAuthLevel() {

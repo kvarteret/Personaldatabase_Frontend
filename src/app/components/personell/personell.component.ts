@@ -142,13 +142,7 @@ export class PersonellComponent implements OnInit {
     }
 
     deletePerson(personal: Personal) {
-        this.ps.removePersonal(personal).then(success => {
-            if (success) {
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Person);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
-            }
-        });
+        this.ps.removePersonal(personal);
     }
 
     editPersonal(personal) {

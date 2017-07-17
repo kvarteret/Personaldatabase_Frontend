@@ -131,10 +131,6 @@ export class GruppeViewComponent implements OnInit {
         this.currentSemester = year + ' ' + semString;
     }
 
-    newGruppe() {
-        this.gs.newGruppe(this.gruppe);
-    }
-
     addGruppeHistorikk() {
         this.gs.selectGruppe(this.gruppe);
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.AddGroupHistory]);
@@ -248,7 +244,6 @@ export class GruppeViewComponent implements OnInit {
     removeHistorie(historie: HistorieListItemGruppe, semester: number) {
         this.hs.deleteHistorie(historie.id).then(success => {
             if (success) {
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                 if (semester === 1) {
                     this.limitedCurrent.splice(this.limitedCurrent.indexOf(historie), 1);
                 } else if (semester === 2) {
@@ -257,8 +252,6 @@ export class GruppeViewComponent implements OnInit {
                     this.limitedThird.splice(this.limitedThird.indexOf(historie), 1);
                 }
                 this.gruppeHistorikk.splice(this.gruppeHistorikk.indexOf(historie), 1);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             }
         });
     }
@@ -270,18 +263,6 @@ export class GruppeViewComponent implements OnInit {
 
     editGruppeVerv(verv: Verv) {
         if (verv.editable === undefined || verv.editable === false) { verv.editable = true; } else { verv.editable = false; }
-    }
-
-    submit(verv: Verv) {
-        this.vs.updateVerv(verv)
-            .then(result => {
-                verv.editable = false;
-                if (result) {
-                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
-                } else {
-                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
-                }
-            });
     }
 
     newVerv() {
@@ -307,13 +288,7 @@ export class GruppeViewComponent implements OnInit {
     }
 
     removeGruppeVerv(verv: Verv) {
-        this.vs.deleteVerv(verv).then(success => {
-            if (success) {
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
-            }
-        });
+        this.vs.deleteVerv(verv);
     }
 
     visitKurs(kurs: Kurs) {

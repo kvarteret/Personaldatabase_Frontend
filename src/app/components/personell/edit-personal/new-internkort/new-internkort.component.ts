@@ -37,10 +37,7 @@ export class NewInternkortComponent implements OnInit {
         delete internkort.opprettet;
         this.ps.addInternkort(this.internkort).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                 this.back();
-            } else {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
             }
         });
     }

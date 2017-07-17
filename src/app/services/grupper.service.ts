@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import { ServerService } from './server.service';
-import { ExtendedHttpService } from 'app/services/http.service';
 
-import 'rxjs/add/operator/toPromise';
 import { Gruppe } from './../models/grupper';
 import { Kurs } from './../models/kurs';
-import { SessionConstants } from 'app/constants';
+import { ServerService } from './server.service';
+import { ExtendedHttpService } from 'app/services/http.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 
 @Injectable()
 export class GrupperService {
@@ -26,7 +26,8 @@ export class GrupperService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedGruppe: null,
@@ -99,8 +100,11 @@ export class GrupperService {
                     const id = response.json();
                     gruppe.id = id;
                     this.addGruppeToDataStore(gruppe);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
             });
     }
 
@@ -119,9 +123,12 @@ export class GrupperService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Group);
                     this.updateGruppeInDataStore(gruppe);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Group);
             });
     }
 
@@ -140,8 +147,11 @@ export class GrupperService {
             .then(response => {
                 if (response.ok) {
                     this.removeGruppeFromDataStore(gruppe);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Group);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Group);
             });
     }
 

@@ -25,10 +25,7 @@ export class NewGruppeComponent implements OnInit {
     newGruppe() {
         this.gs.newGruppe(this.gruppe).then(success => {
                 if (success) {
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
                     this.back();
-                } else {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
                 }
             });
     }

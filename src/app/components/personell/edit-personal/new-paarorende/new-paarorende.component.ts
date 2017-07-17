@@ -42,10 +42,7 @@ export class NewPaarorendeComponent implements OnInit {
         if (this.paarorende.navn && this.paarorende.telefon) {
             this.ps.addPaarorende(this.paarorende).then(success => {
                 if (success) {
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Contact);
                     this.back();
-                } else {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Contact);
                 }
             });
         } else {

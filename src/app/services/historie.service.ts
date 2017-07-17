@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
 
 import { Historie } from './../models/historie';
 import { Personal } from '../models/personal';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
-import { SessionConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 
 @Injectable()
 export class HistorieService {
@@ -29,7 +29,8 @@ export class HistorieService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedHistorie: null,
@@ -72,7 +73,12 @@ export class HistorieService {
         return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             });
     }
 
@@ -81,7 +87,12 @@ export class HistorieService {
         return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
             });
     }
 
@@ -89,15 +100,19 @@ export class HistorieService {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             });
     }
 
     getAllPersonalHistorie(id: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal/' + id)
             .toPromise()
-            .then(
-            response => {
+            .then(response => {
                 this.dataStore.personalHistorier = response.json();
                 sessionStorage.setItem(SessionConstants.AllPersonHistories, JSON.stringify(this.personalHistorier));
                 this._personalHistorier.next(Object.assign({}, this.dataStore).personalHistorier);
@@ -110,7 +125,11 @@ export class HistorieService {
         return this.http.jsonPost(this.ss.baseUrl + 'historie/add', body)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             });
     }
 

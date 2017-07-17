@@ -2,7 +2,6 @@ import { Injectable, Component } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import 'rxjs/add/operator/toPromise';
 
 import { Personal } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
@@ -12,7 +11,8 @@ import { Verv } from './../models/verv';
 import { Historie } from './../models/historie';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
-import { SessionConstants } from 'app/constants';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 import { PersonellComponent } from 'app/components/personell/personell.component';
 import { AddGruppehistorikkComponent } from 'app/components/grupper/add-gruppehistorikk/add-gruppehistorikk.component';
 import { AddKurshistorikkComponent } from 'app/components/kurs/add-kurshistorikk/add-kurshistorikk.component';
@@ -53,7 +53,8 @@ export class PersonalService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedPersonal: null,
@@ -171,8 +172,11 @@ export class PersonalService {
                     this.setPersonal(personal);
                     const id = response.json();
                     this.getPersonal(id);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
             });
     }
 
@@ -194,8 +198,11 @@ export class PersonalService {
                 if (response.ok) {
                     this.updatePersonalInDataStore(personal);
                     this.getPersonal(personal.id);
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
             });
     }
 
@@ -213,8 +220,11 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.removePersonalFromDataStore(personal);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
             });
     }
 
@@ -243,8 +253,11 @@ export class PersonalService {
                 if (response.ok) {
                     this.getAllPaarorende(this.dataStore.selectedPersonal);
                     this.selectPaarorende(paarorende);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Contact);
             });
     }
 
@@ -264,8 +277,11 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.updatePaarorendeInDataStore(paarorende);
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
             });
     }
 
@@ -286,8 +302,11 @@ export class PersonalService {
                 if (response.ok) {
                     this.deletePaarorendeFromDataStore(paarorende);
                     this.getAllPaarorende(this.dataStore.selectedPersonal);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
             });
     }
 
@@ -329,8 +348,11 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.getAllInternkort(internkort.id_personal);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
             });
     }
 
@@ -340,9 +362,12 @@ export class PersonalService {
             .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                     this.getAllInternkort(internkort.id_personal);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
             });
     }
 
@@ -363,8 +388,11 @@ export class PersonalService {
                 if (response.ok) {
                     this.deleteInternkortFromDataStore(internkort);
                     this.getAllInternkort(internkort.id_personal);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
             });
     }
 
@@ -412,7 +440,11 @@ export class PersonalService {
         return this.http.filePost(this.ss.baseUrl + 'personalbilde/upload/' + personal.id, file)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.File);
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
             });
     }
 
@@ -430,7 +462,11 @@ export class PersonalService {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personalId, file)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
             });
     }
 
@@ -438,7 +474,11 @@ export class PersonalService {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/uploadtogruppe/' + personalId + '/' + gruppeId, file)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
+                }
+            }).catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
             });
     }
 
@@ -462,7 +502,11 @@ export class PersonalService {
         return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
             .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
+                }
+            }).catch(() => {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
             });
     }
 }

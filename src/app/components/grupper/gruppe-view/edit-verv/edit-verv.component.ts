@@ -45,10 +45,7 @@ export class EditVervComponent implements OnInit {
         if (this.verv.verv !== '' && this.verv.pingvinpoeng !== null) {
             this.vs.updateVerv(this.verv).then(success => {
                 if (success) {
-                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
                     this.back();
-                } else {
-                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
                 }
             });
         } else {

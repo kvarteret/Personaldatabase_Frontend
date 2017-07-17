@@ -38,13 +38,7 @@ export class ViewBrukerComponent implements OnInit {
 
     updateAccount() {
         const account = this.account;
-        this.as.updateAccount(account).then(success => {
-                if (success) {
-                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
-                } else {
-                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
-                }
-            });
+        this.as.updateAccount(account);
     }
 
     changeRestrictions() {

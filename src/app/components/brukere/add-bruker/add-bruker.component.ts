@@ -29,8 +29,10 @@ export class AddBrukerComponent implements OnInit {
 
     registerAccount() {
         this.as.registerAccount(this.account)
-            .then(result => {
-                this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.Users]);
+            .then(success => {
+                if (success) {
+                    this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.Users]);
+                }
             });
     }
 
