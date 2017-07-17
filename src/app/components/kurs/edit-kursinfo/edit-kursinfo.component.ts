@@ -32,6 +32,10 @@ export class EditKursInfoComponent implements OnInit {
     }
 
     submit() {
+        if (!this.kurs.navn) {
+            this.snackBar.showMissingInputFeedback('Navn');
+            return;
+        }
         this.ks.updateKurs(this.kurs).then(success => {
             if (success) {
                 this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);

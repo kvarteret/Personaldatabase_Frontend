@@ -40,12 +40,13 @@ md-list-item {
     height: 100%;
 }
 
+
 /deep/ .quick-search label {
-    color: $color-light !important;
+    color: rgba(#fff, 1);
     font-family: 'Quicksand', sans-serif;
 }
 
-/deep/ .quick-search {
+.quick-search {
     color: $color-light !important;
     font-family: 'Quicksand', sans-serif !important;
     font-weight: lighter !important;
@@ -56,7 +57,7 @@ md-list-item {
 }
 
 /deep/ .quick-search .mat-input-underline {
-    color: $color-light;
+    color: $color-light !important;
     background-color: $color-primary-1;
 }
 
@@ -208,13 +209,18 @@ md-list-item:hover {
 
 .profile-icon {
     height: 30px;
-    min-width: 30px;
+    width: 30px;
     margin-right: 15px;
     border-radius: 2px;
-    margin-left: 0;
-    flex: 0 1 auto;
-    align-content: auto;
     background-color: rgba(black, .12);
+}
+
+.profile-icon-lul {
+    margin-left:2px;
+    font-size:25px;
+    margin-top:2px;
+    display:block;
+
 }
 
 .autocomplete-options {

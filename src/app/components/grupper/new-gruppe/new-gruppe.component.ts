@@ -23,13 +23,22 @@ export class NewGruppeComponent implements OnInit {
     ngOnInit() { }
 
     newGruppe() {
+        if (!this.gruppe.navn) {
+            this.snackBar.showMissingInputFeedback('Navn');
+            return;
+        }
+        if (!this.gruppe.beskrivelse) {
+            this.snackBar.showMissingInputFeedback('Beskrivelse');
+            return;
+        }
         this.gs.newGruppe(this.gruppe).then(success => {
-                if (success) {
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
-                    this.back();
-                } else {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
-                }
+            if (success) {
+                this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
+                this.back();
+            }
+        })
+            .catch(() => {
+                this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
             });
     }
 

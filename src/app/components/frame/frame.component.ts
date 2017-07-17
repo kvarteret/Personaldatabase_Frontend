@@ -187,7 +187,7 @@ export class FrameComponent implements OnInit {
     }
 
     navigateToProfile(personal: Personal) {
-        this.ps.selectPersonal(personal)
+        this.ps.getPersonal(personal.id)
             .then(response => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
             });

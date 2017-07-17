@@ -32,6 +32,23 @@ export class NewPersonalComponent implements OnInit {
     }
 
     newPersonal() {
+        if (!this.personal.fornavn) {
+            this.snackBar.showMissingInputFeedback('Fornavn');
+            return;
+        }
+        if (!this.personal.etternavn) {
+            this.snackBar.showMissingInputFeedback('Etternavn');
+            return;
+        }
+        if (!this.personal.telefon) {
+            this.snackBar.showMissingInputFeedback('Telefon');
+            return;
+        }
+        if (!this.personal.fodselsdato) {
+            this.snackBar.showMissingInputFeedback('Fødselsdato');
+            return;
+        }
+
         this.personal.kjonn = this.gender;
         this.ps.insertPersonal(this.personal).then(success => {
             if (success) {

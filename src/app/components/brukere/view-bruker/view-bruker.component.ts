@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
 import { SnackBarService } from 'app/services/snackbar.service';
+import { ValidationService } from 'app/services/validation.service';
 import { StatusPipe } from './../../../pipes/status-pipe';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
@@ -23,6 +24,7 @@ export class ViewBrukerComponent implements OnInit {
         private router: Router,
         public snackBar: SnackBarService,
         private as: AccountService,
+        private vs: ValidationService,
         private pipe: StatusPipe
     ) { }
 
@@ -37,8 +39,21 @@ export class ViewBrukerComponent implements OnInit {
     }
 
     updateAccount() {
-        const account = this.account;
-        this.as.updateAccount(account).then(success => {
+        if (!this.account.name) {
+            this.snackBar.showMissingInputFeedback('Navn');
+            return;
+        }
+        if (!this.account.email) {
+            this.snackBar.showMissingInputFeedback('E-post');
+            return;
+        }
+               const validEmail = this.vs.validateEmail(this.account.email);
+        if (!validEmail) {
+            this.snackBar.showCustomFeedback('E-post adressen er ugyldig.', 2000);
+            return;
+        }
+
+        this.as.updateAccount(this.account).then(success => {
                 if (success) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
                 } else {

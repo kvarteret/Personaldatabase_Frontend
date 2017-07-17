@@ -25,6 +25,10 @@ export class NewKursComponent implements OnInit {
     ngOnInit() { }
 
     newKurs() {
+        if (!this.kurs.navn) {
+            this.snackBar.showMissingInputFeedback('Navn');
+            return;
+        }
         this.ks.insertKurs(this.kurs)
             .then(result => {
                 if (result) {

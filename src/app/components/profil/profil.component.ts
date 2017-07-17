@@ -3,6 +3,7 @@ import { Location } from '@angular/common';
 import { StatusPipe } from '../../pipes/status-pipe';
 import { AccountService } from '../../services/account.service';
 import { SnackBarService } from 'app/services/snackbar.service';
+import { ValidationService } from 'app/services/validation.service';
 import { Account } from '../../models/account';
 import { EntityNameConstants } from 'app/constants';
 
@@ -26,6 +27,7 @@ export class ProfilComponent implements OnInit {
         private location: Location,
         private as: AccountService,
         private snackBar: SnackBarService,
+        private vs: ValidationService,
         private statusPipe: StatusPipe
     ) { }
 
@@ -38,7 +40,26 @@ export class ProfilComponent implements OnInit {
     }
 
     saveAccount() {
-        this.as.updateAccount(this.account);
+        if (!this.account.name) {
+            this.snackBar.showMissingInputFeedback('Navn');
+            return;
+        }
+        if (!this.account.email) {
+            this.snackBar.showMissingInputFeedback('E-post');
+            return;
+        }
+        const validEmail = this.vs.validateEmail(this.account.email);
+        if (!validEmail) {
+            this.snackBar.showCustomFeedback('E-post adressen er ugyldig.', 2000);
+            return;
+        }
+        this.as.updateAccount(this.account)
+            .then(() => {
+                this.snackBar.showUpdateSuccessFeedback('Brukeren');
+            })
+            .catch(() => {
+                this.snackBar.showUpdateFailureFeedback('Brukeren');
+            });
     }
 
     togglePasswordChange() {
@@ -46,6 +67,15 @@ export class ProfilComponent implements OnInit {
     }
 
     changePassword() {
+          if (this.password.new !== this.password.repeat) {
+            this.openInconsistencySnackBar();
+            return;
+        }
+        const validPassword = this.vs.passwordChecker(this.password.new);
+        if (!validPassword) {
+            return;
+        }
+
         this.as.changePassword(this.password.old, this.password.new)
             .then(response => {
                 this.snackBar.showCustomFeedback('Passordet ble oppdatert.', 5000);
@@ -56,63 +86,8 @@ export class ProfilComponent implements OnInit {
             });
     }
 
-    passwordChecker() {
-        if (this.password.new !== this.password.repeat) {
-            this.openInconsistencySnackBar();
-            return;
-        } else if (this.password.new.length < 8) {
-            this.openPasswordTooShortSnackBar();
-            return;
-        }
-
-        const uppercase = this.countUpperCaseChars(this.password.new);
-        const numerical = this.countNumericalChars(this.password.new);
-
-        if (!uppercase) {
-            this.openNoUpperCaseSnackBar();
-            return;
-        }
-        if (!numerical) {
-            this.openPasswordNotAlphaNumericalSnackBar();
-            return;
-        }
-        this.changePassword();
-    }
-
     openInconsistencySnackBar() {
-        this.snackBar.showCustomFeedback('Feltene stemmer ikke overens!');
-    }
-
-    openPasswordTooShortSnackBar() {
-        this.snackBar.showCustomFeedback('Passordet må være lengre enn 8 tegn.');
-    }
-
-    openPasswordNotAlphaNumericalSnackBar() {
-        this.snackBar.showCustomFeedback('Passordet må inneholde minimum ett tall.');
-    }
-
-    openNoUpperCaseSnackBar() {
-        this.snackBar.showCustomFeedback('Passordet må inneholde minimum én stor bokstav.');
-    }
-
-    openSuccessSnackBar() {
-        this.snackBar.showCustomFeedback('Du kan nå logge inn med det nye passordet!', 5000);
-    }
-
-    countNumericalChars(str) {
-        for (let i = 0; i < str.length; i++) {
-            if (!isNaN(str.charAt(i))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    countUpperCaseChars(str) {
-        for (let i = 0; i < str.length; i++) {
-            if (str.charAt(i) === str.charAt(i).toUpperCase()) { return true; }
-        }
-        return false;
+        this.snackBar.showCustomFeedback('Feltene stemmer ikke overens!', 2000);
     }
 
     // NAVIGATION

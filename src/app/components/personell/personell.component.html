@@ -34,10 +34,10 @@
 
         <div class="section">
             <md-input-container class="input-container right-margin">
-                <input mdInput type="number" placeholder="Pingvinpoeng over" [(ngModel)]="sok.pingvinPoengOver" />
+                <input mdInput placeholder="Pingvinpoeng over" [(ngModel)]="sok.pingvinPoengOver" />
             </md-input-container>
             <md-input-container class="input-container left-margin">
-                <input mdInput type="number" placeholder="Pingvinpoeng under" [(ngModel)]="sok.pingvinPoengUnder" />
+                <input mdInput placeholder="Pingvinpoeng under" [(ngModel)]="sok.pingvinPoengUnder" />
             </md-input-container>
         </div>
 
@@ -76,8 +76,10 @@
             <md-list *ngIf="!smallScreen" dense class="center full-width">
                 <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
                     <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"
-                        (click)="editPersonal(personal)"/>
-                    <md-icon *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+                        (click)="editPersonal(personal)" />
+                    <div *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">
+                        <md-icon class="profile-icon-lul">person</md-icon>
+                    </div>
                     <div class="item-title" (click)="editPersonal(personal)">
                         <p class="item-title-section title-section-header right-margin">{{personal.fornavn + ' ' + personal.etternavn}}</p>
                         <p class="item-title-section-small">Tlf: {{personal.telefon}}</p>
@@ -92,8 +94,11 @@
             </md-list>
             <md-list *ngIf="smallScreen" dense class="center full-width">
                 <md-list-item class="full-width" *ngFor="let personal of searchPersonellSubset">
-                    <img *ngIf="personal.personal_bilde != ''" class="profile-thumb" [src]="personal.personal_bilde" (click)="editPersonal(personal)"/>
-                    <md-icon *ngIf="personal.personal_bilde == ''" class="profile-icon" (click)="editPersonal(personal)">person</md-icon>
+                    <img *ngIf="personal.personal_bilde != ''" class="profile-thumb" [src]="personal.personal_bilde" (click)="editPersonal(personal)"
+                    />
+                    <div *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">
+                        <md-icon class="profile-icon-lul">person</md-icon>
+                    </div>
                     <div class="item-title">
                         <div (click)="editPersonal(personal)">
                             <p md-line class="item-title-section title-section-header">{{personal.fornavn + ' ' + personal.etternavn}}</p>
