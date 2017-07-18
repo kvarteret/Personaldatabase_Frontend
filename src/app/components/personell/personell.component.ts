@@ -222,11 +222,11 @@ export class PersonellComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
+            if (this.fetchThumbsTimer.ms > Constants.ThumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, Constants.thumbTimerDelay);
+        }, Constants.ThumbTimerDelay);
     }
 
     setDatePickerStart() {

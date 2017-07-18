@@ -78,7 +78,6 @@ export class AccountService {
     loginAccount(account: LoginAccount) {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/login', body)
-            .toPromise()
             .then(response => {
                 const loggedInAccount: Account = response.json();
                 loggedInAccount.rememberMe = account.rememberMe;
@@ -138,13 +137,14 @@ export class AccountService {
     registerAccount(account: RegisterAccount) {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/register', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.User);
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.User);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.User);
+                }
             });
     }
 
@@ -156,14 +156,12 @@ export class AccountService {
         };
 
         const body = JSON.stringify(obj);
-        return this.http.jsonPost(this.ss.baseUrl + 'account/changepassword', body)
-            .toPromise();
+        return this.http.jsonPost(this.ss.baseUrl + 'account/changepassword', body);
     }
 
     getAssocGrupperForCurrentUser() {
         const user = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + user.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + user.id);
     }
 
     /**
@@ -172,7 +170,6 @@ export class AccountService {
 
     getAllAccounts() {
         this.http.extendedGet(this.ss.baseUrl + 'account/getall')
-            .toPromise()
             .then(accounts => {
                 const decoded = accounts.json();
                 this.setAccounts(decoded);
@@ -186,8 +183,7 @@ export class AccountService {
 
         const body = JSON.stringify(uncoded);
         console.log(body);
-        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/forgotpassword', body)
-            .toPromise();
+        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/forgotpassword', body);
     }
 
     resetPassword(username: string, password: string, code: string) {
@@ -199,7 +195,6 @@ export class AccountService {
 
         const body = JSON.stringify(uncoded);
         return this.http.jsonPost(this.ss.baseUrl + 'account/resetpassword', body)
-            .toPromise()
             .then( response => {
                 return response;
             });
@@ -217,14 +212,15 @@ export class AccountService {
     updateAccount(account: Account): Promise<boolean> {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
                     this.updateAccountInDataStore(account);
                 }
-            }).catch(() => {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
+                }
             });
     }
 
@@ -237,15 +233,16 @@ export class AccountService {
     }
 
     deleteAccount(account: Account): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id)
-            .toPromise().then(response => {
+        return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id).then(response => {
                 if (response.ok) {
                     this.removeAccountFromDataStore(account);
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
+                }
             });
     }
 
@@ -255,8 +252,7 @@ export class AccountService {
 
     changeAccountStatus(newRole) {
         const body = JSON.stringify(newRole);
-        return this.http.jsonPost(this.ss.baseUrl + 'authority/changeuserstatus', body)
-            .toPromise();
+        return this.http.jsonPost(this.ss.baseUrl + 'authority/changeuserstatus', body);
     }
 
     updateAfterStatusChange(newRole) {
@@ -270,7 +266,6 @@ export class AccountService {
 
     getAssociatedGrupper(id: number): Promise<GruppeAssoc[]> {
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     return response.json();

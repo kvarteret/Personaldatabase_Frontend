@@ -7,7 +7,7 @@ import { Account, AccountStatus } from 'app/models/account';
 
 @Injectable()
 export class ServerService {
-    baseUrl = Constants.baseUrl;
+    baseUrl = Constants.BaseUrl;
 
     constructor(private http: ExtendedHttpService) { }
 
@@ -21,7 +21,6 @@ export class ServerService {
 
     pingAsGroupAdmin() {
         return this.http.extendedGet(this.baseUrl + 'debug/pingasgruppeadmin')
-            .toPromise()
             .then(result => {
                 console.log(result);
             });
@@ -29,7 +28,6 @@ export class ServerService {
 
     pingGroupAsGroupAdmin(groupId: number) {
         return this.http.extendedGet(this.baseUrl + 'debug/pinggroupasgruppeadmin/' + groupId)
-            .toPromise()
             .then(result => {
                 console.log(result);
             });
@@ -37,7 +35,6 @@ export class ServerService {
 
     pingAsAdmin() {
         return this.http.extendedGet(this.baseUrl + 'debug/pingasadmin')
-            .toPromise()
             .then(result => {
                 console.log(result);
             });

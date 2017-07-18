@@ -1,14 +1,14 @@
 export class Constants {
 
-    static ADMIN = 'Administrator';
-    static GRUPPEADMIN = 'Gruppeadministrator';
-    static TILSKUER = 'Tilskuer';
+    static Admin = 'Administrator';
+    static Gruppeadmin = 'Gruppeadministrator';
+    static Tilskuer = 'Tilskuer';
 
-    // static baseUrl = 'http://localhost:5000/api/';
-    static baseUrl = 'http://dev.duodomain.no/api/';
+    static BaseUrl = 'http://localhost:5000/api/';
+    // static BaseUrl = 'http://dev.duodomain.no/api/';
 
-    static thumbTimerBuffer = 900;
-    static thumbTimerDelay = 1200;
+    static ThumbTimerBuffer = 900;
+    static ThumbTimerDelay = 1200;
 }
 
 export class SessionConstants {

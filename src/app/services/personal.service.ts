@@ -109,7 +109,6 @@ export class PersonalService {
     // Funksjonalitet for å hente og sette personell
     getPersonell() {
         this.http.extendedGet(this.ss.baseUrl + 'personal/getall')
-            .toPromise()
             .then(personell => {
                 const decoded = personell.json();
                 this.setPersonell(decoded);
@@ -125,7 +124,6 @@ export class PersonalService {
     // Funksjonalitet for å hente/opprette/manipulere spesifikk personal.
     getPersonal(id: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/get/' + id)
-            .toPromise()
             .then(response => {
                 const personal = response.json();
                 this.setPersonal(personal);
@@ -163,7 +161,6 @@ export class PersonalService {
 
         const body = JSON.stringify(personal);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/add', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.setPersonal(personal);
@@ -172,8 +169,10 @@ export class PersonalService {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
+                }
             });
     }
 
@@ -190,7 +189,6 @@ export class PersonalService {
     updatePersonal(personal: Personal): Promise<boolean> {
         const body = JSON.stringify(personal);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.updatePersonalInDataStore(personal);
@@ -198,8 +196,10 @@ export class PersonalService {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
+                }
             });
     }
 
@@ -213,22 +213,22 @@ export class PersonalService {
 
     removePersonal(personal: Personal): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/remove/' + personal.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.removePersonalFromDataStore(personal);
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Person);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
+                }
             });
     }
 
     // Funksjonalitet for å hente/sette/oppdatere spesifikk pårørende.
     getAllPaarorende(personal: Personal) {
         return this.http.extendedGet(this.ss.baseUrl + 'paarorende/getall/' + personal.id)
-            .toPromise()
             .then(result => {
                 this.setPaarorende(result.json());
             });
@@ -250,7 +250,6 @@ export class PersonalService {
     addPaarorende(paarorende: Paarorende): Promise<boolean> {
         const body = JSON.stringify(paarorende);
         return this.http.jsonPost(this.ss.baseUrl + 'paarorende/add', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.getAllPaarorende(this.dataStore.selectedPersonal);
@@ -258,8 +257,10 @@ export class PersonalService {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.Contact);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Contact);
+                }
             });
     }
 
@@ -275,15 +276,16 @@ export class PersonalService {
     updatePaarorende(paarorende: Paarorende): Promise<boolean> {
         const body = JSON.stringify(paarorende);
         return this.http.jsonPost(this.ss.baseUrl + 'paarorende/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.updatePaarorendeInDataStore(paarorende);
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
+                }
             });
     }
 
@@ -299,7 +301,6 @@ export class PersonalService {
 
     deletePaarorende(paarorende: Paarorende): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'paarorende/remove/' + paarorende.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.deletePaarorendeFromDataStore(paarorende);
@@ -307,14 +308,15 @@ export class PersonalService {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Contact);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
+                }
             });
     }
 
     getAllInternkort(personal: Personal) {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/getallkort/' + personal.id)
-            .toPromise()
             .then(internkort => {
                 const decoded = internkort.json();
                 this.setInternkort(decoded);
@@ -345,30 +347,32 @@ export class PersonalService {
     addInternkort(internkort: PersonalKort): Promise<boolean> {
         const body = JSON.stringify(internkort);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/addkort', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.getAllInternkort(this.dataStore.selectedPersonal);
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
+                }
             });
     }
 
     updateInternkort(internkort: PersonalKort): Promise<boolean> {
         const body = JSON.stringify(internkort);
         return this.http.jsonPost(this.ss.baseUrl + 'personal/updatekort', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.getAllInternkort(this.dataStore.selectedPersonal);
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
+                }
             });
     }
 
@@ -384,7 +388,6 @@ export class PersonalService {
 
     deleteInternkort(internkort: PersonalKort): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/removekort/' + internkort.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.deleteInternkortFromDataStore(internkort);
@@ -392,8 +395,10 @@ export class PersonalService {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.InternalCard);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
+                }
             });
     }
 
@@ -420,7 +425,6 @@ export class PersonalService {
         if (!sok.fodselEtter == null) { sok.fodselEtter = dp.transform(sok.fodselEtter, 'yyyy-MM-dd') + 'T00:00:01'; }
         const body = JSON.stringify(sok);
         return this.http.jsonPost(this.ss.baseUrl + 'search/getsearchresults', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.setSearchPersonell(sok, response.json());
@@ -431,7 +435,6 @@ export class PersonalService {
 
     getAllGrupper() {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/getallgrupper/' + this.dataStore.selectedPersonal.id)
-            .toPromise()
             .then(result => {
                 return result.json();
             });
@@ -439,47 +442,48 @@ export class PersonalService {
 
     uploadProfileImg(file: File, personal: Personal): Promise<boolean> {
         return this.http.filePost(this.ss.baseUrl + 'personalbilde/upload/' + personal.id, file)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File);
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
+                }
             });
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
-        return this.http.extendedGet(this.ss.baseUrl + 'personalbilde/getbilde/' + personal.id + '/' + thumb)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'personalbilde/getbilde/' + personal.id + '/' + thumb);
     }
 
     getAllFilerForPersonal(personal: Personal) {
-        return this.http.extendedGet(this.ss.baseUrl + 'personalfil/getallavailable/' + personal.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'personalfil/getallavailable/' + personal.id);
     }
 
     uploadFile(file: File, personalId: number): Promise<any> {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/upload/' + personalId, file)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
+                }
             });
     }
 
     uploadFileToGruppe(file: File, personalId: number, gruppeId: number): Promise<any> {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/uploadtogruppe/' + personalId + '/' + gruppeId, file)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
+                }
             });
     }
 
@@ -501,13 +505,14 @@ export class PersonalService {
 
     removeFil(fil: any): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'personalfil/remove/' + fil.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
+                }
             });
     }
 }

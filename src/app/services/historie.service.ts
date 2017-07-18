@@ -71,47 +71,49 @@ export class HistorieService {
     insertHistorier(historier: Historie[]): Promise<boolean> {
         const body = JSON.stringify(historier);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                }
             });
     }
 
     updateHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
+                }
             });
     }
 
     deleteHistorie(historie_id: number): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+                }
             });
     }
 
     getAllPersonalHistorie(id: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal/' + id)
-            .toPromise()
             .then(response => {
                 this.dataStore.personalHistorier = response.json();
                 sessionStorage.setItem(SessionConstants.AllPersonHistories, JSON.stringify(this.personalHistorier));
@@ -123,18 +125,18 @@ export class HistorieService {
     addPersonalHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
         return this.http.jsonPost(this.ss.baseUrl + 'historie/add', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                }
             });
     }
 
     getAllPersonalKurs(personal: Personal) {
-        return this.http.extendedGet(this.ss.baseUrl + 'historieKurs/getallforpersonal/' + personal.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'historieKurs/getallforpersonal/' + personal.id);
     }
 }

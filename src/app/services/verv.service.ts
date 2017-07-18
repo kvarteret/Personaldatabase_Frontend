@@ -43,7 +43,6 @@ export class VervService {
 
     getAllVervForGruppe(gruppeId: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'verv/getallforgruppe/' + gruppeId)
-            .toPromise()
             .then(verv => {
                 const decoded = verv.json();
                 this.setVerv(decoded);
@@ -74,28 +73,30 @@ export class VervService {
     updateVerv(verv: Verv): Promise<boolean> {
         const body = JSON.stringify(new OutVerv(verv));
         return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
                 }
-            }).catch(() => {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
+                }
             });
     }
 
     addVerv(verv): Promise<boolean> {
         const obj = JSON.stringify(verv);
         return this.http.jsonPost(this.ss.baseUrl + 'verv/add', obj)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.dataStore.verv.push(verv);
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
+                }
             });
     }
 
@@ -110,15 +111,16 @@ export class VervService {
 
     deleteVerv(verv): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.removeVervFromDataStore(verv);
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
-            }).catch(() => {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
+                }
             });
     }
 }
