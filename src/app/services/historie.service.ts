@@ -80,6 +80,7 @@ export class HistorieService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
                 }
+                return false;
             });
     }
 
@@ -95,6 +96,7 @@ export class HistorieService {
                 if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.History);
                 }
+                return false;
             });
     }
 
@@ -109,6 +111,7 @@ export class HistorieService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
                 }
+                return false;
             });
     }
 
@@ -128,11 +131,13 @@ export class HistorieService {
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
                 }
+                return false;
             });
     }
 

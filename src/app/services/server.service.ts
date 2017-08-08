@@ -12,7 +12,7 @@ export class ServerService {
     constructor(private http: ExtendedHttpService) { }
 
     pingAsTilskuer() {
-        return this.http.get(this.baseUrl + 'debug/pingastilskuer', this.http)
+        return this.http.get(this.baseUrl + 'debug/pingastilskuer')
             .toPromise()
             .then(result => {
                 console.log(result);

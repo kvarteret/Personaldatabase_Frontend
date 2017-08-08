@@ -76,11 +76,13 @@ export class VervService {
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
                 }
+                return false;
             });
     }
 
@@ -97,6 +99,7 @@ export class VervService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
                 }
+                return false;
             });
     }
 
@@ -121,6 +124,7 @@ export class VervService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
                 }
+                return false;
             });
     }
 }

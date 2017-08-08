@@ -25,7 +25,8 @@ export class HistorieListItemGruppe {
 
 export class HistorieListItemForKurs {
     id: number;
-    opprettet: string;
+    id_personal: number;
     personnavn: string;
     semester: string;
+    opprettet: string;
 }

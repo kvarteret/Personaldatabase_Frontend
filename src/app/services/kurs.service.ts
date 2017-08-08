@@ -95,6 +95,7 @@ export class KursService {
                 } else if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.Course);
                 }
+                return false;
             });
     }
 
@@ -110,6 +111,7 @@ export class KursService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
                 }
+                return false;
             });
     }
 
@@ -128,6 +130,7 @@ export class KursService {
                 } else if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Course);
                 }
+                return false;
             });
     }
 
@@ -163,6 +166,7 @@ export class KursService {
             if (error.status >= 400) {
                 this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
             }
+            return false;
         });
     }
 

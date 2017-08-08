@@ -16,18 +16,18 @@
         <h4 class="center">Kurshistorikk</h4>
         <md-list class="full-width" *ngIf="!smallScreen">
             <md-list-item class="item" *ngFor="let historie of limitedHistorie">
-                <div class="item-title">
+                <div class="item-title left-width" (click)="showPerson(historie)">
                     <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
                     <p class="item-title-additional">{{historie.semesterString}}</p>
                 </div>
-                <div class="item-action">
+                <div class="item-action right-width">
                     <button md-raised-button class="primary" (click)="openDeleteKursDialog(historie)" [disabled]="isTilskuer">Fjern</button>
                 </div>
             </md-list-item>
         </md-list>
         <md-list class="full-width" *ngIf="smallScreen">
             <md-list-item class="item" *ngFor="let historie of limitedHistorie">
-                <div class="left-width">
+                <div class="left-width left-width" (click)="showPerson(historie)">
                     <p md-line class="title-section-header">{{historie.personnavn}}</p>
                     <p md-line>{{historie.semesterString}}</p>
                 </div>
@@ -49,7 +49,7 @@
                     <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
                 </div>
                 <div class="item-action right-width">
-                    <button md-raised-button class="primary" (click)="openDeleteKoblingDialog(personal)" [disabled]="!isAdmin">Fjern</button>
+                    <button md-raised-button class="primary" (click)="openDeleteGruppekoblingDialog(gruppe)" [disabled]="!isAdmin">Fjern</button>
                 </div>
             </md-list-item>
         </md-list>

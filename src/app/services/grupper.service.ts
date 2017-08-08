@@ -105,6 +105,7 @@ export class GrupperService {
                 } else if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
                 }
+                return false;
             });
     }
 
@@ -132,6 +133,7 @@ export class GrupperService {
                 } else if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Group);
                 }
+                return false;
             });
     }
 
@@ -156,6 +158,7 @@ export class GrupperService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Group);
                 }
+                return false;
             });
     }
 

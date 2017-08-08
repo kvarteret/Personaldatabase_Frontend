@@ -216,11 +216,13 @@ export class AccountService {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
                     this.updateAccountInDataStore(account);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
                 }
+                return false;
             });
     }
 
@@ -243,6 +245,7 @@ export class AccountService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
                 }
+                return false;
             });
     }
 
