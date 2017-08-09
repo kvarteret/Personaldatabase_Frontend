@@ -40,10 +40,7 @@ export class EditInternkortComponent implements OnInit {
         delete this.internkort.opprettet;
         this.ps.updateInternkort(this.internkort).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.InternalCard);
                 this.back();
-            } else {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
             }
         });
     }

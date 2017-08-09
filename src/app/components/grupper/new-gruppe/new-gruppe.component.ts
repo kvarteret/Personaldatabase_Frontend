@@ -33,13 +33,9 @@ export class NewGruppeComponent implements OnInit {
         }
         this.gs.newGruppe(this.gruppe).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
                 this.back();
             }
-        })
-            .catch(() => {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
-            });
+        });
     }
 
     // NAVIGATION

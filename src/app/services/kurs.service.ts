@@ -8,6 +8,7 @@ import { Kurs, KursAdd } from './../models/kurs';
 import { HistorieKurs } from '../models/historie_kurs';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from 'app/services/http.service';
+import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Injectable()
@@ -25,7 +26,8 @@ export class KursService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedKurs: null,
@@ -42,7 +44,6 @@ export class KursService {
 
     getKurs(id: number): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'kurs/get/' + id)
-            .toPromise()
             .then(kurs => {
                 const decoded: Kurs = kurs.json();
                 this.selectKurs(decoded);
@@ -52,7 +53,6 @@ export class KursService {
 
     getAllKurs() {
         this.http.extendedGet(this.ss.baseUrl + 'kurs/getall')
-            .toPromise()
             .then(kurs => {
                 const decoded = kurs.json();
                 this.setKurs(decoded);
@@ -82,32 +82,55 @@ export class KursService {
     insertKurs(kurs: KursAdd): Promise<boolean> {
         const body = JSON.stringify(kurs);
         return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
-            .toPromise()
             .then(response => {
-                const kursId = response.json();
-                this.getKurs(kursId);
-                return true;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Course);
+                    const kursId = response.json();
+                    this.getKurs(kursId);
+                    return true;
+                }
+            }).catch(error => {
+                if (error.status === 409) {
+                    this.snackBar.showCustomFeedback('Kursnavnet \'' + kurs.navn + '\' er allerede i bruk.');
+                } else if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Course);
+                }
+                return false;
             });
     }
 
     insertHistorier(kursHistorier: HistorieKurs[]): Promise<boolean> {
         const body = JSON.stringify(kursHistorier);
         return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/addall', body)
-            .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                }
+                return false;
             });
     }
 
     updateKurs(kurs: Kurs): Promise<boolean> {
         const body = JSON.stringify(kurs);
         return this.http.jsonPost(this.ss.baseUrl + 'kurs/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);
                     this.selectKurs(kurs);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status === 409) {
+                    this.snackBar.showCustomFeedback('Kursnavnet \'' + kurs.navn + '\' er allerede i bruk.');
+                } else if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Course);
+                }
+                return false;
             });
     }
 
@@ -121,45 +144,44 @@ export class KursService {
     }
 
     removeKurs(kursId: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'kurs/remove/' + kursId)
-            .toPromise().then(response => {
-                if (response.ok) {
-                    this.removeKursFromDataStore(kursId);
-                    return true;
-                }
-            });
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/remove/' + kursId).then(response => {
+            if (response.ok) {
+                this.removeKursFromDataStore(kursId);
+                return true;
+            }
+        });
     }
 
     getKursHistorie(kurs: Kurs) {
-        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/getallforkurs/' + kurs.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/getallforkurs/' + kurs.id);
     }
 
     removeKursHistorie(id: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/remove/' + id)
-            .toPromise().then(response => {
-                if (response.ok) {
-                    return true;
-                }
-            });
+        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/remove/' + id).then(response => {
+            if (response.ok) {
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
+                return true;
+            }
+        }).catch(error => {
+            if (error.status >= 400) {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.History);
+            }
+            return false;
+        });
     }
 
     insertKursHistorie(historie: HistorieKurs): Promise<boolean> {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/add', body)
-            .toPromise()
-            .then(response => {
-                return true;
-            });
+        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/add', body).then(response => {
+            return true;
+        });
     }
 
     getAssociatedGrupper(kurs: Kurs) {
-        return this.http.extendedGet(this.ss.baseUrl + 'kurs/getassociatedgrupper/' + kurs.id)
-            .toPromise()
-            .then(response => {
-                const grupper = response.json();
-                sessionStorage.setItem(SessionConstants.AllAssociatedGroups, JSON.stringify(grupper));
-                return grupper;
-            });
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/getassociatedgrupper/' + kurs.id).then(response => {
+            const grupper = response.json();
+            sessionStorage.setItem(SessionConstants.AllAssociatedGroups, JSON.stringify(grupper));
+            return grupper;
+        });
     }
 }

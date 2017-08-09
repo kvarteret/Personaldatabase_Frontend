@@ -98,10 +98,7 @@ export class SemesterTransferComponent implements OnInit {
 
         this.hs.insertHistorier(this.sendHistorikk).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                 this.back();
-            } else {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
             }
         });
     }

@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { Headers, RequestOptions, Response, Jsonp } from '@angular/http';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
-import { ServerService } from './server.service';
-import { ExtendedHttpService } from 'app/services/http.service';
 
-import 'rxjs/add/operator/toPromise';
 import { Gruppe } from './../models/grupper';
 import { Kurs } from './../models/kurs';
-import { SessionConstants } from 'app/constants';
+import { ServerService } from './server.service';
+import { ExtendedHttpService } from 'app/services/http.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 
 @Injectable()
 export class GrupperService {
@@ -26,7 +26,8 @@ export class GrupperService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             selectedGruppe: null,
@@ -43,7 +44,6 @@ export class GrupperService {
 
     getAllGrupper() {
         this.http.extendedGet(this.ss.baseUrl + 'grupper/getall')
-            .toPromise()
             .then(grupper => {
                 const decoded = grupper.json();
                 this.setGrupper(decoded);
@@ -78,29 +78,34 @@ export class GrupperService {
     }
 
     getGruppe(id: number) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/get/' + id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/get/' + id);
 
     }
 
     private addGruppeToDataStore(gruppe: Gruppe): void {
         this.dataStore.grupper.push(gruppe);
         this._grupper.next(Object.assign({}, this.dataStore).grupper);
-        this.addGruppeToDataStore(gruppe);
         this.selectGruppe(gruppe);
     }
 
-    newGruppe(gruppe): Promise<boolean> {
+    newGruppe(gruppe: Gruppe): Promise<boolean> {
         const body = JSON.stringify(gruppe);
         return this.http.jsonPost(this.ss.baseUrl + 'grupper/add', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     const id = response.json();
                     gruppe.id = id;
                     this.addGruppeToDataStore(gruppe);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Group);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status === 409) {
+                    this.snackBar.showCustomFeedback('Gruppenavnet \'' + gruppe.navn + '\' er allerede i bruk.');
+                } else if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Group);
+                }
+                return false;
             });
     }
 
@@ -116,12 +121,19 @@ export class GrupperService {
     updateGruppe(gruppe: Gruppe): Promise<boolean> {
         const body = JSON.stringify(gruppe);
         return this.http.jsonPost(this.ss.baseUrl + 'grupper/update', body)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Group);
                     this.updateGruppeInDataStore(gruppe);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status === 409) {
+                    this.snackBar.showCustomFeedback('Gruppenavnet \'' + gruppe.navn + '\' er allerede i bruk.');
+                } else if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Group);
+                }
+                return false;
             });
     }
 
@@ -136,48 +148,46 @@ export class GrupperService {
 
     removeGruppe(gruppe: Gruppe): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/remove/' + gruppe.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.removeGruppeFromDataStore(gruppe);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Group);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Group);
+                }
+                return false;
             });
     }
 
     getGruppeHistorie(gruppe: Gruppe) {
-        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforgruppe/' + gruppe.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforgruppe/' + gruppe.id);
     }
 
     addGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupkurs/' + gruppe.id + '/' + kurs.id);
     }
 
     removeGruppeKurs(gruppe: Gruppe, kurs: Kurs) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupkurs/' + gruppe.id + '/' + kurs.id);
     }
 
     getAssociatedKurs(id: number) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedkurs/' + id)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedkurs/' + id);
     }
 
     getCurrentSemester() {
-        return this.http.extendedGet(this.ss.baseUrl + 'search/getcurrentsemester')
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'search/getcurrentsemester');
     }
 
     addGroupAdmin(groupId: number, accountId: number) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupadmin/' + groupId + '/' + accountId)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/addgroupadmin/' + groupId + '/' + accountId);
     }
 
     removeGroupAdmin(groupId: number, accountId: number) {
-        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupadmin/' + groupId + '/' + accountId)
-            .toPromise();
+        return this.http.extendedGet(this.ss.baseUrl + 'grupper/removegroupadmin/' + groupId + '/' + accountId);
     }
 
 }

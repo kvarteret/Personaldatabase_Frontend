@@ -52,10 +52,7 @@ export class NewPersonalComponent implements OnInit {
         this.personal.kjonn = this.gender;
         this.ps.insertPersonal(this.personal).then(success => {
             if (success) {
-                this.snackBar.showAddSuccessFeedback(EntityNameConstants.Person);
                 this.back();
-            } else {
-                this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
             }
         });
     }

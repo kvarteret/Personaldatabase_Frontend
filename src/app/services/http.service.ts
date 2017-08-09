@@ -28,47 +28,47 @@ export class ExtendedHttpService extends Http {
         return super.post(url, body, this.usePostAnonReqOpts()).catch(this.catchErrors());
     }
 
-    jsonPost(url: string, body: string) {
+    jsonPost(url: string, body: string): Promise<any> {
         if (this.shouldRefreshToken()) {
             this.refreshToken().then(() => {
-                return this.doJsonPost(url, body);
+                return this.doJsonPost(url, body).toPromise();
             });
         } else {
-            return this.doJsonPost(url, body);
+            return this.doJsonPost(url, body).toPromise();
         }
     }
 
-    private doJsonPost(url: string, body: string) {
+    private doJsonPost(url: string, body: string): Observable<any> {
         return super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
     }
 
-    filePost(url: string, file: File) {
+    filePost(url: string, file: File): Promise<any> {
         const formData = new FormData();
         formData.append('file', file);
         if (this.shouldRefreshToken()) {
             this.refreshToken().then(() => {
-                return this.doFilePost(url, formData);
+                return this.doFilePost(url, formData).toPromise();
             });
         } else {
-            return this.doFilePost(url, formData);
+            return this.doFilePost(url, formData).toPromise();
         }
     }
 
-    private doFilePost(url: string, formData: FormData) {
+    private doFilePost(url: string, formData: FormData): Observable<any> {
         return super.post(url, formData, this.usePostImageAuthReqOpts()).catch(this.catchErrors());
     }
 
-    fileDownload(url: string, file: PersonalFil) {
+    fileDownload(url: string, file: PersonalFil): void {
         if (this.shouldRefreshToken()) {
             this.refreshToken().then(() => {
-                return this.doFileDownload(url, file);
+                this.doFileDownload(url, file);
             });
         } else {
-            return this.doFileDownload(url, file);
+            this.doFileDownload(url, file);
         }
     }
 
-    private doFileDownload(url: string, file: PersonalFil) {
+    private doFileDownload(url: string, file: PersonalFil): void {
         super.get(url, this.useGetFileAuthReqOpts())
             .map((res: Response) => res.blob())
             .subscribe(data => {
@@ -93,21 +93,21 @@ export class ExtendedHttpService extends Http {
         return mimeType;
     }
 
-    extendedGet(url: string) {
+    extendedGet(url: string): Promise<any> {
         if (this.shouldRefreshToken()) {
             this.refreshToken().then(() => {
-                return this.doExtendedGet(url);
+                return this.doExtendedGet(url).toPromise();
             });
         } else {
-            return this.doExtendedGet(url);
+            return this.doExtendedGet(url).toPromise();
         }
     }
 
-    private doExtendedGet(url: string) {
+    private doExtendedGet(url: string): Observable<any> {
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
     }
 
-    fileGet(url: string) {
+    fileGet(url: string): Observable<any> {
         if (this.shouldRefreshToken()) {
             this.refreshToken().then(() => {
                 return this.doFileGet(url);
@@ -117,7 +117,7 @@ export class ExtendedHttpService extends Http {
         }
     }
 
-    private doFileGet(url: string) {
+    private doFileGet(url: string): Observable<any> {
         return new Observable((observer: Subscriber<string>) => {
             let objectUrl: string = null;
 
@@ -135,7 +135,7 @@ export class ExtendedHttpService extends Http {
         });
     }
 
-    calculateExpirationDuration() {
+    calculateExpirationDuration(): void {
         this.expirationDuration = Date.parse(localStorage.getItem(LocalStorageConstants.Expiration)) - Date.now();
     }
 
@@ -170,7 +170,7 @@ export class ExtendedHttpService extends Http {
         const user: Account = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
 
         const body = JSON.stringify(new RefreshAccount(user.username, refreshToken));
-        return this.jsonPostNoAuth(Constants.baseUrl + 'account/createtoken', body)
+        return this.jsonPostNoAuth(Constants.BaseUrl + 'account/createtoken', body)
             .toPromise()
             .then(response => {
                 const accessToken = response.json() && response.json().access_token;

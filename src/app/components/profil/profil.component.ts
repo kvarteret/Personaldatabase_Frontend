@@ -57,8 +57,10 @@ export class ProfilComponent implements OnInit {
             .then(() => {
                 this.snackBar.showUpdateSuccessFeedback('Brukeren');
             })
-            .catch(() => {
-                this.snackBar.showUpdateFailureFeedback('Brukeren');
+            .catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback('Brukeren');
+                }
             });
     }
 

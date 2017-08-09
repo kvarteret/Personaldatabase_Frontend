@@ -32,10 +32,7 @@ export class NewKursComponent implements OnInit {
         this.ks.insertKurs(this.kurs)
             .then(result => {
                 if (result) {
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Course);
                     this.back();
-                } else {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Course);
                 }
             });
     }

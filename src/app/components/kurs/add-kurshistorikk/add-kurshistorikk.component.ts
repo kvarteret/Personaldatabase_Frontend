@@ -195,10 +195,7 @@ export class AddKurshistorikkComponent implements OnInit {
             if (this.historieListe.length > 0) {
                 this.ks.insertHistorier(this.historieListe).then(success => {
                     if (success) {
-                        this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
                         this.back();
-                    } else {
-                        this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
                     }
                 });
             } else {
@@ -257,11 +254,11 @@ export class AddKurshistorikkComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
+            if (this.fetchThumbsTimer.ms > Constants.ThumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, Constants.thumbTimerDelay);
+        }, Constants.ThumbTimerDelay);
     }
 
     buildYearList() {

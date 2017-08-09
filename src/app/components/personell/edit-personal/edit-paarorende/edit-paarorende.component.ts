@@ -43,10 +43,7 @@ export class EditPaarorendeComponent implements OnInit {
         if (this.paarorende.navn && this.paarorende.telefon) {
             this.ps.updatePaarorende(this.paarorende).then(success => {
                 if (success) {
-                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Contact);
                     this.back();
-                } else {
-                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
                 }
             });
         } else if (!this.paarorende.navn) {

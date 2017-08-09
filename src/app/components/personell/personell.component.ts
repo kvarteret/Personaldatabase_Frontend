@@ -142,13 +142,7 @@ export class PersonellComponent implements OnInit {
     }
 
     deletePerson(personal: Personal) {
-        this.ps.removePersonal(personal).then(success => {
-            if (success) {
-                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Person);
-            } else {
-                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
-            }
-        });
+        this.ps.removePersonal(personal);
     }
 
     editPersonal(personal: Personal): void {
@@ -228,11 +222,11 @@ export class PersonellComponent implements OnInit {
             }
         }
         setTimeout(handler => {
-            if (this.fetchThumbsTimer.ms > Constants.thumbTimerBuffer) {
+            if (this.fetchThumbsTimer.ms > Constants.ThumbTimerBuffer) {
                 this.fetchThumbs = true;
             }
             this.fetchProfileThumb(0);
-        }, Constants.thumbTimerDelay);
+        }, Constants.ThumbTimerDelay);
     }
 
     setDatePickerStart() {

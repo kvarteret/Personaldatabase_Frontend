@@ -38,10 +38,7 @@ export class EditKursInfoComponent implements OnInit {
         }
         this.ks.updateKurs(this.kurs).then(success => {
             if (success) {
-                this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);
                 this.back();
-            } else {
-                this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Course);
             }
         });
     }

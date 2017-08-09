@@ -49,21 +49,21 @@ export namespace AccountStatus {
     export function accountStatusToRoleName(as: AccountStatus) {
         switch (as) {
             case AccountStatus.ADMIN:
-                return Constants.ADMIN;
+                return Constants.Admin;
             case AccountStatus.GRUPPEADMIN:
-                return Constants.GRUPPEADMIN;
+                return Constants.Gruppeadmin;
             case AccountStatus.TILSKUER:
-                return Constants.TILSKUER;
+                return Constants.Tilskuer;
         }
     }
 
     export function roleNameToAccountStatus(rn: string) {
         switch (rn) {
-            case Constants.ADMIN:
+            case Constants.Admin:
                 return AccountStatus.ADMIN;
-            case Constants.GRUPPEADMIN:
+            case Constants.Gruppeadmin:
                 return AccountStatus.GRUPPEADMIN;
-            case Constants.TILSKUER:
+            case Constants.Tilskuer:
                 return AccountStatus.TILSKUER;
         }
     }

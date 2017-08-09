@@ -47,19 +47,12 @@ export class ViewBrukerComponent implements OnInit {
             this.snackBar.showMissingInputFeedback('E-post');
             return;
         }
-               const validEmail = this.vs.validateEmail(this.account.email);
+        const validEmail = this.vs.validateEmail(this.account.email);
         if (!validEmail) {
             this.snackBar.showCustomFeedback('E-post adressen er ugyldig.', 2000);
             return;
         }
-
-        this.as.updateAccount(this.account).then(success => {
-                if (success) {
-                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.User);
-                } else {
-                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.User);
-                }
-            });
+        this.as.updateAccount(this.account);
     }
 
     changeRestrictions() {

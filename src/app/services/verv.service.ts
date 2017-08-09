@@ -5,7 +5,8 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { Verv, OutVerv } from './../models/verv';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
-import { SessionConstants } from 'app/constants';
+import { SnackBarService } from './snackbar.service';
+import { SessionConstants, EntityNameConstants } from 'app/constants';
 
 
 @Injectable()
@@ -24,7 +25,8 @@ export class VervService {
 
     constructor(
         private http: ExtendedHttpService,
-        private ss: ServerService
+        private ss: ServerService,
+        private snackBar: SnackBarService
     ) {
         this.dataStore = {
             verv: [],
@@ -41,7 +43,6 @@ export class VervService {
 
     getAllVervForGruppe(gruppeId: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'verv/getallforgruppe/' + gruppeId)
-            .toPromise()
             .then(verv => {
                 const decoded = verv.json();
                 this.setVerv(decoded);
@@ -72,21 +73,33 @@ export class VervService {
     updateVerv(verv: Verv): Promise<boolean> {
         const body = JSON.stringify(new OutVerv(verv));
         return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
-            .toPromise()
             .then(response => {
-                return response.ok;
+                if (response.ok) {
+                    this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
+                    return true;
+                }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Position);
+                }
+                return false;
             });
     }
 
     addVerv(verv): Promise<boolean> {
         const obj = JSON.stringify(verv);
         return this.http.jsonPost(this.ss.baseUrl + 'verv/add', obj)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.dataStore.verv.push(verv);
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.Position);
+                }
+                return false;
             });
     }
 
@@ -101,12 +114,17 @@ export class VervService {
 
     deleteVerv(verv): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'verv/remove/' + verv.id)
-            .toPromise()
             .then(response => {
                 if (response.ok) {
                     this.removeVervFromDataStore(verv);
+                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.Position);
                     return true;
                 }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Position);
+                }
+                return false;
             });
     }
 }
