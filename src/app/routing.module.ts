@@ -165,7 +165,7 @@ const routes: Routes = [
             {
                 path: RouteConstants.GroupConnections,
                 component: AddGruppeKoblingerComponent,
-                canActivate: [ActivityGuard, AdminGuard, GroupGuard]
+                canActivate: [ActivityGuard, AdminGuard, CourseGuard]
             },
             {
                 path: RouteConstants.AddGroupHistory,
