@@ -13,7 +13,7 @@
         <input [(ngModel)]="account.email" mdInput placeholder="E-post" [readonly]="!isAdmin"/>
     </md-input-container>
     <md-input-container class="input-container">
-        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" [readonly]="!isAdmin"/>
+        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" [readonly]="!isAdmin" (keydown.enter)="registerAccount()"/>
     </md-input-container>
     <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="registerAccount()">Opprett bruker</button>
 </div>

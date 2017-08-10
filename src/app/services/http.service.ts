@@ -3,9 +3,11 @@ import { XHRBackend, RequestOptions, Response, Http, Headers, ResponseContentTyp
 import { MdSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { Subscriber } from 'rxjs/Subscriber';
 import { saveAs } from 'file-saver';
-
+import 'rxjs/add/operator/catch';
+import 'rxjs/add/operator/map';
 import { Constants, LocalStorageConstants, AuthFeedbackConstants, RouteConstants } from 'app/constants';
 import { Account, RefreshAccount } from 'app/models/account';
 import { PersonalFil } from 'app/models/personal_fil';
