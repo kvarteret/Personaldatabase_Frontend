@@ -48,9 +48,9 @@ export class KursViewComponent implements OnInit {
     ngOnInit() {
         this.ks.checkForSelectedKurs();
         this.ks.selectedKurs.subscribe(response => {
-                this.kurs = response;
-                this.getGrupper(this.kurs);
-            });
+            this.kurs = response;
+            this.getGrupper(this.kurs);
+        });
 
         this.ks.getKursHistorie(this.kurs).then(response => {
             this.historie = response.json();
@@ -76,8 +76,9 @@ export class KursViewComponent implements OnInit {
     }
 
     showPerson(historie: HistorieKurs) {
-        this.ps.getPersonal(historie.id_personal);
-        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
+        this.ps.getPersonal(historie.id_personal).then(() => {
+            this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
+        });
     }
 
     editKursInfo() {

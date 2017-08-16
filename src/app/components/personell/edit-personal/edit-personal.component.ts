@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterContentInit, ElementRef, KeyValueDiffers } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
@@ -26,7 +26,7 @@ import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/const
     styleUrls: ['./edit-personal.component.scss']
 })
 
-export class EditPersonalComponent implements OnInit {
+export class EditPersonalComponent implements OnInit, AfterContentInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
     @ViewChild('imgLoader') imgLoader: ElementRef;
     personal: Personal;
@@ -52,6 +52,7 @@ export class EditPersonalComponent implements OnInit {
     pdfSource: any;
     imageSource: string;
     tabIndex = 0;
+    differ: any;
 
     constructor(
         private location: Location,
@@ -64,16 +65,16 @@ export class EditPersonalComponent implements OnInit {
         private router: Router,
         private snackBar: SnackBarService,
         private dialog: MdDialog,
-        private dateAdapter: DateAdapter<Date>
+        private dateAdapter: DateAdapter<Date>,
+        differs: KeyValueDiffers
     ) {
         this.dateAdapter.setLocale('nb-NO');
+        this.differ = differs.find([]).create(null);
     }
 
     ngOnInit() {
         this.ps.selectedPersonal.subscribe(result => {
             this.personal = result;
-            this.profileImg = '';
-            this.getProfileImg();
             this.getPersonalGrupper();
             this.getPersonalHistorie();
             this.ps.paarorende.subscribe(response => {
@@ -100,6 +101,11 @@ export class EditPersonalComponent implements OnInit {
             this.smallScreen = response;
         });
         this.setExistingIndex();
+    }
+
+    ngAfterContentInit() {
+        this.profileImg = '';
+        this.getProfileImg();
     }
 
     onLinkClick($event: MdTabChangeEvent) {
@@ -234,22 +240,19 @@ export class EditPersonalComponent implements OnInit {
     }
 
     getProfileImg() {
-                console.log('going');
-        if (this.profileImg === '') {
-            this.ps.getProfileImg(this.personal, false).then(
-                response => {
-                    const obj = response.json();
-                    if (obj != null) {
-                        if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                            this.profileImg = 'data:image/jpg;base64,' + obj.base64;
-                        } else if (obj.filetype === 'png') {
-                            this.profileImg = 'data:image/PNG;base64,' + obj.base64;
-                        } else {
-                            this.profileImg = '';
-                        }
+        this.ps.getProfileImg(this.personal, false).then(
+            response => {
+                const obj = response.json();
+                if (obj != null) {
+                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                        this.profileImg = 'data:image/jpg;base64,' + obj.base64;
+                    } else if (obj.filetype === 'png') {
+                        this.profileImg = 'data:image/PNG;base64,' + obj.base64;
+                    } else {
+                        this.profileImg = '';
                     }
-                });
-        }
+                }
+            });
     }
 
     getPersonalGrupper() {

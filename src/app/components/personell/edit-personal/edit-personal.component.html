@@ -4,10 +4,10 @@
 <div class="width">
     <md-tab-group class="center-aligned-tabs height" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)">
         <md-tab label="Generelt">
-            <div class="profile-icon card-1" *ngIf="profileImg.length == 0">
+            <div class="profile-icon card-1" *ngIf="profileImg.length === 0">
                 <md-icon class="profile-icon-icon">person</md-icon>
             </div>
-            <img *ngIf="profileImg.length != 0" class="profile-img card-1" [src]="profileImg" />
+            <img *ngIf="profileImg.length !== 0" class="profile-img card-1" [src]="profileImg" />
             <button md-raised-button class="primary profile-image-button" *ngIf="!isTilskuer" (click)="clickImgLoader()">Endre profilbilde</button>
             <input type="file" #imgLoader id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)"
             />

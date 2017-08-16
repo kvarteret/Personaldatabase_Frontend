@@ -464,6 +464,7 @@ export class PersonalService {
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
+        console.log(personal);
         return this.http.extendedGet(this.ss.baseUrl + 'personalbilde/getbilde/' + personal.id + '/' + thumb);
     }
 
