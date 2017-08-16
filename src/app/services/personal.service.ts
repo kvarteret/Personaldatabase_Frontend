@@ -3,9 +3,8 @@ import { DatePipe } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 
-import { Personal } from './../models/personal';
+import { Personal, PersonalKort } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
-import { PersonalKort } from './../models/personal_kort';
 import { AvansertSok } from './../models/avansert_sok';
 import { Verv } from './../models/verv';
 import { Historie } from './../models/historie';

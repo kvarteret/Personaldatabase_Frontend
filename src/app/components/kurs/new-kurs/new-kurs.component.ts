@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
-import { KursAdd } from './../../../models/kurs';
+import { KursAddModel } from './../../../models/kurs';
 import { Gruppe } from './../../../models/grupper';
 import { KursService } from './../../../services/kurs.service';
 import { GrupperService } from './../../../services/grupper.service';
@@ -14,7 +14,7 @@ import { EntityNameConstants } from 'app/constants';
 })
 
 export class NewKursComponent implements OnInit {
-    kurs = new KursAdd();
+    kurs = new KursAddModel();
 
     constructor(
         private location: Location,

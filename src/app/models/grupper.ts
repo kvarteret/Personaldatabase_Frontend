@@ -8,12 +8,13 @@ export class Gruppe {
     id_overgruppe: number;
 }
 
-export class GrupperAdd {
+export class GruppeAddModel {
     navn = '';
     beskrivelse = '';
+    aktiv = true;
 }
 
-export class GrupperUpdate {
+export class GruppeUpdateModel {
     navn = '';
     beskrivelse = '';
     aktiv: boolean = null;
@@ -21,7 +22,7 @@ export class GrupperUpdate {
     id_overgruppe: number = null;
 }
 
-export class GruppeAssoc {
+export class GruppeAssociatedModel {
     id: number;
     navn: string;
 
@@ -29,4 +30,9 @@ export class GruppeAssoc {
         this.id = id;
         this.navn = navn;
     }
+}
+
+export class GrupperKursKobling {
+    id_kurs: number;
+    id_gruppe: number;
 }

@@ -1,6 +1,5 @@
 import { Gruppe } from './grupper';
 import { Kurs } from './kurs';
-import { SokeListe } from './sokeListe';
 
 export class AvansertSok {
     fodselFor: string;
@@ -26,5 +25,15 @@ export class AvansertSok {
         this.ekskluderNaavaerendeGrupper = new SokeListe();
         this.inkluderKurs = new SokeListe();
         this.ekskluderKurs = new SokeListe();
+    }
+}
+
+export class SokeListe {
+    ids: number[];
+    conjunction: boolean;
+
+    constructor() {
+        this.ids = [];
+        this.conjunction = false;
     }
 }

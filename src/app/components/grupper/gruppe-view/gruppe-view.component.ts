@@ -5,7 +5,7 @@ import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
-import { HistorieListItemGruppe } from 'app/models/historie';
+import { HistorieGruppe } from 'app/models/historie';
 import { HistorieService } from './../../../services/historie.service';
 import { KursService } from './../../../services/kurs.service';
 import { VervService } from './../../../services/verv.service';
@@ -28,16 +28,16 @@ export class GruppeViewComponent implements OnInit {
     gruppe: Gruppe;
     activeGroup = false;
     isValidGroupAdmin: boolean;
-    gruppeHistorikk: HistorieListItemGruppe[];
-    currentSemesterHistorikk: HistorieListItemGruppe[] = [];
-    secondSemesterHistorikk: HistorieListItemGruppe[] = [];
-    thirdSemesterHistorikk: HistorieListItemGruppe[] = [];
+    gruppeHistorikk: HistorieGruppe[];
+    currentSemesterHistorikk: HistorieGruppe[] = [];
+    secondSemesterHistorikk: HistorieGruppe[] = [];
+    thirdSemesterHistorikk: HistorieGruppe[] = [];
     currentSemester: string;
     secondSemester: string;
     thirdSemester: string;
-    limitedCurrent: HistorieListItemGruppe[] = [];
-    limitedSecond: HistorieListItemGruppe[] = [];
-    limitedThird: HistorieListItemGruppe[] = [];
+    limitedCurrent: HistorieGruppe[] = [];
+    limitedSecond: HistorieGruppe[] = [];
+    limitedThird: HistorieGruppe[] = [];
     limitCurrent: boolean;
     limitSecond: boolean;
     limitThird: boolean;
@@ -223,14 +223,14 @@ export class GruppeViewComponent implements OnInit {
         this.showEverything = !this.showEverything;
     }
 
-    editHistorie(historie: HistorieListItemGruppe) {
+    editHistorie(historie: HistorieGruppe) {
         if (this.isValidGroupAdmin) {
             sessionStorage.setItem(SessionConstants.SelectedGroupHistory, JSON.stringify(historie));
             this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditGroupHistory]);
         }
     }
 
-    openRemoveHistorieDialog(historie: HistorieListItemGruppe, semester: number) {
+    openRemoveHistorieDialog(historie: HistorieGruppe, semester: number) {
         const dialogRef = this.dialog.open(DeleteDialogComponent, {
             data: EntityNameConstants.History.toLowerCase()
         });
@@ -241,7 +241,7 @@ export class GruppeViewComponent implements OnInit {
         });
     }
 
-    removeHistorie(historie: HistorieListItemGruppe, semester: number) {
+    removeHistorie(historie: HistorieGruppe, semester: number) {
         this.hs.deleteHistorie(historie.id).then(success => {
             if (success) {
                 if (semester === 1) {

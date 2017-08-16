@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AccountService } from './../../services/account.service';
 import { ServerService } from './../../services/server.service';
 import { SnackBarService } from 'app/services/snackbar.service';
-import { LoginAccount } from './../../models/account';
+import { AccountLoginModel } from './../../models/account';
 import { LocalStorageConstants, RouteConstants } from 'app/constants';
 
 @Component({
@@ -42,7 +42,7 @@ export class LoginComponent implements OnInit {
 
     logIn() {
         this.loggingIn = true;
-        const account = new LoginAccount();
+        const account = new AccountLoginModel();
         account.username = this.credentials.username;
         account.password = this.credentials.password;
         account.rememberMe = false;

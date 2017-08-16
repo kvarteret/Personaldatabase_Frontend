@@ -3,7 +3,7 @@ import { MdDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { Verv, OutVerv } from './../../../../models/verv';
+import { Verv, VervAddModel } from './../../../../models/verv';
 import { Gruppe } from './../../../../models/grupper';
 import { GrupperService } from './../../../../services/grupper.service';
 import { VervService } from './../../../../services/verv.service';
@@ -41,7 +41,7 @@ export class NewVervComponent implements OnInit {
     newVerv() {
         if (this.verv.verv && this.verv.pingvinpoeng) {
             this.verv.id_gruppe = this.gruppe.id;
-            this.vs.addVerv(new OutVerv(this.verv)).then(success => {
+            this.vs.addVerv(new VervAddModel(this.verv)).then(success => {
                     if (success) {
                         this.back();
                     }

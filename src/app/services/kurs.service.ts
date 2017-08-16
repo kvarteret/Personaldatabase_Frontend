@@ -4,7 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import 'rxjs/add/operator/toPromise';
 
-import { Kurs, KursAdd } from './../models/kurs';
+import { Kurs, KursAddModel } from './../models/kurs';
 import { HistorieKurs } from '../models/historie_kurs';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from 'app/services/http.service';
@@ -79,7 +79,7 @@ export class KursService {
         }
     }
 
-    insertKurs(kurs: KursAdd): Promise<boolean> {
+    insertKurs(kurs: KursAddModel): Promise<boolean> {
         const body = JSON.stringify(kurs);
         return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
             .then(response => {

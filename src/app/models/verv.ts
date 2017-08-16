@@ -7,7 +7,7 @@ export class Verv {
     editable: boolean;
 }
 
-export class OutVerv {
+export class VervAddModel {
     id: number;
     verv: string;
     id_gruppe: number;

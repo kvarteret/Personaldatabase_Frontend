@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RegisterAccount } from './../../../models/account';
+import { AccountRegisterModel } from './../../../models/account';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { AccountService } from './../../../services/account.service';
@@ -14,7 +14,7 @@ import { RouteConstants } from 'app/constants';
 })
 
 export class AddBrukerComponent implements OnInit {
-    account: RegisterAccount = new RegisterAccount;
+    account: AccountRegisterModel = new AccountRegisterModel;
     isAdmin: boolean;
 
     constructor(

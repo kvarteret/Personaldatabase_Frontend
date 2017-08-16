@@ -4,8 +4,8 @@ export class Constants {
     static Gruppeadmin = 'Gruppeadministrator';
     static Tilskuer = 'Tilskuer';
 
-    static BaseUrl = 'http://localhost:5000/api/';
-    // static BaseUrl = 'http://dev.duodomain.no/api/';
+    // static BaseUrl = 'http://localhost:5000/api/';
+    static BaseUrl = 'http://dev.duodomain.no/api/';
 
     static ThumbTimerBuffer = 900;
     static ThumbTimerDelay = 1200;

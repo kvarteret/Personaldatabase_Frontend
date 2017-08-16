@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 
 import { Gruppe } from './../../../models/grupper';
 import { GrupperService } from './../../../services/grupper.service';
-import { Historie, HistorieListItemGruppe } from '../../../models/historie';
+import { Historie, HistorieGruppe } from '../../../models/historie';
 import { HistorieService } from './../../../services/historie.service';
 import { Verv } from '../../../models/verv';
 import { VervService } from '../../../services/verv.service';
@@ -18,10 +18,10 @@ import { EntityNameConstants, SessionConstants } from 'app/constants';
 })
 export class SemesterTransferComponent implements OnInit {
     gruppe: Gruppe;
-    gruppePersonell: HistorieListItemGruppe[] = [];
+    gruppePersonell: HistorieGruppe[] = [];
     toSemesterNumber: number;
     vervListe: Verv[];
-    newHistorikk: HistorieListItemGruppe[];
+    newHistorikk: HistorieGruppe[];
     sendHistorikk: Historie[];
     currentSemester: number;
     semesterString: string;
@@ -71,7 +71,7 @@ export class SemesterTransferComponent implements OnInit {
 
     newHistorieList() {
         this.gruppePersonell.forEach(historie => {
-            const newHistorie = new HistorieListItemGruppe();
+            const newHistorie = new HistorieGruppe();
             newHistorie.id = historie.id;
             newHistorie.id_personal = historie.id_personal;
             newHistorie.id_verv = historie.id_verv;

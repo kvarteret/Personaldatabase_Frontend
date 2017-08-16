@@ -4,8 +4,7 @@ import { Location } from '@angular/common';
 
 import { PersonalService } from './../../../../services/personal.service';
 import { SnackBarService } from 'app/services/snackbar.service';
-import { Personal } from './../../../../models/personal';
-import { PersonalKort } from './../../../../models/personal_kort';
+import { Personal, PersonalKort } from './../../../../models/personal';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({

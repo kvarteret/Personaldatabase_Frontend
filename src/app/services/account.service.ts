@@ -3,9 +3,9 @@ import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 
-import { Account, RegisterAccount, LoginAccount, AccountStatus } from './../models/account';
+import { Account, AccountRegisterModel, AccountLoginModel, AccountStatus } from './../models/account';
 import { ServerService } from './server.service';
-import { Gruppe, GruppeAssoc } from 'app/models/grupper';
+import { Gruppe, GruppeAssociatedModel } from 'app/models/grupper';
 import { ExtendedHttpService } from 'app/services/http.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { LocalStorageConstants, RouteConstants, SessionConstants, EntityNameConstants } from 'app/constants';
@@ -55,7 +55,7 @@ export class AccountService {
      * Account-specific functionality
      */
 
-    createToken(account: LoginAccount) {
+    createToken(account: AccountLoginModel) {
         const body = JSON.stringify(account);
         return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/createtoken', body)
             .toPromise()
@@ -75,7 +75,7 @@ export class AccountService {
             });
     }
 
-    loginAccount(account: LoginAccount) {
+    loginAccount(account: AccountLoginModel) {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/login', body)
             .then(response => {
@@ -134,7 +134,7 @@ export class AccountService {
         this._selectedAccount.next(Object.assign({}, this.dataStore).selectedAccount);
     }
 
-    registerAccount(account: RegisterAccount) {
+    registerAccount(account: AccountRegisterModel) {
         const body = JSON.stringify(account);
         return this.http.jsonPost(this.ss.baseUrl + 'account/register', body)
             .then(response => {
@@ -264,7 +264,7 @@ export class AccountService {
         }
     }
 
-    getAssociatedGrupper(id: number): Promise<GruppeAssoc[]> {
+    getAssociatedGrupper(id: number): Promise<GruppeAssociatedModel[]> {
         return this.http.extendedGet(this.ss.baseUrl + 'grupper/getassociatedgrupper/' + id)
             .then(response => {
                 if (response.ok) {
@@ -290,7 +290,7 @@ export class AccountService {
         return this.getAuthLevel() === AccountStatus.TILSKUER;
     }
 
-    isValidGroupAdmin(groupId: number, associatedGroups: GruppeAssoc[]) {
+    isValidGroupAdmin(groupId: number, associatedGroups: GruppeAssociatedModel[]) {
     if (this.isAdmin()) {
             return true;
         }

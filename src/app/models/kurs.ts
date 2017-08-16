@@ -4,17 +4,18 @@ export class Kurs {
     beskrivelse: string;
 }
 
-export class KursAdd {
+export class KursAddModel {
     navn = '';
     beskrivelse = '';
 }
 
-export class KursUpdate {
+export class KursUpdateModel {
+    id: number;
     navn = '';
     beskrivelse = '';
 }
 
-export class KursListItemForPersonal {
+export class HistorieKursPersonal {
     id: number = null;
     kursId: number = null;
     kursnavn: string;

@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { PersonalService } from './../../../../services/personal.service';
-import { SnackBarService } from 'app/services/snackbar.service';
-import { Personal } from './../../../../models/personal';
-import { PersonalKort } from './../../../../models/personal_kort';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+
+import { PersonalService } from 'app/services/personal.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { Personal, PersonalKort } from 'app/models/personal';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({

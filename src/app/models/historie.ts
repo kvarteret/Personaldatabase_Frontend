@@ -1,4 +1,4 @@
-import { PersonalKort } from './personal_kort';
+import { PersonalKort } from './personal';
 
 export class Historie {
     id: number;
@@ -11,7 +11,7 @@ export class Historie {
     opprettet: Date;
 }
 
-export class HistorieListItemGruppe {
+export class HistorieGruppe {
     id_personal: number;
     personnavn: string;
     id_verv: number;
@@ -23,7 +23,7 @@ export class HistorieListItemGruppe {
     id: number;
 }
 
-export class HistorieListItemForKurs {
+export class HistorieKurs {
     id: number;
     opprettet: string;
     personnavn: string;

@@ -106,7 +106,7 @@
                         <p class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
                         <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
                         <p class="item-title-section-smaller">{{historie.semester}}</p>
-                        <p class="item-title-section-smaller">{{historie.pingvinPoeng}} pingvinpoeng</p>
+                        <p class="item-title-section-smaller">{{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}} pingvinpoeng</p>
                         <p class="item-title-section-small auto-width">Signert kontrakt:</p>
                         <md-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</md-icon>
                         <md-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</md-icon>
@@ -132,8 +132,8 @@
                             <p md-line class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
                             <p md-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
                             <p md-line class="full-width">Semester: {{historie.semester}}</p>
-                            <p md-line class="full-width">Pingvinpoeng: {{historie.pingvinPoeng}}</p>
-                            <p md-line class="full-width">Kontraktstatus: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
+                            <p md-line class="full-width">Pingvinpoeng: {{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}}</p>
+                            <p md-line class="full-width">Kontraktstatus: {{historie.signert_kontrakt ? 'Signert' : 'Ikke signert'}}</p>
                             <p md-line class="full-width"><b>Total poengsum: {{pingvinTotal}}</b></p>
                         </div>
                         <button md-line md-raised-button class="primary-small full-width" (click)="openDeleteGruppeHistorieDialog(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>

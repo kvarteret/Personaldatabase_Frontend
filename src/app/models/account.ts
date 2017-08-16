@@ -9,13 +9,13 @@ export class Account {
     rememberMe: boolean;
 }
 
-export class LoginAccount {
+export class AccountLoginModel {
     username: string;
     password: string;
     rememberMe: boolean;
 }
 
-export class RefreshAccount {
+export class AccountRefreshModel {
     username: string;
     refreshToken: string;
     rememberMe: boolean;
@@ -27,7 +27,7 @@ export class RefreshAccount {
     }
 }
 
-export class RegisterAccount {
+export class AccountRegisterModel {
     username: string;
     name: string;
     email: string;

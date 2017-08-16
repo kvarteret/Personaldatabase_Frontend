@@ -1,7 +1,5 @@
 import { Gruppe } from './grupper';
 import { Paarorende } from './paarorende';
-import { PersonalKort } from './Personal_kort';
-import { PersonalBilde } from './personal_bilde';
 
 export class Personal {
     id: number;
@@ -23,10 +21,6 @@ export class Personal {
 
 export function getFullName(personal: Personal) {
     return personal.fornavn.trim() + ' ' + personal.etternavn.trim();
-}
-
-export function getAllNames(personal: Personal) {
-    return getFullName(personal).split(' ');
 }
 
 export class PersonalAdd {
@@ -58,4 +52,34 @@ export class PersonalListItem {
     fodselsdato = '';
     telefon = '';
     profilThumb = '';
+}
+
+export class PersonalBilde {
+    id_personal: number = null;
+    sha1 = '';
+    filetype = '';
+    opprettet: Date = null;
+}
+
+export class PersonalFil {
+    id: number;
+    id_personal: number;
+    gruppekobling: number;
+    filename: string;
+    filetype: string;
+}
+
+export class PersonalHistorikkItem {
+    id: number;
+    id_personal: number;
+    id_verv: number;
+    personnavn: string;
+    signert_kontrakt: boolean;
+}
+
+export class PersonalKort {
+    id: number;
+    id_personal: number;
+    kortnummer: number;
+    opprettet: Date;
 }

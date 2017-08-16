@@ -1,24 +1,23 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
-import { Personal } from './../../../models/personal';
-import { Paarorende } from './../../../models/paarorende';
-import { KursListItemForPersonal } from '../../../models/kurs';
-import { PersonalService } from './../../../services/personal.service';
-import { GrupperService } from './../../../services/grupper.service';
-import { HistorieService } from './../../../services/historie.service';
-import { KursService } from '../../../services/kurs.service';
-import { AccountService } from './../../../services/account.service';
-import { ScreenService } from './../../../services/screen.service';
-import { SnackBarService } from 'app/services/snackbar.service';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { Historie } from './../../../models/historie';
-import { Gruppe, GruppeAssoc } from 'app/models/grupper';
-import { PersonalKort } from 'app/models/personal_kort';
-import { PersonalFil } from 'app/models/personal_fil';
+import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
+import { SafeUrl } from '@angular/platform-browser/platform-browser';
+
+import { Personal, PersonalFil, PersonalKort } from 'app/models/personal';
+import { Paarorende } from 'app/models/paarorende';
+import { HistorieKursPersonal } from 'app/models/kurs';
+import { PersonalService } from 'app/services/personal.service';
+import { GrupperService } from 'app/services/grupper.service';
+import { HistorieService } from 'app/services/historie.service';
+import { KursService } from 'app/services/kurs.service';
+import { AccountService } from 'app/services/account.service';
+import { ScreenService } from 'app/services/screen.service';
+import { SnackBarService } from 'app/services/snackbar.service';
+import { Historie } from 'app/models/historie';
+import { Gruppe, GruppeAssociatedModel } from 'app/models/grupper';
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 import { SecurePipe } from 'app/pipes/secure-pipe';
-import { SafeUrl } from '@angular/platform-browser/platform-browser';
 import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
@@ -30,7 +29,6 @@ import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/const
 export class EditPersonalComponent implements OnInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
     @ViewChild('imgLoader') imgLoader: ElementRef;
-    @ViewChild('fileList') fileList: ElementRef;
     personal: Personal;
     personalGrupper: Set<any> = new Set<any>();
     startDate: Date;
@@ -39,11 +37,11 @@ export class EditPersonalComponent implements OnInit {
     pingvinTotal = 0;
     viewedFile: any;
     gruppeHistorie: Historie[] = [];
-    associatedGrupper: GruppeAssoc[] = [];
+    associatedGrupper: GruppeAssociatedModel[] = [];
     associatedGruppeId: number;
     fileHasGroupConnection: boolean;
     personalHistorie: Historie[] = [];
-    personalKurs: KursListItemForPersonal[] = [];
+    personalKurs: HistorieKursPersonal[] = [];
     internkort: PersonalKort[] = [];
     paarorende: Paarorende[] = [];
     filer: PersonalFil[] = [];
@@ -279,7 +277,7 @@ export class EditPersonalComponent implements OnInit {
             });
     }
 
-    openDeleteKursHistorieDialog(historie: KursListItemForPersonal) {
+    openDeleteKursHistorieDialog(historie: HistorieKursPersonal) {
         const dialogRef = this.dialog.open(DeleteDialogComponent, {
             data: 'koblingen til \'' + historie.kursnavn + '\''
         });
@@ -290,7 +288,7 @@ export class EditPersonalComponent implements OnInit {
         });
     }
 
-    removeKursHistorie(historie: KursListItemForPersonal) {
+    removeKursHistorie(historie: HistorieKursPersonal) {
         this.ks.removeKursHistorie(historie.id).then(success => {
             if (success) {
                 this.personalKurs.splice(this.personalKurs.indexOf(historie), 1);
@@ -370,7 +368,7 @@ export class EditPersonalComponent implements OnInit {
         }
     }
 
-    setUploadGroup(gruppe: GruppeAssoc) {
+    setUploadGroup(gruppe: GruppeAssociatedModel) {
         this.associatedGruppeId = gruppe.id;
     }
 
@@ -448,7 +446,7 @@ export class EditPersonalComponent implements OnInit {
         });
     }
 
-    navigateToKurs(kurs: KursListItemForPersonal) {
+    navigateToKurs(kurs: HistorieKursPersonal) {
         this.ks.getKurs(kurs.kursId)
             .then(response => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);

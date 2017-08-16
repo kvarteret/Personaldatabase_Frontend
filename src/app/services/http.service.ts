@@ -7,8 +7,8 @@ import { Subscriber } from 'rxjs/Subscriber';
 import { saveAs } from 'file-saver';
 
 import { Constants, LocalStorageConstants, AuthFeedbackConstants, RouteConstants } from 'app/constants';
-import { Account, RefreshAccount } from 'app/models/account';
-import { PersonalFil } from 'app/models/personal_fil';
+import { Account, AccountRefreshModel } from 'app/models/account';
+import { PersonalFil } from 'app/models/personal';
 
 @Injectable()
 export class ExtendedHttpService extends Http {
@@ -169,7 +169,7 @@ export class ExtendedHttpService extends Http {
 
         const user: Account = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
 
-        const body = JSON.stringify(new RefreshAccount(user.username, refreshToken));
+        const body = JSON.stringify(new AccountRefreshModel(user.username, refreshToken));
         return this.jsonPostNoAuth(Constants.BaseUrl + 'account/createtoken', body)
             .toPromise()
             .then(response => {

@@ -10,13 +10,12 @@ import { KursService } from '../../../services/kurs.service';
 import { ScreenService } from '../../../services/screen.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { timer } from '../../../services/stopwatch';
-import { Personal, getFullName } from '../../../models/personal';
+import { Personal, PersonalHistorikkItem, getFullName } from '../../../models/personal';
 import { Gruppe } from '../../../models/grupper';
 import { Kurs } from '../../../models/kurs';
 import { AvansertSok } from '../../../models/avansert_sok';
 import { Historie } from '../../../models/historie';
 import { Verv } from '../../../models/verv';
-import { PersonalHistorikkItem } from '../../../models/personal_historikk_item';
 
 import { Constants, EntityNameConstants, SessionConstants } from 'app/constants';
 

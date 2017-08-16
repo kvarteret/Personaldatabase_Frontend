@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 
-import { Verv, OutVerv } from './../models/verv';
+import { Verv, VervAddModel } from './../models/verv';
 import { ServerService } from './server.service';
 import { ExtendedHttpService } from './http.service';
 import { SnackBarService } from './snackbar.service';
@@ -71,11 +71,12 @@ export class VervService {
     }
 
     updateVerv(verv: Verv): Promise<boolean> {
-        const body = JSON.stringify(new OutVerv(verv));
+        const body = JSON.stringify(new VervAddModel(verv));
         return this.http.jsonPost(this.ss.baseUrl + 'verv/update', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Position);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {

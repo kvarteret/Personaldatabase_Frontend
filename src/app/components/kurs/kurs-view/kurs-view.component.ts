@@ -7,7 +7,7 @@ import { GrupperService } from './../../../services/grupper.service';
 import { KursService } from './../../../services/kurs.service';
 import { ScreenService } from './../../../services/screen.service';
 import { Personal } from './../../../models/personal';
-import { HistorieListItemForKurs } from './../../../models/historie';
+import { HistorieKurs } from './../../../models/historie';
 import { Gruppe } from './../../../models/grupper';
 import { AccountService } from 'app/services/account.service';
 import { SnackBarService } from 'app/services/snackbar.service';
@@ -23,9 +23,9 @@ export class KursViewComponent implements OnInit {
 
     kurs: Kurs = new Kurs;
     personell: Personal[] = [];
-    historie: HistorieListItemForKurs[] = [];
+    historie: HistorieKurs[] = [];
     grupper: Gruppe[] = [];
-    limitedHistorie: HistorieListItemForKurs[] = [];
+    limitedHistorie: HistorieKurs[] = [];
     limitedDisplay = true;
     expandedDisplay = false;
     disableButton = false;
@@ -87,7 +87,7 @@ export class KursViewComponent implements OnInit {
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupConnections]);
     }
 
-    openDeleteKursDialog(historie: HistorieListItemForKurs) {
+    openDeleteKursDialog(historie: HistorieKurs) {
         const dialogRef = this.dialog.open(DeleteDialogComponent, {
             data: EntityNameConstants.History.toLowerCase()
         });
@@ -98,7 +98,7 @@ export class KursViewComponent implements OnInit {
         });
     }
 
-    removeKursHistorie(historie: HistorieListItemForKurs) {
+    removeKursHistorie(historie: HistorieKurs) {
         this.ks.removeKursHistorie(historie.id)
             .then(response => {
                 if (response) {
