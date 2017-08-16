@@ -5,7 +5,6 @@ import { ServerService } from './../../services/server.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { AccountLoginModel } from './../../models/account';
 import { LocalStorageConstants, RouteConstants } from 'app/constants';
-
 @Component({
     selector: 'app-login',
     templateUrl: './login.component.html',

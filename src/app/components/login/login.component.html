@@ -9,10 +9,10 @@
             <div *ngIf="!forgotPassword" class="inner-column">
                 <h2>Kvarteret <sup>Intern</sup></h2>
                 <md-input-container>
-                    <input mdInput [(ngModel)]="credentials.username" placeholder="Brukernavn"/>
+                    <input mdInput [(ngModel)]="credentials.username" placeholder="Brukernavn" appOnReturn/>
                 </md-input-container>
                 <md-input-container>
-                    <input mdInput [(ngModel)]="credentials.password" type="password" placeholder="Passord"/>
+                    <input mdInput [(ngModel)]="credentials.password" type="password" placeholder="Passord" (keydown.enter)="logIn('')"/>
                 </md-input-container>
                 <md-checkbox [(ngModel)]="rememberMe" class="top-margin-small">Husk meg</md-checkbox>
                 <button md-raised-button class="top-margin block-button" (click)="logIn('')">{{loggingIn == true ? '' : 'Logg inn'}}

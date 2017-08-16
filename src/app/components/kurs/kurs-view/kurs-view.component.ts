@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { MdDialog } from '@angular/material';
-import { Kurs } from './../../../models/kurs';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { GrupperService } from './../../../services/grupper.service';
-import { KursService } from './../../../services/kurs.service';
-import { ScreenService } from './../../../services/screen.service';
-import { Personal } from './../../../models/personal';
-import { HistorieKurs } from './../../../models/historie';
-import { Gruppe } from './../../../models/grupper';
+import { Kurs } from 'app/models/kurs';
+import { Personal } from 'app/models/personal';
+import { Gruppe } from 'app/models/grupper';
+import { HistorieKurs } from 'app/models/historie';
+import { PersonalService } from 'app/services/personal.service';
+import { GrupperService } from 'app/services/grupper.service';
+import { KursService } from 'app/services/kurs.service';
+import { ScreenService } from 'app/services/screen.service';
 import { AccountService } from 'app/services/account.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
@@ -22,7 +23,6 @@ import { RouteConstants, EntityNameConstants } from 'app/constants';
 export class KursViewComponent implements OnInit {
 
     kurs: Kurs = new Kurs;
-    personell: Personal[] = [];
     historie: HistorieKurs[] = [];
     grupper: Gruppe[] = [];
     limitedHistorie: HistorieKurs[] = [];
@@ -39,6 +39,7 @@ export class KursViewComponent implements OnInit {
         public snackBar: SnackBarService,
         public dialog: MdDialog,
         private ks: KursService,
+        private ps: PersonalService,
         private gs: GrupperService,
         private ss: ScreenService,
         private as: AccountService
@@ -72,6 +73,11 @@ export class KursViewComponent implements OnInit {
     showGruppe(gruppe: Gruppe) {
         this.gs.selectGruppe(gruppe);
         this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.GroupView]);
+    }
+
+    showPerson(historie: HistorieKurs) {
+        this.ps.getPersonal(historie.id_personal);
+        this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.EditPerson]);
     }
 
     editKursInfo() {
@@ -110,6 +116,30 @@ export class KursViewComponent implements OnInit {
                     for (let i = 0; i < this.limitedHistorie.length; i++) {
                         if (this.limitedHistorie[i].id === historie.id) {
                             this.limitedHistorie.splice(i, 1);
+                        }
+                    }
+                }
+            });
+    }
+
+    openDeleteGruppekoblingDialog(gruppe: Gruppe) {
+        const dialogRef = this.dialog.open(DeleteDialogComponent, {
+            data: EntityNameConstants.History.toLowerCase()
+        });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.removeGruppekobling(gruppe);
+            };
+        });
+    }
+
+    removeGruppekobling(gruppe: Gruppe) {
+        this.gs.removeGruppeKurs(gruppe, this.kurs)
+            .then(response => {
+                if (response) {
+                    for (let i = 0; i < this.grupper.length; i++) {
+                        if (this.grupper[i].id === gruppe.id) {
+                            this.grupper.splice(i, 1);
                         }
                     }
                 }

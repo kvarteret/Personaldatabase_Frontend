@@ -64,7 +64,6 @@ import { ScreenService } from './services/screen.service';
 import { ValidationService } from './services/validation.service';
 import { ExtendedHttpService } from './services/http.service';
 import { NorwegianDateAdapter } from 'app/services/date.service';
-
 import { StatusPipe } from './pipes/status-pipe';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 
@@ -111,7 +110,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         PdfViewerComponent,
         DeleteDialogComponent,
         StatusPipe,
-        SecurePipe
+        SecurePipe,
     ],
     imports: [
         RoutingModule,

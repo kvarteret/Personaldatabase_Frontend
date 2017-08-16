@@ -172,6 +172,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.Person);
                 }
+                return false;
             });
     }
 
@@ -199,6 +200,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Person);
                 }
+                return false;
             });
     }
 
@@ -222,6 +224,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Person);
                 }
+                return false;
             });
     }
 
@@ -260,6 +263,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.Contact);
                 }
+                return false;
             });
     }
 
@@ -285,6 +289,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showUpdateFailureFeedback(EntityNameConstants.Contact);
                 }
+                return false;
             });
     }
 
@@ -311,6 +316,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.Contact);
                 }
+                return false;
             });
     }
 
@@ -356,6 +362,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
                 }
+                return false;
             });
     }
 
@@ -372,6 +379,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.InternalCard);
                 }
+                return false;
             });
     }
 
@@ -398,6 +406,7 @@ export class PersonalService {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.InternalCard);
                 }
+                return false;
             });
     }
 
@@ -444,11 +453,13 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.File);
                 }
+                return false;
             });
     }
 
@@ -473,16 +484,18 @@ export class PersonalService {
             });
     }
 
-    uploadFileToGruppe(file: File, personalId: number, gruppeId: number): Promise<any> {
+    uploadFileToGruppe(file: File, personalId: number, gruppeId: number): Promise<boolean> {
         return this.http.filePost(this.ss.baseUrl + 'personalfil/uploadtogruppe/' + personalId + '/' + gruppeId, file)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
                 }
+                return false;
             });
     }
 
@@ -507,11 +520,13 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.File);
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showDeleteFailureFeedback(EntityNameConstants.File);
                 }
+                return false;
             });
     }
 }

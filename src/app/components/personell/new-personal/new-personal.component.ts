@@ -31,7 +31,7 @@ export class NewPersonalComponent implements OnInit {
         this.setDatePickerStart();
     }
 
-    newPersonal() {
+    newPersonal(): void {
         if (!this.personal.fornavn) {
             this.snackBar.showMissingInputFeedback('Fornavn');
             return;
@@ -57,7 +57,7 @@ export class NewPersonalComponent implements OnInit {
         });
     }
 
-    _keyPress(event: any) {
+    _keyPress(event: any): void {
         const pattern = /^[0-9]*$/;
         let string;
         const inputChar = String.fromCharCode(event.charCode);
@@ -71,7 +71,7 @@ export class NewPersonalComponent implements OnInit {
         }
     }
 
-    setDatePickerStart() {
+    setDatePickerStart(): void {
         const year = new Date(Date.now()).getFullYear();
         this.startDate = new Date(year - 25, 0, 1);
     }
@@ -81,4 +81,3 @@ export class NewPersonalComponent implements OnInit {
         this.location.back();
     }
 }
-
