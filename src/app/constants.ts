@@ -5,6 +5,7 @@ export class Constants {
     static Tilskuer = 'Tilskuer';
 
     static BaseUrl = 'http://api.kvarteret.no/api/';
+    // static BaseUrl = 'http://localhost:5000/api/';
 
     static ThumbTimerBuffer = 900;
     static ThumbTimerDelay = 1200;

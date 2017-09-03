@@ -11,6 +11,7 @@ export class Account {
 
 export class AccountLoginModel {
     username: string;
+    email: string;
     password: string;
     rememberMe: boolean;
 }

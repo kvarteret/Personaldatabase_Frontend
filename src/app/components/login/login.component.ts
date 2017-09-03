@@ -42,9 +42,14 @@ export class LoginComponent implements OnInit {
     logIn() {
         this.loggingIn = true;
         const account = new AccountLoginModel();
-        account.username = this.credentials.username;
+        if (this.validateEmail(this.credentials.username)) {
+            account.email = this.credentials.username;
+        } else {
+            account.username = this.credentials.username;
+        }
         account.password = this.credentials.password;
         account.rememberMe = false;
+        console.log(JSON.stringify(account));
         this.accService.createToken(account)
             .then(result => {
                 if (!result) {
@@ -79,5 +84,10 @@ export class LoginComponent implements OnInit {
                 this.router.navigate([RouteConstants.PasswordReset]);
                 this.openResetSnackBar();
             });
+    }
+
+    private validateEmail(email) {
+        const re = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(email);
     }
 }
