@@ -176,17 +176,17 @@ export class AccountService {
             });
     }
 
-    forgotPassword(username: string): any {
+    forgotPassword(username: string): Promise<any> {
         const uncoded = {
             username: username
         };
 
         const body = JSON.stringify(uncoded);
         console.log(body);
-        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/forgotpassword', body);
+        return this.http.jsonPostNoAuth(this.ss.baseUrl + 'account/forgotpassword', body).toPromise();
     }
 
-    resetPassword(username: string, password: string, code: string) {
+    resetPassword(username: string, password: string, code: string): Promise<Response> {
         const uncoded = {
             username: username,
             password: password,
@@ -194,10 +194,7 @@ export class AccountService {
         };
 
         const body = JSON.stringify(uncoded);
-        return this.http.jsonPost(this.ss.baseUrl + 'account/resetpassword', body)
-            .then( response => {
-                return response;
-            });
+        return this.http.jsonPost(this.ss.baseUrl + 'account/resetpassword', body);
     }
 
     private updateAccountInDataStore(account: Account): void {
@@ -236,17 +233,17 @@ export class AccountService {
 
     deleteAccount(account: Account): Promise<boolean> {
         return this.http.extendedGet(this.ss.baseUrl + 'account/remove/' + account.id).then(response => {
-                if (response.ok) {
-                    this.removeAccountFromDataStore(account);
-                    this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
-                    return true;
-                }
-            }).catch(error => {
-                if (error.status >= 400) {
-                    this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
-                }
-                return false;
-            });
+            if (response.ok) {
+                this.removeAccountFromDataStore(account);
+                this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.User);
+                return true;
+            }
+        }).catch(error => {
+            if (error.status >= 400) {
+                this.snackBar.showDeleteFailureFeedback(EntityNameConstants.User);
+            }
+            return false;
+        });
     }
 
     /**
@@ -294,7 +291,7 @@ export class AccountService {
     }
 
     isValidGroupAdmin(groupId: number, associatedGroups: GruppeAssociatedModel[]) {
-    if (this.isAdmin()) {
+        if (this.isAdmin()) {
             return true;
         }
         let success = false;

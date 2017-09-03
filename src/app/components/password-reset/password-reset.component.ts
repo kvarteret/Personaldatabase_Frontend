@@ -24,7 +24,6 @@ export class PasswordResetComponent {
         private accService: AccountService
     ) { }
 
-
     passwordReset() {
         this.accService.resetPassword(this.username, this.password.new, this.code)
             .then(result => {
@@ -39,12 +38,12 @@ export class PasswordResetComponent {
                 return;
             })
             .catch(error => {
+                this.settingPassword = false;
                 if (error.status === 400) {
                     this.snackBar.showCustomFeedback('Forandring av passord mislyktes. Prøv igjen senere.', 5000);
                     return;
                 }
             });
-        this.settingPassword = false;
     }
 
     passwordChecker() {
