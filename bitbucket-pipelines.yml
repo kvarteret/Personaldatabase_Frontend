@@ -1,6 +1,5 @@
 image:
   name: node:latest
-  run-as-user: 1000
 pipelines:
   default:
     - step:
