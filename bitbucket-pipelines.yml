@@ -1,6 +1,6 @@
 image:
   name: node:latest
-  run-as-user: 0
+  run-as-user: 1000
 pipelines:
   default:
     - step:
@@ -8,6 +8,6 @@ pipelines:
           - node
         script:
           - npm install
-          - npm install -g @angular/cli
+          - npm install angular-cli
           - ng build -prod --aot=false
           - scp -r dist/* persdbdeploy@login.fribyte.uib.no:/var/kvarteret_www/personal.kvarteret.no/
