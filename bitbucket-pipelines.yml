@@ -2,6 +2,8 @@ image: node:latest
 pipelines:
   default:
     - step:
+        caches:
+          - node
         script:
           - npm install
           - npm install -g @angular/cli
