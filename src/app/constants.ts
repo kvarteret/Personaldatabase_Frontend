@@ -4,7 +4,7 @@ export class Constants {
     static Gruppeadmin = 'Gruppeadministrator';
     static Tilskuer = 'Tilskuer';
 
-    static BaseUrl = 'http://api.kvarteret.no/api/';
+    static BaseUrl = 'https://api.kvarteret.no/api/';
     // static BaseUrl = 'http://localhost:5000/api/';
 
     static ThumbTimerBuffer = 900;
@@ -56,7 +56,7 @@ export class EntityNameConstants {
     static Course = 'Kurset';
     static Position = 'Vervet';
     static History = 'Historikken';
-    static Contact = 'PÃ¥rÃ¸rende';
+    static Contact = 'Pårørende';
     static InternalCard = 'Internkortet';
     static File = 'Filen';
 }
@@ -69,7 +69,7 @@ export class LocalStorageConstants {
 }
 
 export class AuthFeedbackConstants {
-    static InvalidSession = 'BrukerÃ¸kten er ikke lenger gyldig.';
+    static InvalidSession = 'Brukerøkten er ikke lenger gyldig.';
     static AccessDenied = 'Du har ikke tilgang til denne siden.';
 }
 

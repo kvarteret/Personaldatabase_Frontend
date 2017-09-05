@@ -1,0 +1,11 @@
+image:
+  name: node:latest
+pipelines:
+  default:
+    - step:
+        caches:
+          - node
+        script:
+          - npm install
+          - npm run-script ng build -prod --aot=false
+          - scp -r dist/* persdbdeploy@login.fribyte.uib.no:/var/kvarteret_www/personal.kvarteret.no/
