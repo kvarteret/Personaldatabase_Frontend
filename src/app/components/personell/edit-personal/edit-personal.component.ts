@@ -340,14 +340,14 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
             });
     }
 
-    getAllFiles(personal: Personal) {
-        this.ps.getAllFilerForPersonal(personal)
+    getAllFiles(personal: Personal): Promise<any> {
+        return this.ps.getAllFilerForPersonal(personal)
             .then(response => {
                 const filer = response.json();
                 if (this.as.isAdmin()) {
-                    this.filer = filer;
+                    return this.filer = filer;
                 } else {
-                    this.filer = this.filterFiles(filer);
+                    return this.filer = this.filterFiles(filer);
                 }
             });
     }
@@ -376,7 +376,9 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
     }
 
     removeUploadFile(file: File) {
-        this.uploadFiler.splice(this.uploadFiler.indexOf(file), 1);
+        const index = this.uploadFiler.indexOf(file);
+        this.uploadFiler.splice(index, 1);
+        this.fileLoader.nativeElement.value = '';
     }
 
     uploadPersonalFiles() {
@@ -407,8 +409,11 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
 
     handleFileUploadResponse(success: boolean, file: File) {
         if (success) {
-            this.uploadFiler.splice(this.uploadFiler.indexOf(file), 1);
+            const index = this.uploadFiler.indexOf(file);
+
+            this.uploadFiler.splice(index, 1);
             this.getAllFiles(this.personal);
+            this.fileLoader.nativeElement.value = '';
         }
     }
 

@@ -12,8 +12,7 @@ import { LocalStorageConstants, RouteConstants } from 'app/constants';
 })
 export class LoginComponent implements OnInit {
     loggingIn = false;
-    credentials = { username: '', password: '' };
-    rememberMe: boolean;
+    credentials = { username: '', password: '', rememberMe: false };
     forgotPassword = false;
 
     constructor(
@@ -24,19 +23,16 @@ export class LoginComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        //   this.runStartupCheck(); What is this?
+        this.runStartupCheck();
     }
 
     runStartupCheck() {
-        let user;
-        if (localStorage.getItem(LocalStorageConstants.CurrentUser) !== (undefined || null)) {
-            user = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
+        const user = JSON.parse(localStorage.getItem(LocalStorageConstants.CurrentUser));
+
+        if (user && user.rememberMe) {
             this.credentials.username = user.username;
-            this.rememberMe = user.rememberMe;
+            this.credentials.rememberMe = user.rememberMe;
         }
-        if (localStorage.getItem(LocalStorageConstants.AccessToken) !== (undefined || null)) {
-            this.router.navigate([RouteConstants.Frame]);
-        };
     }
 
     logIn() {
@@ -48,8 +44,7 @@ export class LoginComponent implements OnInit {
             account.username = this.credentials.username;
         }
         account.password = this.credentials.password;
-        account.rememberMe = false;
-        console.log(JSON.stringify(account));
+        account.rememberMe = this.credentials.rememberMe;
         this.accService.createToken(account)
             .then(result => {
                 if (!result) {

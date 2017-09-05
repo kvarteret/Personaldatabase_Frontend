@@ -477,11 +477,13 @@ export class PersonalService {
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.File + '(e)');
+                    return true;
                 }
             }).catch(error => {
                 if (error.status >= 400) {
                     this.snackBar.showAddFailureFeedback(EntityNameConstants.File + '(e)');
                 }
+                return false;
             });
     }
 

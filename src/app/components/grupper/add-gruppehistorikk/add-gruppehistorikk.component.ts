@@ -109,6 +109,8 @@ export class AddGruppehistorikkComponent implements OnInit {
             this.sok = JSON.parse(existingSearch);
             const searchPersonnel = JSON.parse(sessionStorage.getItem(SessionConstants.SearchPersonnelG));
             this.processSearchResults(searchPersonnel);
+        } else {
+            this.search(true);
         }
     }
 
@@ -116,7 +118,7 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.advancedOptions = !this.advancedOptions;
     }
 
-    search() {
+    search(preliminarySearch = false) {
         this.searching = true;
         this.hasSearched = false;
         this.disableButton = false;
@@ -124,13 +126,13 @@ export class AddGruppehistorikkComponent implements OnInit {
         this.ps.getSearchPersonell(this.sok).then(searchPersonell => {
             const decoded = searchPersonell.json();
             this.searchPersonell = decoded;
-            this.processSearchResults(decoded);
+            this.processSearchResults(decoded, preliminarySearch);
         }).catch(error => {
             console.log(error);
         });
     }
 
-    processSearchResults(searchPersonnel: Personal[]) {
+    processSearchResults(searchPersonnel: Personal[], preliminarySearch = false) {
         this.searchPersonell = searchPersonnel;
         if (this.searchPersonell != null) {
             this.searchPersonellSubset = this.searchPersonell.slice(0, 20);
@@ -138,7 +140,9 @@ export class AddGruppehistorikkComponent implements OnInit {
         }
         this.searching = false;
         this.hasSearched = true;
-        this.advancedOptions = false;
+        if (!preliminarySearch) {
+            this.advancedOptions = false;
+        }
     }
 
     resetSearch() {

@@ -190,7 +190,7 @@
             </md-list>
             
             <button md-raised-button *ngIf="!uploadFiler.length" class="block-button small-margin-top" (click)="clickFileLoader()">Legg til fil</button>
-            <input type="file" #fileLoader id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"
+            <input #fileLoader type="file" id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"
             />
 
             <div *ngIf="uploadFiler.length">

@@ -14,7 +14,7 @@
                 <md-input-container>
                     <input mdInput [(ngModel)]="credentials.password" type="password" placeholder="Passord" (keydown.enter)="logIn('')"/>
                 </md-input-container>
-                <md-checkbox [(ngModel)]="rememberMe" class="top-margin-small">Husk meg</md-checkbox>
+                <md-checkbox [(ngModel)]="credentials.rememberMe" class="top-margin-small">Husk meg</md-checkbox>
                 <button md-raised-button class="top-margin block-button" (click)="logIn('')">{{loggingIn == true ? '' : 'Logg inn'}}
                     <div class="spinner-align">
                         <md-progress-spinner *ngIf="loggingIn" color="{{'#ffffff'}}" mode="indeterminate"></md-progress-spinner>
