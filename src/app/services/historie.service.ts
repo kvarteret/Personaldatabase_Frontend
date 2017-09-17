@@ -118,10 +118,11 @@ export class HistorieService {
     getAllPersonalHistorie(id: number) {
         return this.http.extendedGet(this.ss.baseUrl + 'historie/getallforpersonal/' + id)
             .then(response => {
-                this.dataStore.personalHistorier = response.json();
-                sessionStorage.setItem(SessionConstants.AllPersonHistories, JSON.stringify(this.personalHistorier));
+                const personalHistorier = response.json();
+                this.dataStore.personalHistorier = personalHistorier;
                 this._personalHistorier.next(Object.assign({}, this.dataStore).personalHistorier);
-                return this.dataStore.personalHistorier;
+                sessionStorage.setItem(SessionConstants.AllPersonHistories, JSON.stringify(personalHistorier));
+                return personalHistorier;
             });
     }
 

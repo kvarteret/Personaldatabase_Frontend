@@ -5,6 +5,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-password-reset',
     templateUrl: './password-reset.component.html',
     styleUrls: ['./password-reset.component.scss']

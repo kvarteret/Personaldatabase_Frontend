@@ -11,6 +11,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-grupper',
     templateUrl: './grupper.component.html',
     styleUrls: ['./grupper.component.scss']

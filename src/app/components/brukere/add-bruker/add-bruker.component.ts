@@ -8,6 +8,7 @@ import { ValidationService } from 'app/services/validation.service';
 import { RouteConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-add-bruker',
     templateUrl: './add-bruker.component.html',
     styleUrls: ['./add-bruker.component.scss']

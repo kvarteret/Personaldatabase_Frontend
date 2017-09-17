@@ -14,6 +14,7 @@
             <div class="item-title" (click)="viewBruker(account)">
                 <p class="item-title-section title-section-header">{{account.username}}</p>
                 <p class="item-title-section">{{account.email}} </p>
+                <p class="item-title-section">{{account.status | StatusPipe}} </p>
             </div>
             <div class="item-action">
                 <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)" [disabled]="!isAdmin">Fjern</button>
@@ -25,6 +26,7 @@
             <div class="left-width" (click)="viewBruker(account)">
                 <p md-line class="item-title-section title-section-header">{{account.username}}</p>
                 <p md-line class="item-title-section">{{account.email}} </p>
+                <p md-line class="item-title-section">{{account.status | StatusPipe}} </p>
             </div>
             <div class="item-action right-width">
                 <button md-raised-button class="primary" (click)="openDeleteAccountDialog(account)" [disabled]="!isAdmin">Fjern</button>

@@ -11,6 +11,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-verv',
     templateUrl: './edit-verv.component.html',
     styleUrls: ['./edit-verv.component.scss']

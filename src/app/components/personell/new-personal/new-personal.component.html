@@ -3,6 +3,10 @@
 </button>
 <h1 class="center">Ny Person</h1>
 <div class="width">
+    <div class="center" style="margin-bottom: 25px;">
+        <app-profile-image [(personal)]="personal" [newEntity]="true"></app-profile-image>
+    </div>
+
     <div class="split-section">
         <md-input-container class="input-container right-margin">
             <input [(ngModel)]="personal.fornavn" mdInput placeholder="Fornavn" />

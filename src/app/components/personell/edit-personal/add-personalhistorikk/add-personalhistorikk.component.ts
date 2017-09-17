@@ -14,6 +14,7 @@ import { Verv } from '../../../../models/verv';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-add-personalhistorikk',
     templateUrl: './add-personalhistorikk.component.html',
     styleUrls: ['./add-personalhistorikk.component.scss']
@@ -47,7 +48,7 @@ export class AddPersonalhistorikkComponent implements OnInit {
         this.gs.checkForSelectedGruppe();
         this.gs.grupper.subscribe(
             result => {
-                this.grupper = result;
+                this.grupper = result.filter(g => g.aktiv);
             }
         );
 

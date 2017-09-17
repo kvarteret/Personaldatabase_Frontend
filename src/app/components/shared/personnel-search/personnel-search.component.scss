@@ -1,0 +1,292 @@
+@import '../../../../styles.scss';
+.mat-input-placeholder,
+.mat-select-placeholder {
+    color: $color-dark-0 !important;
+}
+
+.mat-input-ripple.mat-focused {
+    background-color: $color-secondary-0;
+}
+
+.checkbox-margin {
+    margin-right: 15px;
+}
+
+.radio-margin-female {
+    margin-left: 25px;
+}
+
+.add-button {
+    background-color: $color-secondary-0;
+}
+
+.secondary {
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-left: 25px;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.full-width {
+    width: 100%;
+    overflow: hidden;
+    max-width:100%; 
+}
+
+.search-inline {
+    display: flex;
+}
+
+.expandedOptions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.datepicker-left {
+    margin-left: 25px;
+}
+
+.section {
+    display: flex !important;
+    flex: 1;
+    max-width: $section-width;
+}
+
+.top-margin {
+    margin-top: 25px;
+}
+
+.top-margin-small {
+    margin-top: 10px;
+}
+
+.left-margin {
+    margin-left: 25px;
+}
+
+.right-margin {
+    margin-right: 25px;
+}
+
+.add-person-button {
+    margin-top: 10px;
+    background-color: $color-secondary-0;
+}
+
+md-mini-fab {
+    background-color: $color-light;
+}
+
+.text-inside-grid {
+    position: absolute;
+    left: 5px;
+}
+
+md-grid-tile {
+    margin-right: 5px;
+}
+
+.profile-thumb {
+    height: 30px;
+    width: 30px;
+    margin-right: 15px;
+    border-radius: 2px;
+    margin-top: 0px;
+    margin-left: 0;
+    flex: 0 1 auto;
+    align-content: flex-start;
+    align-self: center;
+}
+
+.profile-icon {
+    height: 30px;
+    width: 30px;
+    margin-right: 15px;
+    border-radius: 2px;
+    background-color: rgba(black, .12);
+}
+
+.profile-icon-lul {
+    margin-left: 2px;
+    font-size: 25px;
+    margin-top: 2px;
+    display: block;
+}
+
+md-checkbox {
+    margin-right: 15px;
+}
+
+.normal-select {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 16px;
+    margin-right: 15px;
+    padding: 3px;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+@media(max-width:600px) {
+    .born-section,
+    .kurs-section,
+    .pingvin-section,
+    .grupper-section {
+        display: flex;
+        flex-direction: column;
+    }
+    .left-margin,
+    .right-margin {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .small-screen-top-margin {
+        margin-top: 25px;
+    }
+    .hidden {
+        visibility: visible;
+    }
+    .visible-when-big {
+        visibility: hidden;
+        margin-left: -15px;
+    }
+    small {
+        display: block;
+    }
+    .item {
+        height: 100px;
+        margin-top: 40px;
+    }
+    .item-action {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-items: flex-end;
+    }
+    .secondary {
+        margin-bottom: 15px;
+    }
+    .center-when-small {
+        text-align: center;
+        margin-top: 50px;
+    }
+}
+
+h5 {
+    font-size: 1em;
+    font-weight: 400;
+}
+
+hr {
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+
+.search-inline {
+    display: flex;
+}
+
+.expandedOptions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.datepicker-left {
+    margin-left: 25px;
+}
+
+.top-margin {
+    margin-top: 25px;
+}
+
+.top-margin-small {
+    margin-top: 10px;
+}
+
+.search-button {
+    width: 100%;
+    min-height: 50px;
+    background-color: $color-secondary-0;
+    color: $color-light;
+    margin-top: 25px;
+}
+
+.icon {
+    font-size: 1.5em;
+}
+
+.text-inside-grid {
+    position: absolute;
+    left: 5px;
+}
+
+.disabled {
+    pointer-events: none;
+    >* {
+        pointer-events: none;
+    }
+}
+
+.checkbox-margin {
+    margin-right: 15px;
+}
+
+.expandedOptions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+@media(max-width:900px) {
+    .left-margin,
+    .right-margin {
+        margin: 0;
+    }
+    .section {
+        display: flex;
+        flex-direction: column !important;
+        flex: 1;
+    }
+    .top-margin-when-small {
+        margin-top: 25px;
+    }
+    .profile-thumb {
+        height: 30px;
+        width: 30px;
+        margin-right: 15px;
+        border-radius: 2px;
+        margin-left: 0;
+        flex: 0 1 auto;
+        align-content: flex-start;
+        align-self: center;
+    }
+    .profile-icon {
+        height: 30px;
+        width: 30px;
+        margin-right: 15px;
+        border-radius: 2px;
+        background-color: rgba(black, .12);
+        flex: 0 1 auto;
+        align-content: flex-start;
+        align-self: center;
+    }
+    .profile-icon-lul {
+        margin-left: 2px;
+        font-size: 25px;
+        margin-top: 2px;
+        display: block;
+    }
+}
+
+.vertical-padding {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+}

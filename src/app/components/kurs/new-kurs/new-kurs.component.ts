@@ -8,6 +8,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-new-kurs',
     templateUrl: './new-kurs.component.html',
     styleUrls: ['./new-kurs.component.scss']

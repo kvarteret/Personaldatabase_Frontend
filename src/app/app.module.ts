@@ -52,6 +52,8 @@ import { AddPersonalhistorikkComponent } from './components/personell/edit-perso
 import { EditPersonalhistorikkComponent } from './components/personell/edit-personal/edit-personalhistorikk/edit-personalhistorikk.component';
 import { NewVervComponent } from './components/grupper/gruppe-view/new-verv/new-verv.component';
 import { EditVervComponent } from './components/grupper/gruppe-view/edit-verv/edit-verv.component';
+import { PersonnelSearchComponent } from 'app/components/shared/personnel-search/personnel-search.component';
+import { ProfileImageComponent } from 'app/components/shared/profile-image/profile-image.component';
 import { ServerService } from './services/server.service';
 import { SnackBarService } from './services/snackbar.service';
 import { PersonalService } from './services/personal.service';
@@ -107,6 +109,8 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         AddGruppeKoblingerComponent,
         AddKurshistorikkComponent,
         SemesterTransferComponent,
+        PersonnelSearchComponent,
+        ProfileImageComponent,
         PdfViewerComponent,
         DeleteDialogComponent,
         StatusPipe,

@@ -8,6 +8,7 @@ import { Account } from '../../models/account';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-profil',
     templateUrl: './profil.component.html',
     styleUrls: ['./profil.component.scss']

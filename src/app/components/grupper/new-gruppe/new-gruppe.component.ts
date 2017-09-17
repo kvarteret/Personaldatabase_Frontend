@@ -6,6 +6,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-new-gruppe',
     templateUrl: './new-gruppe.component.html',
     styleUrls: ['./new-gruppe.component.scss']

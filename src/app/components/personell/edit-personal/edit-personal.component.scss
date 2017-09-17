@@ -115,39 +115,6 @@
     margin-top: -10px;
 }
 
-.profile-icon {
-    border-radius: 5px;
-    background-color: $color-secondary-0;
-    height: 200px;
-    max-width: 200px;
-    margin: 0 auto;
-    margin-top: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-.profile-icon-icon {
-    font-size: 100px;
-    margin-left: -75px;
-    margin-top: -75px;
-}
-
-.profile-img {
-    max-height: 150px;
-    flex-shrink: 0;
-    -webkit-flex-shrink: 0;
-    max-width: 100%;
-    max-height: 100%;
-    margin: 0 auto;
-    border-radius: 5px;
-    margin-top: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 md-icon {
     margin: 0;
 }
@@ -155,14 +122,6 @@ md-icon {
 md-checkbox {
     margin-left: 15px;
     margin-right: 25px;
-}
-
-.profile-image-button {
-    width: 200px;
-    margin: 0 auto;
-    margin-top: 25px;
-    display: flex;
-    justify-content: center;
 }
 
 .full-height {

@@ -14,6 +14,7 @@ import { Verv } from '../../../../models/verv';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-personalhistorikk',
     templateUrl: './edit-personalhistorikk.component.html',
     styleUrls: ['./edit-personalhistorikk.component.scss']

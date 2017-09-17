@@ -8,6 +8,7 @@ import { Personal, PersonalKort } from './../../../../models/personal';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-internkort',
     templateUrl: './edit-internkort.component.html',
     styleUrls: ['./edit-internkort.component.scss']

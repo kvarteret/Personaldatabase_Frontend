@@ -17,41 +17,11 @@ export class Personal {
     personal_bilde = '';
     pingvinPoengSum: number;
     sisteSemester: number;
+    profileImg: File;
 }
 
 export function getFullName(personal: Personal) {
     return personal.fornavn.trim() + ' ' + personal.etternavn.trim();
-}
-
-export class PersonalAdd {
-    fornavn: string = null;
-    etternavn: string = null;
-    epost: string = null;
-    kjonn = 'u';
-    fodselsdato: Date = null;
-    gateadresse: string = null;
-    postnummerid: number = null;
-    telefon = '';
-}
-
-export class PersonalUpdate {
-    fornavn: string = null;
-    etternavn: string = null;
-    epost: string = null;
-    kjonn = 'u';
-    fodselsdato: Date = null;
-    gateadresse: string = null;
-    postnummerid: number = null;
-    telefon = '';
-}
-
-export class PersonalListItem {
-    id: number;
-    fornavn = '';
-    etternavn = '';
-    fodselsdato = '';
-    telefon = '';
-    profilThumb = '';
 }
 
 export class PersonalBilde {

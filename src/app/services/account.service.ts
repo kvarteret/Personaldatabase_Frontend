@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Response } from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
@@ -66,9 +67,9 @@ export class AccountService {
                 }
                 const accessToken = response.json() && response.json().access_token;
                 if (accessToken) {
-                    const expiration = response.json().expiration;
+                    const expiration = Date.parse(response.json().expiration);
                     localStorage.setItem(LocalStorageConstants.AccessToken, accessToken);
-                    localStorage.setItem(LocalStorageConstants.Expiration, expiration);
+                    localStorage.setItem(LocalStorageConstants.Expiration, expiration.toString());
                     this.http.calculateExpirationDuration();
                     return this.loginAccount(account);
                 }

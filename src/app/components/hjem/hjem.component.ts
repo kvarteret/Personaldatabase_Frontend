@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { RouteConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-hjem',
     templateUrl: './hjem.component.html',
     styleUrls: ['./hjem.component.scss']

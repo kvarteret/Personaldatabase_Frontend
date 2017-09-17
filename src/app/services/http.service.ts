@@ -31,11 +31,7 @@ export class ExtendedHttpService extends Http {
     }
 
     jsonPost(url: string, body: string): Promise<any> {
-        if (this.shouldRefreshToken()) {
-            this.refreshToken().then(() => {
-                return this.doJsonPost(url, body).toPromise();
-            });
-        } else {
+        if (this.refreshTokenIfNeeded()) {
             return this.doJsonPost(url, body).toPromise();
         }
     }
@@ -47,11 +43,7 @@ export class ExtendedHttpService extends Http {
     filePost(url: string, file: File): Promise<any> {
         const formData = new FormData();
         formData.append('file', file);
-        if (this.shouldRefreshToken()) {
-            this.refreshToken().then(() => {
-                return this.doFilePost(url, formData).toPromise();
-            });
-        } else {
+        if (this.refreshTokenIfNeeded()) {
             return this.doFilePost(url, formData).toPromise();
         }
     }
@@ -61,11 +53,7 @@ export class ExtendedHttpService extends Http {
     }
 
     fileDownload(url: string, file: PersonalFil): void {
-        if (this.shouldRefreshToken()) {
-            this.refreshToken().then(() => {
-                this.doFileDownload(url, file);
-            });
-        } else {
+        if (this.refreshTokenIfNeeded()) {
             this.doFileDownload(url, file);
         }
     }
@@ -96,11 +84,7 @@ export class ExtendedHttpService extends Http {
     }
 
     extendedGet(url: string): Promise<any> {
-        if (this.shouldRefreshToken()) {
-            this.refreshToken().then(() => {
-                return this.doExtendedGet(url).toPromise();
-            });
-        } else {
+        if (this.refreshTokenIfNeeded()) {
             return this.doExtendedGet(url).toPromise();
         }
     }
@@ -110,11 +94,7 @@ export class ExtendedHttpService extends Http {
     }
 
     fileGet(url: string): Observable<any> {
-        if (this.shouldRefreshToken()) {
-            this.refreshToken().then(() => {
-                return this.doFileGet(url);
-            });
-        } else {
+        if (this.refreshTokenIfNeeded()) {
             return this.doFileGet(url);
         }
     }
@@ -138,14 +118,14 @@ export class ExtendedHttpService extends Http {
     }
 
     calculateExpirationDuration(): void {
-        this.expirationDuration = Date.parse(localStorage.getItem(LocalStorageConstants.Expiration)) - Date.now();
+        this.expirationDuration = Number.parseInt(localStorage.getItem(LocalStorageConstants.Expiration)) - Date.now();
     }
 
     private shouldRefreshToken() {
         this.calculateExpirationDuration();
-        console.log('Expiration duration is ' + this.expirationDuration / 60000 + ' minutes.');
+        // console.log('Expiration duration is ' + this.expirationDuration / 60000 + ' minutes.');
 
-        if (this.expirationDuration < 300000 && !this.refreshingToken) {
+        if (this.expirationDuration < 0 && !this.refreshingToken) {
             console.log('Refreshing token.');
             return true;
         }
@@ -153,12 +133,10 @@ export class ExtendedHttpService extends Http {
     }
 
     async refreshTokenIfNeeded(): Promise<boolean> {
-        while (this.refreshingToken) {
-            setTimeout(() => {
-                console.log('What is this?');
-            }, 150);
-        }
         if (this.shouldRefreshToken()) {
+            while (this.refreshingToken) {
+                setTimeout(() => {}, 100);
+            }
             return this.refreshToken();
         }
         return true;
@@ -178,7 +156,7 @@ export class ExtendedHttpService extends Http {
                 const accessToken = response.json() && response.json().access_token;
                 if (accessToken) {
                     localStorage.setItem(LocalStorageConstants.AccessToken, accessToken);
-                    localStorage.setItem(LocalStorageConstants.Expiration, response.json().expiration);
+                    localStorage.setItem(LocalStorageConstants.Expiration, Date.parse(response.json().expiration).toString());
                     console.log('Access token was refreshed.');
                     this.refreshingToken = false;
                     return true;
@@ -230,7 +208,7 @@ export class ExtendedHttpService extends Http {
     }
 
     public getAccessExpiration() {
-        return Date.parse(localStorage.getItem(LocalStorageConstants.Expiration));
+        return Number.parseInt(localStorage.getItem(LocalStorageConstants.Expiration));
     }
 
     private addAuthorizationHeader(header: Headers) {

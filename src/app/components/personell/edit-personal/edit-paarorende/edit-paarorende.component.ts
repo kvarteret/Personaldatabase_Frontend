@@ -9,6 +9,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-paarorende',
     templateUrl: './edit-paarorende.component.html',
     styleUrls: ['./edit-paarorende.component.scss']

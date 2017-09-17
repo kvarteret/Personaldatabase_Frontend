@@ -10,6 +10,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-gruppeinfo',
     templateUrl: './edit-gruppeinfo.component.html',
     styleUrls: ['./edit-gruppeinfo.component.scss']

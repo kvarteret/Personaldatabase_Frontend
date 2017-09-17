@@ -9,6 +9,7 @@ import { StatusPipe } from './../../../pipes/status-pipe';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-view-bruker',
     templateUrl: './view-bruker.component.html',
     styleUrls: ['./view-bruker.component.scss']

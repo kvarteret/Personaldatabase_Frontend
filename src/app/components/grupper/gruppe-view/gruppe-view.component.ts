@@ -18,6 +18,7 @@ import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/const
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-gruppe-view',
     templateUrl: './gruppe-view.component.html',
     styleUrls: ['./gruppe-view.component.scss']

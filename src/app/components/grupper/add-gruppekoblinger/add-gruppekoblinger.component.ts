@@ -9,6 +9,7 @@ import { Gruppe } from './../../../models/grupper';
 import { Kurs } from './../../../models/kurs';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-add-gruppekoblinger',
     templateUrl: './add-gruppekoblinger.component.html',
     styleUrls: ['./add-gruppekoblinger.component.scss']

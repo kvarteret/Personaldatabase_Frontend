@@ -12,6 +12,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-semester-transfer',
     templateUrl: './semester-transfer.component.html',
     styleUrls: ['./semester-transfer.component.scss']

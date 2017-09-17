@@ -8,8 +8,10 @@ import { ScreenService } from './../../services/screen.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
+import { StatusPipe } from 'app/pipes/status-pipe';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-brukere',
     templateUrl: './brukere.component.html',
     styleUrls: ['./brukere.component.scss']
@@ -24,6 +26,7 @@ export class BrukereComponent implements OnInit {
         private router: Router,
         public dialog: MdDialog,
         public snackBar: SnackBarService,
+        private sp: StatusPipe,
         private as: AccountService,
         private ss: ScreenService
     ) { }
@@ -32,7 +35,6 @@ export class BrukereComponent implements OnInit {
         this.as.getAllAccounts();
         this.as.accountList.subscribe(result => {
             this.accountList = result;
-            console.log(this.accountList);
         });
         this.isAdmin = this.as.isAdmin();
         this.ss.smallScreen.subscribe( response => {

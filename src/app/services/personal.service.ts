@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 
-import { Personal, PersonalKort } from './../models/personal';
+import { Personal, PersonalKort, PersonalFil } from './../models/personal';
 import { Paarorende } from './../models/paarorende';
 import { AvansertSok } from './../models/avansert_sok';
 import { Verv } from './../models/verv';
@@ -106,15 +106,19 @@ export class PersonalService {
     }
 
     // Funksjonalitet for å hente og sette personell
-    getPersonell() {
-        this.http.extendedGet(this.ss.baseUrl + 'personal/getall')
+    getPersonell(): Promise<Personal[]> {
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/getall')
             .then(personell => {
-                const decoded = personell.json();
-                this.setPersonell(decoded);
+                if (personell) {
+                    this.setPersonell(personell.json());
+                    return personell.json();
+                } else {
+                    return null;
+                }
             });
     }
 
-    setPersonell(personell) {
+    setPersonell(personell: Personal[]) {
         this.dataStore.personell = personell;
         this._personell.next(Object.assign({}, this.dataStore).personell);
         sessionStorage.setItem(SessionConstants.AllPersonnel, JSON.stringify(this.dataStore.personell));
@@ -410,7 +414,7 @@ export class PersonalService {
             });
     }
 
-    private setSearchPersonell(sok: AvansertSok, searchPersonell) {
+    private setSearchPersonell(sok: AvansertSok, searchPersonell: Personal[]) {
         sessionStorage.setItem(sok.sessionKey, JSON.stringify(sok));
         let searchPersonnelKey: string;
         switch (sok.sessionKey) {
@@ -434,11 +438,17 @@ export class PersonalService {
         const body = JSON.stringify(sok);
         return this.http.jsonPost(this.ss.baseUrl + 'search/getsearchresults', body)
             .then(response => {
-                if (response.ok) {
+                if (response.ok && response.json()) {
                     this.setSearchPersonell(sok, response.json());
                     return response;
                 }
             });
+    }
+
+    resetSearchPersonnel() {
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelP);
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelG);
+        sessionStorage.removeItem(SessionConstants.SearchPersonnelC);
     }
 
     getAllGrupper() {
@@ -464,7 +474,6 @@ export class PersonalService {
     }
 
     getProfileImg(personal: Personal, thumb: boolean) {
-        console.log(personal);
         return this.http.extendedGet(this.ss.baseUrl + 'personalbilde/getbilde/' + personal.id + '/' + thumb);
     }
 
@@ -514,7 +523,7 @@ export class PersonalService {
         return this.ss.baseUrl + 'personalfil/getfile/' + filId;
     }
 
-    downloadFile(file: any) {
+    downloadFile(file: PersonalFil) {
         return this.http.fileDownload(this.ss.baseUrl + 'personalfil/getfile/' + file.id, file);
     }
 

@@ -247,10 +247,10 @@ md-grid-tile {
 }
 
 .profile-icon-lul {
-    margin-left:2px;
-    font-size:25px;
-    margin-top:2px;
-    display:block;
+    margin-left: 2px;
+    font-size: 25px;
+    margin-top: 2px;
+    display: block;
 }
 
 @media(max-width:900px) {
@@ -276,26 +276,22 @@ md-grid-tile {
         align-content: flex-start;
         align-self: center;
     }
-
     .profile-icon {
-             flex: 0 1 auto;
+        flex: 0 1 auto;
         align-content: flex-start;
         align-self: center;
-    height: 30px;
-    width: 30px;
-    margin-right: 15px;
-    border-radius: 2px;
-    background-color: rgba(black, .12);
-}
-
-.profile-icon-lul {
-    margin-left:2px;
-    font-size:25px;
-    margin-top:2px;
-    display:block;
-}
-
-
+        height: 30px;
+        width: 30px;
+        margin-right: 15px;
+        border-radius: 2px;
+        background-color: rgba(black, .12);
+    }
+    .profile-icon-lul {
+        margin-left: 2px;
+        font-size: 25px;
+        margin-top: 2px;
+        display: block;
+    }
 }
 
 .vertical-padding {

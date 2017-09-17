@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterContentInit, ElementRef, KeyValueDiffers } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, KeyValueDiffers } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
@@ -21,19 +21,18 @@ import { SecurePipe } from 'app/pipes/secure-pipe';
 import { RouteConstants, EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-personal',
     templateUrl: './edit-personal.component.html',
     styleUrls: ['./edit-personal.component.scss']
 })
 
-export class EditPersonalComponent implements OnInit, AfterContentInit {
+export class EditPersonalComponent implements OnInit {
     @ViewChild('fileLoader') fileLoader: ElementRef;
-    @ViewChild('imgLoader') imgLoader: ElementRef;
     personal: Personal;
     personalGrupper: Set<any> = new Set<any>();
     startDate: Date;
     genderCheck = false;
-    profileImg = '';
     pingvinTotal = 0;
     viewedFile: any;
     gruppeHistorie: Historie[] = [];
@@ -101,11 +100,6 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
             this.smallScreen = response;
         });
         this.setExistingIndex();
-    }
-
-    ngAfterContentInit() {
-        this.profileImg = '';
-        this.getProfileImg();
     }
 
     onLinkClick($event: MdTabChangeEvent) {
@@ -214,45 +208,6 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
                 event.preventDefault();
             }
         }
-    }
-
-    onChange(event: EventTarget) {
-        const eventObj: MSInputMethodContext = <MSInputMethodContext>event;
-        const target: HTMLInputElement = <HTMLInputElement>eventObj.target;
-        const files: FileList = target.files;
-        const file = files[0];
-        this.uploadImage(file);
-    }
-
-    uploadImage(img) {
-        this.ps.uploadProfileImg(img, this.personal)
-            .then(success => {
-                if (success) {
-                    this.profileImg = '';
-                    this.getProfileImg();
-                }
-            })
-            .catch(
-            error => {
-                this.profileImg = '';
-                this.getProfileImg();
-            });
-    }
-
-    getProfileImg() {
-        this.ps.getProfileImg(this.personal, false).then(
-            response => {
-                const obj = response.json();
-                if (obj != null) {
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        this.profileImg = 'data:image/jpg;base64,' + obj.base64;
-                    } else if (obj.filetype === 'png') {
-                        this.profileImg = 'data:image/PNG;base64,' + obj.base64;
-                    } else {
-                        this.profileImg = '';
-                    }
-                }
-            });
     }
 
     getPersonalGrupper() {
@@ -459,10 +414,6 @@ export class EditPersonalComponent implements OnInit, AfterContentInit {
             .then(response => {
                 this.router.navigate([RouteConstants.Frame + '/' + RouteConstants.CourseView]);
             });
-    }
-
-    clickImgLoader() {
-        this.imgLoader.nativeElement.click();
     }
 
     clickFileLoader() {

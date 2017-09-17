@@ -12,6 +12,7 @@ import { ServerService } from '../../services/server.service';
 import { SnackBarService } from 'app/services/snackbar.service';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-restriksjoner',
     templateUrl: './edit-restriksjoner.component.html',
     styleUrls: ['./edit-restriksjoner.component.scss']

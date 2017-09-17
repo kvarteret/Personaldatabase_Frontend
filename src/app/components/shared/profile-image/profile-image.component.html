@@ -1,0 +1,7 @@
+<div class="profile-icon card-1" *ngIf="profileImg.length === 0">
+    <md-icon class="profile-icon-icon">person</md-icon>
+</div>
+<img *ngIf="profileImg.length !== 0 && newEntity" class="profile-img card-1" [src]="profileImg"/>
+<img *ngIf="profileImg.length !== 0 && !newEntity" class="profile-img card-1" [src]="profileImg" (click)="downloadProfileImage()"/>
+<button md-raised-button class="primary" *ngIf="!isTilskuer" (click)="clickImgLoader()">{{newEntity ? 'Legg til profilbilde' : 'Endre profilbilde'}}</button>
+<input #imgLoader type="file" id="imgLoader" accept=".jpg,.jpeg" id="profile-img" hidden (change)="onChange($event)" />

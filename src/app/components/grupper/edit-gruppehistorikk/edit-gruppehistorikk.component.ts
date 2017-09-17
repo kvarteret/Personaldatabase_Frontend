@@ -12,6 +12,7 @@ import { Verv } from '../../../models/verv';
 import { EntityNameConstants, SessionConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-edit-gruppehistorikk',
     templateUrl: './edit-gruppehistorikk.component.html',
     styleUrls: ['./edit-gruppehistorikk.component.scss']

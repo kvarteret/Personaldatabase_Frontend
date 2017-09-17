@@ -13,6 +13,7 @@ import { Personal, getFullName } from './../../models/personal';
 import { Constants, RouteConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-frame-component',
     templateUrl: './frame.component.html',
     styleUrls: ['./frame.component.scss']

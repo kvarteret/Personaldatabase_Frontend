@@ -1,4 +1,5 @@
 export class Constants {
+    static DeployVersion = '1.0.2';
 
     static Admin = 'Administrator';
     static Gruppeadmin = 'Gruppeadministrator';
@@ -56,7 +57,7 @@ export class EntityNameConstants {
     static Course = 'Kurset';
     static Position = 'Vervet';
     static History = 'Historikken';
-    static Contact = 'Pårørende';
+    static Contact = 'Pï¿½rï¿½rende';
     static InternalCard = 'Internkortet';
     static File = 'Filen';
 }
@@ -69,7 +70,7 @@ export class LocalStorageConstants {
 }
 
 export class AuthFeedbackConstants {
-    static InvalidSession = 'Brukerøkten er ikke lenger gyldig.';
+    static InvalidSession = 'Brukerï¿½kten er ikke lenger gyldig.';
     static AccessDenied = 'Du har ikke tilgang til denne siden.';
 }
 

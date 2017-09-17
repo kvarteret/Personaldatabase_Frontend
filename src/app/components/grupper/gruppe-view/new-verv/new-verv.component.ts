@@ -11,6 +11,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-new-verv',
     templateUrl: './new-verv.component.html',
     styleUrls: ['./new-verv.component.scss']

@@ -8,6 +8,7 @@ import { SnackBarService } from 'app/services/snackbar.service';
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-new-personal',
     templateUrl: './new-personal.component.html',
     styleUrls: ['./new-personal.component.scss']
@@ -52,6 +53,18 @@ export class NewPersonalComponent implements OnInit {
         this.personal.kjonn = this.gender;
         this.ps.insertPersonal(this.personal).then(success => {
             if (success) {
+                this.ps.getPersonell().then((personnel) => {
+                    this.personal.id = personnel[0].id;
+                    console.log(JSON.stringify(this.personal));
+                    if (this.personal.profileImg) {
+                        this.ps.uploadProfileImg(this.personal.profileImg, this.personal).then((uploaded) => {
+                            if (!uploaded) {
+                                this.snackBar.showCustomFeedback('Error uploading profile image.');
+                            }
+                        });
+                    }
+                });
+                this.ps.resetSearchPersonnel();
                 this.back();
             }
         });

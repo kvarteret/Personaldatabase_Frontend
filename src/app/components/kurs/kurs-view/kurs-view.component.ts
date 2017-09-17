@@ -16,6 +16,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
 import { RouteConstants, EntityNameConstants } from 'app/constants';
 
 @Component({
+    moduleId: module.id,
     selector: 'app-kurs-view',
     templateUrl: './kurs-view.component.html',
     styleUrls: ['./kurs-view.component.scss']
