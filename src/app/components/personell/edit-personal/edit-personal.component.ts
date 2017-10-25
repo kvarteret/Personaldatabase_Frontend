@@ -160,6 +160,10 @@ export class EditPersonalComponent implements OnInit {
             this.snackBar.showMissingInputFeedback('Fødselsdato');
             return;
         }
+        if (!this.isBirthDateConsistent(this.personal.fodselsdato)) {
+            this.snackBar.showCustomFeedback('Fødselsdatoen har feil formatering - DD.MM.ÅÅÅÅ', 3000);
+            return;
+        }
         this.ps.updatePersonal(this.personal);
     }
 
@@ -437,6 +441,13 @@ export class EditPersonalComponent implements OnInit {
             this.imageSource = this.ps.previewImage(fil.id);
         }
         this.viewedFile = fil;
+    }
+
+    private isBirthDateConsistent(birthDate: any): boolean {
+        birthDate = birthDate.toString();
+        const pattern = new RegExp('[0-9]{2}.[0-9]{2}.[0-9]{2}');
+        return pattern.test(birthDate);
+
     }
 
     // AUTHORITY

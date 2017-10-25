@@ -1,4 +1,7 @@
-import { Component, EventEmitter, OnInit, AfterContentInit, Input, Output, ViewChild, ElementRef } from '@angular/core';
+import {
+    Component, EventEmitter, OnInit, AfterContentInit, Input, Output, ViewChild, ElementRef,
+    DoCheck, SimpleChanges, KeyValueDiffer, KeyValueDiffers
+} from '@angular/core';
 import { saveAs } from 'file-saver';
 
 import { Personal } from 'app/models/personal';
@@ -9,27 +12,41 @@ import { PersonalService } from 'app/services/personal.service';
     templateUrl: './profile-image.component.html',
     styleUrls: ['./profile-image.component.scss']
 })
-export class ProfileImageComponent implements OnInit, AfterContentInit {
+export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck {
     @ViewChild('imgLoader') imgLoader: ElementRef;
 
     @Input() personal: Personal;
     @Output() personalChange = new EventEmitter<Personal>();
     @Input() newEntity: boolean;
     profileImg = '';
-
     selectedFile: File;
+    private personalDiffer: KeyValueDiffer<string, any>;
 
     constructor(
-        private ps: PersonalService
+        private ps: PersonalService,
+        private differs: KeyValueDiffers
     ) { }
 
-    ngOnInit() { }
+    ngOnInit() {
+        this.personalDiffer = this.differs.find(this.personal).create();
+    }
 
     ngAfterContentInit() {
         if (!this.newEntity) {
             this.getProfileImg();
         }
     }
+
+    ngDoCheck(): void {
+        const changes = this.personalDiffer.diff(this.personal);
+        if (changes) {
+            if (this.personal.id !== undefined) {
+                this.getProfileImg();
+            }
+        }
+
+    }
+
 
     clickImgLoader() {
         this.imgLoader.nativeElement.click();
@@ -130,6 +147,7 @@ export class ProfileImageComponent implements OnInit, AfterContentInit {
     }
 
     getProfileImg() {
+        this.profileImg = '';
         this.ps.getProfileImg(this.personal, false).then(
             response => {
                 const obj = response.json();

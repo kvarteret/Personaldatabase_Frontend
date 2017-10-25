@@ -54,6 +54,9 @@ export class FrameComponent implements OnInit {
 
         this.ps.personell.subscribe(result => {
             this.personell = result;
+            console.log(this.personell);
+            this.displayedPersonel = [];
+            this.assignCopy();
         });
         this.widthValue = window.innerWidth;
     }

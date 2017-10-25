@@ -89,6 +89,12 @@ export class NewPersonalComponent implements OnInit {
         this.startDate = new Date(year - 25, 0, 1);
     }
 
+    private isBirthDateConsistent(birthDate: any): boolean {
+        const pattern = new RegExp('[0-9]{2}.[0-9]{2}.[0-9]{2}');
+        console.log(pattern.test(birthDate));
+        return true;
+    }
+
     // NAVIGATION
     back() {
         this.location.back();

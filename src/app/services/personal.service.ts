@@ -211,9 +211,10 @@ export class PersonalService {
     private removePersonalFromDataStore(personal: Personal): void {
         for (let i = 0; i < this.dataStore.personell.length; i++) {
             if (personal.id === this.dataStore.personell[i].id) {
-                this.dataStore.personell.splice(i - 1);
+                this.dataStore.personell.splice(i, 1);
             }
         }
+        this._personell.next(Object.assign({}, this.dataStore).personell);
     };
 
     removePersonal(personal: Personal): Promise<boolean> {
@@ -300,7 +301,7 @@ export class PersonalService {
     private deletePaarorendeFromDataStore(paarorende: Paarorende): void {
         for (let i = 0; i < this.dataStore.paarorende.length; i++) {
             if (paarorende.id = this.dataStore.paarorende[i].id) {
-                this.dataStore.paarorende.splice(i - 1);
+                this.dataStore.paarorende.splice(i, 1);
                 this._paarorende.next(Object.assign({}, this.dataStore).paarorende);
                 return;
             }
@@ -390,7 +391,7 @@ export class PersonalService {
     private deleteInternkortFromDataStore(internkort: PersonalKort): void {
         for (let i = 0; i < this.dataStore.personalKort.length; i++) {
             if (internkort.id = this.dataStore.personalKort[i].id) {
-                this.dataStore.personalKort.splice(i - 1);
+                this.dataStore.personalKort.splice(i, 1);
                 this._personalKort.next(Object.assign({}, this.dataStore).personalKort);
                 return;
             }

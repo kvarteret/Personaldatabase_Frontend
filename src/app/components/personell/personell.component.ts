@@ -12,7 +12,6 @@ import { Personal } from 'app/models/personal';
 })
 export class PersonellComponent implements OnInit {
     selectedPersonal: Personal;
-
     sessionKey = SessionConstants.AdvancedSearchP;
 
     constructor(
@@ -31,3 +30,5 @@ export class PersonellComponent implements OnInit {
         this.location.back();
     }
 }
+
+
