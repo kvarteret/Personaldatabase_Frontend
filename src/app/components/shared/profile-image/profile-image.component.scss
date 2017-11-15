@@ -1,6 +1,6 @@
 @import '../../../../styles.scss';
 
-md-icon {
+mat-icon {
     margin: 0;
 }
 
@@ -39,12 +39,16 @@ md-icon {
     align-items: center;
 }
 
+.profile-hover:hover{
+    cursor: pointer;;
+}
+
 .primary {
     background-color: $color-primary-0;
     margin: 0 !important;
     color: $color-light;
 }
 
-md-icon {
+mat-icon {
     margin: 0;
 }

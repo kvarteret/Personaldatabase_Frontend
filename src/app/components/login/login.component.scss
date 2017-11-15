@@ -18,6 +18,10 @@ sup {
     margin-top: 50px;
 }
 
+.full-width{
+    width:100%;
+}
+
 .container {
     justify-content: center;
     align-content: center;
@@ -37,6 +41,7 @@ sup {
     padding-bottom: 50px;
     padding-top: 20px;
     max-width: $column-width;
+    background-color:#fff;
 }
 
 .progress {
@@ -94,7 +99,7 @@ sup {
     height: 50px;
 }
 
-/deep/ .mat-input-container label {
+/deep/ .mat-form-field label {
     color: $color-dark-2;
 }
 
@@ -102,11 +107,19 @@ sup {
     margin-bottom: 0;
 }
 
-md-progress-spinner {
+mat-progress-spinner {
     margin-top: 0px;
-    width: 30px;
-    height: 30px;
+    width: 30px !important;
+    height: 30px !important;
     color: white;
+}
+
+.spinner{
+    margin-top: 0px;
+    width: 30px !important;
+    height: 30px !important;
+    color: white;
+
 }
 
 .spinner-align {

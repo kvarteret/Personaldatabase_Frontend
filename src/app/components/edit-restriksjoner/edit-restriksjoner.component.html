@@ -1,42 +1,44 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h1 class="center">Restriksjoner</h1>
 <h5 class="center">Endre restriksjoner for '{{account.username}}'.</h5>
 <div class="width">
     <label>Status</label>
     <p></p>
-    <md-select class="center full-width" [(ngModel)]="selectedAccountStatus">
-        <md-option *ngFor="let state of status" [value]="state" (click)="selectAccountStatus(state)">{{state}}</md-option>
+    <mat-form-field class="center full-width">
+    <mat-select [(ngModel)]="selectedAccountStatus">
+        <mat-option *ngFor="let state of status" [value]="state" (click)="selectAccountStatus(state)">{{state}}</mat-option>
         <p></p>
-    </md-select>
-    <button md-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Forandre brukerstatus</button>
+    </mat-select>
+</mat-form-field>
+    <button mat-raised-button class=" block-button" style="color:white" (click)="changeStatus()">Forandre brukerstatus</button>
     <div class="width">
         <div *ngIf="groupAdmin">
             <h4>Valgte gruppetilganger</h4>
-            <md-list dense *ngIf="accessibleGrupper.length > 0" class="full-width">
-                <md-list-item class="item" *ngFor="let gruppe of accessibleGrupper" (click)="removeGroupAdmin(gruppe)">
+            <mat-list dense *ngIf="accessibleGrupper.length > 0" class="full-width">
+                <mat-list-item class="item" *ngFor="let gruppe of accessibleGrupper" (click)="removeGroupAdmin(gruppe)">
                     <div class="item-title">
                         <p class="item-title-section-large title-section-header">{{gruppe.navn}}</p>
                     </div>
                     <div class="item-action">
-                        <md-checkbox [checked]="true"></md-checkbox>
+                        <mat-checkbox [checked]="true"></mat-checkbox>
                     </div>
-                </md-list-item>
-            </md-list>
+                </mat-list-item>
+            </mat-list>
             <p style="margin-left:15px" *ngIf="accessibleGrupper.length == 0">Brukeren har ingen valgte gruppetilganger</p>
 
             <h4>Mulige gruppetilganger</h4>
-            <md-list dense class="full-width">
-                <md-list-item class="item" *ngFor="let gruppe of grupper" (click)="addGroupAdmin(gruppe)">
+            <mat-list dense class="full-width">
+                <mat-list-item class="item" *ngFor="let gruppe of grupper" (click)="addGroupAdmin(gruppe)">
                     <div class="item-title">
                         <p class="item-title-section title-section-header">{{gruppe.navn}}</p>
                     </div>
                     <div class="item-action">
-                        <md-checkbox [checked]="false"></md-checkbox>
+                        <mat-checkbox [checked]="false"></mat-checkbox>
                     </div>
-                </md-list-item>
-            </md-list>
+                </mat-list-item>
+            </mat-list>
         </div>
     </div>
 

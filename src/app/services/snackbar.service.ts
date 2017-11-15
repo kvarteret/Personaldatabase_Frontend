@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 
 @Injectable()
 export class SnackBarService {
     private standardDuration = 2000;
 
-    constructor(private snackBar: MdSnackBar) { }
+    constructor(private snackBar: MatSnackBar) { }
 
     showAddSuccessFeedback(entityName: string) {
         this.snackBar.open(entityName + ' ble lagt til.', null, {

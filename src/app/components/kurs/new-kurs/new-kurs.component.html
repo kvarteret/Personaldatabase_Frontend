@@ -1,16 +1,16 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 
 <h1 class="center">Nytt kurs</h1>
 <div class="width">
 
-    <md-input-container class="input-container">
-        <input [(ngModel)]="kurs.navn" mdInput placeholder="Kursets navn" />
-    </md-input-container>
-    <md-input-container class="input-container">
-        <textarea class="textarea" [(ngModel)]="kurs.beskrivelse" mdInput placeholder="Beskrivelse"></textarea>
-    </md-input-container>
+    <mat-input-container class="input-container">
+        <input [(ngModel)]="kurs.navn" matInput placeholder="Kursets navn" />
+    </mat-input-container>
+    <mat-input-container class="input-container">
+        <textarea class="textarea" [(ngModel)]="kurs.beskrivelse" matInput placeholder="Beskrivelse"></textarea>
+    </mat-input-container>
 
-    <button md-raised-button class="block-button small-margin-top" (click)="newKurs()">Opprett kurs</button>
+    <button mat-raised-button class="block-button small-margin-top" (click)="newKurs()">Opprett kurs</button>
 </div>

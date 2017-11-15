@@ -1,76 +1,75 @@
-<md-sidenav-container class="container" (window:resize)="onResize($event)">
-    <md-sidenav #sidenav mode="side" [opened]="false" class="sidenav card-2">
+<mat-sidenav-container class="container" (window:resize)="onResize($event)">
+    <mat-sidenav #sidenav mode="side" [opened]="false" class="sidenav card-2">
         <div class="profile-circle card-1 no-select" (click)="redirect(4)">
-            <md-icon class="profile-icon-menu no-select">security</md-icon>
+            <mat-icon class="profile-icon-menu no-select">security</mat-icon>
         </div>
         <p class="account-name">{{account.username}}</p>
         <p class="account-status"> {{status}}</p>
-        <md-list class="no-select">
-            <md-list-item (click)="redirect(0)">
+        <mat-list class="no-select">
+            <mat-list-item (click)="redirect(0)">
                 <div class="align-center">
-                    <md-icon class="button-icon">face</md-icon>
+                    <mat-icon class="button-icon">face</mat-icon>
                     <br/> Personell
                 </div>
-            </md-list-item>
-            <md-divider></md-divider>
-            <md-list-item class="border-top" (click)="redirect(1)">
+            </mat-list-item>
+            <mat-divider></mat-divider>
+            <mat-list-item class="border-top" (click)="redirect(1)">
                 <div class="align-center">
-                    <md-icon class="button-icon">people</md-icon>
+                    <mat-icon class="button-icon">people</mat-icon>
                     <br/> Grupper
                 </div>
-            </md-list-item>
-            <md-divider></md-divider>
-            <md-list-item class="border-top" (click)="redirect(2)">
+            </mat-list-item>
+            <mat-divider></mat-divider>
+            <mat-list-item class="border-top" (click)="redirect(2)">
                 <div class="align-center">
-                    <md-icon class="button-icon">book</md-icon>
+                    <mat-icon class="button-icon">book</mat-icon>
                     <br/> Kurs
                 </div>
-            </md-list-item>
-            <md-divider></md-divider>
-            <md-list-item class="border-top" (click)="redirect(3)">
+            </mat-list-item>
+            <mat-divider></mat-divider>
+            <mat-list-item class="border-top" (click)="redirect(3)">
                 <div class="align-center">
-                    <md-icon class="button-icon">security</md-icon>
+                    <mat-icon class="button-icon">security</mat-icon>
                     <br/> Brukere
                 </div>
-            </md-list-item>
-        </md-list>
+            </mat-list-item>
+        </mat-list>
 
-    </md-sidenav>
+    </mat-sidenav>
     <div class="sidenav-content">
-        <md-toolbar class="card-1 no-select">
-            <md-icon md-icon-button (click)="sidenav.toggle()">menu</md-icon>
-            <img class="logo hidden-when-small" src="./../../../assets/Logo.png" (click)="redirect(5)"/>
+        <mat-toolbar class="card-1 no-select">
+            <mat-icon mat-icon-button (click)="sidenav.toggle()">menu</mat-icon>
+            <img class="logo hidden-when-small" src="./../../../assets/Logo.png" (click)="redirect(5)" />
             <span class="logo-text hidden-when-small">&nbsp; Det Akademiske Kvarter</span>
             <span class="flex-logo hidden-when-small"></span>
-            <md-input-container class="quick-search header-font">
-                <input id="quick-search" class="quick-search" type="text" mdInput placeholder="" #key (input)="filterNames(key.value)"
-                    [mdAutocomplete]="auto">
-                <span mdSuffix><md-icon class="quick-search-icon">search</md-icon></span>
-            </md-input-container>
+            <mat-form-field class="quick-search header-font">
+                <input id="quick-search" class="quick-search" type="text" matInput placeholder="" #key (input)="filterNames(key.value)" [matAutocomplete]="auto">
+                <span matSuffix><mat-icon class="quick-search-icon">search</mat-icon></span>
+            </mat-form-field>
 
-            <md-autocomplete #auto="mdAutocomplete">
-                <md-option class="autocomplete-options" (onSelectionChange)="navigateToProfile(personal)" *ngFor="let personal of displayedPersonel" [value]="" (click)="navigateToProfile(personal)"
-                    (enter)="navigateToProfile(personal)">
+            <mat-autocomplete #auto="matAutocomplete">
+                <mat-option class="autocomplete-options" (onSelectionChange)="navigateToProfile(personal)" *ngFor="let personal of displayedPersonel"
+                    [value]="" (click)="navigateToProfile(personal)" (enter)="navigateToProfile(personal)">
                     <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb"
                     />
                     <div *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">
-                        <md-icon class="profile-icon-lul">person</md-icon>
+                        <mat-icon class="profile-icon-lul">person</mat-icon>
                     </div>
                     <span class="options-text">{{personal.fornavn + ' ' + personal.etternavn }} </span>
-                </md-option>
-            </md-autocomplete>
+                </mat-option>
+            </mat-autocomplete>
 
             <div class="filler"></div>
 
-            <md-menu #Menu="mdMenu">
-                <button md-menu-item (click)="redirect(4)"> Profil </button>
-                <button md-menu-item (click)="logOut()"> Logg ut </button>
-            </md-menu>
-            <button md-icon-button class="margin-top-offset" [mdMenuTriggerFor]="Menu"><md-icon class="no-select">more_vert</md-icon></button>
+            <mat-menu #appMenu="matMenu">
+                <button mat-menu-item (click)="redirect(4)"> Profil </button>
+                <button mat-menu-item (click)="logOut()"> Logg ut </button>
+            </mat-menu>
+            <button mat-icon-button class="margin-top-offset" [matMenuTriggerFor]="appMenu"><mat-icon class="no-select">more_vert</mat-icon></button>
 
-        </md-toolbar>
+        </mat-toolbar>
         <div class="margins">
             <router-outlet></router-outlet>
         </div>
     </div>
-</md-sidenav-container>
+</mat-sidenav-container>

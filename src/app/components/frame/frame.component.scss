@@ -1,11 +1,16 @@
 @import './../../../styles.scss';
-md-toolbar {
+mat-toolbar {
     background-color: $color-primary-0 !important;
     padding-top: 5px!important;
+    width:100%;
 }
 
-md-list-item {
+mat-list-item {
     color: $color-light !important;
+}
+
+mat-icon{
+    color: #fff !important;
 }
 
 .header-font {
@@ -50,9 +55,11 @@ md-list-item {
     color: $color-light !important;
     font-family: 'Quicksand', sans-serif !important;
     font-weight: lighter !important;
+    width:250px;
 }
 
 #quick-search {
+    color:$color-light !important;
     font-family: 'Quicksand', sans-serif;
 }
 
@@ -82,7 +89,7 @@ md-list-item {
     width: 5%;
 }
 
-md-checkbox {
+mat-checkbox {
     color: $color-primary-0;
 }
 
@@ -132,24 +139,24 @@ md-checkbox {
     cursor: pointer;
 }
 
-md-list {
+mat-list {
     width: 100% !important;
     margin-left: 0;
     padding-left: 0;
 }
 
-md-list-item {
+mat-list-item {
     text-align: center;
     min-height: 85px;
     transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 1s;
 }
 
-md-sidenav {
+mat-sidenav {
     background-color: $color-secondary-0 !important;
     font-size: 1.5em;
 }
 
-md-list-item:hover {
+mat-list-item:hover {
     background-color: $color-secondary-1;
     align-content: stretch;
     align-items: center;
@@ -201,6 +208,7 @@ md-list-item:hover {
     height: 30px;
     width: 30px;
     margin-right: 15px;
+    margin-top:15px;
     border-radius: 2px;
     margin-left: 0;
     flex: 0 1 auto;
@@ -210,29 +218,36 @@ md-list-item:hover {
 .profile-icon {
     height: 30px;
     width: 30px;
-    margin-right: 15px;
+    margin-right:15px;
+    margin-top:15px;
     border-radius: 2px;
-    background-color: rgba(black, .12);
+    margin-left:0;
+    flex: 0 1 auto;
+    align-content: auto;
+    background-color:rgba(#000, 0.12);
+    display:inline-block;
+}
+.profile-icon-lul {
+    margin-left:3px;
+    margin-bottom:5px;
 }
 
-.profile-icon-lul {
-    margin-left:2px;
-    font-size:25px;
-    margin-top:2px;
-    display:block;
-
+.options-text{
+    margin-bottom:5px;
+    margin-top:-5px;
 }
 
 .autocomplete-options {
     display: flex;
     flex: 1;
+    flex-wrap: nowrap;
     flex-direction: row;
     align-items: center;
     align-content: stretch;
     justify-content: flex-start;
 }
 
-md-option {
+mat-option {
     border-bottom: 1px solid rgba(black, .12);
 }
 

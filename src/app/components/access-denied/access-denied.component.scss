@@ -1,5 +1,5 @@
 @import './../../../styles.scss'; 
-md-divider{
+mat-divider{
     margin-left: 25%;
     margin-right: 25%; 
 }
@@ -8,7 +8,7 @@ md-divider{
     color:$color-dark-2!important; 
 }
 
-md-grid-list{
+mat-grid-list{
     display:flex;
     flex:1;
     justify-content: center;
@@ -40,7 +40,7 @@ md-grid-list{
     overflow:visible; 
 }
 
-md-grid-tile{
+mat-grid-tile{
     overflow:visible;
 }
 .bottom-margin{

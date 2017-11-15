@@ -1,21 +1,21 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
-    <button md-raised-button class="block-button margin-bottom" *ngIf="isAdmin" (click)="changeRestrictions()">Endre restriksjoner</button>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn (Kan ikke forandres)" readonly/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input mdInput [(ngModel)]="status" placeholder="Brukertype (Kan ikke forandres)" readonly/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.name" mdInput placeholder="Navn" [readonly]="!isAdmin"/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.email" mdInput placeholder="E-post" [readonly]="!isAdmin"/>
-    </md-input-container>
+    <button mat-raised-button class="block-button margin-bottom" *ngIf="isAdmin" (click)="changeRestrictions()">Endre restriksjoner</button>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.username" matInput placeholder="Brukernavn (Kan ikke forandres)" readonly/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input matInput [(ngModel)]="status" placeholder="Brukertype (Kan ikke forandres)" readonly/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.name" matInput placeholder="Navn" [readonly]="!isAdmin"/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.email" matInput placeholder="E-post" [readonly]="!isAdmin"/>
+    </mat-form-field>
     
-    <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="updateAccount()">Oppdater bruker</button>
+    <button mat-raised-button class="block-button" *ngIf="isAdmin" (click)="updateAccount()">Oppdater bruker</button>
 </div>

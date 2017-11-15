@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Account } from '../../models/account';
 import { AccountService } from './../../services/account.service';
 import { ScreenService } from './../../services/screen.service';
@@ -24,7 +24,7 @@ export class BrukereComponent implements OnInit {
     constructor(
         private location: Location,
         private router: Router,
-        public dialog: MdDialog,
+        public dialog: MatDialog,
         public snackBar: SnackBarService,
         private sp: StatusPipe,
         private as: AccountService,

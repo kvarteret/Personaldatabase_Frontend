@@ -5,19 +5,19 @@
         </div>
     </section>
     <section class="container">
-        <md-card class="column">
+        <mat-card class="column">
             <div *ngIf="!forgotPassword" class="inner-column">
                 <h2>Kvarteret <sup>Intern</sup></h2>
-                <md-input-container>
-                    <input mdInput [(ngModel)]="credentials.username" placeholder="Brukernavn" appOnReturn (keydown.enter)="logIn('')"/>
-                </md-input-container>
-                <md-input-container>
-                    <input mdInput [(ngModel)]="credentials.password" type="password" placeholder="Passord" (keydown.enter)="logIn('')"/>
-                </md-input-container>
-                <md-checkbox [(ngModel)]="credentials.rememberMe" class="top-margin-small">Husk meg</md-checkbox>
-                <button md-raised-button class="top-margin block-button" (click)="logIn('')">{{loggingIn == true ? '' : 'Logg inn'}}
+                <mat-form-field class="full-width">
+                    <input matInput [(ngModel)]="credentials.username" placeholder="Brukernavn" appOnReturn (keydown.enter)="logIn('')"/>
+                </mat-form-field>
+                <mat-form-field class="full-width">
+                    <input matInput [(ngModel)]="credentials.password" type="password" placeholder="Passord" (keydown.enter)="logIn('')"/>
+                </mat-form-field>
+                <mat-checkbox [(ngModel)]="credentials.rememberMe" class="top-margin-small">Husk meg</mat-checkbox>
+                <button mat-raised-button class="top-margin block-button" (click)="logIn('')">{{loggingIn == true ? '' : 'Logg inn'}}
                     <div class="spinner-align">
-                        <md-progress-spinner *ngIf="loggingIn" color="{{'#ffffff'}}" mode="indeterminate"></md-progress-spinner>
+                        <mat-progress-spinner class="spinner" diameter="30" strokeWidth="2" *ngIf="loggingIn" color="{{'#ffffff'}}" mode="indeterminate"></mat-progress-spinner>
                     </div>
                 </button>
                 <p class="forgot-password" (click)="forgotPassword = !forgotPassword">Glemt passord</p>
@@ -25,16 +25,16 @@
 
             <div *ngIf="forgotPassword" class="inner-column">
                 <h2>Kvarteret <sup>Intern</sup></h2>
-                <md-input-container>
-                    <input mdInput [(ngModel)]="credentials.username" placeholder="Brukernavn"/>
-                </md-input-container>
-                <button md-raised-button class="top-margin block-button" (click)="resetPassword()">{{loggingIn == true ? '' : 'Reset passord'}}
+                <mat-form-field class="full-width">
+                    <input matInput [(ngModel)]="credentials.username" placeholder="Brukernavn"/>
+                </mat-form-field>
+                <button mat-raised-button class="top-margin block-button" (click)="resetPassword()">{{loggingIn == true ? '' : 'Reset passord'}}
                     <div class="spinner-align">
-                        <md-progress-spinner *ngIf="loggingIn" mode="indeterminate"></md-progress-spinner>
+                        <mat-progress-spinner class="spinner" diameter="30" strokeWidth="2" *ngIf="loggingIn" mode="indeterminate"></mat-progress-spinner>
                     </div>
                 </button>
                 <p class="forgot-password" (click)="forgotPassword = !forgotPassword">Avbryt</p>
             </div>
-        </md-card>
+        </mat-card>
     </section>
 </div>

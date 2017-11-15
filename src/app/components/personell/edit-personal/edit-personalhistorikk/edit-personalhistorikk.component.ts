@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Location } from '@angular/common';
 
 import { PersonalService } from '../../../../services/personal.service';

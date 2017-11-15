@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog, MdTabChangeEvent } from '@angular/material';
+import { MatDialog, MatTabChangeEvent } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -60,7 +60,7 @@ export class GruppeViewComponent implements OnInit {
         private location: Location,
         private router: Router,
         private snackBar: SnackBarService,
-        private dialog: MdDialog,
+        private dialog: MatDialog,
         private gs: GrupperService,
         private hs: HistorieService,
         private vs: VervService,
@@ -111,7 +111,7 @@ export class GruppeViewComponent implements OnInit {
         this.setExistingIndex();
     }
 
-    onLinkClick($event: MdTabChangeEvent) {
+    onLinkClick($event: MatTabChangeEvent) {
         sessionStorage.setItem(SessionConstants.TabGroupView, $event.index.toString());
     }
 

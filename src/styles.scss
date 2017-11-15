@@ -25,7 +25,7 @@ $section-width: 900px;
 html,
 body,
 material-app,
-md-sidenav-container,
+mat-sidenav-container,
 .my-content {
     margin: 0;
     width: 100%;
@@ -48,7 +48,7 @@ h2,
 h3,
 h4,
 h5,
-md-list-item {
+mat-list-item {
     text-overflow: ellipsis;
 }
 
@@ -65,7 +65,7 @@ input {
     font-size: 1em;
 }
 
-md-button {
+mat-button {
     color: $color-light;
 }
 
@@ -89,11 +89,11 @@ h5 {
     font-size: 1.3em;
 }
 
-md-icon {
+mat-icon {
     color: $color-light;
 }
 
-md-toolbar {
+mat-toolbar {
     padding-top: 25px;
     background-color: $color-primary-0;
 }
@@ -137,7 +137,7 @@ md-toolbar {
     margin-top: -25px;
 }
 
-md-list-item {
+mat-list-item {
     border-bottom: 1px solid rgba(black, .12);
     border-radius: 2px;
     padding-top: 10px;
@@ -148,17 +148,17 @@ md-list-item {
     transition: all 0.3s cubic-bezier(.25, .8, .25, 1);
 }
 
-md-list-item:hover {
+mat-list-item:hover {
     cursor: pointer;
     transition: all 0.3s cubic-bezier(.25, .8, .25, 1);
     background-color: rgba(0, 0, 0, 0.12);
 }
 
-md-list {
+mat-list {
     padding-top: 0;
 }
 
-md-progress-spinner {
+mat-progress-spinner {
     width: 100%;
     margin-top: 50px;
     align-self: center;
@@ -301,7 +301,7 @@ md-progress-spinner {
         font-size: 16px;
         margin: 0; //margin-top: 10px;
     }
-    md-list-item {
+    mat-list-item {
         border-bottom: 1px solid rgba(black, .12);
         display: flex;
         flex-wrap: wrap;

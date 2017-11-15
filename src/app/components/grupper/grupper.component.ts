@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -25,7 +25,7 @@ export class GrupperComponent implements OnInit {
 
     constructor(
         private location: Location,
-        private dialog: MdDialog,
+        private dialog: MatDialog,
         private gs: GrupperService,
         private as: AccountService,
         private router: Router,

@@ -1,5 +1,5 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <div class="width">
     <h1 class="center">Kurs</h1>
@@ -7,15 +7,15 @@
     <p class="center full-width" *ngIf="isAdmin">Trykk på et kurs for å se kursoversikt og redigeringsmuligheter.</p>
     <p class="center full-width" *ngIf="!isAdmin">Trykk på et kurs for å se kursoversikt.</p>
 
-    <button md-raised-button class="block-button small-margin-top" (click)="newKurs()" *ngIf="isAdmin">Legg til nytt kurs</button>
-    <md-list dense>
-        <md-list-item class="item" *ngFor="let kurs of kurs">
+    <button mat-raised-button class="block-button small-margin-top" (click)="newKurs()" *ngIf="isAdmin">Legg til nytt kurs</button>
+    <mat-list dense>
+        <mat-list-item class="item" *ngFor="let kurs of kurs">
             <div class="item-title" (click)="editKurs(kurs)">
                 <p class="item-title title-section-header left-width">{{kurs.navn}}</p>
             </div>
             <div class="item-action right-width">
-                <button md-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)" [disabled]="!isAdmin">Fjern</button>
+                <button mat-raised-button class="primary" (click)="openDeleteCourseDialog(kurs)" [disabled]="!isAdmin">Fjern</button>
             </div>
-        </md-list-item>
-    </md-list>
+        </mat-list-item>
+    </mat-list>
 </div>

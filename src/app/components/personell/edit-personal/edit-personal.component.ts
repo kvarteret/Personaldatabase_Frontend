@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ElementRef, KeyValueDiffers } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { MdDialog, DateAdapter, MdTabChangeEvent, MdList } from '@angular/material';
+import { MatDialog, DateAdapter, MatTabChangeEvent, MatList } from '@angular/material';
 import { SafeUrl } from '@angular/platform-browser/platform-browser';
 
 import { Personal, PersonalFil, PersonalKort } from 'app/models/personal';
@@ -63,12 +63,11 @@ export class EditPersonalComponent implements OnInit {
         private ss: ScreenService,
         private router: Router,
         private snackBar: SnackBarService,
-        private dialog: MdDialog,
+        private dialog: MatDialog,
         private dateAdapter: DateAdapter<Date>,
         differs: KeyValueDiffers
     ) {
         this.dateAdapter.setLocale('nb-NO');
-        this.differ = differs.find([]).create(null);
     }
 
     ngOnInit() {
@@ -102,7 +101,7 @@ export class EditPersonalComponent implements OnInit {
         this.setExistingIndex();
     }
 
-    onLinkClick($event: MdTabChangeEvent) {
+    onLinkClick($event: MatTabChangeEvent) {
         sessionStorage.setItem(SessionConstants.TabEditPersonnel, $event.index.toString());
         if ($event.index === 3) {
             this.setPersonalGrupper();

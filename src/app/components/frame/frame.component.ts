@@ -1,5 +1,5 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
-import { MdSidenav } from '@angular/material';
+import { MatSidenav } from '@angular/material';
 import { Router } from '@angular/router';
 
 import { AccountService } from './../../services/account.service';
@@ -20,7 +20,7 @@ import { Constants, RouteConstants } from 'app/constants';
 })
 export class FrameComponent implements OnInit {
 
-    @ViewChild('sidenav') sidenav: MdSidenav;
+    @ViewChild('sidenav') sidenav: MatSidenav;
     account: Account;
     status: string;
     matchedPersonel: Personal[] = [];

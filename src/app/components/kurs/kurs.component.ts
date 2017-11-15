@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -23,7 +23,7 @@ export class KursComponent implements OnInit {
     smallScreen: boolean;
     constructor(
         private location: Location,
-        public dialog: MdDialog,
+        public dialog: MatDialog,
         public snackBar: SnackBarService,
         private router: Router,
         private ks: KursService,

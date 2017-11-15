@@ -1,47 +1,47 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h1 class="center">Brukerprofil</h1>
 <div class="width">
     <h4 class="bottom-margin">Personalia</h4>
-    <md-input-container class="input-container">
-        <input readonly [(ngModel)]="account.username" mdInput placeholder="Brukernavn" />
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input readonly mdInput [(ngModel)]="status" placeholder="Brukertype" />
-    </md-input-container>
+    <mat-input-container class="input-container">
+        <input readonly [(ngModel)]="account.username" matInput placeholder="Brukernavn" />
+    </mat-input-container>
+    <mat-input-container class="input-container">
+        <input readonly matInput [(ngModel)]="status" placeholder="Brukertype" />
+    </mat-input-container>
 
-    <md-input-container class="input-container search">
-        <input class="flex" type="text" [(ngModel)]="account.name" mdInput placeholder="navn" />
-    </md-input-container>
+    <mat-input-container class="input-container search">
+        <input class="flex" type="text" [(ngModel)]="account.name" matInput placeholder="navn" />
+    </mat-input-container>
     <div class="center flex">
     </div>
-    <md-input-container class="input-container">
-        <input class="flex" type="text" [(ngModel)]="account.email" mdInput placeholder="Epost" />
-    </md-input-container>
+    <mat-input-container class="input-container">
+        <input class="flex" type="text" [(ngModel)]="account.email" matInput placeholder="Epost" />
+    </mat-input-container>
 
     <div class="center flex">
-        <button md-raised-button class="secondary save-button" style="color:white" (click)="saveAccount()">Lagre endringer</button>
+        <button mat-raised-button class="secondary save-button" style="color:white" (click)="saveAccount()">Lagre endringer</button>
     </div>
 
     <div *ngIf="!changePasswordActive" class="center flex margin-top">
-        <button md-raised-button class="secondary save-button" (click)="togglePasswordChange()" style="color:white">Forandre passord</button>
+        <button mat-raised-button class="secondary save-button" (click)="togglePasswordChange()" style="color:white">Forandre passord</button>
     </div>
 
     <div *ngIf="changePasswordActive">
         <h4 class="top-margin bottom-margin">Forandre Passord</h4>
 
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.old" type="password" mdInput placeholder="Gammelt Passord" />
-        </md-input-container>
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.new" type="password" mdInput placeholder="Nytt Passord" />
-        </md-input-container>
-        <md-input-container class="input-container search">
-            <input class="flex" [(ngModel)]="password.repeat" type="password" mdInput placeholder="Gjenta Passord" />
-        </md-input-container>
+        <mat-input-container class="input-container search">
+            <input class="flex" [(ngModel)]="password.old" type="password" matInput placeholder="Gammelt Passord" />
+        </mat-input-container>
+        <mat-input-container class="input-container search">
+            <input class="flex" [(ngModel)]="password.new" type="password" matInput placeholder="Nytt Passord" />
+        </mat-input-container>
+        <mat-input-container class="input-container search">
+            <input class="flex" [(ngModel)]="password.repeat" type="password" matInput placeholder="Gjenta Passord" />
+        </mat-input-container>
         <div class="center flex">
-            <button md-raised-button class="secondary save-button" (click)="changePassword()" style="color:white">Lagre endringer</button>
+            <button mat-raised-button class="secondary save-button" (click)="changePassword()" style="color:white">Lagre endringer</button>
         </div>
     </div>
 

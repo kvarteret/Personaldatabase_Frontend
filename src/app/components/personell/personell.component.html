@@ -1,12 +1,12 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <div class="width">
     <h1 class="center">Personell</h1>
 
     <p class="center full-width">Trykk på en person for mer informasjon og redigeringsmuligheter. Trykk på pilen i filtreringsfeltet for avanserte søkemuligheter.</p>
 
-    <button md-raised-button class="block-button small-margin-top" *ngIf="!isTilskuer" (click)="newPersonal()">Legg til ny person</button>
+    <button mat-raised-button class="block-button small-margin-top" *ngIf="!isTilskuer" (click)="newPersonal()">Legg til ny person</button>
 
     <app-personnel-search [sessionKey]="sessionKey"></app-personnel-search>
 </div>

@@ -3,7 +3,6 @@ import { NgModule } from '@angular/core';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
-import { MaterialModule } from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import 'hammerjs';
@@ -12,10 +11,10 @@ import { AppComponent } from './app.component';
 import { Router } from '@angular/router';
 import { RoutingModule } from './routing.module';
 import {
-    MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdIconModule,
-    MdAutocompleteModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-    MdDatepickerModule, MdNativeDateModule, MdSelectModule, MdGridListModule, MdSnackBar,
-    DateAdapter
+    MatButtonModule, MatCheckboxModule, MatSidenavModule, MatListModule, MatIconModule,
+    MatAutocompleteModule, MatDialogModule, MatSnackBarModule, MatProgressSpinnerModule,
+    MatDatepickerModule, MatNativeDateModule, MatSelectModule, MatGridListModule, MatSnackBar,
+    DateAdapter, MatMenuModule, MatRadioModule, MatInputModule, MatToolbarModule, MatTabsModule,
 } from '@angular/material';
 
 import { FrameComponent } from './components/frame/frame.component';
@@ -121,10 +120,10 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         BrowserModule,
         FormsModule,
         HttpModule,
-        MaterialModule,
-        MdButtonModule, MdCheckboxModule, MdSidenavModule, MdListModule, MdAutocompleteModule,
-        BrowserAnimationsModule, MdDialogModule, MdSnackBarModule, MdProgressSpinnerModule,
-        MdDatepickerModule, MdNativeDateModule, MdSelectModule, MdGridListModule
+        MatButtonModule, MatCheckboxModule, MatSidenavModule, MatListModule, MatAutocompleteModule,
+        BrowserAnimationsModule, MatDialogModule, MatSnackBarModule, MatProgressSpinnerModule,
+        MatDatepickerModule, MatNativeDateModule, MatSelectModule, MatGridListModule, MatMenuModule,
+        MatInputModule, MatRadioModule, MatIconModule, MatToolbarModule, MatTabsModule,
     ],
     entryComponents: [
         DeleteDialogComponent
@@ -144,7 +143,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         {
             provide: ExtendedHttpService,
             useFactory: httpServiceFactory,
-            deps: [XHRBackend, RequestOptions, Router, MdSnackBar]
+            deps: [XHRBackend, RequestOptions, Router, MatSnackBar]
         },
         [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
         {provide: DateAdapter, useClass: NorwegianDateAdapter},
@@ -154,6 +153,6 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
 
 export class AppModule { }
 
-export function httpServiceFactory(backend: XHRBackend, options: RequestOptions, router: Router, snackBar: MdSnackBar) {
+export function httpServiceFactory(backend: XHRBackend, options: RequestOptions, router: Router, snackBar: MatSnackBar) {
     return new ExtendedHttpService(backend, options, router, snackBar);
 };

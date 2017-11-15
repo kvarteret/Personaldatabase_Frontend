@@ -72,7 +72,7 @@
     margin-right: 50px;
 }
 
-md-grid-tile {
+mat-grid-tile {
     margin: 0;
 }
 
@@ -94,14 +94,14 @@ md-grid-tile {
 }
 
 @media(max-width:1150px) {
-    md-list-item {
+    mat-list-item {
         margin-top: 0px;
         padding-bottom: 20px;
         max-width: 100%;
         display: flex;
         flex-wrap: wrap;
     }
-    md-list {
+    mat-list {
         display: flex;
         flex-wrap: wrap;
         max-width: 100%;

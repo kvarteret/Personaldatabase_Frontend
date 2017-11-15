@@ -1,19 +1,19 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h1 class="center">Ny bruker</h1>
 <div class="width">
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.name" mdInput placeholder="Navn" [readonly]="!isAdmin"/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.username" mdInput placeholder="Brukernavn" [readonly]="!isAdmin"/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.email" mdInput placeholder="E-post" [readonly]="!isAdmin"/>
-    </md-input-container>
-    <md-input-container class="input-container">
-        <input [(ngModel)]="account.password" mdInput placeholder="Foreløpig passord" [readonly]="!isAdmin" (keydown.enter)="registerAccount()"/>
-    </md-input-container>
-    <button md-raised-button class="block-button" *ngIf="isAdmin" (click)="registerAccount()">Opprett bruker</button>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.name" matInput placeholder="Navn" [readonly]="!isAdmin"/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.username" matInput placeholder="Brukernavn" [readonly]="!isAdmin"/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.email" matInput placeholder="E-post" [readonly]="!isAdmin"/>
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <input [(ngModel)]="account.password" matInput placeholder="Foreløpig passord" [readonly]="!isAdmin" (keydown.enter)="registerAccount()"/>
+    </mat-form-field>
+    <button mat-raised-button class="block-button" *ngIf="isAdmin" (click)="registerAccount()">Opprett bruker</button>
 </div>

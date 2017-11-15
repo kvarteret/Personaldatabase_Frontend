@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { XHRBackend, RequestOptions, Response, Http, Headers, ResponseContentType } from '@angular/http';
-import { MdSnackBar } from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
@@ -21,7 +21,7 @@ export class ExtendedHttpService extends Http {
         private backend: XHRBackend,
         private defaultOptions: RequestOptions,
         private router: Router,
-        private snackBar: MdSnackBar
+        private snackBar: MatSnackBar
     ) {
         super(backend, defaultOptions);
     }

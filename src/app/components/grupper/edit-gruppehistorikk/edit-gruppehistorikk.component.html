@@ -1,15 +1,15 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <div class="width">
     <h2 class="center">Endre gruppehistorikk for {{selectedHistorikk.personnavn}}</h2>
-    <md-select class="input-container small-margin-top" placeholder="Verv" [(ngModel)]="selectedHistorikk.id_verv">
-        <md-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</md-option>
-    </md-select>
+    <mat-select class="input-container small-margin-top" placeholder="Verv" [(ngModel)]="selectedHistorikk.id_verv">
+        <mat-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</mat-option>
+    </mat-select>
     <div class="input-container margin-top">
-        <md-checkbox class="small-margin-top" [(ngModel)]="selectedHistorikk.signert_kontrakt">Signert Kontrakt</md-checkbox>
+        <mat-checkbox class="small-margin-top" [(ngModel)]="selectedHistorikk.signert_kontrakt">Signert Kontrakt</mat-checkbox>
     </div>
     <div class="center" style="margin-top:20px">
-        <button md-raised-button class="block-button" (click)="submit()">Lagre endringene</button>
+        <button mat-raised-button class="block-button" (click)="submit()">Lagre endringene</button>
     </div>
 </div>

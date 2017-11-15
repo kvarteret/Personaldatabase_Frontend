@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Input, Output } from '@angular/core';
-import { MdDialog, MdDatepicker, DateAdapter } from '@angular/material';
+import { MatDialog, MatDatepicker, DateAdapter } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 
@@ -82,7 +82,7 @@ export class PersonnelSearchComponent implements OnInit {
         private vs: VervService,
         private ss: ScreenService,
         private snackBar: SnackBarService,
-        private dialog: MdDialog,
+        private dialog: MatDialog,
         private dateAdapter: DateAdapter<Date>
     ) {
         this.dateAdapter.setLocale('nb-NO');

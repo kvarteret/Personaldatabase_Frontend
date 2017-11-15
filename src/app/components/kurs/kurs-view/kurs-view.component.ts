@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Kurs } from 'app/models/kurs';
@@ -38,7 +38,7 @@ export class KursViewComponent implements OnInit {
         private location: Location,
         private router: Router,
         public snackBar: SnackBarService,
-        public dialog: MdDialog,
+        public dialog: MatDialog,
         private ks: KursService,
         private ps: PersonalService,
         private gs: GrupperService,

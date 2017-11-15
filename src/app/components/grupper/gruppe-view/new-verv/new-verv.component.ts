@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MdDialog } from '@angular/material';
+import { MatDialog } from '@angular/material';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -25,7 +25,7 @@ export class NewVervComponent implements OnInit {
         private location: Location,
         private router: Router,
         public snackBar: SnackBarService,
-        public dialog: MdDialog,
+        public dialog: MatDialog,
         private gs: GrupperService,
         private vs: VervService
 

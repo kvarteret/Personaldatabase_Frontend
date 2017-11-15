@@ -15,6 +15,10 @@
     background-color: $color-secondary-0;
 }
 
+.input-icon{
+    color:rgba(#000, 0.87);
+}
+
 .list-icon {
     width: 20px;
     height: 20px;
@@ -115,11 +119,11 @@
     margin-top: -10px;
 }
 
-md-icon {
+mat-icon {
     margin: 0;
 }
 
-md-checkbox {
+mat-checkbox {
     margin-left: 15px;
     margin-right: 25px;
 }

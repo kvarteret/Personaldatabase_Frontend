@@ -1,34 +1,34 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h2 class="center">Endre gruppeinformasjon for {{gruppe.navn}}</h2>
 
 <div class="width">
-    <md-input-container class="input-container">
-        <input mdInput placeholder="Gruppenavn" [(ngModel)]="gruppe.navn" />
-    </md-input-container>
-    <md-input-container class="input-container">
-        <textarea mdInput class="textarea" placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
-    </md-input-container>
+    <mat-form-field class="input-container">
+        <input matInput placeholder="Gruppenavn" [(ngModel)]="gruppe.navn" />
+    </mat-form-field>
+    <mat-form-field class="input-container">
+        <textarea matInput class="textarea" placeholder="Beskrivelse" [(ngModel)]="gruppe.beskrivelse"></textarea>
+    </mat-form-field>
     <div *ngIf="!gruppe.aktiv && !smallScreen" class="small-margin-top"></div>
-    <md-checkbox *ngIf="gruppe.aktiv" [(ngModel)]="gruppe.aktiv">Aktiv</md-checkbox>
-    <md-checkbox *ngIf="!gruppe.aktiv" class="right-margin" [(ngModel)]="gruppe.aktiv">Aktiv frem til </md-checkbox>
-    <md-select *ngIf="!gruppe.aktiv && !smallScreen" class="right-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
-        <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
-    </md-select>
-    <md-select *ngIf="!gruppe.aktiv && !smallScreen" placeholder="Semester" [(ngModel)]="selectedSemester">
-        <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
-    </md-select>
+    <mat-checkbox *ngIf="gruppe.aktiv" [(ngModel)]="gruppe.aktiv">Aktiv</mat-checkbox>
+    <mat-checkbox *ngIf="!gruppe.aktiv" class="right-margin" [(ngModel)]="gruppe.aktiv">Aktiv frem til </mat-checkbox>
+    <mat-select *ngIf="!gruppe.aktiv && !smallScreen" class="right-margin" placeholder="Årstall" [(ngModel)]="selectedYear">
+        <mat-option *ngFor="let year of yearList" [value]="year">{{ year }}</mat-option>
+    </mat-select>
+    <mat-select *ngIf="!gruppe.aktiv && !smallScreen" placeholder="Semester" [(ngModel)]="selectedSemester">
+        <mat-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</mat-option>
+    </mat-select>
     <div *ngIf="smallScreen && !gruppe.aktiv" class="section" style="margin-top: 35px;">
-        <md-select *ngIf="!gruppe.aktiv" class="half-width-start" placeholder="Årstall" [(ngModel)]="selectedYear">
-            <md-option *ngFor="let year of yearList" [value]="year">{{ year }}</md-option>
-        </md-select>
+        <mat-select *ngIf="!gruppe.aktiv" class="half-width-start" placeholder="Årstall" [(ngModel)]="selectedYear">
+            <mat-option *ngFor="let year of yearList" [value]="year">{{ year }}</mat-option>
+        </mat-select>
         <div class="half-width-buffer"></div>
-        <md-select *ngIf="!gruppe.aktiv" class="half-width-end" placeholder="Semester" [(ngModel)]="selectedSemester">
-            <md-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</md-option>
-        </md-select>
+        <mat-select *ngIf="!gruppe.aktiv" class="half-width-end" placeholder="Semester" [(ngModel)]="selectedSemester">
+            <mat-option *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</mat-option>
+        </mat-select>
     </div>
 
-    <button md-raised-button class="block-button margin-top" (click)="submit()">Lagre endringene</button>
+    <button mat-raised-button class="block-button margin-top" (click)="submit()">Lagre endringene</button>
 
 </div>

@@ -1,12 +1,12 @@
 <button class="back-button card-2" (click)="back()">
-    <md-icon class="back-icon">fast_rewind</md-icon>
+    <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <h1 class="center">Nytt internkort</h1>
 <div class="width">
 
-    <md-input-container class="input-container right-margin">
-      <input mdInput placeholder="Kortnummer" [(ngModel)]="internkort.kortnummer"/>
-    </md-input-container>
+    <mat-form-field class="input-container right-margin">
+      <input matInput placeholder="Kortnummer" [(ngModel)]="internkort.kortnummer"/>
+    </mat-form-field>
 
-  <button md-raised-button class="block-button margin-top" (click)="newInternkort()">Opprett internkort</button>
+  <button mat-raised-button class="block-button margin-top" (click)="newInternkort()">Opprett internkort</button>
 </div>
