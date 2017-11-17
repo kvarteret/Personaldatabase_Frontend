@@ -23,8 +23,6 @@
 
             <div class="split-section">
                 <mat-form-field class="input-container right-margin">
-                    <!-- <input matInput readonly [matDatepicker]="picker" placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
-                    <button matSuffix class="input-icon" [matDatepickerToggle]="picker" [disabled]="isTilskuer"></button> -->
                     <input matInput [matDatepicker]="picker" readonly placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
                     <button mat-icon-button matSuffix (click)="picker.opened ? picker.close() : picker.open()">
                         <md-icon><svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg></md-icon>

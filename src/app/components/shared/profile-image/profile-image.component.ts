@@ -13,12 +13,14 @@ import { PersonalService } from 'app/services/personal.service';
     styleUrls: ['./profile-image.component.scss']
 })
 export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck {
+    previousPersonalId: number;
     @ViewChild('imgLoader') imgLoader: ElementRef;
 
     @Input() personal: Personal;
     @Output() personalChange = new EventEmitter<Personal>();
     @Input() newEntity: boolean;
     profileImg = '';
+
     selectedFile: File;
     private personalDiffer: KeyValueDiffer<string, any>;
 
@@ -28,6 +30,7 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
     ) { }
 
     ngOnInit() {
+        this.previousPersonalId = this.personal.id;
         this.personalDiffer = this.differs.find(this.personal).create();
     }
 
@@ -41,7 +44,9 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
         const changes = this.personalDiffer.diff(this.personal);
         if (changes) {
             if (this.personal.id !== undefined) {
-                this.getProfileImg();
+                if (this.previousPersonalId !== this.personal.id) {
+                    this.getProfileImgIfNew();
+                }
             }
         }
 
@@ -156,6 +161,30 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
                         this.profileImg = 'data:image/jpg;base64,' + obj.base64;
                     } else if (obj.filetype === 'png') {
                         this.profileImg = 'data:image/PNG;base64,' + obj.base64;
+                    } else {
+                        this.profileImg = '';
+                    }
+                }
+            });
+    }
+
+
+    getProfileImgIfNew() {
+        this.previousPersonalId = this.personal.id;
+        this.ps.getProfileImg(this.personal, false).then(
+            response => {
+                const obj = response.json();
+                if (obj != null) {
+                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                        const profileImg = 'data:image/jpg;base64,' + obj.base64;
+                        if (profileImg !== this.profileImg) {
+                            this.profileImg = profileImg;
+                        }
+                    } else if (obj.filetype === 'png') {
+                        const profileImg = 'data:image/PNG;base64,' + obj.base64;
+                        if (profileImg !== this.profileImg) {
+                            this.profileImg = profileImg;
+                        }
                     } else {
                         this.profileImg = '';
                     }
