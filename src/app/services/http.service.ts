@@ -3,6 +3,7 @@ import { XHRBackend, RequestOptions, Response, Http, Headers, ResponseContentTyp
 import { MatSnackBar } from '@angular/material';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/observable/throw';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { Subscriber } from 'rxjs/Subscriber';
 import { saveAs } from 'file-saver';
