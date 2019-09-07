@@ -14,6 +14,7 @@ import { PersonalService } from 'app/services/personal.service';
 })
 export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck {
     previousPersonalId: number;
+    isTilskuer: Boolean;
     @ViewChild('imgLoader') imgLoader: ElementRef;
 
     @Input() personal: Personal;
