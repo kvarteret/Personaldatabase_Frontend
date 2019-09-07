@@ -3,23 +3,31 @@
 </button>
 <h1 class="center">Legg til personalhistorikk</h1>
 <div class="width">
-    <mat-select class="input-container margin-top" placeholder="Årstall" [(ngModel)]="selectedYear">
-        <mat-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</mat-option>
-    </mat-select>
+    <mat-form-field class="input-container">
+        <mat-select class="margin-top" placeholder="Årstall" [(ngModel)]="selectedYear">
+            <mat-option class="full-width" *ngFor="let year of yearList" [value]="year">{{ year }}</mat-option>
+        </mat-select>
+    </mat-form-field>
     <div class="buffer-width"></div>
-    <mat-select class="input-container margin-top" placeholder="Semester" [(ngModel)]="selectedSemester">
-        <mat-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</mat-option>
-    </mat-select>
+    <mat-form-field class="input-container">
+        <mat-select class="margin-top" placeholder="Semester" [(ngModel)]="selectedSemester">
+            <mat-option class="full-width" *ngFor="let semester of semesterList" [value]="semester">{{ semester }}</mat-option>
+        </mat-select>
+    </mat-form-field>
     <div class="buffer-width"></div>
-    <mat-select class="input-container margin-top" placeholder="Gruppe" (selected)="selectedGruppe">
-        <mat-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</mat-option>
-    </mat-select>
+    <mat-form-field class="input-container">
+        <mat-select class="margin-top" placeholder="Gruppe" (selected)="selectedGruppe">
+            <mat-option *ngFor="let gruppe of grupper" [value]="gruppe.navn" (click)="selectGruppe(gruppe)">{{ gruppe.navn }}</mat-option>
+        </mat-select>
+    </mat-form-field>
     <div class="buffer-width"></div>
-    <mat-select matInput class="input-container margin-top" placeholder="Verv" (selected)="selectedVerv" (click)="checkForSelectedGroup()">
-        <mat-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</mat-option>
-    </mat-select>
-    <div class="input-container margin-top">
-        <mat-checkbox class="small-margin-top" style="margin-right:5px" [(ngModel)]="signert_kontrakt"></mat-checkbox>Signert kontrakt
-    </div>
+    <mat-form-field class="input-container">
+        <mat-select matInput class="margin-top" placeholder="Verv" (selected)="selectedVerv" (click)="checkForSelectedGroup()">
+            <mat-option class="full-width" *ngFor="let verv of vervListe" [value]="verv.verv" (click)="selectVerv(verv)">{{ verv.verv }}</mat-option>
+        </mat-select>
+    </mat-form-field>
+        <div class="input-container margin-top">
+            <mat-checkbox class="small-margin-top" style="margin-right:5px" [(ngModel)]="signert_kontrakt"></mat-checkbox>Signert kontrakt
+        </div>
     <button mat-raised-button class="block-button margin-top" (click)="addPersonalHistorie()">Opprett personalhistorikk</button>
 </div>
