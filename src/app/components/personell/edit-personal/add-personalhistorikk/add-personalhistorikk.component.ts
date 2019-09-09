@@ -48,7 +48,9 @@ export class AddPersonalhistorikkComponent implements OnInit {
         this.gs.checkForSelectedGruppe();
         this.gs.grupper.subscribe(
             result => {
-                this.grupper = result.filter(g => g.aktiv);
+                if (result) {
+                    this.grupper = result.filter(g => g.aktiv);
+                }
             }
         );
 

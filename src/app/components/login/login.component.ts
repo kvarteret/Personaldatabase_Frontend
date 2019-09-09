@@ -77,10 +77,14 @@ export class LoginComponent implements OnInit {
     resetPassword() {
         this.loggingIn = true;
         this.accService.forgotPassword(this.credentials.username)
-            .then(result => {
-                this.router.navigate([RouteConstants.PasswordReset]);
-                this.openResetSnackBar();
-            });
+        .then(result => {
+            this.router.navigate([RouteConstants.PasswordReset]);
+            this.openResetSnackBar();
+        })
+        .catch(error => {
+            this.loggingIn = false;
+            this.snackBar.showCustomFeedback('Fant ikke brukernavn i databasen.', 5000);
+        });
     }
 
     private validateEmail(email) {

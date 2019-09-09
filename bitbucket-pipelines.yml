@@ -7,5 +7,5 @@ pipelines:
           - node
         script:
           - npm install
-          - npm run-script ng build -prod --aot=false
+          - npm run-script build
           - scp -r dist/* persdbdeploy@login.fribyte.uib.no:/var/kvarteret_www/personal.kvarteret.no/

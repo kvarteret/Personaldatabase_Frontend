@@ -13,6 +13,7 @@ import { Personal } from 'app/models/personal';
 export class PersonellComponent implements OnInit {
     selectedPersonal: Personal;
     sessionKey = SessionConstants.AdvancedSearchP;
+    isTilskuer: Boolean;
 
     constructor(
         private location: Location,

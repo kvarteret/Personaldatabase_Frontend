@@ -1,6 +1,20 @@
 # KvarteretFrontend
+Kvarteret front-end for interdatabase.
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.0.0.
+
+## Requirements
+* npm
+* angular cli (https://cli.angular.io/)
+
+## First run:
+Run these commands in your terminal of chose in this folder.
+```
+npm i -g @angular/cli
+npm install
+ng serve
+```
+Visit `http://localhost:4200/` in your browser.
 
 ## Development server
 

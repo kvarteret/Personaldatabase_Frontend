@@ -14,6 +14,7 @@ import { PersonalService } from 'app/services/personal.service';
 })
 export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck {
     previousPersonalId: number;
+    isTilskuer: Boolean;
     @ViewChild('imgLoader') imgLoader: ElementRef;
 
     @Input() personal: Personal;
@@ -157,13 +158,14 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
             response => {
                 const obj = response.json();
                 if (obj != null) {
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        this.profileImg = 'data:image/jpg;base64,' + obj.base64;
-                    } else if (obj.filetype === 'png') {
-                        this.profileImg = 'data:image/PNG;base64,' + obj.base64;
-                    } else {
-                        this.profileImg = '';
-                    }
+                    this.profileImg = obj.base64;
+                    // if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                    //     this.profileImg = 'data:image/jpg;base64,' + obj.base64;
+                    // } else if (obj.filetype === 'png') {
+                    //     this.profileImg = 'data:image/PNG;base64,' + obj.base64;
+                    // } else {
+                    //     this.profileImg = '';
+                    // }
                 }
             });
     }
@@ -175,19 +177,20 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
             response => {
                 const obj = response.json();
                 if (obj != null) {
-                    if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
-                        const profileImg = 'data:image/jpg;base64,' + obj.base64;
-                        if (profileImg !== this.profileImg) {
-                            this.profileImg = profileImg;
-                        }
-                    } else if (obj.filetype === 'png') {
-                        const profileImg = 'data:image/PNG;base64,' + obj.base64;
-                        if (profileImg !== this.profileImg) {
-                            this.profileImg = profileImg;
-                        }
-                    } else {
-                        this.profileImg = '';
-                    }
+                    this.profileImg = obj.base64;
+                    // if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
+                    //     const profileImg = 'data:image/jpg;base64,' + obj.base64;
+                    //     if (profileImg !== this.profileImg) {
+                    //         this.profileImg = profileImg;
+                    //     }
+                    // } else if (obj.filetype === 'png') {
+                    //     const profileImg = 'data:image/PNG;base64,' + obj.base64;
+                    //     if (profileImg !== this.profileImg) {
+                    //         this.profileImg = profileImg;
+                    //     }
+                    // } else {
+                    //     this.profileImg = '';
+                    // }
                 }
             });
     }
