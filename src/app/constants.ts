@@ -6,8 +6,8 @@ export class Constants {
     static Tilskuer = 'Tilskuer';
     static Frivillig = 'Frivillig';
 
-    static BaseUrl = 'https://api.kvarteret.no/api/';
-     //static BaseUrl = 'http://localhost:53149/api/';
+    //static BaseUrl = 'https://api.kvarteret.no/api/';
+     static BaseUrl = 'http://localhost:53149/api/';
 
     static ThumbTimerBuffer = 900;
     static ThumbTimerDelay = 1200;
