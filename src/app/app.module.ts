@@ -4,7 +4,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { PdfViewerComponent } from 'ng2-pdf-viewer';
+// import { PdfViewerComponent } from 'ng2-pdf-viewer';
 import 'hammerjs';
 
 import { AppComponent } from './app.component';
@@ -110,7 +110,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         SemesterTransferComponent,
         PersonnelSearchComponent,
         ProfileImageComponent,
-        PdfViewerComponent,
+        // PdfViewerComponent,
         DeleteDialogComponent,
         StatusPipe,
         SecurePipe,

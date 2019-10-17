@@ -3,7 +3,7 @@
 </button>
 <div class="width">
     <!-- <mat-tab-group class="center-aligned-tabs height" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)"> -->
-            <mat-tab-group class="center-aligned-tabs height" color="accent"  (selectChange)="onLinkClick($event)">
+    <mat-tab-group class="center-aligned-tabs height" color="accent"  (selectChange)="onLinkClick($event)">
         <mat-tab label="Generelt">
             <div class="center">
                 <app-profile-image [(personal)]="personal" [newEntity]="false"></app-profile-image>
@@ -174,7 +174,8 @@
             <p class="center" *ngIf="!filer.length">Personen har ingen synlige filer.</p>
             <p class="center" *ngIf="pdfSource != null || imageSource != null">Klikk på bildet for å laste ned filen.</p>
             <div class="preview" *ngIf="pdfSource != null" (click)="downloadFile()">
-                <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
+                <span style="cursor:pointer;"><button mat-button>PDF preview er fjernet, men trykk her for å laste ned filen</button></span>
+                <!-- <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer> -->
             </div>
             <div class="preview" *ngIf="imageSource != null" (click)="downloadFile()">
                 <img class="preview-image" [src]="imageSource | secure" alt="">
@@ -191,8 +192,7 @@
             </mat-list>
             
             <button mat-raised-button *ngIf="!uploadFiler.length" class="block-button small-margin-top" (click)="clickFileLoader()">Legg til fil</button>
-            <input #fileLoader type="file" id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"
-            />
+            <input #fileLoader type="file" id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"/>
 
             <div *ngIf="uploadFiler.length">
                 <h4>Filer til opplasting</h4>
