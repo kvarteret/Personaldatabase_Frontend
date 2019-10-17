@@ -287,7 +287,7 @@ export class PersonnelSearchComponent implements OnInit {
                 this.ps.getProfileImg(this.searchPersonnelSubset[k], true)
                     .then(response => {
                         const obj = response.json();
-                        this.searchPersonnelSubset[k].personal_bilde = obj.base64;
+                         this.searchPersonnelSubset[k].personal_bilde =  `data:image/${(obj.filetype)};base64,${obj.base64}`
                         // if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
                         //     this.searchPersonnelSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
                         // } else if (obj.filetype === 'png') {

@@ -49,8 +49,16 @@ export class NewPersonalComponent implements OnInit {
             this.snackBar.showMissingInputFeedback('Fødselsdato');
             return;
         }
+        if (!this.personal.gateadresse) {
+            this.snackBar.showMissingInputFeedback('Gateadresse');
+            return;
+        }
 
         this.personal.kjonn = this.gender;
+        var newDate = this.personal.fodselsdato;
+        var timeZone = newDate.getTimezoneOffset();
+        newDate.setMinutes(-timeZone);
+        this.personal.fodselsdato=newDate;
         this.ps.insertPersonal(this.personal).then(success => {
             if (success) {
                 this.ps.getPersonell().then((personnel) => {

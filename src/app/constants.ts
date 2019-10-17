@@ -4,6 +4,7 @@ export class Constants {
     static Admin = 'Administrator';
     static Gruppeadmin = 'Gruppeadministrator';
     static Tilskuer = 'Tilskuer';
+    static Frivillig = 'Frivillig';
 
     //static BaseUrl = 'https://api.kvarteret.no/api/';
      static BaseUrl = 'http://localhost:53149/api/';
