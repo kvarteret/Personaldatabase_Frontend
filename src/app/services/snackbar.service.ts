@@ -3,7 +3,7 @@ import { MatSnackBar } from '@angular/material';
 
 @Injectable()
 export class SnackBarService {
-    private standardDuration = 2000;
+    private standardDuration = 5000;
 
     constructor(private snackBar: MatSnackBar) { }
 
@@ -14,7 +14,7 @@ export class SnackBarService {
     }
 
     showAddFailureFeedback(entityName: string) {
-        this.snackBar.open(entityName + ' ble ikke lagt til.', null, {
+        this.snackBar.open(entityName, null, {
             duration: this.standardDuration
         });
     }

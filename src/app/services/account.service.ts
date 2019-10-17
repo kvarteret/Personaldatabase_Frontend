@@ -144,7 +144,7 @@ export class AccountService {
                 }
             }).catch(error => {
                 if (error.status >= 400) {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.User);
+                    this.snackBar.showAddFailureFeedback(error._body);
                 }
             });
     }
