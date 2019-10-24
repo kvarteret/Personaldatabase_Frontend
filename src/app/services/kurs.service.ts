@@ -43,7 +43,7 @@ export class KursService {
     }
 
     getKurs(id: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'kurs/get/' + id)
+        return this.http.extendedGet(this.ss.baseUrl + 'kurs/' + id)
             .then(kurs => {
                 const decoded: Kurs = kurs.json();
                 this.selectKurs(decoded);
@@ -52,7 +52,7 @@ export class KursService {
     }
 
     getAllKurs() {
-        this.http.extendedGet(this.ss.baseUrl + 'kurs/getall')
+        this.http.extendedGet(this.ss.baseUrl + 'kurs')
             .then(kurs => {
                 const decoded = kurs.json();
                 this.setKurs(decoded);
@@ -81,7 +81,7 @@ export class KursService {
 
     insertKurs(kurs: KursAddModel): Promise<boolean> {
         const body = JSON.stringify(kurs);
-        return this.http.jsonPost(this.ss.baseUrl + 'kurs/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'kurs', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.Course);
@@ -98,26 +98,10 @@ export class KursService {
                 return false;
             });
     }
-
-    insertHistorier(kursHistorier: HistorieKurs[]): Promise<boolean> {
-        const body = JSON.stringify(kursHistorier);
-        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/addall', body)
-            .then(response => {
-                if (response.ok) {
-                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
-                    return true;
-                }
-            }).catch(error => {
-                if (error.status >= 400) {
-                    this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
-                }
-                return false;
-            });
-    }
-
+    
     updateKurs(kurs: Kurs): Promise<boolean> {
         const body = JSON.stringify(kurs);
-        return this.http.jsonPost(this.ss.baseUrl + 'kurs/update', body)
+        return this.http.jsonPatch(this.ss.baseUrl + 'kurs', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.Course);
@@ -133,6 +117,23 @@ export class KursService {
                 return false;
             });
     }
+    
+    insertHistorier(kursHistorier: HistorieKurs[]): Promise<boolean> {
+        const body = JSON.stringify(kursHistorier);
+        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs', body)
+            .then(response => {
+                if (response.ok) {
+                    this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
+                    return true;
+                }
+            }).catch(error => {
+                if (error.status >= 400) {
+                    this.snackBar.showAddFailureFeedback(EntityNameConstants.History);
+                }
+                return false;
+            });
+    }
+
 
     private removeKursFromDataStore(kursId: number): void {
         for (let i = 0; i < this.dataStore.kurs.length; i++) {
@@ -144,7 +145,7 @@ export class KursService {
     }
 
     removeKurs(kursId: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'kurs/remove/' + kursId).then(response => {
+        return this.http.extendedDelete(this.ss.baseUrl + 'kurs/' + kursId).then(response => {
             if (response.ok) {
                 this.removeKursFromDataStore(kursId);
                 return true;
@@ -157,7 +158,7 @@ export class KursService {
     }
 
     removeKursHistorie(id: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'historiekurs/remove/' + id).then(response => {
+        return this.http.extendedDelete(this.ss.baseUrl + 'historiekurs/' + id).then(response => {
             if (response.ok) {
                 this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
                 return true;
@@ -172,7 +173,7 @@ export class KursService {
 
     insertKursHistorie(historie: HistorieKurs): Promise<boolean> {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs/add', body).then(response => {
+        return this.http.jsonPost(this.ss.baseUrl + 'historiekurs', body).then(response => {
             return true;
         });
     }

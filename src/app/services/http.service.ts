@@ -41,6 +41,18 @@ export class ExtendedHttpService extends Http {
         return super.post(url, body, this.usePostJsonAuthReqOpts()).catch(this.catchErrors());
     }
 
+    
+    jsonPatch(url: string, body: string): Promise<any> {
+        if (this.refreshTokenIfNeeded()) {
+            return this.doJsonPatch(url, body).toPromise();
+        }
+    }
+
+    private doJsonPatch(url: string, body: string): Observable<any> {
+        return super.patch(url, body, this.usePatchJsonAuthReqOpts()).catch(this.catchErrors());
+    }
+
+
     filePost(url: string, file: File): Promise<any> {
         const formData = new FormData();
         formData.append('file', file);
@@ -90,9 +102,21 @@ export class ExtendedHttpService extends Http {
         }
     }
 
+    
     private doExtendedGet(url: string): Observable<any> {
         return super.get(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
     }
+    
+    extendedDelete(url: string): Promise<any> {
+        if (this.refreshTokenIfNeeded()) {
+            return this.doExtendedDelete(url).toPromise();
+        }
+    }
+
+    private doExtendedDelete(url: string): Observable<any> {
+        return super.delete(url, this.useGetAuthReqOpts()).catch(this.catchErrors());
+    }
+
 
     fileGet(url: string): Observable<any> {
         if (this.refreshTokenIfNeeded()) {
@@ -227,6 +251,13 @@ export class ExtendedHttpService extends Http {
     }
 
     usePostJsonAuthReqOpts() {
+        const header = new Headers();
+        this.addAuthorizationHeader(header);
+        this.addApplicationJsonHeader(header);
+        return new RequestOptions({ headers: header });
+    }
+
+    usePatchJsonAuthReqOpts() {
         const header = new Headers();
         this.addAuthorizationHeader(header);
         this.addApplicationJsonHeader(header);

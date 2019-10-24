@@ -70,7 +70,7 @@ export class HistorieService {
 
     insertHistorier(historier: Historie[]): Promise<boolean> {
         const body = JSON.stringify(historier);
-        return this.http.jsonPost(this.ss.baseUrl + 'historie/addall', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
@@ -86,7 +86,7 @@ export class HistorieService {
 
     updateHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.ss.baseUrl + 'historie/update', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showUpdateSuccessFeedback(EntityNameConstants.History);
@@ -101,7 +101,7 @@ export class HistorieService {
     }
 
     deleteHistorie(historie_id: number): Promise<boolean> {
-        return this.http.extendedGet(this.ss.baseUrl + 'historie/remove/' + historie_id)
+        return this.http.extendedDelete(this.ss.baseUrl + 'historie/' + historie_id)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showDeleteSuccessFeedback(EntityNameConstants.History);
@@ -128,7 +128,7 @@ export class HistorieService {
 
     addPersonalHistorie(historie): Promise<boolean> {
         const body = JSON.stringify(historie);
-        return this.http.jsonPost(this.ss.baseUrl + 'historie/add', body)
+        return this.http.jsonPost(this.ss.baseUrl + 'historie', body)
             .then(response => {
                 if (response.ok) {
                     this.snackBar.showAddSuccessFeedback(EntityNameConstants.History);
