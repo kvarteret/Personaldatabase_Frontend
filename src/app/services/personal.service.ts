@@ -105,6 +105,17 @@ export class PersonalService {
         this.CheckForSelectedPersonal();
     }
 
+    getNyeFrivillige(): Promise<any> {
+        return this.http.extendedGet(this.ss.baseUrl + 'personal/GetAllNyFrivillig')
+        .then(res => {
+            if (res) {
+                return res.json();
+            } else {
+                return null;
+            }
+        });
+    }
+
     // Funksjonalitet for å hente og sette personell
     getPersonell(): Promise<Personal[]> {
         return this.http.extendedGet(this.ss.baseUrl + 'personal/getall')

@@ -69,6 +69,7 @@ import { StatusPipe } from './pipes/status-pipe';
 import { SecurePipe } from 'app/pipes/secure-pipe';
 
 import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.component';
+import { NyeFrivilligeComponent } from './components/nye-frivillige/nye-frivillige.component';
 
 @NgModule({
     declarations: [
@@ -114,6 +115,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         DeleteDialogComponent,
         StatusPipe,
         SecurePipe,
+        NyeFrivilligeComponent
     ],
     imports: [
         RoutingModule,

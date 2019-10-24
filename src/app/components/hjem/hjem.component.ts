@@ -31,6 +31,9 @@ export class HjemComponent implements OnInit {
             case 3:
                 route = RouteConstants.Users;
                 break;
+            case 4:
+                route = RouteConstants.NyeFrivillige;
+                break;
         }
         this.router.navigate([RouteConstants.Frame + '/' + route]);
     }

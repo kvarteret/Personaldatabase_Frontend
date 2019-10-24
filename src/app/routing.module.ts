@@ -44,6 +44,7 @@ import {
 } from './services/guards/direct-access.guard';
 
 import { RouteConstants } from 'app/constants';
+import { NyeFrivilligeComponent } from './components/nye-frivillige/nye-frivillige.component';
 
 const routes: Routes = [
     {
@@ -75,6 +76,11 @@ const routes: Routes = [
             {
                 path: RouteConstants.Home,
                 component: HjemComponent,
+                canActivate: [ActivityGuard]
+            },
+            {
+                path: RouteConstants.NyeFrivillige,
+                component: NyeFrivilligeComponent,
                 canActivate: [ActivityGuard]
             },
             {

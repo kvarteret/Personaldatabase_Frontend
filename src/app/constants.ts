@@ -119,4 +119,6 @@ export class RouteConstants {
     static AddUser = 'ny-bruker';
     static EditUser = 'endre-bruker';
     static EditUserRestrictions = 'endre-brukerrolle';
+
+    static NyeFrivillige = "nye-frivillige"
 }
