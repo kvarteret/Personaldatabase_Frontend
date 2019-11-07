@@ -9,8 +9,9 @@ import { RouteConstants } from 'app/constants';
     selector: 'app-password-reset',
     templateUrl: './password-reset.component.html',
     styleUrls: ['./password-reset.component.scss']
+    
 })
-export class PasswordResetComponent {
+export class PasswordResetComponent implements OnInit {
     password = {
         new: '',
         repeat: ''
@@ -24,6 +25,9 @@ export class PasswordResetComponent {
         public snackBar: SnackBarService,
         private accService: AccountService
     ) { }
+    ngOnInit() {
+        this.code = this.router.url.split("?kode=")[1];
+    }
 
     passwordReset() {
         this.accService.resetPassword(this.username, this.password.new, this.code)
