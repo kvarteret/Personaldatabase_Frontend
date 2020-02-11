@@ -7,7 +7,8 @@ export class Constants {
     static Frivillig = 'Frivillig';
 
     //static BaseUrl = 'https://api.kvarteret.no/api/';
-     static BaseUrl = 'http://localhost:53149/api/';
+     //static BaseUrl = 'http://localhost:53149/api/';
+     static BaseUrl = 'https://kvarteretapi.azurewebsites.net/';
 
     static ThumbTimerBuffer = 900;
     static ThumbTimerDelay = 1200;
