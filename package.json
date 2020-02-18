@@ -5,7 +5,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build --prod --environment=prod",
+    "build": "ng build",
+    "start-staging": "ng serve --environment=staging",
+    "build-staging": "ng build --prod --environment=staging",
+    "start-prod": "ng serve --environment=prod",
+    "build-prod": "ng build --prod --environment=prod",
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "ng e2e"

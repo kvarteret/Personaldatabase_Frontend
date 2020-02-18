@@ -1,3 +1,5 @@
+import { environment } from '../environments/environment';
+
 export class Constants {
     static DeployVersion = '1.0.2';
 
@@ -5,13 +7,15 @@ export class Constants {
     static Gruppeadmin = 'Gruppeadministrator';
     static Tilskuer = 'Tilskuer';
     static Frivillig = 'Frivillig';
+    static ThumbTimerBuffer = 900;
+    static ThumbTimerDelay = 1200;
 
     //static BaseUrl = 'https://api.kvarteret.no/api/';
      //static BaseUrl = 'http://localhost:53149/api/';
-     static BaseUrl = 'https://kvarteretapi.azurewebsites.net/api/';
 
-    static ThumbTimerBuffer = 900;
-    static ThumbTimerDelay = 1200;
+     static BaseUrl = environment.baseUrl;
+
+
 }
 
 export class SessionConstants {
