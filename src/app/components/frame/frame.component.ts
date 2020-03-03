@@ -176,7 +176,10 @@ export class FrameComponent implements OnInit {
                 this.ps.getProfileImg(this.displayedPersonel[k], true)
                     .then(response => {
                         const obj = response.json();
-                        this.displayedPersonel[k].personal_bilde = `data:image/${(obj.filetype)};base64,${obj.base64}`
+                        this.displayedPersonel[k].personal_bilde = `data:image/${(obj.filetype)};base64,${obj.base64}`;
+                        if (obj.filetype === 'azure') {
+                          this.displayedPersonel[k].personal_bilde = obj.url;
+                        }
                         // if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
                         //      this.displayedPersonel[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
                         //  } else if (obj.filetype === 'png') {

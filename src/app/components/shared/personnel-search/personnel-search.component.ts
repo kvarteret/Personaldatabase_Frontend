@@ -288,6 +288,9 @@ export class PersonnelSearchComponent implements OnInit {
                     .then(response => {
                         const obj = response.json();
                          this.searchPersonnelSubset[k].personal_bilde =  `data:image/${(obj.filetype)};base64,${obj.base64}`
+                         if(obj.filetype === 'azure') {
+                           this.searchPersonnelSubset[k].personal_bilde = obj.url;
+                         }
                         // if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
                         //     this.searchPersonnelSubset[k].personal_bilde = 'data:image/jpg;base64,' + obj.base64;
                         // } else if (obj.filetype === 'png') {

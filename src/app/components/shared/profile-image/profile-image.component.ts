@@ -157,12 +157,15 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
         this.ps.getProfileImg(this.personal, false).then(
             response => {
                 const obj = response.json();
+                console.log('THE PROFILE LINK:', obj);
                 if (obj != null) {
                     // this.profileImg = obj.base64;
                     if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
                         this.profileImg = 'data:image/jpg;base64,' + obj.base64;
                     } else if (obj.filetype === 'png') {
                         this.profileImg = 'data:image/PNG;base64,' + obj.base64;
+                    } else if (obj.filetype === 'azure') {
+                      this.profileImg = obj.url;
                     } else {
                         this.profileImg = '';
                     }
@@ -176,6 +179,7 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
         this.ps.getProfileImg(this.personal, false).then(
             response => {
                 const obj = response.json();
+                console.log('THE PROFILE LINK:', obj);
                 if (obj != null) {
                     // this.profileImg = obj.base64;
                     if (obj.filetype === 'jpg' || obj.filetype === 'jpeg') {
@@ -188,6 +192,8 @@ export class ProfileImageComponent implements OnInit, AfterContentInit, DoCheck 
                         if (profileImg !== this.profileImg) {
                             this.profileImg = profileImg;
                         }
+                    } else if (obj.filetype === 'azure') {
+                        this.profileImg = obj.url;
                     } else {
                         this.profileImg = '';
                     }
