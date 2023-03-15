@@ -49,12 +49,12 @@
                 <input type="email" [(ngModel)]="personal.epost" matInput placeholder="E-postadresse" [readonly]="isTilskuer" />
             </mat-form-field>
 
-            <div class="mini-margin-top">
+<!--             <div class="mini-margin-top">
                 <mat-radio-group [(ngModel)]="personal.kjonn">
                     <mat-radio-button value="m" [checked]="genderCheck" [disabled]="isTilskuer">Mann</mat-radio-button>
                     <mat-radio-button value="k" [checked]="!genderCheck" [disabled]="isTilskuer" class="radio-margin-female">Kvinne</mat-radio-button>
                 </mat-radio-group>
-            </div>
+            </div> -->
 
             <button mat-raised-button class="block-button margin-top" (click)="updatePersonal()" *ngIf="!isTilskuer">Lagre endringer</button>
             <h4 class="center-when-small">Pårørende</h4>
