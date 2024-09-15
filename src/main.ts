@@ -9,4 +9,6 @@ if (environment.production) {
     // window.console.log = function () { }; Implement this to remove console.log() in production build
 }
 
+console.info("Using environment: ", environment);
+
 platformBrowserDynamic().bootstrapModule(AppModule);

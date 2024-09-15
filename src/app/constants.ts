@@ -1,22 +1,21 @@
 import { environment } from '../environments/environment';
 
+
 export class Constants {
     static DeployVersion = '1.0.2';
-
+    
     static Admin = 'Administrator';
     static Gruppeadmin = 'Gruppeadministrator';
     static Tilskuer = 'Tilskuer';
     static Frivillig = 'Frivillig';
     static ThumbTimerBuffer = 900;
     static ThumbTimerDelay = 1200;
-
-    //static BaseUrl = 'https://api.kvarteret.no/api/';
-     //static BaseUrl = 'http://localhost:53149/api/';
-
-     static BaseUrl = environment.baseUrl;
-
-
+    
+    static BaseUrl = environment.baseUrl;
 }
+
+(window as any).constants = Constants;
+console.dir(((window as any).constants as Constants));
 
 export class SessionConstants {
     static LoggedInUser = 'LoggedInUser';

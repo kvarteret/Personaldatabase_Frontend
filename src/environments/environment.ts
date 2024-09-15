@@ -5,6 +5,6 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'https://api.kvarteret.no/api/'
-  
+  baseUrl: 'http://localhost:5000/api/',
+  environment: "normal",
 };
