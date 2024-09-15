@@ -188,7 +188,7 @@
                     <div *ngIf="shouldShowSelectedCheck" class="checkbox-margin">
                         <mat-checkbox [checked]="personIsIncluded(personal)" class="disabled" (click)="onPersonClicked(personal)"></mat-checkbox>
                     </div>
-                    <img *ngIf="personal.personal_bilde != ''" class="profile-thumb" [src]="personal.personal_bilde" (click)="onPersonClicked(personal)"
+                    <img *ngIf="personal.personal_bilde && personal.personal_bilde != ''" class="profile-thumb" [src]="personal.personal_bilde" (click)="onPersonClicked(personal)"
                     />
                     <div *ngIf="personal.personal_bilde === '' || personal.personal_bilde === undefined" class="profile-icon">
                         <mat-icon class="profile-icon-lul">person</mat-icon>
