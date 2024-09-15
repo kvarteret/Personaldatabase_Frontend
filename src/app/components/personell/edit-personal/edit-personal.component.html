@@ -147,24 +147,13 @@
         <mat-tab label="Kurs">
             <h3 class="center">Kurs</h3>
             <p class="center" *ngIf="personalKurs.length == 0">Personen har ingen gjennomførte kurs.</p>
-            <mat-list dense *ngIf="!smallScreen" class="full-width top-margin-small">
+            <mat-list dense class="full-width top-margin-small">
                 <mat-list-item class="item" *ngFor="let kurs of personalKurs">
                     <div class="item-title" (click)="navigateToKurs(kurs)">
                         <p class="item-title-section title-section-header right-margin">{{kurs.kursnavn}}</p>
                         <p class="item-title-section-small auto-width">Gjennomført: {{kurs.semester}}</p>
                     </div>
                     <button mat-raised-button class="primary" (click)="openDeleteKursHistorieDialog(kurs)" [disabled]="isTilskuer">Fjern</button>
-                </mat-list-item>
-            </mat-list>
-            <mat-list dense *ngIf="smallScreen" class="full-width top-margin-small">
-                <mat-list-item class="item full-width small-margin-top" style="height: 100px;" *ngFor="let kurs of personalKurs">
-                    <div class="full-width">
-                        <div (click)="editHistorie(historie)">
-                            <p mat-line class="item-title-section title-section-header">{{kurs.kursnavn}}</p>
-                            <p mat-line class="full-width">Gjennomført: {{kurs.semester}}</p>
-                        </div>
-                        <button mat-line mat-raised-button class="primary-small full-width" (click)="openDeleteKursHistorieDialog(historie)" [disabled]="isTilskuer">Fjern</button>
-                    </div>
                 </mat-list-item>
             </mat-list>
         </mat-tab>
