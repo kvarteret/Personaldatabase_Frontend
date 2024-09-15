@@ -3,9 +3,11 @@
 </button>
 <div class="width">
     <h2 class="center">Endre gruppehistorikk for {{selectedHistorikk.personnavn}}</h2>
-    <mat-select class="input-container small-margin-top" placeholder="Verv" [(ngModel)]="selectedHistorikk.id_verv">
-        <mat-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</mat-option>
-    </mat-select>
+    <mat-form-field appearance="outline">
+        <mat-select class="input-container small-margin-top" placeholder="Verv" [(ngModel)]="selectedHistorikk.id_verv">
+            <mat-option *ngFor="let verv of vervListe" [value]="verv.id">{{ verv.verv }}</mat-option>
+        </mat-select>
+    </mat-form-field>
     <div class="input-container margin-top">
         <mat-checkbox class="small-margin-top" [(ngModel)]="selectedHistorikk.signert_kontrakt">Signert Kontrakt</mat-checkbox>
     </div>
