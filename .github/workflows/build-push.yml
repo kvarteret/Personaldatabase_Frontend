@@ -24,7 +24,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v4
         with:
-          images: dakit/personaldatabase-backend
+          images: dakit/personaldatabase-frontend
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
@@ -32,6 +32,6 @@ jobs:
           context: .
           #   push: ${{ github.ref == 'refs/heads/main' }} # Only push if the branch is main
           push: true # Remove this line if you want to push only on main branch
-          tags: dakit/personaldatabase-backend:latest
+          tags: dakit/personaldatabase-frontend:latest
           build-args: |
             APP_BUILD_DATE=${{ github.event.repository.updated_at}}
