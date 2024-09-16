@@ -4,7 +4,7 @@ COPY . ./
 RUN npm install
 RUN npm run build
 
-FROM node:14-alpine AS production
+FROM nginx:stable-alpine AS production
 COPY --from=build /app/dist /app
 
 EXPOSE 80
