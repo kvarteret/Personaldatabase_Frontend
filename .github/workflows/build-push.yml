@@ -35,3 +35,6 @@ jobs:
           tags: dakit/personaldatabase-frontend:latest
           build-args: |
             APP_BUILD_DATE=${{ github.event.repository.updated_at}}
+
+      - name: Update Azure Web App
+        run: curl -X POST ${{ secrets.AZURE_WEB_APP_RESTART_WEBHOOK }}
