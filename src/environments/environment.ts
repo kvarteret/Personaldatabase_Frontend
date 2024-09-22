@@ -6,11 +6,13 @@
 export const environment = {
   production: false,
   get baseUrl() {
-    return window.env.APP_BASE_URL ?? "http://localhost:5000/api/";
+    return window.env.APP_BASE_URL
+      ? window.env.APP_BASE_URL
+      : "http://localhost:5000/api/";
   },
   environment: "normal",
   get buildDate() {
-    return window.env.APP_BUILD_DATE ?? "unknown";
+    return window.env.APP_BUILD_DATE ? window.env.APP_BUILD_DATE : "unknown";
   },
 };
 
