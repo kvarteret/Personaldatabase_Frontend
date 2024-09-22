@@ -5,6 +5,24 @@
 
 export const environment = {
   production: false,
-  baseUrl: 'http://localhost:5000/api/',
+  get baseUrl() {
+    return window.env.APP_BASE_URL ?? "http://localhost:5000/api/";
+  },
   environment: "normal",
+  get buildDate() {
+    return window.env.APP_BUILD_DATE ?? "unknown";
+  },
 };
+
+declare global {
+  interface Window {
+    env:
+      | {
+          APP_BUILD?: string;
+          APP_BUILD_DATE?: string;
+          APP_VERSION?: string;
+          APP_BASE_URL?: string;
+        }
+      | undefined;
+  }
+}
