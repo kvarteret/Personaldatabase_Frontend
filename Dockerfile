@@ -13,6 +13,8 @@ RUN apk add jq
 
 ARG APP_BUILD_DATE=some-date
 ENV APP_BUILD_DATE=$APP_BUILD_DATE
+ARG APP_BASE_URL=some-date
+ENV APP_BASE_URL=$APP_BASE_URL
 
 COPY docker-entrypoint.sh /
 RUN ["chmod", "+x", "/docker-entrypoint.sh"]
