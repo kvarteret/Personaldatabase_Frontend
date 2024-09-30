@@ -3,10 +3,12 @@ export const environment = {
   get baseUrl() {
     return window.env.APP_BASE_URL
       ? window.env.APP_BASE_URL
-      : "https://api.kvarteret.no/api/";
+      : "http://localhost:5000/api/";
   },
   environment: "prod",
   get buildDate() {
     return window.env.APP_BUILD_DATE ? window.env.APP_BUILD_DATE : "unknown";
   },
 };
+
+(window as unknown as any).environment = environment;

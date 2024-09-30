@@ -16,6 +16,8 @@ export const environment = {
   },
 };
 
+(window as unknown as any).environment = environment;
+
 declare global {
   interface Window {
     env:
