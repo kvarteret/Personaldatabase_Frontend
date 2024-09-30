@@ -1,14 +1,14 @@
 export const environment = {
   production: true,
-  get baseUrl() {
-    return window.env.APP_BASE_URL
-      ? window.env.APP_BASE_URL
-      : "http://localhost:5000/api/";
-  },
   environment: "prod",
+  get baseUrl() {
+    const baseUrlFromEnv = (window as any).env.APP_BASE_URL;
+    return baseUrlFromEnv ? baseUrlFromEnv : "http://api.kvarteret.no/api/";
+  },
   get buildDate() {
-    return window.env.APP_BUILD_DATE ? window.env.APP_BUILD_DATE : "unknown";
+    const buildDateFromEnv = (window as any).env.APP_BUILD_DATE;
+    return buildDateFromEnv ? buildDateFromEnv : "unknown";
   },
 };
 
-(window as unknown as any).environment = environment;
+(window as any).environment = environment;

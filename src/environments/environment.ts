@@ -5,18 +5,18 @@
 
 export const environment = {
   production: false,
-  get baseUrl() {
-    return window.env.APP_BASE_URL
-      ? window.env.APP_BASE_URL
-      : "http://localhost:5000/api/";
-  },
   environment: "normal",
+  get baseUrl() {
+    const baseUrlFromEnv = (window as any).env.APP_BASE_URL;
+    return baseUrlFromEnv ? baseUrlFromEnv : "http://localhost:5000/api/";
+  },
   get buildDate() {
-    return window.env.APP_BUILD_DATE ? window.env.APP_BUILD_DATE : "unknown";
+    const buildDateFromEnv = (window as any).env.APP_BUILD_DATE;
+    return buildDateFromEnv ? buildDateFromEnv : "unknown";
   },
 };
 
-(window as unknown as any).environment = environment;
+(window as any).environment = environment;
 
 declare global {
   interface Window {
