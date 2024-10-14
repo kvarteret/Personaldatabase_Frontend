@@ -1,208 +1,235 @@
 <button class="back-button card-2" (click)="back()">
-    <mat-icon class="back-icon">fast_rewind</mat-icon>
+  <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <div class="width">
-    <!-- <mat-tab-group class="center-aligned-tabs height" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)"> -->
-            <mat-tab-group class="center-aligned-tabs height" color="accent"  (selectChange)="onLinkClick($event)">
-        <mat-tab label="Generelt">
-            <div class="center">
-                <app-profile-image [(personal)]="personal" [newEntity]="false"></app-profile-image>
-            </div>
+  <!-- <mat-tab-group class="center-aligned-tabs height" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)"> -->
+  <mat-tab-group class="center-aligned-tabs height" color="accent" (selectChange)="onLinkClick($event)">
+    <mat-tab label="Generelt">
+      <div class="center">
+        <app-profile-image [(personal)]="personal" [newEntity]="false"></app-profile-image>
+      </div>
 
-            <h1 class="center">Personalia</h1>
+      <h1 class="center">Personalia</h1>
 
-            <div class="split-section">
-                <mat-form-field class="input-container right-margin">
-                    <input matInput [(ngModel)]="personal.fornavn" placeholder="Fornavn" [readonly]="isTilskuer" />
-                </mat-form-field>
-                <mat-form-field class="input-container left-margin">
-                    <input matInput [(ngModel)]="personal.etternavn" placeholder="Etternavn" [readonly]="isTilskuer" />
-                </mat-form-field>
-            </div>
-            <mat-datepicker #picker class="datepicker" startView="year" [startAt]="startDate"></mat-datepicker>
+      <div class="split-section">
+        <mat-form-field class="input-container right-margin">
+          <input matInput [(ngModel)]="personal.fornavn" placeholder="Fornavn" [readonly]="isTilskuer" />
+        </mat-form-field>
+        <mat-form-field class="input-container left-margin">
+          <input matInput [(ngModel)]="personal.etternavn" placeholder="Etternavn" [readonly]="isTilskuer" />
+        </mat-form-field>
+      </div>
+      <mat-datepicker #picker class="datepicker" startView="year" [startAt]="startDate"></mat-datepicker>
 
-            <div class="split-section">
-                <mat-form-field class="input-container right-margin">
-                    <input matInput [matDatepicker]="picker" readonly placeholder="Fødselsdato" [(ngModel)]="personal.fodselsdato">
-                    <button mat-icon-button matSuffix (click)="picker.opened ? picker.close() : picker.open()">
-                        <md-icon><svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg></md-icon>
-                      </button>
-                    <mat-datepicker #picker></mat-datepicker>
-                </mat-form-field>
-                <mat-form-field class="input-container left-margin">
-                    <input [(ngModel)]="personal.telefon" (keypress)="_keyPress($event)" matInput placeholder="Telefonnummer" [readonly]="isTilskuer"
-                    />
-                </mat-form-field>
-            </div>
+      <div class="split-section">
+        <mat-form-field class="input-container right-margin">
+          <input matInput [matDatepicker]="picker" readonly placeholder="Fødselsdato"
+            [(ngModel)]="personal.fodselsdato">
+          <button mat-icon-button matSuffix (click)="picker.opened ? picker.close() : picker.open()">
+            <md-icon><svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path
+                  d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
+              </svg></md-icon>
+          </button>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="input-container left-margin">
+          <input [(ngModel)]="personal.telefon" (keypress)="_checkKeyPressDigit($event)" matInput
+            placeholder="Telefonnummer" [readonly]="isTilskuer" />
+        </mat-form-field>
+      </div>
 
-            <div class="split-section">
-                <mat-form-field class="input-container right-margin">
-                    <input [(ngModel)]="personal.gateadresse" matInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
-                </mat-form-field>
-                <mat-form-field class="input-container left-margin">
-                    <input [(ngModel)]="personal.postnummerid" (keypress)="_keyPress($event)" matInput placeholder="Postnummer" [readonly]="isTilskuer"
-                    />
-                </mat-form-field>
-            </div>
+      <div class="split-section">
+        <mat-form-field class="input-container right-margin">
+          <input [(ngModel)]="personal.gateadresse" matInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
+        </mat-form-field>
+        <mat-form-field class="input-container left-margin">
+          <input [(ngModel)]="personal.postnummerid" type="number" (keypress)="_checkKeyPressDigit($event)" matInput
+            placeholder="Postnummer" [readonly]="isTilskuer" />
+        </mat-form-field>
+      </div>
 
-            <mat-form-field class="input-container">
-                <input type="email" [(ngModel)]="personal.epost" matInput placeholder="E-postadresse" [readonly]="isTilskuer" />
-            </mat-form-field>
+      <mat-form-field class="input-container">
+        <input type="email" [(ngModel)]="personal.epost" matInput placeholder="E-postadresse" [readonly]="isTilskuer" />
+      </mat-form-field>
 
-<!--             <div class="mini-margin-top">
+      <!--             <div class="mini-margin-top">
                 <mat-radio-group [(ngModel)]="personal.kjonn">
                     <mat-radio-button value="m" [checked]="genderCheck" [disabled]="isTilskuer">Mann</mat-radio-button>
                     <mat-radio-button value="k" [checked]="!genderCheck" [disabled]="isTilskuer" class="radio-margin-female">Kvinne</mat-radio-button>
                 </mat-radio-group>
             </div> -->
 
-            <button mat-raised-button class="block-button margin-top" (click)="updatePersonal()" *ngIf="!isTilskuer">Lagre endringer</button>
-            <h4 class="center-when-small">Pårørende</h4>
-            <p *ngIf="paarorende == undefined || paarorende.length == 0">Personen har ingen registrerte pårørende.</p>
-            <mat-list *ngIf="!smallScreen" class="full-width">
-                <mat-list-item class="item" *ngFor="let paarorende of paarorende">
-                    <div class="item-title" (click)="editPaarorende(paarorende)">
-                        <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
-                        <p class="item-title-section-smaller">Tlf {{paarorende.telefon}}</p>
-                    </div>
-                    <div class="item-action">
-                        <button mat-raised-button class="primary" (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <mat-list *ngIf="smallScreen" class="full-width top-margin-small">
-                <mat-list-item class="item full-width small-bottom-margin" *ngFor="let paarorende of paarorende">
-                    <div class="full-width">
-                        <div (click)="editPaarorende(paarorende)">
-                            <p class="full-width" mat-line class="item-title-section title-section-header">{{paarorende.navn}}</p>
-                            <p class="full-width" mat-line>tlf: {{paarorende.telefon}}</p>
-                        </div>
-                        <button mat-line mat-raised-button class="primary-small full-width" (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <button mat-raised-button class="block-button small-margin-top" (click)="addPaarorende()" *ngIf="!isTilskuer">Legg til pårørende</button>
-
-            <h4 class="center-when-small">Internkort</h4>
-            <p *ngIf="internkort == undefined || internkort.length == 0">Personen har ingen registrerte internkort.</p>
-            <mat-list class="full-width">
-                <mat-list-item class="item" *ngFor="let internkort of internkort">
-                    <div class="item-title" (click)="editInternkort(internkort)">
-                        <p class="item-title-section title-section-header">Kortnummer: {{internkort.kortnummer}}</p>
-                    </div>
-                    <div class="item-action">
-                        <button mat-raised-button class="primary" (click)="openDeleteInternkortDialog(internkort)" [disabled]="isTilskuer">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <button mat-raised-button class="block-button small-margin-top" (click)="addInternkort()" *ngIf="!isTilskuer">Legg til internkort</button>
-        </mat-tab>
-        <mat-tab label="Historie">
-            <h3 class="center">Personalhistorie</h3>
-            <p class="center" *ngIf="personalHistorie.length == 0">Personen har ingen gruppehistorikk.</p>
-
-            <mat-list dense *ngIf="!smallScreen" class="full-width top-margin-small">
-                <mat-list-item class="item" *ngFor="let historie of personalHistorie">
-                    <div class="item-title" (click)="editHistorie(historie)">
-                        <p class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
-                        <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
-                        <p class="item-title-section-smaller">{{historie.semester}}</p>
-                        <p class="item-title-section-smaller">{{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}} pingvinpoeng</p>
-                        <p class="item-title-section-small auto-width">Signert kontrakt:</p>
-                        <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
-                        <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
-                    </div>
-                    <div class="item-action">
-                        <button mat-raised-button class="primary" (click)="openDeleteGruppeHistorieDialog(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
-                    </div>
-                </mat-list-item>
-                <mat-list-item class="full-width no-underline" *ngIf="personalHistorie.length > 0">
-                    <div class="item-title">
-                        <p class="item-title-section title-section-header"></p>
-                        <p class="item-title-section-small"></p>
-                        <p class="item-title-section-smaller"></p>
-                        <p class="item-title-section-small"><b>{{pingvinTotal}} pingvinpoeng</b></p>
-                        <p class="item-title-section-small"></p>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <mat-list dense *ngIf="smallScreen" class="full-width top-margin-small">
-                <mat-list-item class="item full-width" *ngFor="let historie of personalHistorie">
-                    <div class="full-width">
-                        <div (click)="editHistorie(historie)">
-                            <p mat-line class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
-                            <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
-                            <p mat-line class="full-width">Semester: {{historie.semester}}</p>
-                            <p mat-line class="full-width">Pingvinpoeng: {{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}}</p>
-                            <p mat-line class="full-width">Kontraktstatus: {{historie.signert_kontrakt ? 'Signert' : 'Ikke signert'}}</p>
-                            <p mat-line class="full-width"><b>Total poengsum: {{pingvinTotal}}</b></p>
-                        </div>
-                        <button mat-line mat-raised-button class="primary-small full-width" (click)="openDeleteGruppeHistorieDialog(historie)" [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <button mat-raised-button class="block-button small-margin-top" (click)="newHistorie()" *ngIf="!isTilskuer">Legg til historie</button>
-
-        </mat-tab>
-        <mat-tab label="Kurs">
-            <h3 class="center">Kurs</h3>
-            <p class="center" *ngIf="personalKurs.length == 0">Personen har ingen gjennomførte kurs.</p>
-            <mat-list dense class="full-width top-margin-small">
-                <mat-list-item class="item" *ngFor="let kurs of personalKurs">
-                    <div class="item-title" (click)="navigateToKurs(kurs)">
-                        <p class="item-title-section title-section-header right-margin">{{kurs.kursnavn}}</p>
-                        <p class="item-title-section-small auto-width">Gjennomført: {{kurs.semester}}</p>
-                    </div>
-                    <button mat-raised-button class="primary" (click)="openDeleteKursHistorieDialog(kurs)" [disabled]="isTilskuer">Fjern</button>
-                </mat-list-item>
-            </mat-list>
-        </mat-tab>
-
-        <mat-tab label="Filer" *ngIf="!isTilskuer">
-            <h3 class="center">Filer</h3>
-            <p class="center" *ngIf="!filer.length">Personen har ingen synlige filer.</p>
-            <p class="center" *ngIf="pdfSource != null || imageSource != null">Klikk på bildet for å laste ned filen.</p>
-            <div class="preview" *ngIf="pdfSource != null" (click)="downloadFile()">
-                <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
+      <button mat-raised-button class="block-button margin-top" (click)="updatePersonal()" *ngIf="!isTilskuer">Lagre
+        endringer</button>
+      <h4 class="center-when-small">Pårørende</h4>
+      <p *ngIf="paarorende == undefined || paarorende.length == 0">Personen har ingen registrerte pårørende.</p>
+      <mat-list *ngIf="!smallScreen" class="full-width">
+        <mat-list-item class="item" *ngFor="let paarorende of paarorende">
+          <div class="item-title" (click)="editPaarorende(paarorende)">
+            <p class="item-title-section title-section-header">{{paarorende.navn}}</p>
+            <p class="item-title-section-smaller">Tlf {{paarorende.telefon}}</p>
+          </div>
+          <div class="item-action">
+            <button mat-raised-button class="primary" (click)="openDeletePaarorendeDialog(paarorende)"
+              [disabled]="isTilskuer">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <mat-list *ngIf="smallScreen" class="full-width top-margin-small">
+        <mat-list-item class="item full-width small-bottom-margin" *ngFor="let paarorende of paarorende">
+          <div class="full-width">
+            <div (click)="editPaarorende(paarorende)">
+              <p class="full-width" mat-line class="item-title-section title-section-header">{{paarorende.navn}}</p>
+              <p class="full-width" mat-line>tlf: {{paarorende.telefon}}</p>
             </div>
-            <div class="preview" *ngIf="imageSource != null" (click)="downloadFile()">
-                <img class="preview-image" [src]="imageSource | secure" alt="">
-            </div>
-            <mat-list dense class="full-width list-flex height top-margin-small" *ngIf="filer.length">
-                <mat-list-item *ngFor="let fil of filer">
-                    <div class="item-title left-width" (click)="previewFile(fil)">
-                        <p class="item-title-section title-section-header">{{fil.filename}}</p>
-                    </div>
-                    <div class="item-action right-width">
-                        <button mat-raised-button class="primary" (click)="openDeleteFileDialog(fil)">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            
-            <button mat-raised-button *ngIf="!uploadFiler.length" class="block-button small-margin-top" (click)="clickFileLoader()">Legg til fil</button>
-            <input #fileLoader type="file" id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img" (change)="pickFile($event)"
-            />
+            <button mat-line mat-raised-button class="primary-small full-width"
+              (click)="openDeletePaarorendeDialog(paarorende)" [disabled]="isTilskuer">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <button mat-raised-button class="block-button small-margin-top" (click)="addPaarorende()" *ngIf="!isTilskuer">Legg
+        til pårørende</button>
 
-            <div *ngIf="uploadFiler.length">
-                <h4>Filer til opplasting</h4>
-                <p *ngIf="!personalGrupper.size">Personen har ingen gruppetilhørighet.</p>
-                <mat-checkbox *ngIf="personalGrupper.size" [(ngModel)]="fileHasGroupConnection" [disabled]="!isAdmin"><p>Gruppekobling</p></mat-checkbox>
-                <mat-select *ngIf="fileHasGroupConnection && personalGrupper.size" class="item-title-section title-section-header group-selector" placeholder="Gruppe">
-                    <mat-option *ngFor="let gruppe of personalGrupper" [value]="gruppe.navn" (click)="setUploadGroup(gruppe)">{{gruppe.navn}}</mat-option>
-                </mat-select>
-                <mat-list dense class="full-width list-flex height top-margin-small">
-                    <mat-list-item *ngFor="let fil of uploadFiler">
-                        <div class="item-title left-width">
-                            <p class="item-title-section title-section-header">{{fil.name}}</p>
-                        </div>
-                        <div class="item-action right-width">
-                            <button mat-raised-button class="primary" (click)="removeUploadFile(fil)">Fjern</button>
-                        </div>
-                    </mat-list-item>
-                </mat-list>
+      <h4 class="center-when-small">Internkort</h4>
+      <p *ngIf="internkort == undefined || internkort.length == 0">Personen har ingen registrerte internkort.</p>
+      <mat-list class="full-width">
+        <mat-list-item class="item" *ngFor="let internkort of internkort">
+          <div class="item-title" (click)="editInternkort(internkort)">
+            <p class="item-title-section title-section-header">Kortnummer: {{internkort.kortnummer}}</p>
+          </div>
+          <div class="item-action">
+            <button mat-raised-button class="primary" (click)="openDeleteInternkortDialog(internkort)"
+              [disabled]="isTilskuer">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <button mat-raised-button class="block-button small-margin-top" (click)="addInternkort()" *ngIf="!isTilskuer">Legg
+        til internkort</button>
+    </mat-tab>
+    <mat-tab label="Historie">
+      <h3 class="center">Personalhistorie</h3>
+      <p class="center" *ngIf="personalHistorie.length == 0">Personen har ingen gruppehistorikk.</p>
+
+      <mat-list dense *ngIf="!smallScreen" class="full-width top-margin-small">
+        <mat-list-item class="item" *ngFor="let historie of personalHistorie">
+          <div class="item-title" (click)="editHistorie(historie)">
+            <p class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
+            <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
+            <p class="item-title-section-smaller">{{historie.semester}}</p>
+            <p class="item-title-section-smaller">{{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}}
+              pingvinpoeng</p>
+            <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+            <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
+            <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
+          </div>
+          <div class="item-action">
+            <button mat-raised-button class="primary" (click)="openDeleteGruppeHistorieDialog(historie)"
+              [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item class="full-width no-underline" *ngIf="personalHistorie.length > 0">
+          <div class="item-title">
+            <p class="item-title-section title-section-header"></p>
+            <p class="item-title-section-small"></p>
+            <p class="item-title-section-smaller"></p>
+            <p class="item-title-section-small"><b>{{pingvinTotal}} pingvinpoeng</b></p>
+            <p class="item-title-section-small"></p>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <mat-list dense *ngIf="smallScreen" class="full-width top-margin-small">
+        <mat-list-item class="item full-width" *ngFor="let historie of personalHistorie">
+          <div class="full-width">
+            <div (click)="editHistorie(historie)">
+              <p mat-line class="item-title-section title-section-header">{{historie.gruppenavn}}</p>
+              <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
+              <p mat-line class="full-width">Semester: {{historie.semester}}</p>
+              <p mat-line class="full-width">Pingvinpoeng: {{historie.signert_kontrakt ? historie.pingvinPoeng : '0'}}
+              </p>
+              <p mat-line class="full-width">Kontraktstatus: {{historie.signert_kontrakt ? 'Signert' : 'Ikke signert'}}
+              </p>
+              <p mat-line class="full-width"><b>Total poengsum: {{pingvinTotal}}</b></p>
             </div>
-            <button mat-mini-fab class="add-entity-button" *ngIf="uploadFiler.length" (click)="clickFileLoader()"><mat-icon>add</mat-icon></button>
-            <button mat-raised-button class="block-button" *ngIf="uploadFiler.length" (click)="uploadPersonalFiles()">Last opp filer</button>
-        </mat-tab>
-    </mat-tab-group>
+            <button mat-line mat-raised-button class="primary-small full-width"
+              (click)="openDeleteGruppeHistorieDialog(historie)"
+              [disabled]="!isValidGroupAdmin(historie.id_gruppe)">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <button mat-raised-button class="block-button small-margin-top" (click)="newHistorie()" *ngIf="!isTilskuer">Legg
+        til historie</button>
+
+    </mat-tab>
+    <mat-tab label="Kurs">
+      <h3 class="center">Kurs</h3>
+      <p class="center" *ngIf="personalKurs.length == 0">Personen har ingen gjennomførte kurs.</p>
+      <mat-list dense class="full-width top-margin-small">
+        <mat-list-item class="item" *ngFor="let kurs of personalKurs">
+          <div class="item-title" (click)="navigateToKurs(kurs)">
+            <p class="item-title-section title-section-header right-margin">{{kurs.kursnavn}}</p>
+            <p class="item-title-section-small auto-width">Gjennomført: {{kurs.semester}}</p>
+          </div>
+          <button mat-raised-button class="primary" (click)="openDeleteKursHistorieDialog(kurs)"
+            [disabled]="isTilskuer">Fjern</button>
+        </mat-list-item>
+      </mat-list>
+    </mat-tab>
+
+    <mat-tab label="Filer" *ngIf="!isTilskuer">
+      <h3 class="center">Filer</h3>
+      <p class="center" *ngIf="!filer.length">Personen har ingen synlige filer.</p>
+      <p class="center" *ngIf="pdfSource != null || imageSource != null">Klikk på bildet for å laste ned filen.</p>
+      <div class="preview" *ngIf="pdfSource != null" (click)="downloadFile()">
+        <pdf-viewer [src]="pdfSource" [original-size]="!smallScreen" style="display: block;"></pdf-viewer>
+      </div>
+      <div class="preview" *ngIf="imageSource != null" (click)="downloadFile()">
+        <img class="preview-image" [src]="imageSource | secure" alt="">
+      </div>
+      <mat-list dense class="full-width list-flex height top-margin-small" *ngIf="filer.length">
+        <mat-list-item *ngFor="let fil of filer">
+          <div class="item-title left-width" (click)="previewFile(fil)">
+            <p class="item-title-section title-section-header">{{fil.filename}}</p>
+          </div>
+          <div class="item-action right-width">
+            <button mat-raised-button class="primary" (click)="openDeleteFileDialog(fil)">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+
+      <button mat-raised-button *ngIf="!uploadFiler.length" class="block-button small-margin-top"
+        (click)="clickFileLoader()">Legg til fil</button>
+      <input #fileLoader type="file" id="fileLoader" hidden accept=".jpg,.jpeg,.pdf" id="profile-img"
+        (change)="pickFile($event)" />
+
+      <div *ngIf="uploadFiler.length">
+        <h4>Filer til opplasting</h4>
+        <p *ngIf="!personalGrupper.size">Personen har ingen gruppetilhørighet.</p>
+        <mat-checkbox *ngIf="personalGrupper.size" [(ngModel)]="fileHasGroupConnection" [disabled]="!isAdmin">
+          <p>Gruppekobling</p>
+        </mat-checkbox>
+        <mat-select *ngIf="fileHasGroupConnection && personalGrupper.size"
+          class="item-title-section title-section-header group-selector" placeholder="Gruppe">
+          <mat-option *ngFor="let gruppe of personalGrupper" [value]="gruppe.navn"
+            (click)="setUploadGroup(gruppe)">{{gruppe.navn}}</mat-option>
+        </mat-select>
+        <mat-list dense class="full-width list-flex height top-margin-small">
+          <mat-list-item *ngFor="let fil of uploadFiler">
+            <div class="item-title left-width">
+              <p class="item-title-section title-section-header">{{fil.name}}</p>
+            </div>
+            <div class="item-action right-width">
+              <button mat-raised-button class="primary" (click)="removeUploadFile(fil)">Fjern</button>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+      <button mat-mini-fab class="add-entity-button" *ngIf="uploadFiler.length"
+        (click)="clickFileLoader()"><mat-icon>add</mat-icon></button>
+      <button mat-raised-button class="block-button" *ngIf="uploadFiler.length" (click)="uploadPersonalFiles()">Last opp
+        filer</button>
+    </mat-tab>
+  </mat-tab-group>
 </div>

@@ -1,6 +1,3 @@
-import { Gruppe } from './grupper';
-import { Paarorende } from './paarorende';
-
 export class Personal {
     id: number;
     fornavn = '';
