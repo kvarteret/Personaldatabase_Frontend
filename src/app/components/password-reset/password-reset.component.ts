@@ -30,8 +30,7 @@ export class PasswordResetComponent {
 
 
   getPasswordFromQueryParams() {
-    let urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.size === 0) { urlParams = new URLSearchParams(window.location.hash.replace("/#/", "")); }
+    let urlParams = new URLSearchParams(window.location.hash.replace("/#/", ""));
     this.username = urlParams.get("username");
     this.code = urlParams.get("kode");
   }
