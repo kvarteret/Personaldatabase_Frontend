@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  baseUrl: 'https://testkvarteretapi.azurewebsites.net/api/',
+  baseUrl: 'http://localhost:5000/api/',
   environment: "staging",
 };
