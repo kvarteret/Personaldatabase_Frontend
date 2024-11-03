@@ -12,7 +12,7 @@
 
       <p class="beskrivelse">Rabatt trinn:
         <b *ngIf="gruppe.rabatt_trinn === undefined || gruppe.rabatt_trinn === null">Udefinert</b>
-        <b *ngElse>{{gruppe.rabatt_trinn}}</b>
+        <b *ngIf="gruppe.rabatt_trinn >= 0">{{gruppe.rabatt_trinn}}</b>
       </p>
 
 
