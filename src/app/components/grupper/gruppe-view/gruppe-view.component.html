@@ -1,203 +1,232 @@
 <button class="back-button card-2" (click)="back()">
-    <mat-icon class="back-icon">fast_rewind</mat-icon>
+  <mat-icon class="back-icon">fast_rewind</mat-icon>
 </button>
 <div class="width">
-    <!-- <mat-tab-group class="center-aligned-tabs" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)"> -->
-    <mat-tab-group class="center-aligned-tabs" color="accent" (selectChange)="onLinkClick($event)">
-        <mat-tab label="Generelt" class="left-align">
-            <h2 class="header">{{gruppe.navn}}</h2>
-            <p class="beskrivelse"><i>{{gruppe.beskrivelse}}</i></p>
-            <p class="beskrivelse" *ngIf="activeGroup">Gruppen er <b>aktiv</b></p>
-            <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er <b>inaktiv</b></p>
+  <!-- <mat-tab-group class="center-aligned-tabs" color="accent" [(selectedIndex)]="tabIndex" (selectChange)="onLinkClick($event)"> -->
+  <mat-tab-group class="center-aligned-tabs" color="accent" (selectChange)="onLinkClick($event)">
+    <mat-tab label="Generelt" class="left-align">
+      <h2 class="header">{{gruppe.navn}}</h2>
+      <p class="beskrivelse"><i>{{gruppe.beskrivelse}}</i></p>
+      <p class="beskrivelse" *ngIf="activeGroup">Gruppen er <b>aktiv</b></p>
+      <p class="beskrivelse" *ngIf="!activeGroup">Gruppen er <b>inaktiv</b></p>
 
-            <button mat-raised-button class="block-button small-margin-top" *ngIf="isValidGroupAdmin" (click)="editGruppeInfo()">Rediger gruppe</button>
-            <button mat-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til gruppehistorikk</button>
+      <p class="beskrivelse">Rabatt trinn:
+        <b *ngIf="gruppe.rabatt_trinn === undefined || gruppe.rabatt_trinn === null">Udefinert</b>
+        <b *ngIf="gruppe.rabatt_trinn >= 0">{{gruppe.rabatt_trinn}} -
+          {{GruppeToUserFriendlyName[gruppe.rabatt_trinn]}}</b>
+      </p>
 
-            <mat-progress-spinner class="center" *ngIf="loadingData" mode="indeterminate"></mat-progress-spinner>
-            <div *ngIf="!loadingData">
-                <div *ngIf="!showEverything">
-                    <h4>{{currentSemester}}</h4>
-                    <p *ngIf="limitedCurrent.length === 0">Ingen registrert historikk.</p>
-                    <mat-list dense *ngIf="!smallScreen" class="center full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedCurrent">
-                            <div class="item-title" (click)="editHistorie(historie)">
-                                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
-                                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
-                                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
-                                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
-                                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
-                                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
-                            </div>
-                            <div class="item-action">
-                                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 1)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
 
-                    <mat-list dense *ngIf="smallScreen" class="full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedCurrent">
-                            <div class="item-title">
-                                <div (click)="editHistorie(historie)">
-                                    <p mat-line class="title-section-header">{{historie.personnavn}}</p>
-                                    <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
-                                    <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
-                                    <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
-                                    <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
-                                </div>
-                                <button mat-line mat-raised-button class="primary-small full-screen" (click)="openRemoveHistorieDialog(historie, 1)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
+      <button mat-raised-button class="block-button small-margin-top" *ngIf="isValidGroupAdmin"
+        (click)="editGruppeInfo()">Rediger gruppe</button>
+      <button mat-raised-button class="block-button" *ngIf="isValidGroupAdmin" (click)="addGruppeHistorikk()">Legg til
+        gruppehistorikk</button>
 
-                    <button *ngIf="limitCurrent" mat-raised-button class="block-button margin-top" (click)="showAll(1)">Vis alle</button>
-                    <button *ngIf="expandedCurrent" mat-raised-button class="block-button margin-top" (click)="showTen(1)">Vis færre</button>
+      <mat-progress-spinner class="center" *ngIf="loadingData" mode="indeterminate"></mat-progress-spinner>
+      <div *ngIf="!loadingData">
+        <div *ngIf="!showEverything">
+          <h4>{{currentSemester}}</h4>
+          <p *ngIf="limitedCurrent.length === 0">Ingen registrert historikk.</p>
+          <mat-list dense *ngIf="!smallScreen" class="center full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedCurrent">
+              <div class="item-title" (click)="editHistorie(historie)">
+                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
+                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
+                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
+                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
+                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
+                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
+              </div>
+              <div class="item-action">
+                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 1)"
+                  [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+
+          <mat-list dense *ngIf="smallScreen" class="full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedCurrent">
+              <div class="item-title">
+                <div (click)="editHistorie(historie)">
+                  <p mat-line class="title-section-header">{{historie.personnavn}}</p>
+                  <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
+                  <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
+                  <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                  <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                 </div>
+                <button mat-line mat-raised-button class="primary-small full-screen"
+                  (click)="openRemoveHistorieDialog(historie, 1)" [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
 
-                <div *ngIf="!showEverything">
-                    <h4>{{secondSemester}}
-                        <p mat-raised-button class="clickable-label" *ngIf="isValidGroupAdmin && limitedSecond.length != 0" (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></p>
-                    </h4>
-                    <p *ngIf="limitedSecond.length === 0">Ingen registrert historikk.</p>
-                    <mat-list dense *ngIf="!smallScreen" class="center full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedSecond">
-                            <div class="item-title" (click)="editHistorie(historie)">
-                                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
-                                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
-                                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
-                                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
-                                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
-                                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
-                            </div>
-                            <div class="item-action">
-                                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 2)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
-                    <mat-list dense *ngIf="smallScreen" class="full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedSecond">
-                            <div class="item-title">
-                                <div (click)="editHistorie(historie)">
-                                    <p mat-line class="title-section-header">{{historie.personnavn}}</p>
-                                    <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
-                                    <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
-                                    <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
-                                    <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
-                                </div>
-                                <button mat-line mat-raised-button class="primary-small full-width" (click)="openRemoveHistorieDialog(historie, 2)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
+          <button *ngIf="limitCurrent" mat-raised-button class="block-button margin-top" (click)="showAll(1)">Vis
+            alle</button>
+          <button *ngIf="expandedCurrent" mat-raised-button class="block-button margin-top" (click)="showTen(1)">Vis
+            færre</button>
+        </div>
 
-                    <button *ngIf="limitSecond" mat-raised-button class="block-button margin-top" (click)="showAll(2)">Vis alle</button>
-                    <button *ngIf="expandedSecond" mat-raised-button class="block-button margin-top" (click)="showTen(2)">Vis færre</button>
+        <div *ngIf="!showEverything">
+          <h4>{{secondSemester}}
+            <p mat-raised-button class="clickable-label" *ngIf="isValidGroupAdmin && limitedSecond.length != 0"
+              (click)="transferToSemester()"><small>Overfør til {{currentSemester}}</small></p>
+          </h4>
+          <p *ngIf="limitedSecond.length === 0">Ingen registrert historikk.</p>
+          <mat-list dense *ngIf="!smallScreen" class="center full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedSecond">
+              <div class="item-title" (click)="editHistorie(historie)">
+                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
+                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
+                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
+                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
+                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
+                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
+              </div>
+              <div class="item-action">
+                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 2)"
+                  [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+          <mat-list dense *ngIf="smallScreen" class="full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedSecond">
+              <div class="item-title">
+                <div (click)="editHistorie(historie)">
+                  <p mat-line class="title-section-header">{{historie.personnavn}}</p>
+                  <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
+                  <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
+                  <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                  <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                 </div>
+                <button mat-line mat-raised-button class="primary-small full-width"
+                  (click)="openRemoveHistorieDialog(historie, 2)" [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
 
-                <div *ngIf="!showEverything">
-                    <h4>{{thirdSemester}}</h4>
-                    <p *ngIf="limitedThird.length === 0" class="margin-bottom">Ingen registrert historikk.</p>
-                    <mat-list dense *ngIf="!smallScreen" class="center full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedThird">
-                            <div class="item-title" (click)="editHistorie(historie)">
-                                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
-                                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
-                                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
-                                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
-                                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
-                                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
-                            </div>
-                            <div class="item-action">
-                                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 3)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
-                    <mat-list dense *ngIf="smallScreen" class="full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of limitedThird">
-                            <div class="item-title">
-                                <div (click)="editHistorie(historie)">
-                                    <p mat-line class="title-section-header">{{historie.personnavn}}</p>
-                                    <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
-                                    <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
-                                    <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
-                                    <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
-                                </div>
-                                <button mat-line mat-raised-button class="primary-small full-width" (click)="openRemoveHistorieDialog(historie, 3)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
+          <button *ngIf="limitSecond" mat-raised-button class="block-button margin-top" (click)="showAll(2)">Vis
+            alle</button>
+          <button *ngIf="expandedSecond" mat-raised-button class="block-button margin-top" (click)="showTen(2)">Vis
+            færre</button>
+        </div>
 
-                    <button *ngIf="limitThird" mat-raised-button class="block-button margin-top" (click)="showAll(3)">Vis alle</button>
-                    <button *ngIf="expandedThird" mat-raised-button class="block-button margin-top" (click)="showTen(3)">Vis færre</button>
+        <div *ngIf="!showEverything">
+          <h4>{{thirdSemester}}</h4>
+          <p *ngIf="limitedThird.length === 0" class="margin-bottom">Ingen registrert historikk.</p>
+          <mat-list dense *ngIf="!smallScreen" class="center full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedThird">
+              <div class="item-title" (click)="editHistorie(historie)">
+                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
+                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
+                <p class="item-title-section-smaller small-margin-right">Tlf: {{historie.telefon}}</p>
+                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
+                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
+                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
+              </div>
+              <div class="item-action">
+                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 3)"
+                  [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+          <mat-list dense *ngIf="smallScreen" class="full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of limitedThird">
+              <div class="item-title">
+                <div (click)="editHistorie(historie)">
+                  <p mat-line class="title-section-header">{{historie.personnavn}}</p>
+                  <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
+                  <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
+                  <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                  <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                 </div>
+                <button mat-line mat-raised-button class="primary-small full-width"
+                  (click)="openRemoveHistorieDialog(historie, 3)" [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
 
-                <div *ngIf="showEverything">
-                    <h4>Fullstendig gruppehistorikk</h4>
-                    <mat-list dense *ngIf="!smallScreen" class="center full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
-                            <div class="item-title" (click)="editHistorie(historie)">
-                                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
-                                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
-                                <p class="item-title-section-smaller">{{historie.semester}}</p>
-                                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
-                                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
-                                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
-                                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
-                            </div>
-                            <div class="item-action">
-                                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 4)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
-                    <mat-list dense *ngIf="smallScreen" class="full-width">
-                        <mat-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
-                            <div class="item-title">
-                                <div (click)="editHistorie(historie)">
-                                    <p mat-line class="title-section-header">{{historie.personnavn}}</p>
-                                    <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
-                                    <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
-                                    <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
-                                    <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
-                                </div>
-                                <button mat-line mat-raised-button class="primary-small full-width" (click)="openRemoveHistorieDialog(historie, 4)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
+          <button *ngIf="limitThird" mat-raised-button class="block-button margin-top" (click)="showAll(3)">Vis
+            alle</button>
+          <button *ngIf="expandedThird" mat-raised-button class="block-button margin-top" (click)="showTen(3)">Vis
+            færre</button>
+        </div>
+
+        <div *ngIf="showEverything">
+          <h4>Fullstendig gruppehistorikk</h4>
+          <mat-list dense *ngIf="!smallScreen" class="center full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
+              <div class="item-title" (click)="editHistorie(historie)">
+                <p class="item-title-section title-section-header">{{historie.personnavn}}</p>
+                <p class="item-title-section-small">{{historie.verv == null ? 'Ingen verv' : historie.verv}}</p>
+                <p class="item-title-section-smaller">{{historie.semester}}</p>
+                <p class="item-title-section-smaller">{{historie.internkort?.length + ' internkort'}}</p>
+                <p class="item-title-section-small auto-width">Signert kontrakt:</p>
+                <mat-icon class="green-icon" *ngIf="historie.signert_kontrakt">done</mat-icon>
+                <mat-icon class="red-icon" *ngIf="!historie.signert_kontrakt">clear</mat-icon>
+              </div>
+              <div class="item-action">
+                <button mat-raised-button class="primary" (click)="openRemoveHistorieDialog(historie, 4)"
+                  [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+          <mat-list dense *ngIf="smallScreen" class="full-width">
+            <mat-list-item class="full-width" *ngFor="let historie of gruppeHistorikk">
+              <div class="item-title">
+                <div (click)="editHistorie(historie)">
+                  <p mat-line class="title-section-header">{{historie.personnavn}}</p>
+                  <p mat-line class="full-width">Verv: {{historie.verv == null ? 'N/A' : historie.verv}}</p>
+                  <p mat-line class="full-width">Telefon: {{historie.telefon}}</p>
+                  <p mat-line class="full-width">Internkort: {{historie.internkort?.length}}</p>
+                  <p mat-line class="full-width">Kontrakt: {{historie.signert_kontrakt ? 'Signert': 'Ikke signert'}}</p>
                 </div>
+                <button mat-line mat-raised-button class="primary-small full-width"
+                  (click)="openRemoveHistorieDialog(historie, 4)" [disabled]="!isValidGroupAdmin">Fjern</button>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </div>
 
-                <button *ngIf="!showEverything" mat-raised-button class="block-button" (click)="showAllHistory()">Vis alle semestre</button>
-                <button *ngIf="showEverything" mat-raised-button class="block-button margin-top" (click)="showAllHistory()">Vis 3 semestre</button>
+        <button *ngIf="!showEverything" mat-raised-button class="block-button" (click)="showAllHistory()">Vis alle
+          semestre</button>
+        <button *ngIf="showEverything" mat-raised-button class="block-button margin-top" (click)="showAllHistory()">Vis
+          3 semestre</button>
+      </div>
+
+    </mat-tab>
+    <mat-tab label="Verv">
+      <h2 class="header">Verv i {{gruppe.navn}}</h2>
+      <h4>Egendefinerte verv</h4>
+      <mat-list dense *ngIf="!smallScreen" class="center full-width">
+        <mat-list-item class="full-width" *ngFor="let verv of vervListe">
+          <div class="item-title" (click)="editVerv(verv)">
+            <p class="item-title-section title-section-header margin-right" *ngIf="!verv.editable">{{verv.verv}}</p>
+            <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
+          </div>
+          <div class="item-action">
+            <button mat-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)"
+              [disabled]="!isValidGroupAdmin">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <mat-list *ngIf="smallScreen" class="full-width">
+        <mat-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
+          <div class="item-title">
+            <div (click)="editVerv(verv)">
+              <p mat-line class="title-section-header full-width">{{verv.verv}}</p>
+              <p mat-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
             </div>
-
-        </mat-tab>
-        <mat-tab label="Verv">
-            <h2 class="header">Verv i {{gruppe.navn}}</h2>
-            <h4>Egendefinerte verv</h4>
-            <mat-list dense *ngIf="!smallScreen" class="center full-width">
-                <mat-list-item class="full-width" *ngFor="let verv of vervListe">
-                    <div class="item-title" (click)="editVerv(verv)">
-                        <p class="item-title-section title-section-header margin-right" *ngIf="!verv.editable">{{verv.verv}}</p>
-                        <p class="item-title-section-smaller" *ngIf="!verv.editable">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
-                    </div>
-                    <div class="item-action">
-                        <button mat-raised-button class="primary" (click)="openRemoveGruppeVervDialog(verv)" [disabled]="!isValidGroupAdmin">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <mat-list *ngIf="smallScreen" class="full-width">
-                <mat-list-item class="full-width" *ngFor="let verv of vervListe top-margin-small">
-                    <div class="item-title">
-                        <div (click)="editVerv(verv)">
-                            <p mat-line class="title-section-header full-width">{{verv.verv}}</p>
-                            <p mat-line class="full-width">{{verv.pingvinpoeng + ' Pingvinpoeng'}}</p>
-                        </div>
-                        <button mat-line mat-raised-button class="primary-small full-width" (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable"
-                            [disabled]="!isValidGroupAdmin">Fjern</button>
-                    </div>
-                </mat-list-item>
-            </mat-list>
-            <button mat-raised-button class="block-button margin-top" (click)="newVerv()" *ngIf="isValidGroupAdmin">Legg til nytt verv</button>
-        </mat-tab>
-    </mat-tab-group>
+            <button mat-line mat-raised-button class="primary-small full-width"
+              (click)="openRemoveGruppeVervDialog(verv)" *ngIf="!verv.editable"
+              [disabled]="!isValidGroupAdmin">Fjern</button>
+          </div>
+        </mat-list-item>
+      </mat-list>
+      <button mat-raised-button class="block-button margin-top" (click)="newVerv()" *ngIf="isValidGroupAdmin">Legg til
+        nytt verv</button>
+    </mat-tab>
+  </mat-tab-group>
 </div>
