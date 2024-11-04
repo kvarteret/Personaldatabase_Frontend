@@ -5,6 +5,7 @@ import { Location } from "@angular/common";
 import { GrupperService } from "./../../../services/grupper.service";
 import { ScreenService } from "app/services/screen.service";
 import { SnackBarService } from "app/services/snackbar.service";
+import { GruppeToUserFriendlyName } from "../gruppe-view/gruppe-view.component";
 
 @Component({
   moduleId: module.id,
@@ -22,6 +23,7 @@ export class EditGruppeInfoComponent implements OnInit {
   selectedSemester: string;
   selectedSemesterNumber: number;
   smallScreen: boolean;
+  GruppeToUserFriendlyName = GruppeToUserFriendlyName;
 
   constructor(
     private location: Location,

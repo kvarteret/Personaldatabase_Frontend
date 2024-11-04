@@ -12,11 +12,11 @@
   </mat-form-field>
   <mat-form-field class="input-container">
     <mat-select matInput placeholder="Rabatt trinn" [(ngModel)]="gruppe.rabatt_trinn">
-      <mat-option [value]=1>0 - Ingen rabatt</mat-option>
-      <mat-option [value]=1>1 - Student rabatt</mat-option>
-      <mat-option [value]=4>4 - Eksterne grupper</mat-option>
-      <mat-option [value]=2>2 - BORG medlemmer</mat-option>
-      <mat-option [value]=3>3 - Interne grupper</mat-option>
+      <mat-option [value]=0>0 - {{GruppeToUserFriendlyName[0]}}</mat-option>
+      <mat-option [value]=1>1 - {{GruppeToUserFriendlyName[1]}}</mat-option>
+      <mat-option [value]=4>4 - {{GruppeToUserFriendlyName[4]}}</mat-option>
+      <mat-option [value]=2>2 - {{GruppeToUserFriendlyName[2]}}</mat-option>
+      <mat-option [value]=3>3 - {{GruppeToUserFriendlyName[3]}}</mat-option>
     </mat-select>
   </mat-form-field>
 
