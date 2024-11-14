@@ -354,9 +354,9 @@ export class GruppeViewComponent implements OnInit {
 }
 
 export const GruppeToUserFriendlyName = {
-  0: "Ingen rabatt",
-  1: "Student rabatt",
-  4: "Eksterne grupper",
-  2: "BORG & DORG medlemmer",
+  null: "Ingen rabatt",
+  1: "Student rabatt & DORG medlemmer",
+  0: "Eksterne grupper",
+  2: "BORG medlemmer",
   3: "Interne grupper",
 };
