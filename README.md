@@ -23,6 +23,19 @@ ng serve
 
 Visit `http://localhost:4200/` in your browser.
 
+### På Fedora
+
+1. `sudo dnf update && sudo dnf install curl`
+2. `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`
+3. `source ~/.bash_profile`, og verifiser med `nvm --version`
+4. Åpne terminalen i root-mappen for repoet
+5. `nvm install 14` for å installere versjon 14 av NodeJS
+5. `npm i -g @angular/cli@1`
+6. `npm install`
+7. `ng serve`
+
+Nå skal du ha prosjektet kjørende på `http://localhost:4200/`
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
