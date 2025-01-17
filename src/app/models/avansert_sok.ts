@@ -17,8 +17,8 @@ export class AvansertSok {
   sessionKey: string;
 
   constructor() {
-    this.fodselFor = "";
-    this.fodselEtter = "";
+    this.fodselFor = new Date().toISOString().slice(0, 10);
+    this.fodselEtter = "1900-01-01";
     this.inkluderGrupper = new SokeListe();
     this.inkluderNaavaerendeGrupper = new SokeListe();
     this.ekskluderGrupper = new SokeListe();

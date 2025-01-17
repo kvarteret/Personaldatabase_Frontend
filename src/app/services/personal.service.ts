@@ -499,30 +499,41 @@ export class PersonalService {
     sessionStorage.setItem(searchPersonnelKey, JSON.stringify(searchPersonell));
   }
 
+  // Tar et objekt som representerer filterkriterier og returnerer databasespørringen
   getSearchPersonell(sok: AvansertSok) {
-    const dp: DatePipe = new DatePipe("nl");
+    const dp: DatePipe = new DatePipe("nb-NO");
+
+    // Konverterer fodselsdatoer til ISO-format
     if (!sok.fodselFor == null) {
       sok.fodselFor = dp.transform(sok.fodselFor, "yyyy-MM-dd") + "T00:00:01";
     }
     if (!sok.fodselEtter == null) {
-      sok.fodselEtter =
-        dp.transform(sok.fodselEtter, "yyyy-MM-dd") + "T00:00:01";
+      sok.fodselEtter = dp.transform(sok.fodselEtter, "yyyy-MM-dd") + "T00:00:01";
     }
+    
+    // Konverterer pingvinpoeng til nummer
     if (sok.pingvinPoengOver) {
+      console.debug(sok.pingvinPoengOver)
       sok.pingvinPoengOver = Number(sok.pingvinPoengOver);
+      console.debug(sok.pingvinPoengOver)
     }
     if (sok.pingvinPoengUnder) {
       sok.pingvinPoengUnder = Number(sok.pingvinPoengUnder);
     }
+    
+    // Stringifyer objektet for tolkning av bakenden
     const body = JSON.stringify(sok);
+
+    // her kontakter frontenden bakenden for å hente resultater med bodyen
     return this.http
       .jsonPost(this.ss.baseUrl + "search/getsearchresults", body)
       .then((response) => {
         if (response.ok && response.json()) {
           this.setSearchPersonell(sok, response.json());
-          return response;
+          return response
         }
       });
+
   }
 
   resetSearchPersonnel() {
