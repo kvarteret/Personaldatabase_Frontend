@@ -513,9 +513,7 @@ export class PersonalService {
     
     // Konverterer pingvinpoeng til nummer
     if (sok.pingvinPoengOver) {
-      console.debug(sok.pingvinPoengOver)
       sok.pingvinPoengOver = Number(sok.pingvinPoengOver);
-      console.debug(sok.pingvinPoengOver)
     }
     if (sok.pingvinPoengUnder) {
       sok.pingvinPoengUnder = Number(sok.pingvinPoengUnder);
