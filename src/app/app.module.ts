@@ -1,6 +1,10 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { NgModule, LOCALE_ID} from '@angular/core';
+import { HashLocationStrategy, LocationStrategy, registerLocaleData } from '@angular/common';
+import localeNb from '@angular/common/locales/nb';
+
+registerLocaleData(localeNb, 'nb-NO');
+
 import { FormsModule } from '@angular/forms';
 import { HttpModule, XHRBackend, RequestOptions, Http } from '@angular/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -147,6 +151,7 @@ import { DeleteDialogComponent } from 'app/dialogs/delete-dialog/delete-dialog.c
         },
         [{ provide: LocationStrategy, useClass: HashLocationStrategy }],
         {provide: DateAdapter, useClass: NorwegianDateAdapter},
+        {provide: LOCALE_ID, useValue: 'nb-NO'},
     ],
     bootstrap: [AppComponent]
 })
