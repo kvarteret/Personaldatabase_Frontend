@@ -163,8 +163,8 @@
         <div *ngIf="hasSearched">
             <mat-list *ngIf="!smallScreen" dense class="center full-width">
                 <mat-list-item class="full-width" *ngFor="let personal of searchPersonnelSubset">
-                    <div *ngIf="shouldShowSelectedCheck" class="checkbox-margin" (click)="onPersonClicked(personal)">
-                        <mat-checkbox [checked]="personIsIncluded(personal)" class="disabled"></mat-checkbox>
+                    <div *ngIf="shouldShowSelectedCheck" class="checkbox-margin">
+                        <mat-checkbox [checked]="personIsIncluded(personal)" class="disabled" (change)="onPersonClicked(personal)"></mat-checkbox>
                     </div>
                     <img *ngIf="personal.personal_bilde !== '' && personal.personal_bilde !== undefined" [src]="personal.personal_bilde" class="profile-thumb large-screen-align"
                         (click)="onPersonClicked(personal)" />
