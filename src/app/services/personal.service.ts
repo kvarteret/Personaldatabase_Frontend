@@ -174,6 +174,7 @@ export class PersonalService {
     }
   }
 
+  // Funksjon som lagrer nytt person i database
   insertPersonal(personal): Promise<boolean> {
     delete personal.paarorende;
     delete personal.id;
