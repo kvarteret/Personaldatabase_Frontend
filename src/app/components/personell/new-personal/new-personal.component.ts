@@ -30,6 +30,8 @@ export class NewPersonalComponent implements OnInit {
   }
 
   newPersonal(): void {
+
+    // Om noen verdier mangler
     if (!this.personal.fornavn) {
       this.snackBar.showMissingInputFeedback("Fornavn");
       return;
@@ -50,12 +52,40 @@ export class NewPersonalComponent implements OnInit {
       this.snackBar.showMissingInputFeedback("Gateadresse");
       return;
     }
+    if (!this.personal.postnummerid) {
+      this.snackBar.showMissingInputFeedback("Postnummer");
+      return;
+    }
+
+    if (!this.personal.epost) {
+      this.snackBar.showMissingInputFeedback("E-post");
+      return;
+    }
+
+    // Om verdier har feil format
+    if (this.personal.telefon.length != 8) {
+      this.snackBar.showCustomFeedback("Telefonnummer må være 8 siffer");
+      return;
+    }
+
+    if (this.personal.postnummerid.toString().length != 4) {
+      this.snackBar.showCustomFeedback("Postnummer må være 4 siffer");
+      return;
+    }
+
+    if (!this.personal.epost.includes("@")) {
+      this.snackBar.showCustomFeedback("E-post adressen er ugyldig.", 2000);
+      return;
+    }
 
     this.personal.kjonn = this.gender;
+
     let newDate = this.personal.fodselsdato;
     let timeZone = newDate.getTimezoneOffset();
     newDate.setMinutes(-timeZone);
     this.personal.fodselsdato = newDate;
+
+    // Legger til nytt person i database
     this.ps.insertPersonal(this.personal).then((success) => {
       if (success) {
         this.ps.getPersonell().then((personnel) => {
