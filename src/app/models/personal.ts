@@ -8,7 +8,7 @@ export class Personal {
     kjonn = 'u';
     fodselsdato: Date = null;
     gateadresse: string = null;
-    postnummerid: number = null;
+    postnummerid: string = null;
     telefon = '';
     opprettet: Date;
     personal_bilde = '';

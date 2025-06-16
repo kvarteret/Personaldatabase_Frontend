@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material';
 
+// Infoboks som dukker opp på siden med en melding av hvilken som helst type
+// Følger konvensjonen av å ta en navn-konstant fra constants.ts og legger en melding
+
 @Injectable()
 export class SnackBarService {
     private standardDuration = 5000;
@@ -14,7 +17,7 @@ export class SnackBarService {
     }
 
     showAddFailureFeedback(entityName: string) {
-        this.snackBar.open(entityName, null, {
+        this.snackBar.open(entityName + ' ble ikke lagt til', null, {
             duration: this.standardDuration
         });
     }

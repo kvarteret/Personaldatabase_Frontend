@@ -46,7 +46,7 @@
           <input [(ngModel)]="personal.gateadresse" matInput placeholder="Gateaddresse" [readonly]="isTilskuer" />
         </mat-form-field>
         <mat-form-field class="input-container left-margin">
-          <input [(ngModel)]="personal.postnummerid" type="number" (keypress)="_checkKeyPressDigit($event)" matInput
+          <input [(ngModel)]="personal.postnummerid" type="text" (keypress)="_checkKeyPressDigit($event)" matInput
             placeholder="Postnummer" [readonly]="isTilskuer" />
         </mat-form-field>
       </div>
@@ -109,6 +109,8 @@
       <button mat-raised-button class="block-button small-margin-top" (click)="addInternkort()" *ngIf="!isTilskuer">Legg
         til internkort</button>
     </mat-tab>
+
+    <!-- Historie -->
     <mat-tab label="Historie">
       <h3 class="center">Personalhistorie</h3>
       <p class="center" *ngIf="personalHistorie.length == 0">Personen har ingen gruppehistorikk.</p>
@@ -161,8 +163,9 @@
       </mat-list>
       <button mat-raised-button class="block-button small-margin-top" (click)="newHistorie()" *ngIf="!isTilskuer">Legg
         til historie</button>
-
     </mat-tab>
+
+    <!-- Kurs -->
     <mat-tab label="Kurs">
       <h3 class="center">Kurs</h3>
       <p class="center" *ngIf="personalKurs.length == 0">Personen har ingen gjennomførte kurs.</p>
@@ -178,6 +181,7 @@
       </mat-list>
     </mat-tab>
 
+    <!-- Filer -->
     <mat-tab label="Filer" *ngIf="!isTilskuer">
       <h3 class="center">Filer</h3>
       <p class="center" *ngIf="!filer.length">Personen har ingen synlige filer.</p>
