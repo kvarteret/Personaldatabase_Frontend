@@ -80,17 +80,21 @@ export class EditPersonalComponent implements OnInit {
   ngOnInit() {
     this.ps.selectedPersonal.subscribe((result) => {
       this.personal = result;
+
       this.getPersonalGrupper();
       this.getPersonalHistorie();
+
       this.ps.paarorende.subscribe((response) => {
         this.paarorende = response;
       });
+      
       this.ps.personalKort.subscribe((response) => {
         this.internkort = response;
       });
 
       this.getKursForPersonal(this.personal);
       this.checkForGender(this.personal);
+
       this.as
         .getAssociatedGrupper(
           JSON.parse(sessionStorage.getItem(SessionConstants.LoggedInUser)).id
@@ -98,17 +102,21 @@ export class EditPersonalComponent implements OnInit {
         .then((subResult) => {
           this.associatedGrupper = subResult;
         });
-      this.getAllFiles(this.personal);
-      this.setDatePickerStart();
-    });
+        this.getAllFiles(this.personal);
+        this.setDatePickerStart();
+      });
+
     this.isAdmin = this.as.isAdmin();
     if (!this.isAdmin) {
       this.fileHasGroupConnection = true;
     }
+    
     this.isTilskuer = this.as.isTilskuer();
+
     this.ss.smallScreen.subscribe((response) => {
       this.smallScreen = response;
     });
+    
     this.setExistingIndex();
   }
 
@@ -163,6 +171,8 @@ export class EditPersonalComponent implements OnInit {
   }
 
   updatePersonal() {
+
+    // Manglende verdier
     if (!this.personal.fornavn) {
       this.snackBar.showMissingInputFeedback("Fornavn");
       return;
@@ -179,6 +189,20 @@ export class EditPersonalComponent implements OnInit {
       this.snackBar.showMissingInputFeedback("Fødselsdato");
       return;
     }
+    if (!this.personal.gateadresse) {
+      this.snackBar.showMissingInputFeedback("Gateadresse");
+      return;
+    }
+    if (!this.personal.postnummerid) {
+      this.snackBar.showMissingInputFeedback("Postnummer");
+      return;
+    }
+    if (!this.personal.epost) {
+      this.snackBar.showMissingInputFeedback("E-post");
+      return;
+    }
+
+    // Feil format
     if (!this.isBirthDateConsistent(this.personal.fodselsdato)) {
       this.snackBar.showCustomFeedback(
         "Fødselsdatoen har feil formatering - DD.MM.ÅÅÅÅ",
@@ -186,6 +210,19 @@ export class EditPersonalComponent implements OnInit {
       );
       return;
     }
+    if (this.personal.telefon.length != 8) {
+      this.snackBar.showCustomFeedback("Telefonnummer må være 8 siffer");
+      return;
+    }
+    if (this.personal.postnummerid.toString().length != 4) {
+      this.snackBar.showCustomFeedback("Postnummer må være 4 siffer");
+      return;
+    }
+    if (!this.personal.epost.includes("@")) {
+      this.snackBar.showCustomFeedback("E-post adressen er ugyldig.", 2000);
+      return;
+    }
+    
     this.ps.updatePersonal(this.personal);
   }
 
