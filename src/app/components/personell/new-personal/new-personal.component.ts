@@ -64,7 +64,7 @@ export class NewPersonalComponent implements OnInit {
 
     // Om verdier har feil format
     if (this.personal.telefon.length < 4 || this.personal.telefon.length > 15) {
-      this.snackBar.showCustomFeedback("Telefonnummer må være mellom 3 og 15 siffer");
+      this.snackBar.showCustomFeedback("Telefonnummer må være mellom 4 og 15 siffer");
       return;
     }
 
