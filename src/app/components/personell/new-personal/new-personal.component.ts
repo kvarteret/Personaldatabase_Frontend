@@ -63,8 +63,8 @@ export class NewPersonalComponent implements OnInit {
     }
 
     // Om verdier har feil format
-    if (this.personal.telefon.length != 8) {
-      this.snackBar.showCustomFeedback("Telefonnummer må være 8 siffer");
+    if (this.personal.telefon.length >= 4 && this.personal.telefon.length <= 13) {
+      this.snackBar.showCustomFeedback("Telefonnummer må være mellom 4 og 13 siffer");
       return;
     }
 
