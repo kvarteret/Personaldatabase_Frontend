@@ -210,8 +210,8 @@ export class EditPersonalComponent implements OnInit {
       );
       return;
     }
-    if (this.personal.telefon.length >= 4 && this.personal.telefon.length <= 13) {
-      this.snackBar.showCustomFeedback("Telefonnummer må være mellom 4 og 13 siffer");
+    if (this.personal.telefon.length < 4 || this.personal.telefon.length > 15) {
+      this.snackBar.showCustomFeedback("Telefonnummer må være mellom 3 og 15 siffer");
       return;
     }
     if (this.personal.postnummerid.toString().length != 4) {
