@@ -1,7 +1,13 @@
 FROM node:14-alpine AS build
 WORKDIR /app
-COPY . ./
+
+# Install build dependencies for node-sass
+RUN apk add --no-cache python3 make g++
+
+COPY package*.json ./
 RUN npm install
+
+COPY . ./
 RUN npm run build-prod
 
 FROM nginx:stable-alpine AS production
