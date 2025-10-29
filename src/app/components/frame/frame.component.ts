@@ -117,7 +117,7 @@ export class FrameComponent implements OnInit {
         if (!value.includes(' ')) {
             for (let i = 0; i < this.personell.length; i++) {
                 const person = this.personell[i];
-                if (person.fornavn.toLowerCase().startsWith(value) || person.etternavn.toLowerCase().startsWith(value)) {
+                if (person.fornavn.toLowerCase().startsWith(value) || person.etternavn.toLowerCase().includes(value)) {
                     if (!this.displayedPersonel.includes(person)) {
                         this.displayedPersonel.push(person);
                     }
@@ -129,17 +129,28 @@ export class FrameComponent implements OnInit {
         } else {
             const navn = value.split(' ');
             const fornavn = navn[0].toLowerCase();
-            const etternavn = navn.slice(1, navn.length);
+            const restenAvNavnet = navn.slice(1, navn.length);
 
             for (let i = 0; i < this.personell.length; i++) {
                 const person = this.personell[i];
 
+                // Sjekk om fornavn matcher
                 if (person.fornavn.toLowerCase().startsWith(fornavn)) {
-                    for (let j = 0; j < etternavn.length; j++) {
-                        if (getFullName(person).toLowerCase().includes(etternavn[j].toLowerCase())) {
-                            if (!this.displayedPersonel.includes(person)) {
-                                this.displayedPersonel.push(person);
-                            }
+                    // Sjekk om resten av navnet (mellomnavn + etternavn) matcher etternavn-feltet
+                    const etternavnTekst = person.etternavn.toLowerCase();
+                    
+                    // Sjekk om etternavn-feltet inneholder alle ordene fra resten av søket
+                    let alleOrdMatcher = true;
+                    for (let j = 0; j < restenAvNavnet.length; j++) {
+                        if (!etternavnTekst.includes(restenAvNavnet[j])) {
+                            alleOrdMatcher = false;
+                            break;
+                        }
+                    }
+                    
+                    if (alleOrdMatcher) {
+                        if (!this.displayedPersonel.includes(person)) {
+                            this.displayedPersonel.push(person);
                         }
                     }
                 }
