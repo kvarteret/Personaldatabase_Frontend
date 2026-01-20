@@ -47,3 +47,17 @@ Run `ng generate component component-name` to generate a new component. You can 
 ## Build
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+
+## Docker (ARM Macs / ARM Linux)
+
+This project depends on legacy `node-sass`, which does not build on arm64. Until the toolchain is upgraded, build the image as `linux/amd64`:
+
+```bash
+docker build --platform linux/amd64 -t kvarteret-frontend .
+```
+
+Run it with:
+
+```bash
+docker run --platform linux/amd64 -p 8080:80 kvarteret-frontend
+```
