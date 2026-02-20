@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     platform: linux/amd64
     image: node:14-alpine
-    profiles: ["frontend"]
+    profiles: ["personaldatabase-frontend"]
     working_dir: /app
     command: >
       sh -c "while [ ! -f /app/package.json ]; do sleep 1; done &&
@@ -12,12 +12,10 @@ services:
              npm install --no-fund --no-audit &&
              npm run start-staging -- --host 0.0.0.0 --disable-host-check --poll=2000"
     environment:
-      - APP_BASE_URL=http://localhost:5001/api/
-      - CHOKIDAR_USEPOLLING=true
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:5001/api/}
+      CHOKIDAR_USEPOLLING: "true"
     ports:
       - "4200:4200"
-    depends_on:
-      - backend
     volumes:
       - /app/node_modules
     develop:
